@@ -1,0 +1,3 @@
+﻿UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_Project/Scenes/03_GiengTroiChimLac.unity");
+return string.Join("\n",UnityEngine.Object.FindObjectsByType<MonoBehaviour>(UnityEngine.FindObjectsInactive.Include).Where(c=>c is LoreStele || c is ItemPickup || c is RequirementDoor || c is RelicAltar || c is InventoryPanel || c is CampCraftingTable || c is ArenaGate).Select(c=>c.name+" | "+c.GetType().Name+" | "+c.transform.position+" | "+UnityEngine.JsonUtility.ToJson(c)+" | children="+string.Join(",",Enumerable.Range(0,c.transform.childCount).Select(i=>c.transform.GetChild(i).name))));
+

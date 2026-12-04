@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_c2_qz_lt3
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c2_qz_lt3
+  tag: 0
+  question: "T\xEAn n\xE0o \u0111\u01B0\u1EE3c b\u1EA3o t\xE0ng d\xF9ng cho m\u1ED9t
+    s\u1ED1 h\xECnh t\u01B0\u1EE3ng chim tr\xEAn tr\u1ED1ng Ng\u1ECDc L\u0169?"
+  options:
+  - "Chim c\xE1nh c\u1EE5t"
+  - "Chim c\xF4ng"
+  - "\u0110\u1EA1i b\xE0ng \u0111\u1EA7u tr\u1EAFng"
+  - "Chim L\u1EA1c"
+  correctIndex: 3
+  explanation: "T\xEAn chim L\u1EA1c \u0111\u01B0\u1EE3c d\xF9ng khi m\xF4 t\u1EA3
+    h\xECnh t\u01B0\u1EE3ng chim; kh\xF4ng kh\u1EB3ng \u0111\u1ECBnh m\u1ED9t lo\xE0i
+    sinh h\u1ECDc."
+  relatedLore: {fileID: 11400000, guid: 7d6f5175fe934cf4ea714d3b3faa9755, type: 2}
+  sourceRef: "https://baotanglichsu.vn/VI/Articles/1001/19707/bao-vat-quoc-gia-viet-nam-trong-djong-ngoc-lu.html
+    | \u0111\u1ED1i chi\u1EBFu 05/11/2026"
+  verified: 1

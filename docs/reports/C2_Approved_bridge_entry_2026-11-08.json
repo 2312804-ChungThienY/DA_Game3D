@@ -1,0 +1,13 @@
+{
+    "action": "bridge_entry",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "First near-side rail starts at original bridge Z40, leaving a 2m entry opening aligned with the P3 turning shelf.",
+        "Other bridge rails, both gaps, enemy ledges and IDs retained; same NavMesh asset rebuilt.",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [],
+    "gameplay": []
+}

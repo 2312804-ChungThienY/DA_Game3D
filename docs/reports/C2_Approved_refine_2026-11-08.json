@@ -1,0 +1,14 @@
+{
+    "action": "refine",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "Continuous natural ceiling surrounds the open sinkhole.",
+        "54 stalactites attached to roof; 38 hanging inside open skylight retired.",
+        "497 C2-only limestone mesh derivatives use metre-scaled UVs.",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [],
+    "gameplay": []
+}

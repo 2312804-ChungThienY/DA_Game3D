@@ -9,13 +9,14 @@ public class DrumInteractable : MonoBehaviour, IInteractable
     [SerializeField] private AudioClip hitSound;
     [SerializeField] private GameObject hitIndicator;
 
-    public string Prompt => $"Go trong {note}";
+    public static string NoteName(DrumNote value)=>value==DrumNote.A?"Mặt Trời":value==DrumNote.B?"Sóng Nước":"Cánh Chim";
+    public string Prompt => $"Gõ trống {NoteName(note)}";
 
     private void Awake()
     {
         if (puzzle == null || hitIndicator == gameObject)
         {
-            Debug.LogError($"{name}: Gan Puzzle va HitIndicator rieng.", this);
+            Debug.LogError($"{name}: Gán Puzzle và HitIndicator riêng.", this);
             enabled = false;
             return;
         }
@@ -28,7 +29,10 @@ public class DrumInteractable : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         if (!CanInteract(interactor) || !puzzle.TryHit(note)) return;
+        GetComponent<DrumHeadRumble>()?.Strike();
         if (audioSource != null && hitSound != null) audioSource.PlayOneShot(hitSound);
+        else SoundscapeRuntime.Play(SoundCue.Drum, transform.position, .8f,
+            note == DrumNote.A ? .85f : note == DrumNote.B ? 1f : 1.18f);
         if (hitIndicator != null)
         {
             StopAllCoroutines();

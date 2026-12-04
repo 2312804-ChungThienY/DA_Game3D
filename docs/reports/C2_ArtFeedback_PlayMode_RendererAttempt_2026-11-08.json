@@ -1,0 +1,12 @@
+{
+    "mode": "Unity 6000.4.8f1 Editor Play Mode; actual arena trigger and door animation, direct world-state/ability fixtures, AI isolated. Not manual combat or a Windows build.",
+    "checks": [
+        "C2 session ready",
+        "Lotus lamp is mounted on the original hand anchor and live controller",
+        "Prototype round body hidden; existing A21 lotus model visible"
+    ],
+    "failures": [
+        "System.IndexOutOfRangeException: Index was outside the bounds of the array.\r\n  at Chapter02ArtFeedbackProbe.Geometry (UnityEngine.Transform t) [0x00007] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02ArtFeedbackProbe.cs:21 \r\n  at Chapter02ArtFeedbackProbe+<Run>d__20.MoveNext () [0x0017a] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02ArtFeedbackProbe.cs:49 \r\n  at Chapter02ArtFeedbackProbe+<Start>d__19.MoveNext () [0x00049] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02ArtFeedbackProbe.cs:39 "
+    ],
+    "errors": []
+}

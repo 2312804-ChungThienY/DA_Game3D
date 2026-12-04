@@ -1,0 +1,11 @@
+Unity 6000.4.8f1 Editor Edit Mode; C2 scene; checks=10; errors=0
+Three user bronze bell models in puzzle roots
+Three user peacock feathers in reward previews
+Thirteen visible floor feathers at readable size
+West bridge half-blocking stone is inactive
+West bridge approach remains walkable to the intentional jump gap
+Intentional broken-bridge jump gap remains in place
+Exit gate stays at captured position
+Exit circle follows gate in local coordinates at unit world scale
+Every exit circle point lies within the arch opening
+C2 NavMesh keeps its existing asset reference

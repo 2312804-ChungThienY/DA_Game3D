@@ -10,12 +10,21 @@ public class LanternFocusScanner : MonoBehaviour
 
     [Header("Rules")]
     [SerializeField] private float range = 8f;
+    [SerializeField, Min(0.5f)] private float enemyRange = 10f;
     [SerializeField, Range(1f, 180f)]
-    private float fullConeAngle = 60f;
+    private float fullConeAngle = 90f;
+
+    // Camera ở sau và cao hơn An nên thường chúc xuống; nới góc dọc để chiếu dễ hơn.
+    [SerializeField, Range(1f, 90f)]
+    private float verticalTolerance = 45f;
 
     [Header("Layers")]
     [SerializeField] private LayerMask targetMask;
     [SerializeField] private LayerMask visibilityMask;
+
+    // Hướng chiếu theo camera (có góc ngẩng), gốc chiếu ở đèn.
+    private Transform aimTransform;
+    private Collider[] overlap = new Collider[64];
 
     private readonly HashSet<ILanternTarget> checkedTargets =
         new HashSet<ILanternTarget>();
@@ -32,6 +41,15 @@ public class LanternFocusScanner : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        Camera main = Camera.main;
+        aimTransform = main != null ? main.transform : null;
+    }
+
+    private Vector3 AimForward =>
+        aimTransform != null ? aimTransform.forward : focusSource.forward;
+
     private void LateUpdate()
     {
         if (!Application.isFocused ||
@@ -44,14 +62,15 @@ public class LanternFocusScanner : MonoBehaviour
 
         checkedTargets.Clear();
 
-        Collider[] colliders = Physics.OverlapSphere(
-            focusSource.position,
-            range,
-            targetMask,
-            QueryTriggerInteraction.Ignore);
+        int count;
+        // Grow only for unusually crowded scenes; never silently lose targets.
+        while ((count = Physics.OverlapSphereNonAlloc(focusSource.position, Mathf.Max(range, enemyRange), overlap,
+                   targetMask, QueryTriggerInteraction.Ignore)) == overlap.Length)
+            System.Array.Resize(ref overlap, overlap.Length * 2);
 
-        foreach (Collider candidate in colliders)
+        for (int i = 0; i < count; i++)
         {
+            Collider candidate = overlap[i];
             ILanternTarget target =
                 candidate.GetComponentInParent<ILanternTarget>();
 
@@ -68,16 +87,14 @@ public class LanternFocusScanner : MonoBehaviour
 
             float distance = offset.magnitude;
 
-            if (distance < 0.001f || distance > range)
+            float targetRange = target is IEnemyLanternTarget ? enemyRange : range;
+            if (distance < 0.001f || distance > targetRange)
             {
                 continue;
             }
 
-            float angle = Vector3.Angle(
-                focusSource.forward, offset);
-
-            // Góc toàn phần 60° nghĩa là mỗi bên 30°.
-            if (angle > fullConeAngle * 0.5f)
+            // Góc ngang theo nón chiếu (mỗi bên một nửa góc toàn phần), góc dọc cho phép lệch verticalTolerance.
+            if (!IsInsideCone(AimForward, offset))
             {
                 continue;
             }
@@ -107,6 +124,21 @@ public class LanternFocusScanner : MonoBehaviour
         }
     }
 
+    private bool IsInsideCone(Vector3 aim, Vector3 offset)
+    {
+        Vector3 flatAim = new Vector3(aim.x, 0f, aim.z);
+        Vector3 flatOffset = new Vector3(offset.x, 0f, offset.z);
+
+        float yawAngle = flatAim.sqrMagnitude < 0.0001f || flatOffset.sqrMagnitude < 0.0001f
+            ? 0f
+            : Vector3.Angle(flatAim, flatOffset);
+        if (yawAngle > fullConeAngle * 0.5f) return false;
+
+        float aimPitch = Mathf.Atan2(aim.y, flatAim.magnitude) * Mathf.Rad2Deg;
+        float targetPitch = Mathf.Atan2(offset.y, flatOffset.magnitude) * Mathf.Rad2Deg;
+        return Mathf.Abs(targetPitch - aimPitch) <= verticalTolerance;
+    }
+
     private void OnDrawGizmosSelected()
     {
         if (focusSource == null)
@@ -121,6 +153,6 @@ public class LanternFocusScanner : MonoBehaviour
 
         Gizmos.DrawRay(
             focusSource.position,
-            focusSource.forward * range);
+            AimForward * Mathf.Max(range, enemyRange));
     }
 }

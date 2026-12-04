@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_c2_lore_p3
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c2_lore_p3
+  tag: 0
+  title: "Nh\xE0 s\xE0n tr\xEAn tr\u1ED1ng \u0111\u1ED3ng"
+  body: "Hoa v\u0103n tr\u1ED1ng Ng\u1ECDc L\u0169 c\xF3 c\u1EA3nh nh\xE0 s\xE0n
+    v\u1EDBi m\xE1i u\u1ED1n cong. H\xECnh nh\xE0 c\xF9ng c\xE1c sinh ho\u1EA1t quanh
+    n\xF3 l\xE0 t\u01B0 li\u1EC7u \u0111\u1EC3 t\xECm hi\u1EC3u c\u01B0 d\xE2n \u0110\xF4ng
+    S\u01A1n. Nh\xE0 s\xE0n \u0111\xE1 treo trong m\xE0n ch\u01A1i l\xE0 thi\u1EBFt
+    k\u1EBF h\u01B0 c\u1EA5u."
+  sourceRef: "https://baotanglichsu.vn/vi/Articles/1001/13602/gioi-thieu-bao-vat-quoc-gia-1-trong-djong-ngoc-lu-hien-vat-tieu-bieu-nhat-cua-nen-van-hoa-djong-son.html
+    | \u0111\u1ED1i chi\u1EBFu 05/11/2026"
+  verified: 1

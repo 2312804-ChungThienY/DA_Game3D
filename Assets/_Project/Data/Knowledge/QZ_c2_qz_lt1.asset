@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_c2_qz_lt1
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c2_qz_lt1
+  tag: 0
+  question: "H\xECnh nhi\u1EC1u tia \u1EDF t\xE2m tr\u1ED1ng trong bia \u0111\u01B0\u1EE3c
+    gi\u1EDBi thi\u1EC7u nh\u01B0 bi\u1EC3u t\u01B0\u1EE3ng g\xEC?"
+  options:
+  - "M\u1EB7t tr\u0103ng"
+  - "M\u1EB7t tr\u1EDDi"
+  - "B\xF4ng l\xFAa"
+  - "Con m\u1EAFt"
+  correctIndex: 1
+  explanation: "Bia nh\u1EAFc c\xE1ch b\u1EA3o t\xE0ng gi\u1EDBi thi\u1EC7u h\xECnh
+    t\u01B0\u1EE3ng m\u1EB7t tr\u1EDDi."
+  relatedLore: {fileID: 11400000, guid: a83df9a73a6e9af43b9d6050b5a3a63f, type: 2}
+  sourceRef: "https://baotanglichsu.vn/DataFiles/2021/10/News/Ti%E1%BA%BFng%20Vi%E1%BB%87t/12.10.2021/Thong%20bao%20khoa%20hoc/Net%20dac%20sac%20cua%20nhom%20Bao%20vat%20Quoc%20gia...%20Nguyen%20Van%20Doan.pdf
+    | \u0111\u1ED1i chi\u1EBFu 05/11/2026"
+  verified: 1

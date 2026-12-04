@@ -1,0 +1,215 @@
+{
+  "date": "2026-11-08",
+  "protected": [
+    {
+      "path": "Assets/_Project/Scenes/02_HangLinhMach.unity",
+      "unchanged": true,
+      "sha256": "36affd6ba0878ca261950492e9254cd6373ffed4516c36779935d181c11511dd",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity.meta",
+      "unchanged": true,
+      "sha256": "41248dac36bf0991e5736a8ed86f8b78349c52b82cbbc4c5bba0ef9e1b73505e",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/_Project/Scenes/03_GiengTroiChimLac_NavMesh.asset.meta",
+      "unchanged": true,
+      "sha256": "cc2d50ae33e9f0792a058c43c50c2dcc508ed9b3f4790e680bf8b9f0f0aec8ae",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/_Project/Scripts/Player/PlayerMotor.cs",
+      "unchanged": true,
+      "sha256": "c8251f3692842671b98709ccf0358cbe800357bcf292cc29cdcaeed55ad6648d",
+      "raw_bytes_unchanged": false,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/_Project/Scripts/Core/KillZone.cs",
+      "unchanged": true,
+      "sha256": "cc22b180bef15de9984ebd1b7745a2100225ff0017fdf83d7bb221407aeeebe1",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Packages/manifest.json",
+      "unchanged": true,
+      "sha256": "0e6f1d6a351bfbef6a3f0ea38ed15690892ce4c86d56d58551a91d8f978e5377",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "unchanged": true,
+      "sha256": "effeb24bc3ee0a6e910ba0f5cd51ac60ebe06dfff7b50773fe88ab4a104a1eea",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "unchanged": true,
+      "sha256": "d2bb1ab951377cf92bc968ff1ab7c5dbfd9116fbed85241a670e0f361a0e9407",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "ProjectSettings/QualitySettings.asset",
+      "unchanged": true,
+      "sha256": "600bee1dd55cc67dbdfdcf320395635175c0e762760a8504cceaa080a18a4eba",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/A31 - Noto Sans/NotoSans-Italic-VariableFont_wdth,wght SDF.asset",
+      "unchanged": true,
+      "sha256": "467805de4e729c6719380f8a19440bf5dad2cdd8710ab7fd07befec0caf4eb40",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset",
+      "unchanged": true,
+      "sha256": "fc688e2530d31870feb6f050e5a55900741b41ee81ab12217301e5fd440e3f14",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab",
+      "unchanged": true,
+      "sha256": "23d4750285a075431660b0a34111e6a3b364f9689966bc16f443de6b02930a92",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "SourceAssets/CharacterPolishBackups/2026-11-04/Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab",
+      "unchanged": true,
+      "sha256": "7c5f1ee66b2a96df3a349ad5249d1fcd65eb276d54f771e46956123f0007f1be",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "SourceAssets/FocusRangeBackups/2026-11-04/Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab",
+      "unchanged": true,
+      "sha256": "70ab4e8d434e49b6531a7f20b59f5c7056ddd9181e96f038d3632aaebc596d27",
+      "raw_bytes_unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "SourceAssets/MeleeVisualBackups/2026-11-04/Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab",
+      "unchanged": true,
+      "sha256": "8fcf5b44efc4a94abc6eeca08e91fcacf04c7570a3e704bb5b822cad9a708839",
+      "raw_bytes_unchanged": false,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file."
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+      "raw_bytes_unchanged": true,
+      "unchanged": true,
+      "comparison": "Text content with CRLF/LF normalized; raw SHA below describes working file.",
+      "sha256": "574c67c048ca899aafd1e9f9c5d2bdbd64c3f782c926689bad8f984d7f4bfb42"
+    }
+  ],
+  "missing_meta": [],
+  "duplicate_new_guids": [],
+  "images": [
+    {
+      "path": "docs\\images\\c2-approved-game-p1-2026-11-08.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2e33f782f7575552a95344e4f5826ff816aaae852a4f8059e9215c5f8c54156e"
+    },
+    {
+      "path": "docs\\images\\c2-approved-game-p2-2026-11-08.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "fbb0d064be7dd3035a0d046206e5486f60df35c447d50ca59b29c68f56069909"
+    },
+    {
+      "path": "docs\\images\\c2-approved-game-p3-2026-11-08.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b02d6c93f60e2b8b6de74a5b1b30c1d7c75a14e02f22367587d50ba81ef1253f"
+    },
+    {
+      "path": "docs\\images\\c2-approved-game-p4-2026-11-08.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "5e4ff8c8dac8dc5431595474f5eb636606b8431089330027ca1be44f2625f232"
+    },
+    {
+      "path": "docs\\images\\c2-approved-game-p5-2026-11-08.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "068bc3a3b2dc7990291c6449e208ebd86a318cf8acb304cf816c7315c771d68b"
+    },
+    {
+      "path": "docs\\images\\c2-approved-overview-2026-11-08.png",
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "3d15caf1327955837f8f6f594fc0a4678e55bb50d78821683ac9c450e9afeaef"
+    },
+    {
+      "path": "docs\\images\\c2-approved-p1-2026-11-08.png",
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "7d087bac0abe0d28051e547ac8366c1f6af418ea83e7921cc800ac1f40279a39"
+    },
+    {
+      "path": "docs\\images\\c2-approved-p2-2026-11-08.png",
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "f026c831182340fed5f17f6e34b0bc01e0bbbab6d9b1d9ac375445b7942545bf"
+    },
+    {
+      "path": "docs\\images\\c2-approved-p3-2026-11-08.png",
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "73caf3ca32d9c4841d1457668e2deed40538d9a918313340ad622a9a334d8a67"
+    },
+    {
+      "path": "docs\\images\\c2-approved-p4-2026-11-08.png",
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "de95d8eb79dc622bcf6b8fc2b64b8d6575fa5a59886d6895e825e71bbef3e10e"
+    },
+    {
+      "path": "docs\\images\\c2-approved-p5-2026-11-08.png",
+      "size": [
+        1600,
+        900
+      ],
+      "sha256": "58e82e68910d512e654354b2942aaa8011197dba3fab76183a1efc48ddb57443"
+    }
+  ],
+  "limitations": [
+    "No new Windows build or whole-route performance benchmark.",
+    "Final palette is covered by Editor validation; Play44 preceded the visual-only material pass.",
+    "Final character/item models remain in C2_MISSING_MODELS.md."
+  ],
+  "checks_passed": true
+}

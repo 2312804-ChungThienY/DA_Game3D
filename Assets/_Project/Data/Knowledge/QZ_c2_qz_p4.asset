@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_c2_qz_p4
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c2_qz_p4
+  tag: 0
+  question: "Sinh ho\u1EA1t n\xE0o \u0111\u01B0\u1EE3c th\u1EC3 hi\u1EC7n trong hoa
+    v\u0103n tr\u1ED1ng Ng\u1ECDc L\u0169?"
+  options:
+  - "Ng\u01B0\u1EDDi gi\xE3 g\u1EA1o"
+  - "Ng\u01B0\u1EDDi \u0111i xe \u0111\u1EA1p"
+  - "M\xE1y bay"
+  - "Ng\u01B0\u1EDDi ch\u01A1i b\xF3ng \u0111\xE1"
+  correctIndex: 0
+  explanation: "C\u1EA3nh d\xF9ng ch\xE0y gi\xE3 g\u1EA1o l\xE0 m\u1ED9t trong nh\u1EEFng
+    c\u1EA3nh sinh ho\u1EA1t tr\xEAn tr\u1ED1ng."
+  relatedLore: {fileID: 11400000, guid: 02943b359c7116847b22c2ad99aaf046, type: 2}
+  sourceRef: "https://baotanglichsu.vn/vi/Articles/1001/13602/gioi-thieu-bao-vat-quoc-gia-1-trong-djong-ngoc-lu-hien-vat-tieu-bieu-nhat-cua-nen-van-hoa-djong-son.html
+    | \u0111\u1ED1i chi\u1EBFu 05/11/2026"
+  verified: 1

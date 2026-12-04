@@ -1,0 +1,12 @@
+{
+    "mode": "Unity 6000.4.8f1 Editor Play Mode: C1 progression fixture; AI isolated; physical wind and connector walking through InputReader; three native save/menu/Continue checkpoints; five Game View captures. Not a manual full-chapter or Windows performance test.",
+    "checks": [
+        "C2 session ready",
+        "Personal primary, backup and temp saves restored byte-for-byte"
+    ],
+    "failures": [
+        "System.InvalidOperationException: Game View focused and gameplay input active\r\n  at Chapter02ApprovedWorldProbe.Check (System.Boolean ok, System.String message) [0x0003c] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02ApprovedWorldProbe.cs:52 \r\n  at Chapter02ApprovedWorldProbe+<Wait>d__31.MoveNext () [0x00063] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02ApprovedWorldProbe.cs:81 \r\n  at Chapter02ApprovedWorldProbe+<Start>d__28.MoveNext () [0x00049] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02ApprovedWorldProbe.cs:60 "
+    ],
+    "errors": [],
+    "screenshots": []
+}

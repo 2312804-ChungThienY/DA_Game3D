@@ -1,0 +1,12 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_Project/Scenes/03_GiengTroiChimLac.unity"||UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Expected stopped C2.");
+var lines=new System.Collections.Generic.List<string>();
+foreach(var b in UnityEngine.Object.FindObjectsByType<SequenceInputNode>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Where(x=>x.name.StartsWith("Bell_")))
+{lines.Add("BELL "+b.name+" root="+b.transform.position.ToString("F2"));foreach(var t in b.GetComponentsInChildren<Transform>(true).Where(t=>t.GetComponent<Renderer>()&&t.parent==b.transform))lines.Add("  "+t.name+" renderer="+t.GetComponent<Renderer>().bounds.ToString()+" active="+t.gameObject.activeSelf);}
+foreach(var p in UnityEngine.Object.FindObjectsByType<QuizPedestal>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Where(p=>p.name!="QuizPedestal_C2_P4"))
+{var closed=(GameObject)typeof(QuizPedestal).GetField("closedVisual",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(p);var preview=closed.transform.Find("VIS_C2_RewardPreview");lines.Add("ALTAR "+p.name+" root="+p.transform.position.ToString("F2")+" preview="+preview.position.ToString("F2"));foreach(var r in preview.GetComponentsInChildren<Renderer>(true))lines.Add("  "+r.name+" bounds="+r.bounds.ToString()+" active="+r.gameObject.activeSelf);}
+foreach(var t in UnityEngine.Object.FindObjectsByType<Transform>(UnityEngine.FindObjectsInactive.Exclude,UnityEngine.FindObjectsSortMode.None).Where(t=>t.name=="Feather_Inlay"&&t.parent&&t.parent.name=="ART_C2_Environment"))
+{var r=t.GetComponent<Renderer>();lines.Add("FLOOR anchor="+t.position.ToString("F2")+" rotation="+t.eulerAngles.ToString("F1")+" bounds="+(r?r.bounds.ToString():"none"));}
+foreach(var path in new[]{"C2_User_BronzeBell.fbx","C2_User_AltarFeather.fbx","C2_Floor_Feather_Eagle.fbx"})
+{var p=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Chapter02Approved/UserGLB/Models/"+path);var rs=p.GetComponentsInChildren<Renderer>(true);if(rs.Length>0){var bb=rs[0].bounds;foreach(var r in rs.Skip(1))bb.Encapsulate(r.bounds);lines.Add("MODEL "+path+" bounds="+bb.ToString()+" children="+string.Join(",",rs.Select(r=>r.name+":"+r.sharedMaterial.name)));}}
+return string.Join("\n",lines);

@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6401700ad3faf4e82bc44c5d298109, type: 3}
+  m_Name: C2SoundPalette
+  m_EditorClassIdentifier: Assembly-CSharp::SoundPalette
+  music: {fileID: 4574408588277517526, guid: 726221735cd1aea4ebfef182baf41ad5, type: 2}
+  sfx: {fileID: 2744993589211063108, guid: 726221735cd1aea4ebfef182baf41ad5, type: 2}
+  ui: {fileID: 8743344040687713046, guid: 726221735cd1aea4ebfef182baf41ad5, type: 2}
+  menuMusic: {fileID: 8300000, guid: 7e0e9b5ea88362d4b9bbb1a5e73f1783, type: 3}
+  explorationMusic: {fileID: 8300000, guid: 79b2dbb8b02c88540bfbc8c91413fefe, type: 3}
+  battleMusic: {fileID: 8300000, guid: c1166a3380def364ea2f40fc65c0ef30, type: 3}
+  ambience: {fileID: 8300000, guid: 788e93d544caaa843a66938d88d0b30b, type: 3}
+  click: {fileID: 8300000, guid: ac0bb90ddb6009a4291799bb2d99554e, type: 3}
+  hover: {fileID: 8300000, guid: c9e60d53a70be1a40bb83c6b395ad5b5, type: 3}
+  pickup: {fileID: 8300000, guid: b00c72163ea006f498e8b712598631a7, type: 3}
+  success: {fileID: 8300000, guid: 468d13cd35c8dd748b6ccd5c19603149, type: 3}
+  hit: {fileID: 8300000, guid: 8e7aee23432e9e04b9a6bb66cd841ef4, type: 3}
+  stone: {fileID: 8300000, guid: 4247737fc1d5ded499dba51a8db95275, type: 3}
+  door: {fileID: 8300000, guid: 8b1702f2bd7187c45a8c092ac7b6e113, type: 3}
+  drum: {fileID: 8300000, guid: 786f55a26d08e2c42901292ad6eceb2f, type: 3}
+  ghost: {fileID: 8300000, guid: 1b44449404533354d912aae2020be326, type: 3}
+  wind: {fileID: 8300000, guid: 788e93d544caaa843a66938d88d0b30b, type: 3}
+  bell: {fileID: 8300000, guid: 8c3946af7b883184b935bdce7a03202c, type: 3}
+  bird: {fileID: 8300000, guid: 11e6aefef1cceed4195fd94fb9872594, type: 3}
+  endingMusic: {fileID: 8300000, guid: 4a786e9bd81305c4291f98f0e0a9d8a3, type: 3}
+  journeyCues:
+  - cue: 12
+    clips:
+    - {fileID: 8300000, guid: ee6ab5d21b0e66040afb3c73c9123e1f, type: 3}
+    gain: 0.49
+  - cue: 13
+    clips:
+    - {fileID: 8300000, guid: ae58fe7804fed77499716bef50059cc8, type: 3}
+    gain: 0.5
+  - cue: 14
+    clips:
+    - {fileID: 8300000, guid: 351ca7d39c8eeca4da9907bcb4e377ef, type: 3}
+    - {fileID: 8300000, guid: ba532d1b36464034e913cd1748bc4973, type: 3}
+    gain: 0.33
+  - cue: 15
+    clips:
+    - {fileID: 8300000, guid: d94c5857e8aacec4f88a86acdc89010c, type: 3}
+    - {fileID: 8300000, guid: 5b1125f126bc498498e23be893eece31, type: 3}
+    gain: 0.27
+  - cue: 16
+    clips:
+    - {fileID: 8300000, guid: e07fa8a7a029b664e98b868cb4990955, type: 3}
+    - {fileID: 8300000, guid: b1f9a22eaab14c241ad5b9815196c6be, type: 3}
+    gain: 0.34
+  - cue: 17
+    clips:
+    - {fileID: 8300000, guid: 7d4c000206125684fa1e394e5e3f35ec, type: 3}
+    gain: 0.41
+  - cue: 18
+    clips:
+    - {fileID: 8300000, guid: 01e031dec1bd54c499e043a20e691f27, type: 3}
+    gain: 0.26
+  - cue: 19
+    clips:
+    - {fileID: 8300000, guid: 522b7c133eb541744a725ab2f8b25469, type: 3}
+    gain: 0.49
+  - cue: 20
+    clips:
+    - {fileID: 8300000, guid: ac5d567316eb1444cb55ad6d02490ae2, type: 3}
+    gain: 0.34
+  - cue: 21
+    clips:
+    - {fileID: 8300000, guid: 84d05a772fb135b4bb2f2a79b8ec8f8f, type: 3}
+    gain: 0.32
+  - cue: 22
+    clips:
+    - {fileID: 8300000, guid: d4c18a142c49e874ca327db4e5dd90d1, type: 3}
+    gain: 0.37
+  - cue: 23
+    clips:
+    - {fileID: 8300000, guid: 1c8153063ad6fff49bb89f71f1263836, type: 3}
+    gain: 0.39
+  - cue: 24
+    clips:
+    - {fileID: 8300000, guid: 54f918f8fa0beba41ba2775b0e8982d7, type: 3}
+    gain: 0.43
+  - cue: 25
+    clips:
+    - {fileID: 8300000, guid: 3bf1e7fd9853c41479f173acd4eb01f8, type: 3}
+    gain: 0.22
+  - cue: 26
+    clips:
+    - {fileID: 8300000, guid: d6ff28da6f9d9e44d8f16ada0ce28df1, type: 3}
+    gain: 0.19
+  - cue: 27
+    clips:
+    - {fileID: 8300000, guid: f270dd643e16c92489f7aa606776b34f, type: 3}
+    gain: 0.6
+  - cue: 28
+    clips:
+    - {fileID: 8300000, guid: 8f1fee40563a5794e8fd1bb90baaf9b0, type: 3}
+    gain: 0.51
+  - cue: 29
+    clips:
+    - {fileID: 8300000, guid: 6e8c4817e81d4d64eb4848767630dbbf, type: 3}
+    gain: 0.51
+  - cue: 30
+    clips:
+    - {fileID: 8300000, guid: 2e00668518fa77e4794909f2e0d237ef, type: 3}
+    gain: 0.47
+  - cue: 31
+    clips:
+    - {fileID: 8300000, guid: 3a9cac8e45a4e6044bd357ae362066d3, type: 3}
+    gain: 0.54
+  - cue: 32
+    clips:
+    - {fileID: 8300000, guid: 7a55987bee41c4e40802a5289fb42f63, type: 3}
+    gain: 0.65
+  - cue: 33
+    clips:
+    - {fileID: 8300000, guid: ae58fe7804fed77499716bef50059cc8, type: 3}
+    gain: 0.52
+  - cue: 34
+    clips:
+    - {fileID: 8300000, guid: 23ff934ebb3abde4c8d0a784677672a6, type: 3}
+    - {fileID: 8300000, guid: 4104a6dbc6018214294deb078da7b833, type: 3}
+    gain: 0.59
+  - cue: 35
+    clips:
+    - {fileID: 8300000, guid: 6bece8124d2edfe41a6d3efed114691d, type: 3}
+    gain: 0.43
+  - cue: 36
+    clips:
+    - {fileID: 8300000, guid: d83a4e4c9805e174a83ccf90b3760fb6, type: 3}
+    - {fileID: 8300000, guid: 74c00901f14f7114580a0859929372c4, type: 3}
+    gain: 0.43
+  - cue: 37
+    clips:
+    - {fileID: 8300000, guid: 8daab6b1cccf3764bbc46b58b37d6adf, type: 3}
+    gain: 0.4

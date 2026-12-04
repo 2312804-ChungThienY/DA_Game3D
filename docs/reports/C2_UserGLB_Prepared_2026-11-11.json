@@ -1,0 +1,238 @@
+{
+  "bell": {
+    "source": "SourceAssets/Models/C2UserGLB_2026-11-11/chinese_bell_optimized.glb",
+    "models": {
+      "bell": "Assets/_Project/Art/Chapter02Approved/UserGLB/Models/C2_User_BronzeBell.fbx"
+    },
+    "textures": [
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_0.jpg",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_1.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_2.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_3.jpg",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_4.jpg",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_5.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_6.png"
+    ],
+    "materials": [
+      {
+        "name": "Campana_LR01",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_0.jpg",
+        "normal_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_2.png",
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 0.0,
+        "alpha_mode": "OPAQUE",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "Chain01",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_3.jpg",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 0.04096798780487798,
+        "alpha_mode": "OPAQUE",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "Telaio_Baked01",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_4.jpg",
+        "normal_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/bell_image_6.png",
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 0.0,
+        "alpha_mode": "OPAQUE",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      }
+    ],
+    "triangle_count_after": 32326
+  },
+  "altar": {
+    "source": "SourceAssets/Models/C2UserGLB_2026-11-11/abstract_peacock_feather.glb",
+    "models": {
+      "altar": "Assets/_Project/Art/Chapter02Approved/UserGLB/Models/C2_User_AltarFeather.fbx"
+    },
+    "textures": [
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_0.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_1.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_2.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_3.png"
+    ],
+    "materials": [
+      {
+        "name": "Wire",
+        "base_color_texture": null,
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 1.0,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "material",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_0.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          0.03806818181818182,
+          0.03806818181818182,
+          0.03806818181818182,
+          0.07102272727272733
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 1.0,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "SoftHighlighter",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_1.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 1.0,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "CoarseBristles",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_2.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 1.0,
+        "alpha_mode": "MASK",
+        "alpha_cutoff": 0.3410984848484848,
+        "double_sided": true
+      },
+      {
+        "name": "VelvetInk",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/altar_image_3.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          0.07102272727272733
+        ],
+        "metallic_factor": 1,
+        "roughness_factor": 1.0,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      }
+    ],
+    "triangle_count_after": 49102
+  },
+  "floor": {
+    "source": "SourceAssets/Models/C2UserGLB_2026-11-11/3_great_feathers_pack.glb",
+    "models": {
+      "eagle": "Assets/_Project/Art/Chapter02Approved/UserGLB/Models/C2_Floor_Feather_Eagle.fbx",
+      "sparrow": "Assets/_Project/Art/Chapter02Approved/UserGLB/Models/C2_Floor_Feather_Sparrow.fbx",
+      "fairy": "Assets/_Project/Art/Chapter02Approved/UserGLB/Models/C2_Floor_Feather_Fairy.fbx"
+    },
+    "textures": [
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/floor_image_0.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/floor_image_1.png",
+      "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/floor_image_2.png"
+    ],
+    "materials": [
+      {
+        "name": "eagle",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/floor_image_0.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallic_factor": 0.0,
+        "roughness_factor": 0.5,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "sparrow",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/floor_image_1.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallic_factor": 0.0,
+        "roughness_factor": 0.5,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      },
+      {
+        "name": "fairy",
+        "base_color_texture": "Assets/_Project/Art/Chapter02Approved/UserGLB/Textures/floor_image_2.png",
+        "normal_texture": null,
+        "metallic_roughness_texture": null,
+        "base_color_factor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallic_factor": 0.0,
+        "roughness_factor": 0.5,
+        "alpha_mode": "BLEND",
+        "alpha_cutoff": 0.5,
+        "double_sided": true
+      }
+    ],
+    "triangle_count_after": 230
+  }
+}

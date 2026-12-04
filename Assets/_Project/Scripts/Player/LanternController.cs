@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(PlayerInput))]
+[DefaultExecutionOrder(-30)]
 public class LanternController : MonoBehaviour
 {
     [Header("References")]
@@ -17,12 +17,15 @@ public class LanternController : MonoBehaviour
     [SerializeField] private float recoveryRate = 20f;
     [SerializeField] private float recoveryDelay = 1f;
 
+    private InputReader input;
+    private PlayerActionState actions;
     private InputAction toggleAction;
     private InputAction focusAction;
 
     private bool hasLantern;
     private bool lanternOn;
     private bool exhaustedUntilRelease;
+    private bool interruptedUntilRelease;
 
     private float energy;
     private float timeSinceFocus;
@@ -33,6 +36,7 @@ public class LanternController : MonoBehaviour
 
     private void Awake()
     {
+        actions = GetComponent<PlayerActionState>();
         energy = maxEnergy;
         timeSinceFocus = recoveryDelay;
 
@@ -53,18 +57,14 @@ public class LanternController : MonoBehaviour
 
     private void Start()
     {
-        PlayerInput input = GetComponent<PlayerInput>();
-
-        toggleAction = input.actions.FindAction(
-            "ToggleLantern", false);
-
-        focusAction = input.actions.FindAction(
-            "Focus", false);
+        input = AppRoot.Instance != null ? AppRoot.Instance.Input : null;
+        toggleAction = input != null && input.IsReady ? input.ToggleLantern : null;
+        focusAction = input != null && input.IsReady ? input.Focus : null;
 
         if (toggleAction == null || focusAction == null)
         {
             Debug.LogError(
-                $"{name}: Thiếu action ToggleLantern hoặc Focus.",
+                $"{name}: Không tìm thấy action ToggleLantern hoặc Focus trong InputReader.",
                 this);
 
             enabled = false;
@@ -73,10 +73,11 @@ public class LanternController : MonoBehaviour
 
     private void Update()
     {
+        bool wasFocusing = IsFocusing;
         IsFocusing = false;
 
         // Không tiêu hao hoặc hồi năng lượng khi gameplay bị khóa.
-        if (!Application.isFocused ||
+        if (input == null || !input.GameplayActive || !Application.isFocused ||
             Time.timeScale == 0f ||
             toggleAction == null ||
             focusAction == null ||
@@ -87,12 +88,16 @@ public class LanternController : MonoBehaviour
             return;
         }
 
-        if (hasLantern && toggleAction.WasPressedThisFrame())
+        if (hasLantern && input.WasPressed(toggleAction))
         {
             lanternOn = !lanternOn;
+            SoundscapeRuntime.Play(SoundCue.Lantern, transform.position, .7f, lanternOn ? 1f : .81f);
         }
 
-        bool focusHeld = focusAction.IsPressed();
+        bool focusHeld = input.IsHeld(focusAction);
+        bool canFocus = actions == null || actions.CanFocus;
+        if (focusHeld && (input.WasPressed(input.Attack) || input.IsHeld(input.Attack))) interruptedUntilRelease = true;
+        if (!focusHeld) interruptedUntilRelease = false;
 
         // Hết năng lượng phải thả chuột trước khi Focus lại.
         if (!focusHeld || !IsLanternOn)
@@ -103,11 +108,14 @@ public class LanternController : MonoBehaviour
         IsFocusing =
             IsLanternOn &&
             focusHeld &&
+            canFocus &&
+            !interruptedUntilRelease &&
             !exhaustedUntilRelease &&
             energy > 0f;
 
         if (IsFocusing)
         {
+            if (!wasFocusing) SoundscapeRuntime.Play(SoundCue.Focus);
             timeSinceFocus = 0f;
             energy = Mathf.Max(
                 0f, energy - focusCost * Time.deltaTime);
@@ -116,6 +124,7 @@ public class LanternController : MonoBehaviour
             {
                 IsFocusing = false;
                 exhaustedUntilRelease = true;
+                SoundscapeRuntime.Play(SoundCue.FocusEmpty);
 
                 Debug.Log(
                     "Hết năng lượng. Thả chuột phải để chờ hồi.",
@@ -161,6 +170,24 @@ public class LanternController : MonoBehaviour
         return true;
     }
 
+    public float Energy => energy;
+    public float MaxEnergy => maxEnergy;
+
+    // Cộng năng lượng từ nguồn ngoài (ví dụ vòm sáng Kim Quy ở chương 5).
+    public void AddEnergy(float amount)
+    {
+        if (!hasLantern || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+        energy = Mathf.Min(maxEnergy, energy + amount);
+        RefreshVisuals();
+    }
+
+    public void RefillEnergy()
+    {
+        energy = maxEnergy;
+        exhaustedUntilRelease = false;
+        RefreshVisuals();
+    }
+
     public void ApplySavedState(bool owned)
     {
         hasLantern = owned;
@@ -168,6 +195,7 @@ public class LanternController : MonoBehaviour
         energy = maxEnergy;
         timeSinceFocus = recoveryDelay;
         exhaustedUntilRelease = false;
+        interruptedUntilRelease = false;
         IsFocusing = false;
         RefreshVisuals();
     }
@@ -192,13 +220,14 @@ public class LanternController : MonoBehaviour
             }
             else
             {
-                string state = exhaustedUntilRelease
-                    ? "Het nang luong - tha chuot phai"
-                    : IsFocusing ? "Dang Focus" : "Giu chuot phai de Focus";
+                string state = interruptedUntilRelease
+                    ? "Thả rồi giữ lại chuột phải để chiếu"
+                    : exhaustedUntilRelease
+                    ? "Hết năng lượng – thả chuột phải để hồi"
+                    : IsFocusing ? "Đang chiếu tập trung" : "Giữ chuột phải để chiếu tập trung";
 
-                energyText.text =
-                    $"Den: {Mathf.CeilToInt(energy)}/" +
-                    $"{Mathf.CeilToInt(maxEnergy)}\n{state}";
+                // Số năng lượng hiện ở thanh HUD; dòng này chỉ là gợi ý thao tác.
+                energyText.text = state;
             }
         }
     }

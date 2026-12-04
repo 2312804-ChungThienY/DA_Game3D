@@ -1,0 +1,16 @@
+DRUM Drum_A head=Circle.005
+DRUM Drum_B head=Circle.005
+DRUM Drum_C head=Circle.005
+ATTACK HacAnh_01=FX_Purple_Hit_02
+ATTACK HacAnh_02=FX_Purple_Hit_02
+ATTACK HoVeDa_Guardian=FX_Orange_Slash_1/FX_Green_Hit
+SAVED Assets/_Project/Scenes/02_HangLinhMach.unity
+BELL Bell_1 body=Object_2 chain=Object_3
+BELL Bell_2 body=Object_2 chain=Object_3
+BELL Bell_3 body=Object_2 chain=Object_3
+ATTACK HacAnh_C2_1=FX_Purple_Hit_02
+ATTACK HacAnh_C2_2=FX_Purple_Hit_02
+ATTACK HacAnhNem_L=FX_Purple_Hit_02/FX_Purple_Hit_02
+ATTACK HacAnhNem_R=FX_Purple_Hit_02/FX_Purple_Hit_02
+ATTACK Boss_ChimLac=FX_Greenlight_shrink/FX_Orange_Slash_1
+SAVED Assets/_Project/Scenes/03_GiengTroiChimLac.unity

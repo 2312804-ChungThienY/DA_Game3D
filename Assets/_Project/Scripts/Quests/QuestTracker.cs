@@ -6,6 +6,7 @@ public class QuestTracker : MonoBehaviour
     [SerializeField] private WorldStateStore worldState;
     [SerializeField] private LanternController lantern;
     [SerializeField] private TMP_Text objectiveText;
+    [SerializeField] private TMP_Text progressText;
 
     private string lastText;
 
@@ -22,44 +23,47 @@ public class QuestTracker : MonoBehaviour
     {
         string objective;
 
-        if (!lantern.HasLantern)
+        if (!worldState.HasRelic(WorldStateStore.DrumA))
         {
-            objective = "Nhan Long Den Sen tai trai.";
-        }
-        else if (!worldState.HasRelic(WorldStateStore.DrumA))
-        {
-            objective = "Dung Focus mo phong an.\nTim Manh Trong A tai Vuon Reu.";
+            objective = "Khám phá Vườn Rêu.\nTìm mảnh Mặt Trống.";
         }
         else if (!worldState.HasSolvedPuzzle(WorldStateStore.DrumPuzzleId))
         {
-            objective = "Den Dien Trong.\nDoc goi y va go dung thu tu.";
+            objective = "Khám phá Điện Trống.\nTìm bản chép và gõ đúng nhịp.";
         }
         else if (!worldState.HasRelic(WorldStateStore.DrumB))
         {
-            objective = "Cau do da giai.\nNhan Manh Trong B tren be thuong.";
+            objective = "Nhịp trống đã khớp.\nNhận mảnh Thân Trống trên bệ.";
         }
         else if (!worldState.HasSolvedPuzzle(WorldStateStore.MirrorPuzzleId))
         {
-            objective = "Den Hanh Lang Quang.\nXoay hai guong dua tia den ngoc.";
+            objective = "Đến Hành Lang Quang.\nTìm ghi chép, dẫn sáng qua hai gương.";
         }
         else if (!worldState.HasRelic(WorldStateStore.DrumC))
         {
-            objective = "Guong da giai.\nNhan Manh Trong C tren be thuong.";
+            objective = "Ngọc đã nhận đủ sáng.\nNhận mảnh Chân Trống trên bệ.";
         }
-        else if (!worldState.HasDefeatedEnemy(WorldStateStore.GuardianId))
+        else if (!worldState.Has(StateSet.Doors, WorldIds.DoorKimQuy))
         {
-            objective = "Tien vao Dan Kim Quy.\nDanh bai Ho ve Da.";
+            objective = "Đã đủ 3 mảnh trống.\nĐi qua cổng gương, mở cổng Đàn Kim Quy.";
         }
-        else if (!worldState.IsRelicRestored)
+        else if (!worldState.Has(StateSet.Bosses, WorldIds.GuardianBoss))
         {
-            objective = "Ho ve da bi danh bai.\nPhuc dung Trong Dong tren be.";
+            objective = "Đánh bại Hộ vệ Đá.\nTránh vùng đỏ, chiếu đèn để làm yếu.";
+        }
+        else if (!worldState.Has(StateSet.Puzzles, WorldIds.RelicRestoredC1))
+        {
+            objective = "Phục dựng Trống Đồng tại bệ Kim Quy.";
         }
         else
         {
-            objective = "Da hoan thanh chuong Kim Quy.";
+            objective = "Chương 1 hoàn thành.\nĐã nhận Quà Kim Quy.";
         }
 
-        string text = $"MUC TIEU\n{objective}\nManh trong: {worldState.RelicCount}/3";
+        int puzzles=(worldState.HasSolvedPuzzle(WorldStateStore.DrumPuzzleId)?1:0)+(worldState.HasSolvedPuzzle(WorldStateStore.MirrorPuzzleId)?1:0);
+        string progress=$"Mảnh trống  {worldState.RelicCount}/3     •     Câu đố  {puzzles}/2";
+        string text=progressText!=null?objective:$"MỤC TIÊU\n{objective}\n{progress}";
+        if(progressText!=null&&progressText.text!=progress)progressText.text=progress;
         if (text != lastText)
         {
             objectiveText.text = text;

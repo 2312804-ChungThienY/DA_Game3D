@@ -1,0 +1,15 @@
+C1 grounded A24 pedestal + A21 lotus lamp: origin=(25.00, 1.50, 211.00) standBounds=Center: (25.00, 0.50, 211.00), Extents: (0.36, 0.50, 0.36) lampBounds=Center: (25.00, 1.29, 211.00), Extents: (0.27, 0.29, 0.27)
+HIDDEN Telegraph renderers=1
+HIDDEN Telegraph renderers=1
+HIDDEN SweepTelegraph renderers=1
+HIDDEN SlamTelegraph renderers=1
+Assets/_Project/Scenes/02_HangLinhMach.unity hiddenRedWarningRenderers=4
+HIDDEN Telegraph renderers=1
+HIDDEN Telegraph renderers=1
+HIDDEN AimTelegraph renderers=1
+HIDDEN MeleeTelegraph renderers=1
+HIDDEN AimTelegraph renderers=1
+HIDDEN MeleeTelegraph renderers=1
+HIDDEN DiveTelegraph_C2 renderers=1
+HIDDEN Dive_Landing_Marker renderers=1
+Assets/_Project/Scenes/03_GiengTroiChimLac.unity hiddenRedWarningRenderers=8

@@ -1,0 +1,40 @@
+{
+    "action": "user_revision",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "Stele source model + LOD, original LoreStele refs retained: Lore_C2_P1",
+        "Stele source model + LOD, original LoreStele refs retained: Lore_C2_P2",
+        "Stele source model + LOD, original LoreStele refs retained: Lore_C2_P3",
+        "Stele source model + LOD, original LoreStele refs retained: Lore_C2_P4",
+        "Stele source model + LOD, original LoreStele refs retained: Lore_C2_P5",
+        "Inventory I crafting, 12 icon slots, FirstAidKit source icon, display name updated; item ID/recipe/heal unchanged.",
+        "Unique persistent ingredient on sampled NavMesh: la_cam_03 @ (4.00, 0.08, 4.70)",
+        "Unique persistent ingredient on sampled NavMesh: la_cam_04 @ (20.00, 9.08, -2.00)",
+        "Unique persistent ingredient on sampled NavMesh: linh_chi_03 @ (22.50, 9.08, -2.00)",
+        "Unique persistent ingredient on sampled NavMesh: la_cam_05 @ (42.00, 13.08, 20.00)",
+        "Unique persistent ingredient on sampled NavMesh: la_cam_06 @ (10.00, 18.08, 25.50)",
+        "Unique persistent ingredient on sampled NavMesh: linh_chi_04 @ (9.00, 18.08, 27.00)",
+        "Unique persistent ingredient on sampled NavMesh: linh_chi_05 @ (7.00, 18.08, 26.00)",
+        "Unique persistent ingredient on sampled NavMesh: la_cam_07 @ (-8.00, 18.08, 34.00)",
+        "Unique persistent ingredient on sampled NavMesh: linh_chi_06 @ (-12.00, 18.08, 33.00)",
+        "C2 existing progression gate: two Ruins-derived leaves slide apart over 2.8s; original blocker/requirements/save checkpoint retained.",
+        "C1 carved pedestal A24 reused at existing C2 restoration altar; boss/fragment/restoration/quiz references unchanged.",
+        "Five lore roots retained",
+        "Five source stele visuals",
+        "Twelve herb pickups",
+        "All herb IDs unique and registered",
+        "Inventory crafting button wired",
+        "One animated double gate",
+        "Seven wind columns retained pending visual approval",
+        "Existing final altar retained",
+        "No missing scripts",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [
+        "P1/P2/P3/P4/P5: 3/2/2/3/2 ingredients in total, six leaves + six mushrooms. Old pickup IDs preserved; nine additive IDs registered.",
+        "Wind presentation remains unchanged pending source approval. Existing wind triggers/IDs/hover heights retained."
+    ],
+    "gameplay": []
+}

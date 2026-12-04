@@ -14,8 +14,8 @@ public static class EnvironmentAssetTrials
     private const string RequestPath = "Library/SonDoongEnvironmentTrial.request.json";
     private static double nextCheck;
     private static bool running;
-    private const string Cave = "Assets/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/";
-    private const string Nature = "Assets/A11 - Ultimate Stylized Nature Pack/FBX/";
+    private const string Cave = "Assets/_Project/Art/Vendor/Imported/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/";
+    private const string Nature = "Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/FBX/";
     private static readonly string[] Sources = {
         Cave + "Ground/Ground_Mines_A.prefab", Cave + "Wall/Cave_Rocks_A.prefab",
         Cave + "Wall/Cave_Wall_Rocks_A.prefab", Nature + "NormalTree_1.fbx",
@@ -390,7 +390,7 @@ public static class EnvironmentAssetTrials
     }
     private static void ApplyNatureMaterials(GameObject visual)
     {
-        const string textures = "Assets/A11 - Ultimate Stylized Nature Pack/Textures/";
+        const string textures = "Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/Textures/";
         foreach (var renderer in visual.GetComponentsInChildren<Renderer>(true))
         {
             var materials = renderer.sharedMaterials;

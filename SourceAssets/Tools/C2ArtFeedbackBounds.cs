@@ -1,0 +1,3 @@
+var exit=UnityEngine.Object.FindAnyObjectByType<ChapterExit>();var portal=(GameObject)new UnityEditor.SerializedObject(exit).FindProperty("portalVisual").objectReferenceValue;
+var frame=portal.transform.Find("VIS_ExitGate_Aligned");
+return "PORTAL rot="+portal.transform.eulerAngles+" scale="+portal.transform.lossyScale+" FRAME rot="+frame.eulerAngles+" scale="+frame.lossyScale+"\n"+string.Join("\n",frame.GetComponentsInChildren<Transform>(true).Select(t=>t.name+" rot="+t.eulerAngles+" scale="+t.lossyScale))+"\n"+string.Join("\n",frame.GetComponentsInChildren<Renderer>(true).Select(r=>r.name+" "+r.bounds));
