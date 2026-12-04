@@ -1,0 +1,14 @@
+{
+    "action": "grounding",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "101 plant/edge props grounded; 13 unsupported legacy props retired.",
+        "P1/P2/P3 walls lowered above their landing heights to expose the cavern skyline without a traversable shortcut.",
+        "Stalactite roots broadened to natural mass proportions; NavMesh rebuilt in the same asset.",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [],
+    "gameplay": []
+}

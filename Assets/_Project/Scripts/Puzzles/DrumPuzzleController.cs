@@ -56,7 +56,6 @@ public class DrumPuzzleController : MonoBehaviour
     public bool TryHit(DrumNote note)
     {
         if (!CanAcceptInput) return false;
-        SoundscapeRuntime.Play(SoundCue.Drum,transform.position,.8f,note==DrumNote.A?.85f:note==DrumNote.B?1f:1.18f);
 
         busy = true;
         State = DrumPuzzleState.Listening;
@@ -72,6 +71,7 @@ public class DrumPuzzleController : MonoBehaviour
         if (note != definition.Sequence[currentIndex])
         {
             State = DrumPuzzleState.Failed;
+            SoundscapeRuntime.Play(SoundCue.PuzzleWrong);
             statusText.text = "Sai thứ tự. Hãy thử lại!";
             yield return new WaitForSeconds(definition.FailureDelay);
             currentIndex = 0;
@@ -89,6 +89,7 @@ public class DrumPuzzleController : MonoBehaviour
             if (worldState != null)
                 worldState.TrySolvePuzzle(WorldStateStore.DrumPuzzleId);
             ApplySolvedState(true);
+            DoorSoundCue.PlayMovement(transform.position);
             Debug.Log("Câu đố pz_trong_01 đã hoàn thành.", this);
             yield break;
         }

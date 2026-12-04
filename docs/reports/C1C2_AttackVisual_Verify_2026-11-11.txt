@@ -1,0 +1,2 @@
+Assets/_Project/Scenes/02_HangLinhMach.unity: drums=3 bells=0 attackers=3 clean=true
+Assets/_Project/Scenes/03_GiengTroiChimLac.unity: drums=0 bells=3 attackers=5 clean=true

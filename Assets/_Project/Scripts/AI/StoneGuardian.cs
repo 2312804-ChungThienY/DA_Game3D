@@ -188,6 +188,14 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
         if (!hitDone && previous < activeEnd && stateTime >= telegraphTime)
         {
             hitDone = true;
+            SoundscapeRuntime.Play(sweep ? SoundCue.Lunge : SoundCue.Slam,
+                sweep ? transform.position + Vector3.up : slamCenter, .85f);
+            AttackVisualEffects effects = GetComponent<AttackVisualEffects>();
+            if (effects != null)
+            {
+                if (sweep) effects.PlayPrimary(transform.position + transform.forward * 1.6f + Vector3.up, transform.rotation);
+                else effects.PlaySecondary(slamCenter + Vector3.up * 0.12f, Quaternion.identity);
+            }
             if (sweep) TryHitSweep();
             else TryHitSlam();
         }

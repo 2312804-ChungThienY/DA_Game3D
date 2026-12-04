@@ -112,6 +112,7 @@ public class CombatController : MonoBehaviour
                 attackCount++;
                 hitThisAttack.Clear();
                 AttackStarted?.Invoke(afterRoll);
+                SoundscapeRuntime.Play(afterRoll ? SoundCue.Lunge : SoundCue.Slash, transform.position + Vector3.up);
             }
             return;
         }
@@ -147,10 +148,12 @@ public class CombatController : MonoBehaviour
             hitThisAttack.Add(target);
 
             // Một đòn chỉ trúng mỗi mục tiêu một lần dù có nhiều collider.
-            target.TryTakeDamage(new DamageInfo(gameObject, currentDamage, DamageTeam.Player)
+            bool hit = target.TryTakeDamage(new DamageInfo(gameObject, currentDamage, DamageTeam.Player)
             {
                 AttackId = $"dao_{attackCount}"
             });
+            if (hit && target is EnemyHealth enemy && !enemy.GetComponentInChildren<EnemyPresentation>())
+                SoundscapeRuntime.Play(SoundCue.Hit, point, .75f);
         }
     }
 

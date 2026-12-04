@@ -12,6 +12,10 @@ public sealed class Chapter02Atmosphere : MonoBehaviour
     [SerializeField] TMP_Text progressText;
     [SerializeField] AudioSource[] windSources;
     [SerializeField] WindColumn[] winds;
+    [SerializeField] bool useSpatialZones;
+    [SerializeField] Vector3[] zoneAnchors;
+    [SerializeField] Vector3[] zoneMin;
+    [SerializeField] Vector3[] zoneMax;
     int zone=-1;
     float bannerUntil;
     BossChimLac.ChimState previous;
@@ -29,8 +33,7 @@ public sealed class Chapter02Atmosphere : MonoBehaviour
         bool playing=AppRoot.Instance.Session.State==GameSession.SessionState.Playing;
         if(playing)
         {
-            float z=player.transform.position.z;
-            int current=z<10?0:z<24?1:z<40?2:z<73?3:4;
+            int current=ZoneAt(player.transform.position);
             if(current!=zone){zone=current;zoneText.text="CHƯƠNG II  ·  "+Names[zone];bannerUntil=Time.time+4.5f;}
             banner.alpha=Mathf.MoveTowards(banner.alpha,Time.time<bannerUntil?1:0,Time.deltaTime*2);
         }
@@ -46,5 +49,23 @@ public sealed class Chapter02Atmosphere : MonoBehaviour
             if(playing&&(boss.State==BossChimLac.ChimState.Gust||boss.State==BossChimLac.ChimState.DiveTelegraph))SoundscapeRuntime.Play(SoundCue.Bird,boss.transform.position,.4f);
             previous=boss.State;
         }
+    }
+
+    int ZoneAt(Vector3 point)
+    {
+        if(useSpatialZones&&zoneAnchors!=null&&zoneAnchors.Length==Names.Length)
+        {
+            if(zoneMin!=null&&zoneMax!=null&&zoneMin.Length==Names.Length&&zoneMax.Length==Names.Length)
+                for(int i=Names.Length-1;i>=0;i--)
+                    if(point.x>=zoneMin[i].x&&point.x<=zoneMax[i].x&&point.z>=zoneMin[i].z&&point.z<=zoneMax[i].z)return i;
+            int nearest=0;float distance=float.PositiveInfinity;
+            for(int i=0;i<zoneAnchors.Length;i++)
+            {
+                float d=(point-zoneAnchors[i]).sqrMagnitude;
+                if(d<distance){nearest=i;distance=d;}
+            }
+            return nearest;
+        }
+        return point.z<10?0:point.z<24?1:point.z<40?2:point.z<73?3:4;
     }
 }

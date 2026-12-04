@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 208c6675d17f290489d6a8b4d900f1c3, type: 3}
   m_Name: ID_item_thuoc_mau
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
-  icon: {fileID: 21300000, guid: 45652a6c3ad4e8047acbecec17fb12db, type: 3}
+  icon: {fileID: 21300000, guid: 8367075ad1d6692438478c58c20e02be, type: 3}
   itemId: item_thuoc_mau
-  displayName: "B\xECnh m\xE1u"
+  displayName: "T\xFAi s\u01A1 c\u1EE9u"
   description: "D\xF9ng Q khi \u0111ang ch\u01A1i \u0111\u1EC3 h\u1ED3i 35 m\xE1u.
-    Ch\u1EBF t\u1EEB 1 L\xE1 c\u1EA9m v\xE0 1 Linh chi trong t\xFAi \u0111\u1ED3."
+    Ch\u1EBF trong t\xFAi I t\u1EEB 1 L\xE1 c\u1EA9m v\xE0 1 Linh chi."
   kind: 1
   maxStack: 5

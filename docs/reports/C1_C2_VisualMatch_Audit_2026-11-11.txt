@@ -1,0 +1,8 @@
+C1 clean; hand A21=Center: (-0.35, 1.12, -4.75), Extents: (0.15, 0.16, 0.15) actorBound=yes; pickup A21=Center: (0.00, 1.07, 2.00), Extents: (0.23, 0.24, 0.23) lanternCollider=Center: (0.00, 0.97, 2.00), Extents: (0.29, 0.19, 0.29)
+LEAF Pickup_la_cam_01 base=Center: (12.00, 0.34, 66.00), Extents: (0.29, 0.34, 0.29) accent=Center: (12.17, 0.27, 66.10), Extents: (0.22, 0.25, 0.23)
+LEAF Pickup_la_cam_02 base=Center: (-8.00, 0.34, 141.00), Extents: (0.29, 0.34, 0.29) accent=Center: (-7.83, 0.27, 141.10), Extents: (0.22, 0.25, 0.23)
+LEAF Pickup_la_cam_03 base=Center: (17.00, 0.34, 207.00), Extents: (0.29, 0.34, 0.29) accent=Center: (17.17, 0.27, 207.10), Extents: (0.22, 0.25, 0.23)
+MUSHROOM Pickup_linh_chi_01 rendererCount=6 pos=(-5.50, 0.35, 5.94)
+MUSHROOM Pickup_linh_chi_02 rendererCount=6 pos=(24.00, 0.35, 67.50)
+MUSHROOM Pickup_linh_chi_03 rendererCount=6 pos=(33.00, 0.35, 207.00)
+Items=7 unique IDs=7; leaves=3 mushrooms=3; new visual colliders=0; nav samples=7/7; checkpoints=4

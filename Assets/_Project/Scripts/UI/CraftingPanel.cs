@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Bảng chế thuốc tại lửa trại: 1 lá cẩm + 1 linh chi → 1 thuốc máu (spec phần 17).
+// Bảng chế thuốc tại lửa trại: 1 lá cẩm + 1 linh chi → 1 túi sơ cứu (spec phần 17).
 public class CraftingPanel : MonoBehaviour, IUiPauseOwner
 {
     [SerializeField] private InventoryService inventory;
@@ -77,7 +77,7 @@ public class CraftingPanel : MonoBehaviour, IUiPauseOwner
         if (inventory.TryCraft(Recipe, InventoryService.ThuocMau, 1, out string reason))
         {
             bool saved = altar == null || altar.SaveAfterCraft();
-            reasonText.text = saved ? "Đã chế 1 Thuốc máu" : "Đã chế 1 Thuốc máu (chưa lưu được)";
+            reasonText.text = saved ? "Đã chế 1 Túi sơ cứu" : "Đã chế 1 Túi sơ cứu (chưa lưu được)";
         }
         else
         {
@@ -93,6 +93,6 @@ public class CraftingPanel : MonoBehaviour, IUiPauseOwner
         ingredientsText.text =
             $"Lá cẩm: {inventory.Count(InventoryService.LaCam)}/1\n" +
             $"Linh chi: {inventory.Count(InventoryService.LinhChi)}/1";
-        resultText.text = $"→ Thuốc máu (hồi 35 máu)\nĐang có: {inventory.Count(InventoryService.ThuocMau)}";
+        resultText.text = $"→ Túi sơ cứu (hồi 35 máu)\nĐang có: {inventory.Count(InventoryService.ThuocMau)}";
     }
 }

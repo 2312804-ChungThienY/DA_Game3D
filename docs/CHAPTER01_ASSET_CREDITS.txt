@@ -86,7 +86,7 @@ License: CC0 according to the project's dated source catalog; retain original pr
 Changes: selected copies, streaming/compression settings, gain/pitch/routing in the project.
 
 Noto Sans - Google / Noto project
-License: SIL Open Font License accompanying Assets/A31 - Noto Sans.
+License: SIL Open Font License accompanying Assets/_Project/UI/Vendor/A31 - Noto Sans.
 Existing font assets retained for Vietnamese UI.
 
 Lotus petals/handle, bronze relic fragments, junction hulls and beveled paving:

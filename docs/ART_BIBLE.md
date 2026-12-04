@@ -6,7 +6,8 @@
 
 - **Quyết định mới nhất 06/11:** phong cách hiện hành là **Mid Poly Stylized Việt Nam**. Texture **1K mặc định**, **2K cho nhân vật và công trình chính**; dùng **URP Lit** cho material và tạo **LOD cho vật thể lớn**. Đây là chuẩn cho công việc art mới hoặc phần được giao chỉnh; không tự chuyển đổi toàn bộ asset cũ. Cảnh quan, kiến trúc, hoa văn và ánh sáng có thể lấy cảm hứng từ tư liệu Việt Nam phù hợp từng khu, được cách điệu để người chơi đọc rõ hình và lối đi. Bảng màu và concept cuối vẫn chưa được duyệt.
 - C1 có năm khu theo tuyến Trại Giếng Trời → Vườn Rêu → Điện Trống → Hành Lang Quang → Đàn Kim Quy. Trại/giếng trời dùng ánh ấm và cây xanh rêu; hang đá xám lạnh, Điện Trống nhấn đồng, Hành Lang Quang có tinh thể lam/tím. Đây là định hướng định tính từ bản dựng và ảnh hiện có, chưa phải bảng màu số đã duyệt.
-- C2 có năm khu với vách đá/cây, nhà sàn mái cong, chuông, cầu và đỉnh tổ Chim Lạc. Đây là bản dựng kỹ thuật; hình thái chim, animation và cân màu/âm cần người dùng xem trực tiếp.
+- C2: người dùng đã duyệt bộ concept và giao dựng toàn map ngày 08/11, chia P1–P5; hang Sơn Đoòng giả tưởng/huyền bí Việt Nam, ưu tiên đá khối lớn và thạch nhũ tự nhiên. [Bản dựng vòng và bằng chứng](C2_APPROVED_WORLD_WORKLOG.md); hình Chim Lạc trang nghiêm được chốt nhưng model/animation cuối cùng các model thiếu vẫn theo [danh sách bổ sung](C2_MISSING_MODELS.md). Các build/test của map thẳng trước đó không chứng nhận map mới.
+- An là nhà khảo cổ dạng người, không dùng hình robot A01 làm bản cuối. Người dùng chọn Quaternius Standard **nam tóc đen ngắn**; [mẫu tích hợp C1/C2](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md) đã có để duyệt gương mặt/trang phục cuối.
 - Dự án dùng **URP**, sương mỏng/particle và đèn cục bộ; phải nhìn rõ lối đi, tia puzzle, prompt và báo đòn ở chất lượng thấp/vừa. Ba trống gameplay C1 dùng FBX ndnguyen3d, texture gốc 2K, hoa văn không bị bảng ký hiệu che; nguồn/giấy phép ở worklog.
 
 ## Quy tắc tác nghiệp

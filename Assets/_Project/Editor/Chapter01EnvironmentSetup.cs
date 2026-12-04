@@ -18,9 +18,9 @@ public static class Chapter01EnvironmentSetup
     const string Main = CampEnvironmentSetup.MainPath, Preview = CampEnvironmentSetup.PreviewPath;
     const string Request = "Library/SonDoongChapter01Art.request.json";
     const string Root = "Assets/_Project/Art/Chapter01";
-    const string Cave = "Assets/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
-    const string Nature = "Assets/A11 - Ultimate Stylized Nature Pack/FBX/";
-    const string Ruins = "Assets/A10 - Ultimate Modular Ruins Pack/FBX/";
+    const string Cave = "Assets/_Project/Art/Vendor/Imported/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
+    const string Nature = "Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/FBX/";
+    const string Ruins = "Assets/_Project/Art/Vendor/Imported/A10 - Ultimate Modular Ruins Pack/FBX/";
     static bool busy;
     static double next;
     [Serializable] class Command { public string action; }
@@ -118,7 +118,7 @@ public static class Chapter01EnvironmentSetup
                 foreach(string path in new[]{Preview,Main})WithScene(path,s=>{
                     RefineGarden(Find(s,"ART_C1_Environment"));Validate(s,report);EditorSceneManager.SaveScene(s);Capture(s,report,path==Main?"main":"preview");
                 });
-                WithScene(Main,s=>PrefabUtility.SaveAsPrefabAsset(Find(s,"ART_C1_Environment").gameObject,Root+"/Prefabs/PF_ART_C1_Environment.prefab"));
+                WithScene(Main,s=>PrefabUtility.SaveAsPrefabAsset(Find(s,"ART_C1_Environment").gameObject,"Assets/_Project/Prefabs/Environment/Chapter01/PF_ART_C1_Environment.prefab"));
             }
             else if(report.action=="attach-statue")
             {
@@ -126,7 +126,7 @@ public static class Chapter01EnvironmentSetup
                 foreach(string path in new[]{Preview,Main})WithScene(path,s=>{
                     AttachStatue(s,Find(s,"ART_C1_Environment"));Validate(s,report);EditorSceneManager.SaveScene(s);
                 });
-                WithScene(Main,s=>PrefabUtility.SaveAsPrefabAsset(Find(s,"ART_C1_Environment").gameObject,Root+"/Prefabs/PF_ART_C1_Environment.prefab"));
+                WithScene(Main,s=>PrefabUtility.SaveAsPrefabAsset(Find(s,"ART_C1_Environment").gameObject,"Assets/_Project/Prefabs/Environment/Chapter01/PF_ART_C1_Environment.prefab"));
                 report.checks.Add("Statue world transforms and collider geometry retained; only ownership moved under the existing relic altar for E selection.");
             }
             else if(report.action=="play-test")
@@ -180,7 +180,7 @@ public static class Chapter01EnvironmentSetup
     }
     static Material Mat(string name,Color c,float glow=0)
     {
-        string path=Root+"/Materials/"+name+".mat";
+        string path="Assets/_Project/Materials/Chapter01/"+name+".mat";
         var m=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,path);}
         m.SetColor("_BaseColor",c);m.SetFloat("_Smoothness",.12f);m.SetFloat("_Cull",0);
@@ -458,7 +458,7 @@ public static class Chapter01EnvironmentSetup
     }
     static void Build(Scene scene,Report report)
     {
-        Folder(Root+"/Materials");Folder(Root+"/Meshes");Folder(Root+"/Prefabs");
+        Folder("Assets/_Project/Materials/Chapter01");Folder(Root+"/Meshes");Folder("Assets/_Project/Prefabs/Environment/Chapter01");
         if(Find(scene,"ART_C1_Environment"))throw new InvalidOperationException("Art already installed; preserve manual edits instead of rebuilding.");
         var scripts=All<MonoBehaviour>(scene).Where(x=>x&&!(x is NavMeshSurface)).ToDictionary(x=>x,x=>EditorJsonUtility.ToJson(x));
         var collisions=All<Collider>(scene).ToDictionary(x=>x,x=>EditorJsonUtility.ToJson(x));
@@ -572,7 +572,7 @@ public static class Chapter01EnvironmentSetup
         report.checks.Add("All existing gameplay MonoBehaviour fields/references and original colliders retained byte-identical in Editor serialization; navigation is rebuilt separately.");
         report.checks.Add("Camp moss conforms to source rock triangles; ground vegetation bounds seated at -0.02m; no bounding-box moss crowns.");
         report.checks.Add("Five connected visual areas, original floors and doors intact, no new actors or gameplay.");
-        PrefabUtility.SaveAsPrefabAsset(root.gameObject,Root+"/Prefabs/PF_ART_C1_Environment.prefab");
+        PrefabUtility.SaveAsPrefabAsset(root.gameObject,"Assets/_Project/Prefabs/Environment/Chapter01/PF_ART_C1_Environment.prefab");
         var surface=All<NavMeshSurface>(scene).Single();surface.useGeometry=NavMeshCollectGeometry.PhysicsColliders;surface.BuildNavMesh();
         if(surface.navMeshData==null)throw new InvalidOperationException("Navigation bake failed.");
         string navPath=Root+"/Meshes/NavMesh_C1_Environment.asset";
@@ -660,7 +660,7 @@ public static class Chapter01EnvironmentSetup
             else if(pickup.name.Contains("la_cam"))
                 Place(Nature+"Plant_1.fbx","VIS_Herb",pickup.transform,pickup.transform.position-Vector3.up*.32f,new Vector3(.5f,.5f,.45f),0,"Nature");
             else
-                Place("Assets/A16 - Survival Pack/FBX/WaterBottle_1.fbx","VIS_PotionBottle",pickup.transform,pickup.transform.position-Vector3.up*.25f,new Vector3(.25f,.5f,.25f),0,"Survival");
+                Place("Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/WaterBottle_1.fbx","VIS_PotionBottle",pickup.transform,pickup.transform.position-Vector3.up*.25f,new Vector3(.25f,.5f,.25f),0,"Survival");
         }
         foreach(var relic in All<RelicPickup>(scene))
         {
@@ -720,7 +720,7 @@ public static class Chapter01EnvironmentSetup
     }
     static void SunRays(Transform p,string key,Vector3 top,Vector3 foot,float spread)
     {
-        string path=Root+"/Materials/SunShaft.mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+        string path="Assets/_Project/Materials/Chapter01/SunShaft.mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!mat){mat=new Material(Shader.Find("SonDoong/CaveLightShaft"));AssetDatabase.CreateAsset(mat,path);}
         mat.SetColor("_BaseColor",new Color(1,.81f,.49f,.065f));
         var v=new List<Vector3>();var tris=new List<int>();var uv=new List<Vector2>();

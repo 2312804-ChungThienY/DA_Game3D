@@ -192,6 +192,7 @@ public class EnemyBrain : MonoBehaviour
         if (!attackHitDone && stateTime <= activeEnd + Time.deltaTime)
         {
             attackHitDone = true;
+            GetComponent<AttackVisualEffects>()?.PlayPrimary(transform.position + transform.forward * 1.1f + Vector3.up, transform.rotation);
             TryHitPlayer();
         }
 

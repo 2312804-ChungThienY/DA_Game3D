@@ -1,0 +1,12 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var stage=UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage();
+var all=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();
+var missingScripts=all.Sum(t=>UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject));
+var door=UnityEngine.Object.FindAnyObjectByType<DoubleLeafGate>();var arena=UnityEngine.Object.FindAnyObjectByType<ArenaGate>();
+var field=new UnityEditor.SerializedObject(arena).FindProperty("doorPresentation");
+var leaf=new UnityEditor.SerializedObject(door).FindProperty("leftLeaf").objectReferenceValue as Transform;
+var ok=scene.path=="Assets/_Project/Scenes/03_GiengTroiChimLac.unity"&&!scene.isDirty&&!UnityEditor.EditorApplication.isPlaying&&!UnityEditor.EditorApplication.isCompiling&&stage==null&&missingScripts==0&&field.objectReferenceValue==door&&Quaternion.Angle(leaf.localRotation,Quaternion.identity)<.1f;
+var lines=new[]{"date=2026-11-09 Asia/Bangkok","scene="+scene.path,"sceneDirty="+scene.isDirty,"sceneCount="+UnityEngine.SceneManagement.SceneManager.sceneCount,"playing="+UnityEditor.EditorApplication.isPlaying,"compiling="+UnityEditor.EditorApplication.isCompiling,"prefabStage="+(stage?stage.assetPath:"none"),"missingScripts="+missingScripts,"arenaPresentationRef="+(field.objectReferenceValue==door),"closedDoorYaw="+leaf.localEulerAngles.y,"passed="+ok};
+System.IO.File.WriteAllLines("docs/reports/C2_ArtFeedback_FinalState_2026-11-09.txt",lines);
+if(!ok)throw new System.InvalidOperationException(string.Join("; ",lines));
+return string.Join("; ",lines);

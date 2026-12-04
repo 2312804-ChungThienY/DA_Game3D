@@ -28,7 +28,7 @@ public sealed class ChimLacArenaHUD:MonoBehaviour,IUiPauseOwner
         {
             case BossChimLac.ChimState.Perched:message="Chim đang đậu — vào cột gió, giữ chuột phải để chiếu đèn";break;
             case BossChimLac.ChimState.Gust:message=boss.GustIsActive?"Gió mạnh — trụ trong cột gió hoặc tránh mép vực":"Sắp quạt gió — vào cột gió để trụ vững";break;
-            case BossChimLac.ChimState.DiveTelegraph:message="Sắp lao xuống — rời vệt đỏ và vòng điểm đáp";break;
+            case BossChimLac.ChimState.DiveTelegraph:message="Sắp lao xuống — né ngang khi Chim Lạc bổ nhào";break;
             case BossChimLac.ChimState.Dive:message="Né sang bên!";break;
             case BossChimLac.ChimState.Stunned:message="Chim choáng — nhảy xuống, áp sát và tấn công";break;
             case BossChimLac.ChimState.Landed:message="Chim vừa đáp — tranh thủ tấn công";break;

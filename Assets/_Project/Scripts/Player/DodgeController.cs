@@ -130,6 +130,7 @@ public class DodgeController : MonoBehaviour
         crawlTime = 0f;
         perfectUsed = false;
         if (animator != null && HasParameter(animRoll)) animator.SetTrigger(animRoll);
+        SoundscapeRuntime.Play(SoundCue.Roll, transform.position);
         return true;
     }
 

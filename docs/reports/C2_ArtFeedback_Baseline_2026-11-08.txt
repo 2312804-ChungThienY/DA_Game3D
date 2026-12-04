@@ -1,0 +1,116 @@
+PF_An_Prototype / LanternController pos=(-6.00, 0.20, 0.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"lanternVisual":{"instanceID":-154952},"focusLight":{"instanceID":-154976},"viewCamera":{"instanceID":850082},"energyText":{"instanceID":844494},"maxEnergy":100.0,"focusCost":12.0,"recoveryRate":20.0,"recoveryDelay":1.0}
+  Armature_Mesh active=True enabled=True bounds=Center: (-5.99, 1.09, 0.00), Extents: (0.22, 0.88, 0.53) mats=M_Armature_Body/Universal Render Pipeline/Lit,M_Armature_Arms/Universal Render Pipeline/Lit,M_Armature_Legs/Universal Render Pipeline/Lit
+  Knife active=True enabled=True bounds=Center: (-5.78, 1.20, -0.50), Extents: (0.13, 0.11, 0.10) mats=DarkWood/Universal Render Pipeline/Lit,Grey/Universal Render Pipeline/Lit,LightGrey/Universal Render Pipeline/Lit,Yellow/Universal Render Pipeline/Lit
+  BladeTrail active=True enabled=False bounds=Center: (-2.83, 0.56, -0.29), Extents: (2.85, 0.58, 0.31) mats=M_KnifeTrail/Universal Render Pipeline/Particles/Unlit
+  Body active=True enabled=True bounds=Center: (-5.75, 1.30, 0.35), Extents: (0.10, 0.13, 0.10) mats=MAT_LanternPrototype/Universal Render Pipeline/Lit
+  SlashFX active=False enabled=True bounds=Center: (-5.00, 1.30, 0.00), Extents: (0.25, 0.27, 0.67) mats=M_BO_Slash/Universal Render Pipeline/Unlit
+QuizPedestal_C2_P1 / QuizPedestal pos=(7.00, 5.00, -6.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"rewardService":{"instanceID":854914},"quizPanel":{"instanceID":853018},"pedestalId":"c2_ped_p1","quiz":{"instanceID":63210},"rewards":[{"type":0,"id":"c2_frag_1","quantity":1}],"openedVisual":{"instanceID":-153406},"closedVisual":{"instanceID":-153400},"requiredPuzzleId":""}
+  Base active=True enabled=False bounds=Center: (7.00, 5.50, -6.00), Extents: (0.50, 0.50, 0.50) mats=M_BO_Interact/Universal Render Pipeline/Lit
+  ClosedVisual active=True enabled=False bounds=Center: (7.00, 6.25, -6.00), Extents: (0.20, 0.20, 0.20) mats=M_BO_Mechanic/Universal Render Pipeline/Unlit
+  Fragment_Feather_1 active=True enabled=True bounds=Center: (7.00, 6.37, -6.01), Extents: (0.13, 0.25, 0.16) mats=Aged_Bronze/Universal Render Pipeline/Lit
+  Fragment_Index_Inlay active=True enabled=True bounds=Center: (7.07, 6.05, -6.00), Extents: (0.03, 0.03, 0.03) mats=Jade_Glyph/Universal Render Pipeline/Lit
+  OpenedVisual active=False enabled=False bounds=Center: (7.00, 6.05, -6.00), Extents: (0.40, 0.05, 0.40) mats=M_BO_Relic/Universal Render Pipeline/Lit
+  Pedestal_A24 active=True enabled=True bounds=Center: (7.00, 5.53, -6.00), Extents: (0.49, 0.53, 0.49) mats=Weathered_Stone/Universal Render Pipeline/Lit
+  Feather_Inlay active=True enabled=True bounds=Center: (7.04, 6.05, -6.00), Extents: (0.38, 0.02, 0.18) mats=Feather_Bronze/Universal Render Pipeline/Lit
+Pickup_c2_la_cam_01 / ItemPickup pos=(4.00, 0.35, 6.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_la_cam_01","itemId":"item_la_cam"}
+  Visual active=True enabled=False bounds=Center: (4.00, 0.35, 6.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Herb/Universal Render Pipeline/Lit
+  Grass_Large active=True enabled=True bounds=Center: (4.00, 0.26, 6.00), Extents: (0.22, 0.21, 0.31) mats=Fern_Leaf/Universal Render Pipeline/Lit
+Pickup_c2_linh_chi_01 / ItemPickup pos=(6.00, 0.35, 3.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_linh_chi_01","itemId":"item_linh_chi"}
+  Visual active=True enabled=False bounds=Center: (6.00, 0.35, 3.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Mushroom/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (6.00, 0.17, 3.14), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (6.00, 0.30, 3.14), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (6.10, 0.17, 3.00), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (6.10, 0.30, 3.00), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (6.00, 0.17, 2.86), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (6.00, 0.30, 2.86), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+QuizPedestal_C2_P2 / QuizPedestal pos=(23.80, 13.00, -9.50) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"rewardService":{"instanceID":854914},"quizPanel":{"instanceID":853018},"pedestalId":"c2_ped_p2","quiz":{"instanceID":65084},"rewards":[{"type":0,"id":"c2_frag_2","quantity":1}],"openedVisual":{"instanceID":-152766},"closedVisual":{"instanceID":-152760},"requiredPuzzleId":""}
+  Base active=True enabled=False bounds=Center: (23.80, 13.50, -9.50), Extents: (0.50, 0.50, 0.50) mats=M_BO_Interact/Universal Render Pipeline/Lit
+  ClosedVisual active=True enabled=False bounds=Center: (23.80, 14.25, -9.50), Extents: (0.20, 0.20, 0.20) mats=M_BO_Mechanic/Universal Render Pipeline/Unlit
+  Fragment_Feather_2 active=True enabled=True bounds=Center: (23.80, 14.37, -9.51), Extents: (0.13, 0.25, 0.16) mats=Aged_Bronze/Universal Render Pipeline/Lit
+  Fragment_Index_Inlay active=True enabled=True bounds=Center: (23.87, 14.05, -9.44), Extents: (0.03, 0.03, 0.03) mats=Jade_Glyph/Universal Render Pipeline/Lit
+  Fragment_Index_Inlay active=True enabled=True bounds=Center: (23.87, 14.05, -9.56), Extents: (0.03, 0.03, 0.03) mats=Jade_Glyph/Universal Render Pipeline/Lit
+  OpenedVisual active=False enabled=False bounds=Center: (23.80, 14.05, -9.50), Extents: (0.40, 0.05, 0.40) mats=M_BO_Relic/Universal Render Pipeline/Lit
+  Pedestal_A24 active=True enabled=True bounds=Center: (23.80, 13.53, -9.50), Extents: (0.49, 0.53, 0.49) mats=Weathered_Stone/Universal Render Pipeline/Lit
+  Feather_Inlay active=True enabled=True bounds=Center: (23.84, 14.05, -9.50), Extents: (0.38, 0.02, 0.18) mats=Feather_Bronze/Universal Render Pipeline/Lit
+QuizPedestal_C2_P3 / QuizPedestal pos=(39.35, 18.00, 23.60) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"rewardService":{"instanceID":854914},"quizPanel":{"instanceID":853018},"pedestalId":"c2_ped_p3","quiz":{"instanceID":64470},"rewards":[{"type":0,"id":"c2_frag_3","quantity":1}],"openedVisual":{"instanceID":-153472},"closedVisual":{"instanceID":-153466},"requiredPuzzleId":"c2_pz_chuong_gio"}
+  Base active=True enabled=False bounds=Center: (39.35, 18.50, 23.60), Extents: (0.50, 0.50, 0.50) mats=M_BO_Interact/Universal Render Pipeline/Lit
+  ClosedVisual active=True enabled=False bounds=Center: (39.35, 19.25, 23.60), Extents: (0.20, 0.20, 0.20) mats=M_BO_Mechanic/Universal Render Pipeline/Unlit
+  Fragment_Feather_3 active=True enabled=True bounds=Center: (39.36, 19.37, 23.60), Extents: (0.16, 0.25, 0.13) mats=Aged_Bronze/Universal Render Pipeline/Lit
+  Fragment_Index_Inlay active=True enabled=True bounds=Center: (39.23, 19.05, 23.67), Extents: (0.03, 0.03, 0.03) mats=Jade_Glyph/Universal Render Pipeline/Lit
+  Fragment_Index_Inlay active=True enabled=True bounds=Center: (39.35, 19.05, 23.67), Extents: (0.03, 0.03, 0.03) mats=Jade_Glyph/Universal Render Pipeline/Lit
+  Fragment_Index_Inlay active=True enabled=True bounds=Center: (39.47, 19.05, 23.67), Extents: (0.03, 0.03, 0.03) mats=Jade_Glyph/Universal Render Pipeline/Lit
+  OpenedVisual active=False enabled=False bounds=Center: (39.35, 19.05, 23.60), Extents: (0.40, 0.05, 0.40) mats=M_BO_Relic/Universal Render Pipeline/Lit
+  Pedestal_A24 active=True enabled=True bounds=Center: (39.35, 18.53, 23.60), Extents: (0.49, 0.53, 0.49) mats=Weathered_Stone/Universal Render Pipeline/Lit
+  Feather_Inlay active=True enabled=True bounds=Center: (39.35, 19.05, 23.64), Extents: (0.18, 0.02, 0.38) mats=Feather_Bronze/Universal Render Pipeline/Lit
+Pickup_c2_linh_chi_02 / ItemPickup pos=(43.25, 13.35, 23.50) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_linh_chi_02","itemId":"item_linh_chi"}
+  Visual active=True enabled=False bounds=Center: (43.25, 13.35, 23.50), Extents: (0.23, 0.23, 0.23) mats=M_BO_Mushroom/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (43.11, 13.17, 23.50), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (43.11, 13.30, 23.50), Extents: (0.12, 0.05, 0.10) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (43.25, 13.17, 23.60), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (43.25, 13.30, 23.60), Extents: (0.12, 0.05, 0.10) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (43.39, 13.17, 23.50), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (43.39, 13.30, 23.50), Extents: (0.12, 0.05, 0.10) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+QuizPedestal_C2_P4 / QuizPedestal pos=(8.75, 18.00, 31.80) rot=(0.00, 270.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"rewardService":{"instanceID":854914},"quizPanel":{"instanceID":853018},"pedestalId":"c2_ped_p4","quiz":{"instanceID":64582},"rewards":[{"type":1,"id":"c2_tool_long_gio_lon","quantity":1},{"type":2,"id":"item_thuoc_mau","quantity":2}],"openedVisual":{"instanceID":-152602},"closedVisual":{"instanceID":-152596},"requiredPuzzleId":""}
+  Base active=True enabled=False bounds=Center: (8.75, 18.50, 31.80), Extents: (0.50, 0.50, 0.50) mats=M_BO_Interact/Universal Render Pipeline/Lit
+  ClosedVisual active=True enabled=False bounds=Center: (8.75, 19.25, 31.80), Extents: (0.20, 0.20, 0.20) mats=M_BO_Mechanic/Universal Render Pipeline/Unlit
+  Long_Gio_Lon active=True enabled=True bounds=Center: (8.75, 19.39, 31.82), Extents: (0.21, 0.39, 0.26) mats=Aged_Bronze/Universal Render Pipeline/Lit
+  FirstAidKit active=True enabled=True bounds=Center: (8.75, 19.21, 32.20), Extents: (0.09, 0.16, 0.18) mats=Red/Universal Render Pipeline/Lit,Black/Universal Render Pipeline/Lit,White/Universal Render Pipeline/Lit
+  OpenedVisual active=False enabled=False bounds=Center: (8.75, 19.05, 31.80), Extents: (0.40, 0.05, 0.40) mats=M_BO_Relic/Universal Render Pipeline/Lit
+  Pedestal_A24 active=True enabled=True bounds=Center: (8.75, 18.53, 31.80), Extents: (0.49, 0.53, 0.49) mats=Weathered_Stone/Universal Render Pipeline/Lit
+  Feather_Inlay active=True enabled=True bounds=Center: (8.71, 19.05, 31.80), Extents: (0.38, 0.02, 0.18) mats=Feather_Bronze/Universal Render Pipeline/Lit
+Door_C2_Arena / RequirementDoor pos=(3.75, 18.00, 29.00) rot=(0.00, 270.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"doorId":"c2_door_arena","doorName":"cổng Đỉnh Tổ Chim","door":{"instanceID":849232},"requirements":[{"set":0,"id":"c2_frag_1","displayName":"mảnh 1"},{"set":0,"id":"c2_frag_2","displayName":"mảnh 2"},{"set":0,"id":"c2_frag_3","displayName":"mảnh 3"},{"set":6,"id":"c2_tool_long_gio_lon","displayName":"Lông Gió Lớn"}],"saveService":{"instanceID":854906},"saveCheckpointId":"c2_cp_arena"}
+  Door active=True enabled=False bounds=Center: (3.75, 20.00, 29.00), Extents: (0.20, 2.00, 1.50) mats=M_BO_Interact/Universal Render Pipeline/Lit
+  Portal_A22 active=False enabled=True bounds=Center: (3.75, 20.00, 29.00), Extents: (0.20, 2.00, 1.50) mats=Weathered_Stone/Universal Render Pipeline/Lit
+  Gate_Leaf_Left active=True enabled=True bounds=Center: (3.75, 19.99, 30.02), Extents: (0.25, 2.00, 1.01) mats=Limestone_Moss/Universal Render Pipeline/Lit,Metal/Universal Render Pipeline/Lit,Wood/Universal Render Pipeline/Lit,Metal_Light/Universal Render Pipeline/Lit
+  Gate_Leaf_Right active=True enabled=True bounds=Center: (3.75, 19.99, 28.00), Extents: (0.25, 2.00, 1.01) mats=Limestone_Moss/Universal Render Pipeline/Lit,Metal/Universal Render Pipeline/Lit,Wood/Universal Render Pipeline/Lit,Metal_Light/Universal Render Pipeline/Lit
+ArenaGate_C2 / ArenaGate pos=(0.75, 19.50, 29.00) rot=(0.00, 270.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"boss":{"instanceID":848650},"gateBehind":{"instanceID":849780},"bossId":"c2_boss_chim_lac","requiredDoorId":"c2_door_arena"}
+ChapterExit_C2 / ChapterExit pos=(-6.25, 18.00, 22.60) rot=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"requiredPuzzleId":"c2_linhthan_done","nextScene":"04_ThanhDaSonTinh","nextCheckpointId":"c3_cp_start","label":"Rời đỉnh tổ — kết thúc Chương 2","portalVisual":{"instanceID":-153062},"storyPanel":{"instanceID":853584},"endTitle":"Chương 2 hoàn thành — Giếng Trời Chim Lạc","endBody":"Mặt Trời Lông Chim đã được phục dựng và lời Chim Lạc đã được ghi trong Nhật ký.\n\nLinh mạch dẫn An tới Thành Đá Sơn Tinh. Chương 3 chưa có trong phiên bản hiện tại.\n\nTiến trình và túi đồ đã được lưu tại đỉnh tổ. Chọn Continue từ menu để trở lại đây.","saveService":{"instanceID":854906},"exitCheckpointId":"c2_cp_arena"}
+  Portal active=True enabled=False bounds=Center: (-6.25, 19.50, 22.60), Extents: (0.80, 1.50, 0.20) mats=M_BO_Relic/Universal Render Pipeline/Lit
+  Portal_A22 active=True enabled=True bounds=Center: (-6.25, 21.10, 22.60), Extents: (0.30, 1.60, 1.40) mats=Weathered_Stone/Universal Render Pipeline/Lit
+Pickup_c2_la_cam_03 / ItemPickup pos=(4.00, 0.43, 4.70) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_la_cam_03","itemId":"item_la_cam"}
+  Visual active=True enabled=False bounds=Center: (4.00, 0.43, 4.70), Extents: (0.23, 0.23, 0.23) mats=M_BO_Herb/Universal Render Pipeline/Lit
+  Grass_Large active=True enabled=True bounds=Center: (4.00, 0.34, 4.70), Extents: (0.22, 0.21, 0.31) mats=Fern_Leaf/Universal Render Pipeline/Lit
+Pickup_c2_la_cam_04 / ItemPickup pos=(20.00, 9.43, -2.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_la_cam_04","itemId":"item_la_cam"}
+  Visual active=True enabled=False bounds=Center: (20.00, 9.43, -2.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Herb/Universal Render Pipeline/Lit
+  Grass_Large active=True enabled=True bounds=Center: (20.00, 9.34, -2.00), Extents: (0.22, 0.21, 0.31) mats=Fern_Leaf/Universal Render Pipeline/Lit
+Pickup_c2_linh_chi_03 / ItemPickup pos=(22.50, 9.43, -2.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_linh_chi_03","itemId":"item_linh_chi"}
+  Visual active=True enabled=False bounds=Center: (22.50, 9.43, -2.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Mushroom/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (22.50, 9.25, -1.86), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (22.50, 9.38, -1.86), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (22.60, 9.25, -2.00), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (22.60, 9.38, -2.00), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (22.50, 9.25, -2.14), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (22.50, 9.38, -2.14), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+Pickup_c2_la_cam_05 / ItemPickup pos=(42.00, 13.43, 20.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_la_cam_05","itemId":"item_la_cam"}
+  Visual active=True enabled=False bounds=Center: (42.00, 13.43, 20.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Herb/Universal Render Pipeline/Lit
+  Grass_Large active=True enabled=True bounds=Center: (42.00, 13.34, 20.00), Extents: (0.22, 0.21, 0.31) mats=Fern_Leaf/Universal Render Pipeline/Lit
+Pickup_c2_la_cam_06 / ItemPickup pos=(10.00, 18.43, 25.50) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_la_cam_06","itemId":"item_la_cam"}
+  Visual active=True enabled=False bounds=Center: (10.00, 18.43, 25.50), Extents: (0.23, 0.23, 0.23) mats=M_BO_Herb/Universal Render Pipeline/Lit
+  Grass_Large active=True enabled=True bounds=Center: (10.00, 18.34, 25.50), Extents: (0.22, 0.21, 0.31) mats=Fern_Leaf/Universal Render Pipeline/Lit
+Pickup_c2_linh_chi_04 / ItemPickup pos=(9.00, 18.43, 27.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_linh_chi_04","itemId":"item_linh_chi"}
+  Visual active=True enabled=False bounds=Center: (9.00, 18.43, 27.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Mushroom/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (9.00, 18.25, 27.14), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (9.00, 18.38, 27.14), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (9.10, 18.25, 27.00), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (9.10, 18.38, 27.00), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (9.00, 18.25, 26.86), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (9.00, 18.38, 26.86), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+Pickup_c2_linh_chi_05 / ItemPickup pos=(7.00, 18.43, 26.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_linh_chi_05","itemId":"item_linh_chi"}
+  Visual active=True enabled=False bounds=Center: (7.00, 18.43, 26.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Mushroom/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (7.00, 18.25, 26.14), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (7.00, 18.38, 26.14), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (7.10, 18.25, 26.00), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (7.10, 18.38, 26.00), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (7.00, 18.25, 25.86), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (7.00, 18.38, 25.86), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+Pickup_c2_la_cam_07 / ItemPickup pos=(-8.00, 18.43, 34.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_la_cam_07","itemId":"item_la_cam"}
+  Visual active=True enabled=False bounds=Center: (-8.00, 18.43, 34.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Herb/Universal Render Pipeline/Lit
+  Grass_Large active=True enabled=True bounds=Center: (-8.00, 18.34, 34.00), Extents: (0.22, 0.21, 0.31) mats=Fern_Leaf/Universal Render Pipeline/Lit
+Pickup_c2_linh_chi_06 / ItemPickup pos=(-12.00, 18.43, 33.00) rot=(0.00, 90.00, 0.00) scale=(1.00, 1.00, 1.00) data={"worldState":{"instanceID":854892},"inventory":{"instanceID":854912},"pickupId":"c2_pickup_linh_chi_06","itemId":"item_linh_chi"}
+  Visual active=True enabled=False bounds=Center: (-12.00, 18.43, 33.00), Extents: (0.23, 0.23, 0.23) mats=M_BO_Mushroom/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (-12.00, 18.25, 33.14), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (-12.00, 18.38, 33.14), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (-11.90, 18.25, 33.00), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (-11.90, 18.38, 33.00), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit
+  LinhChi_Stem active=True enabled=True bounds=Center: (-12.00, 18.25, 32.86), Extents: (0.03, 0.12, 0.03) mats=Mushroom_Stem/Universal Render Pipeline/Lit
+  LinhChi_Cap active=True enabled=True bounds=Center: (-12.00, 18.38, 32.86), Extents: (0.10, 0.05, 0.12) mats=Mushroom_Cap/Universal Render Pipeline/Lit

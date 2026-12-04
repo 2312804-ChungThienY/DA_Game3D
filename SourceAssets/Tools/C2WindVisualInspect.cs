@@ -1,0 +1,4 @@
+var wind=UnityEngine.Object.FindObjectsByType<WindColumn>(UnityEngine.FindObjectsInactive.Include).Single(w=>w.name=="WindColumn_P1_Tut");
+var v=(GameObject)new UnityEditor.SerializedObject(wind).FindProperty("visual").objectReferenceValue;var fx=v.transform.Find("VIS_Vefects_JadeUpdraft");var ps=fx.GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Wind Particles");
+var r=ps.GetComponent<ParticleSystemRenderer>();var streams=new System.Collections.Generic.List<ParticleSystemVertexStream>();r.GetActiveVertexStreams(streams);
+return "alignment="+r.alignment+" size="+ps.main.startSize.constantMin+".."+ps.main.startSize.constantMax+" shader="+r.sharedMaterial.shader.name+" cull="+r.sharedMaterial.GetFloat("_Cull")+" alpha="+ps.main.startColor.color.a+" colorOverLifetime="+ps.colorOverLifetime.enabled+" streams="+string.Join(",",streams);

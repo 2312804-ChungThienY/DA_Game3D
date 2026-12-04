@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 // HUD dạng thanh: máu, thể lực, năng lượng đèn, số thuốc (spec phần 20, C1-R07).
 public class HudBars : MonoBehaviour
@@ -20,6 +21,7 @@ public class HudBars : MonoBehaviour
     [SerializeField] private TMP_Text staminaLabel;
     [SerializeField] private TMP_Text lanternLabel;
     [SerializeField] private TMP_Text potionText;
+    [SerializeField] private Image focusReticle;
 
     private void Awake()
     {
@@ -41,8 +43,20 @@ public class HudBars : MonoBehaviour
         if (lanternGroup.activeSelf != hasLantern) lanternGroup.SetActive(hasLantern);
         if (hasLantern) SetBar(lanternFill, lanternLabel, "Đèn", lantern.Energy, lantern.MaxEnergy);
 
-        string potions = $"[Q] Thuốc máu: {inventory.Count(InventoryService.ThuocMau)}";
+        string potions = $"[Q] Túi sơ cứu: {inventory.Count(InventoryService.ThuocMau)}";
         if (potionText.text != potions) potionText.text = potions;
+
+        if (focusReticle != null)
+        {
+            bool focused = lantern.HasLantern && lantern.IsFocusing;
+            Color tint = focused
+                ? new Color(1f, 0.84f, 0.46f, 0.95f)
+                : new Color(0.91f, 0.88f, 0.70f, 0.42f);
+            if (focusReticle.color != tint) focusReticle.color = tint;
+            float size = focused ? 45f : 30f;
+            RectTransform rect = focusReticle.rectTransform;
+            if (rect.sizeDelta.x != size) rect.sizeDelta = new Vector2(size, size);
+        }
     }
 
     private static void SetBar(RectTransform fill, TMP_Text label, string name, float value, float max)

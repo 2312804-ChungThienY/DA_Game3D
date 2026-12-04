@@ -1,8 +1,16 @@
-# Yêu cầu hiện hành và phần còn thiếu — cập nhật 06/11/2026
+# Yêu cầu hiện hành và phần còn thiếu — cập nhật 13/11/2026
+
+**An 13/11:** người dùng chọn A02+A03 Quaternius Standard, nam tóc đen ngắn. Prefab chung C1/C2 đã dùng model/Avatar người; C1 bỏ override dao cũ. Play Mode C1 xác nhận Animator và dao bám tay; còn duyệt art, chơi tay đủ clip và Windows build. [File và bằng chứng](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md).
+
+**Phản hồi C2 09–10/11:** đã có đúng3 Lá cẩm+3 Linh chi đang nhặt được ở P1/P3/P5, cổng vào hai cánh đúng bên/sát nền/đủ cao, cổng ra hiện sau phục dựng và chỉ rời chương sau vấn đáp. Ba bệ lông, ba chuông và phù điêu/gợi ý sai tăng dần đã chỉnh; Hắc Ảnh C2 lắc thân ±7° khi choáng bằng override riêng. [Scene, ảnh và kiểm chứng25 Play/19 hồi quy](C2_FOLLOWUP_2026-11-10.md). Còn chơi tay toàn tuyến, Windows build mới và model Chim Lạc cuối.
+
+**Phản hồi mỹ thuật C2, kiểm tra09/11:** đèn sen A21 ở tay/bệ checkpoint; cổng ra A10 căn đúng tâm và mặt sàn; cửa hai cánh quay vào trong đàn, đóng lại khi khóa trận và mở khi hạ trùm; renderer tím được ẩn nhưng collider giữ. Sáu Lá cẩm dùng lá rộng có icon riêng, sáu Linh chi giữ nguyên; bệ lông/mảnh và đàn cuối dùng đá giật cấp, mặt đồng Đông Sơn, bệ đầu tồn tại sau khi nhặt. [Bằng chứng, nguồn và giới hạn](C2_ART_FEEDBACK_2026-11-08.md). Cột gió Vefects đã được duyệt và nhập ở lượt sau ghi nhận bên dưới.
+
+**Điều chỉnh C2 theo yêu cầu08/11:** dùng ZIP bia cho năm bia, FirstAidKit A16 tên Túi sơ cứu, chế trong I như C1; checkpoint E chỉ lưu/hồi phục. Thêm chín ID pickup (giữ ba ID cũ/schema4), tổng12 nguyên liệu chia3/2/2/3/2 theo khu; cổng hai cánh mở chậm và bệ cuối kiểu C1. Cột gió chỉ tìm nguồn để duyệt trước. [Chi tiết và giới hạn kiểm chứng](C2_USER_REVISION_2026-11-08.md).
 
 Đây là bảng đối chiếu **yêu cầu với thực tế**, không phải lệnh triển khai toàn bộ backlog. Nguồn thiết kế đầy đủ ở [SPEC_INDEX](SPEC_INDEX.md); tên API/ID đang dùng ở [CURRENT_ARCHITECTURE](CURRENT_ARCHITECTURE.md). Sau đợt đồng bộ tài liệu, lượt điều khiển 04/11 đã cập nhật các hàng liên quan theo [CharacterPolish](reports/CharacterPolish_2026-11-04.md); không coi backlog còn lại là lệnh tự triển khai.
 
-**Quyết định hiện hành:** 5 chương; ưu tiên C1; lịch cũ không là hạn mới; ba slider Master/Music/SFX; HUD mở đầu Vườn Rêu, 3 mảnh/2 câu đố; **Mid Poly Stylized Việt Nam**, texture 1K mặc định/2K cho nhân vật và công trình chính, URP Lit, LOD cho vật thể lớn. Yêu cầu 05/11 đã cho phép hoàn thiện Hắc Ảnh/Hộ vệ/đèn/UI/audio bằng asset miễn phí đã nhập; vẫn không thay model An. Các mốc kiểm chứng cũ không tự nghiệm thu phần mới.
+**Quyết định hiện hành:** 5 chương; ưu tiên C1; lịch cũ không là hạn mới; ba slider Master/Music/SFX; HUD mở đầu Vườn Rêu, 3 mảnh/2 câu đố; **Mid Poly Stylized Việt Nam**, texture 1K mặc định/2K cho nhân vật và công trình chính, URP Lit, LOD cho vật thể lớn. Yêu cầu 05/11 đã cho phép hoàn thiện Hắc Ảnh/Hộ vệ/đèn/UI/audio bằng asset miễn phí đã nhập; giới hạn chưa thay model An của lượt đó đã được yêu cầu 12–13/11 thay thế. Các mốc kiểm chứng cũ không tự nghiệm thu phần mới.
 
 **Phản hồi mới nhất 05/11:** chế bình máu trong túi thay bàn; lửa động/ghế gỗ dày; ba trống A20 và ký hiệu Mặt Trời/Cánh Chim/Sóng Nước; A22 cửa/A23 gương/A24 bệ theo thư mục thực tế. Hai giấy gợi ý nhặt bằng E/lưu Nhật ký, không là prerequisite. Hắc Ảnh choáng4s/Hộ vệ2s, immunity3s và lượt giữ mới, cúi đầu/dấu sao/khóa đòn; sương mỏng URP và UI mới. Triển khai/kiểm chứng tại [C1_REVISION_WORKLOG](C1_REVISION_WORKLOG.md); bằng chứng Completion trước revision chỉ là mốc nền.
 

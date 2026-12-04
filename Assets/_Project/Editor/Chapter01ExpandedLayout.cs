@@ -19,10 +19,10 @@ public static class Chapter01ExpandedLayout
     public const string Preview="Assets/_Project/Scenes/92_EnvironmentPreview.unity";
     const string RequestPath="Library/SonDoongExpandedC1.request.json";
     const string Art="Assets/_Project/Art/Chapter01Expanded";
-    const string Nature="Assets/A11 - Ultimate Stylized Nature Pack/FBX/";
-    const string Cave="Assets/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
-    const string Ruins="Assets/A10 - Ultimate Modular Ruins Pack/FBX/";
-    const string Survival="Assets/A16 - Survival Pack/FBX/";
+    const string Nature="Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/FBX/";
+    const string Cave="Assets/_Project/Art/Vendor/Imported/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
+    const string Ruins="Assets/_Project/Art/Vendor/Imported/A10 - Ultimate Modular Ruins Pack/FBX/";
+    const string Survival="Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/";
     static bool busy;static double next;
     [Serializable] class Command { public string action; }
     [Serializable] public class Report
@@ -145,12 +145,12 @@ public static class Chapter01ExpandedLayout
     {
         foreach(var t in All<Transform>(s).Where(t=>t.GetComponent<MonoBehaviour>()&&!t.GetComponent<RectTransform>()))
             if(!t.GetComponentInParent<Canvas>())r.checks.Add(t.name+" | parent="+(t.parent?t.parent.name:"ROOT")+" | "+t.position+" | "+string.Join(",",t.GetComponents<MonoBehaviour>().Where(x=>x).Select(x=>x.GetType().Name)));
-        foreach(string p in new[]{"Assets/A20 - Trống đồng/source/filetex.fbx",Ruins+"BridgeSection.fbx",Nature+"Plant_1.fbx"})
+        foreach(string p in new[]{"Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/source/filetex.fbx",Ruins+"BridgeSection.fbx",Nature+"Plant_1.fbx"})
         {var g=AssetDatabase.LoadAssetAtPath<GameObject>(p);r.checks.Add(p+" | "+(g?CampEnvironmentSetup.BoundsOf(g).ToString():"MISSING"));}
     }
     static Material Mat(string name,Color color,Texture2D texture=null,float emission=0,float tiling=1)
     {
-        string path=Art+"/Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+        string path="Assets/_Project/Materials/Chapter01Expanded/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,path);}
         m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",.14f);m.SetFloat("_Cull",0);
         if(texture){m.SetTexture("_BaseMap",texture);m.SetTextureScale("_BaseMap",Vector2.one*tiling);}
@@ -170,8 +170,8 @@ public static class Chapter01ExpandedLayout
     static void Palette()
     {
         // A13 is a UV atlas with black padding, unsuitable for repeating cave surfaces.
-        var rockTex=Texture("Assets/A14 - Mossy Rock/textures/mossy_rock_diff_4k.jpg","MossyRock_Tileable_1K");
-        var soil=Texture("Assets/A15 - Ground 037/Ground037_2K-PNG_Color.png","Soil_1K");
+        var rockTex=Texture("Assets/_Project/Art/Vendor/Imported/A14 - Mossy Rock/textures/mossy_rock_diff_4k.jpg","MossyRock_Tileable_1K");
+        var soil=Texture("Assets/_Project/Art/Vendor/Imported/A15 - Ground 037/Ground037_2K-PNG_Color.png","Soil_1K");
         rock=Mat("Limestone_Moss",new Color(.72f,.79f,.83f),rockTex);
         earth=Mat("Cave_Soil",new Color(.70f,.68f,.53f),soil);
         pathStone=Mat("Worn_Path_Stone",new Color(.91f,.90f,.79f),rockTex);
@@ -275,7 +275,7 @@ public static class Chapter01ExpandedLayout
     static void Build(Scene s,Report r)
     {
         if(Find(s,"ENV_C1_ExpandedWorld"))throw new InvalidOperationException("Expanded layout already exists; preserve user changes.");
-        Folder(Art+"/Materials");Folder(Art+"/Meshes");Folder(Art+"/Textures");Palette();
+        Folder("Assets/_Project/Materials/Chapter01Expanded");Folder(Art+"/Meshes");Folder(Art+"/Textures");Palette();
         var scripts=All<MonoBehaviour>(s).Where(x=>x&&!(x is NavMeshSurface)&&!(x is StoneGuardian)).ToDictionary(x=>x,x=>EditorJsonUtility.ToJson(x));
         Relocate(s,r);
         var world=Find(s,"World_Geometry");
@@ -567,16 +567,16 @@ public static class Chapter01ExpandedLayout
         }
         var altar=All<RelicAltar>(s).Single();
         var restored=(GameObject)new SerializedObject(altar).FindProperty("restoredVisual").objectReferenceValue;
-        var bronzeTexture=Texture("Assets/A20 - Trống đồng/textures/trong_dong_Base_color_1001.png","DongSon_Base_1K");
+        var bronzeTexture=Texture("Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/textures/trong_dong_Base_color_1001.png","DongSon_Base_1K");
         var drumMat=Mat("DongSon_Bronze",new Color(.86f,.78f,.57f),bronzeTexture);drumMat.SetFloat("_Metallic",.6f);drumMat.SetFloat("_Smoothness",.35f);
         if(restored)
         {
             var parent=Group("VIS_DongSon_Restored",restored.transform);parent.position=Vector3.zero;parent.localScale=new Vector3(1/restored.transform.lossyScale.x,1/restored.transform.lossyScale.y,1/restored.transform.lossyScale.z);
-            Model("Assets/A20 - Trống đồng/source/filetex.fbx","Restored_DongSon_Drum",parent,altar.transform.position+new Vector3(0,1.1f,0),1.35f,0,drumMat);
+            Model("Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/source/filetex.fbx","Restored_DongSon_Drum",parent,altar.transform.position+new Vector3(0,1.1f,0),1.35f,0,drumMat);
             foreach(var old in restored.GetComponents<Renderer>())old.enabled=false;
         }
         // An oversized relief is a background focal point, not another interactable reward.
-        var hero=Model("Assets/A20 - Trống đồng/source/filetex.fbx","DongSon_StoneRelief",rooms[2],Centers[2]+new Vector3(0,8f,15),3.4f,0,drumMat);
+        var hero=Model("Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/source/filetex.fbx","DongSon_StoneRelief",rooms[2],Centers[2]+new Vector3(0,8f,15),3.4f,0,drumMat);
         hero.transform.rotation=Quaternion.Euler(-70,0,0); // face the chamber entry
         for(int i=-1;i<=1;i+=2)
         {
@@ -590,8 +590,8 @@ public static class Chapter01ExpandedLayout
     static void TuneRelief(Scene s)
     {
         Palette();var root=Find(s,"ENV_C1_ExpandedWorld");
-        var normal=Texture("Assets/A20 - Trống đồng/textures/trong_dong_Normal_OpenGL_1001.png","DongSon_Normal_1K",true);
-        var mat=AssetDatabase.LoadAssetAtPath<Material>(Art+"/Materials/DongSon_Bronze.mat");mat.SetTexture("_BumpMap",normal);mat.EnableKeyword("_NORMALMAP");mat.SetFloat("_BumpScale",.8f);mat.SetFloat("_Metallic",.15f);mat.SetFloat("_Smoothness",.08f);EditorUtility.SetDirty(mat);
+        var normal=Texture("Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/textures/trong_dong_Normal_OpenGL_1001.png","DongSon_Normal_1K",true);
+        var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Expanded/DongSon_Bronze.mat");mat.SetTexture("_BumpMap",normal);mat.EnableKeyword("_NORMALMAP");mat.SetFloat("_BumpScale",.8f);mat.SetFloat("_Metallic",.15f);mat.SetFloat("_Smoothness",.08f);EditorUtility.SetDirty(mat);
         var light=root.Find("Handlaid_Paths/DongSon_Relief_Accent").GetComponent<Light>();light.intensity=4;light.range=10;light.color=new Color(.98f,.87f,.64f);
         var hero=root.Find("ENV_03_DienTrong/DongSon_StoneRelief");
         if(!root.Find("DongSon_WallMount"))

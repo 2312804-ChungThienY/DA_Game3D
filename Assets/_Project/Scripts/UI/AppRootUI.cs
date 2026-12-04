@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Các bảng dùng chung cho mọi scene: tạm dừng, cài đặt, màn chết, hộp xác nhận, thông báo ngắn.
@@ -42,6 +43,8 @@ public class AppRootUI : MonoBehaviour
 
     private Action pendingConfirm;
     private Coroutine toastRoutine;
+    private CanvasGroup suspendedMenu;
+    private GameObject menuSelection;
 
     private static GameSession Session => AppRoot.Instance != null ? AppRoot.Instance.Session : null;
     private static SettingsService Settings => AppRoot.Instance != null ? AppRoot.Instance.Settings : null;
@@ -90,12 +93,15 @@ public class AppRootUI : MonoBehaviour
         deathPanel.SetActive(false);
         confirmPanel.SetActive(false);
         pendingConfirm = null;
+        RestoreMenuSelection();
         if(toastGroup!=null)toastGroup.SetActive(false);
     }
 
     public void ShowPause(bool show)
     {
         if (!enabled) return;
+        if (pausePanel.activeSelf != show)
+            SoundscapeRuntime.Play(show ? SoundCue.PanelOpen : SoundCue.PanelClose);
         settingsPanel.SetActive(false);
         pausePanel.SetActive(show);
     }
@@ -111,6 +117,7 @@ public class AppRootUI : MonoBehaviour
     public void OpenSettings()
     {
         if (!enabled) return;
+        if (!settingsPanel.activeSelf) SoundscapeRuntime.Play(SoundCue.PanelOpen);
         SettingsService settings = Settings;
         if (settings != null)
         {
@@ -122,13 +129,16 @@ public class AppRootUI : MonoBehaviour
             fullscreenToggle.SetIsOnWithoutNotify(settings.Fullscreen);
         }
         settingsPanel.SetActive(true);
+        FocusMenuModal(settingsBackButton);
     }
 
     public void CloseSettings()
     {
         if (!enabled) return;
+        if (settingsPanel.activeSelf) SoundscapeRuntime.Play(SoundCue.PanelClose);
         Settings?.Flush();
         settingsPanel.SetActive(false);
+        RestoreMenuSelection();
     }
 
     public void ShowConfirm(string message, Action onYes)
@@ -137,6 +147,7 @@ public class AppRootUI : MonoBehaviour
         confirmText.text = message;
         pendingConfirm = onYes;
         confirmPanel.SetActive(true);
+        FocusMenuModal(confirmNoButton);
     }
 
     // Đóng lớp trên cùng. Trả về false nếu không có lớp phụ nào để đóng.
@@ -185,5 +196,35 @@ public class AppRootUI : MonoBehaviour
     {
         pendingConfirm = null;
         confirmPanel.SetActive(false);
+        RestoreMenuSelection();
+    }
+
+    private void FocusMenuModal(Button defaultButton)
+    {
+        GameObject selected = EventSystem.current?.currentSelectedGameObject;
+        if (selected == null) return;
+
+        MainMenuController menu = selected.GetComponentInParent<MainMenuController>();
+        if (menu == null || !menu.TryGetComponent(out CanvasGroup canvasGroup)) return;
+
+        suspendedMenu = canvasGroup;
+        menuSelection = selected;
+        suspendedMenu.interactable = false;
+        suspendedMenu.blocksRaycasts = false;
+        defaultButton.Select();
+    }
+
+    private void RestoreMenuSelection()
+    {
+        if (suspendedMenu != null)
+        {
+            suspendedMenu.interactable = true;
+            suspendedMenu.blocksRaycasts = true;
+            if (menuSelection != null && menuSelection.activeInHierarchy)
+                EventSystem.current?.SetSelectedGameObject(menuSelection);
+        }
+
+        suspendedMenu = null;
+        menuSelection = null;
     }
 }

@@ -11,6 +11,7 @@ public class ArenaGate : MonoBehaviour
     [SerializeField] private GameObject gateBehind;
     [SerializeField] private string bossId = WorldIds.GuardianBoss;
     [SerializeField] private string requiredDoorId;
+    [SerializeField] private DoubleLeafGate doorPresentation;
 
     public bool IsLocked => gateBehind != null && gateBehind.activeSelf;
 
@@ -23,6 +24,7 @@ public class ArenaGate : MonoBehaviour
             return;
         }
         gateBehind.SetActive(false);
+        if (doorPresentation != null) doorPresentation.SetArenaLocked(false, true);
     }
 
     private void OnEnable()
@@ -46,12 +48,14 @@ public class ArenaGate : MonoBehaviour
         if (player == null || player.IsDead) return;
 
         gateBehind.SetActive(true);
+        if (doorPresentation != null) doorPresentation.SetArenaLocked(true);
         ((IArenaBoss)boss).Activate();
     }
 
     public void Unlock()
     {
         if (gateBehind != null) gateBehind.SetActive(false);
+        if (doorPresentation != null) doorPresentation.SetArenaLocked(false);
     }
 
     private void Apply()

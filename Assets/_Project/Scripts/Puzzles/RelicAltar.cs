@@ -100,7 +100,7 @@ public class RelicAltar : MonoBehaviour, IInteractable
             }
             if(changed)worldState.PublishChange();
             onRestored?.Invoke();
-            SoundscapeRuntime.Play(SoundCue.Success);
+            if (!endsChapter) SoundscapeRuntime.Play(SoundCue.Restored);
             if (endsChapter) storyPanel.ShowChapterEnd(endTitle, endBody, nextScene, nextCheckpoint);
             else if(restorationCard&&storyPanel)storyPanel.Show(restorationCard);
         }

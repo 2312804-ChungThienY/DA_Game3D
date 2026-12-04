@@ -6,6 +6,15 @@
             "id": "3ef94a45-f600-4817-a5a5-a90cfa73ef7c",
             "actions": [
                 {
+                    "name": "CameraZoom",
+                    "type": "Value",
+                    "id": "d56ba95a-923d-4478-8e5b-626bfe1d07c6",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "Move",
                     "type": "Value",
                     "id": "bc9f42d4-4cb7-41c1-a552-13931c722b80",
@@ -142,6 +151,17 @@
                 }
             ],
             "bindings": [
+                {
+                    "name": "",
+                    "id": "254a67d3-83d5-4564-95d6-988dc29f2f72",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraZoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
                 {
                     "name": "WASD",
                     "id": "9d2ce27b-8e54-4597-884e-efd07feedca1",

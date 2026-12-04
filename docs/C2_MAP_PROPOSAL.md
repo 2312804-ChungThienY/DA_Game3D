@@ -1,6 +1,10 @@
 # Đề xuất bản đồ Chương 2 — Chim Lạc: Giếng Trời
 
-**06/11/2026 · Chờ người dùng duyệt hình · Chưa sửa scene.** Bố cục này là đề xuất mới theo yêu cầu ngày 06/11, không phải sơ đồ tọa độ của `03_GiengTroiChimLac.unity` hiện tại.
+**Bộ hình chi tiết từng khu, vật phẩm và quái ngày 07/11:** [C2_VISUAL_DESIGN_2026-11-07](C2_VISUAL_DESIGN_2026-11-07.md). Bản này giữ sơ đồ tổng thể và nguồn đề xuất ban đầu.
+
+**Bản dựng mới ngày 08/11:** [tọa độ, ảnh thực tế và kiểm chứng map vòng](C2_APPROVED_WORLD_WORKLOG.md).
+
+**Bản đề xuất 06/11/2026, đã được người dùng duyệt và giao tiếp tục dựng ngày 08/11/2026.** Sơ đồ này diễn tả hướng tuyến; tọa độ thực thi và bằng chứng scene được ghi riêng khi dựng.
 
 ![Phối cảnh toàn khu](images/c2-map-concept-2026-11-06.png)
 
@@ -30,7 +34,7 @@ Mảnh/cơ chế/ID, checkpoint, quái và chuỗi nhiệm vụ theo [đặc t�
 | Mái cong, chuông, gió, bệ/cổng | Mesh `Curved_House_Roof.asset`, `Bronze_Wind_Bell.asset`, prefab cột gió/chuông và bệ/cổng đã dùng trong scene C2 |
 | Chim Lạc | `ChimLacPresentation` và mesh cách điệu C2 hiện tại là hình chiến đấu tạm; chưa có bằng chứng về model/rig sinh vật cuối |
 
-Chưa có lý do nhập thêm asset cảnh quan/kiến trúc ở bước duyệt bản đồ. Nếu cần thay model Chim Lạc sau khi duyệt hình, thử model miễn phí và kiểm rig, animation, quyền dùng, hình thái, URP và khả năng phù hợp với FSM hiện tại trước. Ứng viên tham khảo, **chưa nhập**:
+Chưa có lý do nhập thêm asset cảnh quan/kiến trúc ở bước duyệt bản đồ. Ba ứng viên dưới đây **đã bị người dùng loại** vì không hợp hướng thần điểu trang nghiêm; giữ link để lưu lịch sử, không dùng làm model cuối. Theo yêu cầu 08/11, model thiếu ghi ở [danh sách bổ sung](C2_MISSING_MODELS.md).
 
 - [Stylized bird — Sketchfab, CC BY](https://sketchfab.com/3d-models/stylized-bird-a9fe3d83b94d4d249d1597537de018ee): model có rig theo trang, cần kiểm animation và khả năng đổi hình.
 - [Low Poly Bird (Animated) — Sketchfab, CC BY](https://sketchfab.com/3d-models/low-poly-bird-animated-82ada91f0ac64ab595fbc3dc994a3590): có rig/animation theo trang, cần đánh giá mức chi tiết và silhouette của trùm.
@@ -38,6 +42,6 @@ Chưa có lý do nhập thêm asset cảnh quan/kiến trúc ở bước duyệt
 
 Hoa văn/nhà sàn trong hai hình là **cách điệu hư cấu lấy cảm hứng Việt Nam**, không được coi là phục dựng khảo cổ. Chuẩn thực thi nếu duyệt: Mid Poly Stylized Việt Nam, texture 1K mặc định/2K cho công trình chính và nhân vật, URP Lit, LOD cho vật lớn theo [Art Bible](ART_BIBLE.md).
 
-## Trạng thái kiểm tra
+## Trạng thái kiểm tra ở lượt phác thảo 06/11
 
 Đã đối chiếu đặc tả C2, worklog môi trường, ảnh Game View cũ và tệp asset trên đĩa. SVG đã parse XML thành công. Chưa kiểm tra scene/dirty state/Console trực tiếp vì Unity MCP không có trong bộ tool của phiên này; chưa mở Play Mode, sửa Unity, nhập asset hoặc chạy build. Scene C1 dirty mà người dùng nêu được giữ nguyên.

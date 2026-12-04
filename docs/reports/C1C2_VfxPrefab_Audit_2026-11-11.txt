@@ -1,0 +1,25 @@
+FX_Purple_Hit_02 particles=9 renderers=9 scripts=
+  FX_Purple_Hit_02 dur=5 loop=True max=1000 mat=none shader=none
+  Pos dur=5 loop=False max=1 mat=Default-ParticleSystem shader=Particles/Standard Unlit
+  hit dur=5 loop=False max=5 mat=hit_02 shader=Eric/URP_AlphaBlendFlow
+  flare dur=0.1 loop=False max=1 mat=flare shader=Eric/URP_AdditiveFlow
+FX_Orange_Slash_1 particles=6 renderers=6 scripts=
+  FX_Orange_Slash_1 dur=5 loop=True max=1000 mat=Default-Particle shader=Eric/URP_AdditiveFlow
+  eff dur=5 loop=True max=1000 mat=Default-Particle shader=Eric/URP_AdditiveFlow
+  slash_a (1) dur=0.2 loop=False max=2 mat=Slash17 shader=Eric/URP_AdditiveFlow
+  slash_a (2) dur=0.2 loop=False max=1 mat=Slash17 shader=Eric/URP_AdditiveFlow
+FX_Green_Hit particles=5 renderers=5 scripts=
+  FX_Green_Hit dur=5 loop=True max=1000 mat=none shader=none
+  Particle System dur=0.25 loop=False max=1000 mat=none shader=none
+  shock dur=0.2 loop=False max=1000 mat=Fx_Rin022 shader=Eric/URP_AdditiveFlow
+  glow_flare2 dur=0.2 loop=False max=1 mat=Glow_004 shader=Eric/URP_AdditiveFlow
+FX_Greenlight_shrink particles=8 renderers=8 scripts=
+  FX_Greenlight_shrink dur=5 loop=True max=1000 mat=none shader=none
+  Pos dur=5 loop=True max=1000 mat=none shader=none
+  Dust dur=0.6 loop=False max=1000 mat=glow_green3tail_2 shader=Eric/URP_AdditiveFlow
+  Star dur=0.5 loop=False max=1000 mat=star_CPdr_wyy_006_alpha_01 shader=Eric/URP_AdditiveFlow
+FX_Fireball particles=11 renderers=11 scripts=
+  FX_Fireball dur=5 loop=True max=1 mat=firerock 2 shader=Eric/URP_AdditiveFlow
+  Particle_up (1) dur=0.1 loop=True max=200 mat=particle_sprite_droplet shader=Eric/URP_AdditiveFlow
+  Particle_up dur=0.1 loop=True max=200 mat=particle_sprite_droplet shader=Eric/URP_AdditiveFlow
+  half dur=5 loop=True max=1 mat=Gradient_Beam_007 shader=Eric/URP_AdditiveFlow

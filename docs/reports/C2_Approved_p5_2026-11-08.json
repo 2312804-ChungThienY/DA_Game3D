@@ -1,0 +1,14 @@
+{
+    "action": "p5",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "P5_DinhToChim: limestone masses, natural drips, grounded edge vegetation and item presentation installed.",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [
+        "Decoration has no enabled collider; existing gameplay collision remains authoritative. Large formations use LOD groups."
+    ],
+    "gameplay": []
+}

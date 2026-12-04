@@ -1,0 +1,136 @@
+SCENE Assets/_Project/Scenes/02_HangLinhMach.unity roots=GameSession,World_Geometry,Gameplay,Lighting,Cameras,UI
+WORLD ENV_01_Camp active=False children=47 renderers=221 pos=(0.00, 0.00, 0.00)
+WORLD ENV_01_Camp_ContactFix active=False children=89 renderers=89 pos=(0.00, 0.00, 0.00)
+WORLD ENV_02_MossGarden active=False children=226 renderers=235 pos=(0.00, 0.00, 0.00)
+WORLD ENV_03_DrumHall active=False children=109 renderers=109 pos=(0.00, 0.00, 0.00)
+WORLD ENV_04_LightCorridor active=False children=133 renderers=133 pos=(0.00, 0.00, 0.00)
+WORLD ENV_05_KimQuy active=False children=136 renderers=136 pos=(0.00, 0.00, 0.00)
+WORLD ENV_C1_ExpandedWorld active=True children=14 renderers=1491 pos=(0.00, 0.00, 0.00)
+WORLD ENV_01_TraiGiengTroi active=True children=176 renderers=283 pos=(0.00, 0.00, 0.00)
+WORLD ENV_02_VuonReu active=True children=288 renderers=288 pos=(0.00, 0.00, 0.00)
+WORLD ENV_03_DienTrong active=True children=123 renderers=123 pos=(0.00, 0.00, 0.00)
+WORLD ENV_04_HanhLangQuang active=True children=174 renderers=194 pos=(0.00, 0.00, 0.00)
+WORLD ENV_05_DanKimQuy active=True children=162 renderers=181 pos=(0.00, 0.00, 0.00)
+WORLD LINK_1_01_TraiGiengTroi_to_02_VuonReu active=True children=73 renderers=73 pos=(0.00, 0.00, 0.00)
+WORLD LINK_2_02_VuonReu_to_03_DienTrong active=True children=99 renderers=89 pos=(0.00, 0.00, 0.00)
+WORLD LINK_3_03_DienTrong_to_04_HanhLangQuang active=True children=112 renderers=101 pos=(0.00, 0.00, 0.00)
+WORLD LINK_4_04_HanhLangQuang_to_05_DanKimQuy active=True children=93 renderers=84 pos=(0.00, 0.00, 0.00)
+CHECKPOINT Campfire_Placeholder id=cp_trai pos=(-4.00, 0.00, 0.00) spawn=(0.00, 0.20, -5.00)
+CHECKPOINT CP_DienTrong id=cp_dien_trong pos=(-19.00, 0.00, 139.00) spawn=(-17.00, 0.20, 139.00)
+CHECKPOINT CP_TruocDan id=cp_truoc_dan pos=(8.00, 0.00, 265.00) spawn=(8.00, 0.20, 263.50)
+CHECKPOINT CP_KimQuy id=cp_kim_quy pos=(7.00, 0.00, 306.00) spawn=(5.50, 0.20, 304.50)
+ITEM Pickup_la_cam_01 active=True item=item_la_cam pickup=pickup_la_cam_01 pos=(12.00, 0.35, 66.00) visual=Pickup_la_cam_01:False,Plant_1:False,Plant_2:True
+ITEM Pickup_la_cam_02 active=True item=item_la_cam pickup=pickup_la_cam_02 pos=(-8.00, 0.35, 141.00) visual=Pickup_la_cam_02:False,Plant_1:False,Plant_2:True
+ITEM Pickup_la_cam_03 active=True item=item_la_cam pickup=pickup_la_cam_03 pos=(17.00, 0.35, 207.00) visual=Pickup_la_cam_03:False,Plant_1:False,Plant_2:True
+ITEM Pickup_linh_chi_01 active=True item=item_linh_chi pickup=pickup_linh_chi_01 pos=(-5.50, 0.35, 5.94) visual=Pickup_linh_chi_01:False,VIS_MushroomStem:False,VIS_MushroomCap:False,Mushroom_2:True
+ITEM Pickup_linh_chi_02 active=True item=item_linh_chi pickup=pickup_linh_chi_02 pos=(24.00, 0.35, 67.50) visual=Pickup_linh_chi_02:False,VIS_MushroomStem:False,VIS_MushroomCap:False,Mushroom_2:True
+ITEM Pickup_linh_chi_03 active=True item=item_linh_chi pickup=pickup_linh_chi_03 pos=(33.00, 0.35, 207.00) visual=Pickup_linh_chi_03:False,VIS_MushroomStem:False,VIS_MushroomCap:False,Mushroom_2:True
+ITEM Pickup_thuoc_mau_01 active=True item=item_thuoc_mau pickup=pickup_thuoc_mau_01 pos=(1.50, 0.35, 276.00) visual=Pickup_thuoc_mau_01:False,WaterBottle_1:False,Potion1_Filled:True
+ENEMY VIS_ImportedEnemy pos=(25.00, 0.08, 207.50) controller=AC_HacAnh active=True
+ENEMY VIS_ImportedEnemy pos=(32.00, 0.08, 210.00) controller=AC_HacAnh active=True
+ENEMY VIS_ImportedEnemy pos=(0.00, 0.00, 292.00) controller=AC_Guardian active=True
+ENEMY_HEALTH HacAnh_01 pos=(25.00, 0.00, 207.50)
+ENEMY_HEALTH HacAnh_02 pos=(32.00, 0.00, 210.00)
+ENEMY_HEALTH HoVeDa_Guardian pos=(0.00, 0.00, 292.00)
+NAMED Stalactite_Ceiling_DrumConnector_0_-1 pos=(-2.21, 5.70, 40.00) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_0_1 pos=(2.21, 5.70, 40.00) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_1_-1 pos=(-2.21, 5.70, 41.80) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_1_1 pos=(2.21, 5.70, 41.80) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_2_-1 pos=(-2.21, 5.70, 43.60) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_2_1 pos=(2.21, 5.70, 43.60) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_3_-1 pos=(-2.21, 5.70, 45.40) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumConnector_3_1 pos=(2.21, 5.70, 45.40) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_0_-1 pos=(-6.29, 5.70, 45.75) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_0_1 pos=(6.29, 5.70, 45.75) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_1_-1 pos=(-6.29, 5.70, 47.55) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_1_1 pos=(6.29, 5.70, 47.55) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_2_-1 pos=(-6.29, 5.70, 49.35) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_2_1 pos=(6.29, 5.70, 49.35) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_3_-1 pos=(-6.29, 5.70, 51.15) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_3_1 pos=(6.29, 5.70, 51.15) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_4_-1 pos=(-6.29, 5.70, 52.95) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_4_1 pos=(6.29, 5.70, 52.95) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_5_-1 pos=(-6.29, 5.70, 54.75) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_5_1 pos=(6.29, 5.70, 54.75) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_6_-1 pos=(-6.29, 5.70, 56.55) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_6_1 pos=(6.29, 5.70, 56.55) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_7_-1 pos=(-6.29, 5.70, 58.35) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_7_1 pos=(6.29, 5.70, 58.35) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_8_-1 pos=(-6.29, 5.70, 60.15) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_8_1 pos=(6.29, 5.70, 60.15) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_9_-1 pos=(-6.29, 5.70, 61.95) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_DrumHall_9_1 pos=(6.29, 5.70, 61.95) active=False parent=ENV_03_DrumHall
+NAMED Stalactite_Ceiling_LightCorridor_0_-1 pos=(-7.65, 5.70, 61.75) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_0_1 pos=(7.65, 5.70, 61.75) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_1_-1 pos=(-7.65, 5.70, 63.55) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_1_1 pos=(7.65, 5.70, 63.55) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_2_-1 pos=(-7.65, 5.70, 65.35) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_2_1 pos=(7.65, 5.70, 65.35) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_3_-1 pos=(-7.65, 5.70, 67.15) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_3_1 pos=(7.65, 5.70, 67.15) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_4_-1 pos=(-7.65, 5.70, 68.95) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_4_1 pos=(7.65, 5.70, 68.95) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_5_-1 pos=(-7.65, 5.70, 70.75) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_5_1 pos=(7.65, 5.70, 70.75) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_6_-1 pos=(-7.65, 5.70, 72.55) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_6_1 pos=(7.65, 5.70, 72.55) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_7_-1 pos=(-7.65, 5.70, 74.35) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_7_1 pos=(7.65, 5.70, 74.35) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_8_-1 pos=(-7.65, 5.70, 76.15) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_8_1 pos=(7.65, 5.70, 76.15) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_9_-1 pos=(-7.65, 5.70, 77.95) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_9_1 pos=(7.65, 5.70, 77.95) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_10_-1 pos=(-7.65, 5.70, 79.75) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_10_1 pos=(7.65, 5.70, 79.75) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_11_-1 pos=(-7.65, 5.70, 81.55) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_LightCorridor_11_1 pos=(7.65, 5.70, 81.55) active=False parent=ENV_04_LightCorridor
+NAMED Stalactite_Ceiling_KQConnector_0_-1 pos=(-2.55, 4.70, 82.00) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_0_1 pos=(2.55, 4.70, 82.00) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_1_-1 pos=(-2.55, 4.70, 83.80) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_1_1 pos=(2.55, 4.70, 83.80) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_2_-1 pos=(-2.55, 4.70, 85.60) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_2_1 pos=(2.55, 4.70, 85.60) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_3_-1 pos=(-2.55, 4.70, 87.40) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_3_1 pos=(2.55, 4.70, 87.40) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_4_-1 pos=(-2.55, 4.70, 89.20) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_4_1 pos=(2.55, 4.70, 89.20) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_5_-1 pos=(-2.55, 4.70, 91.00) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KQConnector_5_1 pos=(2.55, 4.70, 91.00) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_0_-1 pos=(-7.14, 6.30, 89.50) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_0_1 pos=(7.14, 6.30, 89.50) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_1_-1 pos=(-7.14, 6.30, 91.30) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_1_1 pos=(7.14, 6.30, 91.30) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_2_-1 pos=(-7.14, 6.30, 93.10) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_2_1 pos=(7.14, 6.30, 93.10) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_3_-1 pos=(-7.14, 6.30, 94.90) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_3_1 pos=(7.14, 6.30, 94.90) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_4_-1 pos=(-7.14, 6.30, 96.70) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_4_1 pos=(7.14, 6.30, 96.70) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_5_-1 pos=(-7.14, 6.30, 98.50) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_5_1 pos=(7.14, 6.30, 98.50) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_6_-1 pos=(-7.14, 6.30, 100.30) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_6_1 pos=(7.14, 6.30, 100.30) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_7_-1 pos=(-7.14, 6.30, 102.10) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_7_1 pos=(7.14, 6.30, 102.10) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_8_-1 pos=(-7.14, 6.30, 103.90) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_8_1 pos=(7.14, 6.30, 103.90) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_9_-1 pos=(-7.14, 6.30, 105.70) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_9_1 pos=(7.14, 6.30, 105.70) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_10_-1 pos=(-7.14, 6.30, 107.50) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_10_1 pos=(7.14, 6.30, 107.50) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_11_-1 pos=(-7.14, 6.30, 109.30) active=False parent=ENV_05_KimQuy
+NAMED Stalactite_Ceiling_KimQuyArena_11_1 pos=(7.14, 6.30, 109.30) active=False parent=ENV_05_KimQuy
+NAMED Drum_RewardAccent pos=(0.00, 3.30, 60.00) active=False parent=Lighting_C1_Accents
+NAMED DrumHall_RewardPillar_-1 pos=(-21.00, 0.00, 157.00) active=True parent=ENV_03_DienTrong
+NAMED DrumHall_RewardPillar_1 pos=(-7.00, 0.00, 157.00) active=True parent=ENV_03_DienTrong
+NAMED RewardDisplay pos=(-14.00, 0.00, 151.00) active=False parent=Puzzle_Drum_01
+NAMED RewardPedestal pos=(-14.00, 0.40, 151.00) active=False parent=RewardDisplay
+NAMED RewardMarker_B pos=(-14.00, 1.05, 151.00) active=False parent=RewardDisplay
+NAMED RewardDisplay pos=(25.00, 0.00, 224.00) active=False parent=Puzzle_Mirror_01
+NAMED RewardPedestal pos=(25.00, 0.30, 224.00) active=False parent=RewardDisplay
+NAMED RewardMarker_Bronze pos=(25.00, 0.82, 224.00) active=False parent=RewardDisplay
+NAMED HoVeDa_Guardian pos=(0.00, 0.00, 292.00) active=True parent=Zone_KimQuy
+NAMED Pickup_thuoc_mau_01 pos=(1.50, 0.35, 276.00) active=True parent=Pickups
+NAMED Potion1_Filled pos=(1.50, 0.03, 276.00) active=True parent=Fit
+NAMED Light_DrumHall_Reward pos=(0.00, 4.20, 59.00) active=True parent=Lighting
+STALACTITES=104 LODGROUPS=14 ITEM_COUNT=7

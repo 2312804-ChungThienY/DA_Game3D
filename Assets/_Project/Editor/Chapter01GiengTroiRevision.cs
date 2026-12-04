@@ -32,9 +32,9 @@ public static class Chapter01GiengTroiRevision
 
         EnsureArtFolder();
         var sourceStone = AssetDatabase.LoadAssetAtPath<Material>(
-            "Assets/_Project/Art/Chapter01Expanded/Materials/Limestone_Moss.mat");
+            "Assets/_Project/Materials/Chapter01Expanded/Limestone_Moss.mat");
         var sourcePath = AssetDatabase.LoadAssetAtPath<Material>(
-            "Assets/_Project/Art/Chapter01Expanded/Materials/Worn_Path_Stone.mat");
+            "Assets/_Project/Materials/Chapter01Expanded/Worn_Path_Stone.mat");
         if (!sourceStone || !sourcePath || sourceStone.shader.name != "Universal Render Pipeline/Lit" ||
             sourcePath.shader.name != "Universal Render Pipeline/Lit")
             throw new InvalidOperationException("Expected URP Lit source materials are missing.");
@@ -58,15 +58,15 @@ public static class Chapter01GiengTroiRevision
         var shaftMesh = AssetDatabase.LoadAssetAtPath<Mesh>(
             "Assets/_Project/Art/Chapter01/Meshes/SunShaft_Camp.asset");
         var shaftSource = AssetDatabase.LoadAssetAtPath<Material>(
-            "Assets/_Project/Art/Chapter01/Materials/SunShaft.mat");
+            "Assets/_Project/Materials/Chapter01/SunShaft.mat");
         if (!shaftMesh || !shaftSource || shaftSource.shader.name != "SonDoong/CaveLightShaft")
             throw new InvalidOperationException("Existing camp sun shaft art is missing.");
-        var shaftMaterial = AssetDatabase.LoadAssetAtPath<Material>(ArtPath + "/M_GT_SunRays.mat");
+        var shaftMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01GiengTroi/M_GT_SunRays.mat");
         if (!shaftMaterial)
         {
             shaftMaterial = new Material(shaftSource) { name = "M_GT_SunRays" };
             shaftMaterial.SetColor("_BaseColor", new Color(1, .82f, .53f, .11f));
-            AssetDatabase.CreateAsset(shaftMaterial, ArtPath + "/M_GT_SunRays.mat");
+            AssetDatabase.CreateAsset(shaftMaterial, "Assets/_Project/Materials/Chapter01GiengTroi/M_GT_SunRays.mat");
         }
 
         var campArt = NewChild(camp, CampArtName).transform;
@@ -201,7 +201,7 @@ public static class Chapter01GiengTroiRevision
 
     private static Material MaterialCopy(Material source, string name, Color color)
     {
-        string path = ArtPath + "/" + name + ".mat";
+        string path = "Assets/_Project/Materials/Chapter01GiengTroi/" + name + ".mat";
         var material = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (material) return material;
         material = new Material(source) { name = name };

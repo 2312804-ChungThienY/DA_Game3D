@@ -53,7 +53,7 @@ public static class Chapter02TraversalSetup
     }
     static void Apply(Scene s)
     {
-        Chapter01RevisionSetup.Folder(Art);string path=Art+"/Wind_Transparent.mat";
+        Chapter01RevisionSetup.Folder(Art);string path="Assets/_Project/Materials/Chapter02Traversal/Wind_Transparent.mat";
         var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,path);}
         mat.SetColor("_BaseColor",new Color(.25f,.73f,.78f,.12f));mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",0);mat.SetFloat("_SrcBlend",(float)UnityEngine.Rendering.BlendMode.SrcAlpha);mat.SetFloat("_DstBlend",(float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);mat.SetFloat("_ZWrite",0);mat.SetFloat("_Cull",0);mat.SetFloat("_Smoothness",.05f);mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");mat.renderQueue=3000;EditorUtility.SetDirty(mat);
@@ -65,7 +65,7 @@ public static class Chapter02TraversalSetup
         foreach(var camera in All<CinemachineCamera>(s))if(!camera.GetComponent<CaveCameraCollisionGuard>())camera.gameObject.AddComponent<CaveCameraCollisionGuard>();
         var world=All<Transform>(s).Single(t=>t.name=="World_Geometry");var old=world.Find("ART_C2_Traversal");if(old)UnityEngine.Object.DestroyImmediate(old.gameObject);
         var root=new GameObject("ART_C2_Traversal").transform;root.SetParent(world,false);
-        string markPath=Art+"/Landing_Stone.mat";var stone=AssetDatabase.LoadAssetAtPath<Material>(markPath);if(!stone){stone=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(stone,markPath);}stone.color=new Color(.35f,.60f,.55f);stone.SetFloat("_Smoothness",.15f);EditorUtility.SetDirty(stone);
+        string markPath="Assets/_Project/Materials/Chapter02Traversal/Landing_Stone.mat";var stone=AssetDatabase.LoadAssetAtPath<Material>(markPath);if(!stone){stone=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(stone,markPath);}stone.color=new Color(.35f,.60f,.55f);stone.SetFloat("_Smoothness",.15f);EditorUtility.SetDirty(stone);
         foreach(var q in new[]{new Vector3(5,5.015f,6.2f),new Vector3(4.5f,9.015f,13.6f),new Vector3(8.6f,13.015f,16.6f),new Vector3(9.2f,13.015f,23),new Vector3(6.5f,13.015f,27),new Vector3(3,13.015f,31),new Vector3(2.8f,13.015f,33),new Vector3(3,13.015f,27.2f),new Vector3(5.6f,18.015f,35.6f)})
         {
             var g=GameObject.CreatePrimitive(PrimitiveType.Cube);g.name="Landing_And_Aisle_Mark";g.layer=2;g.transform.SetParent(root,false);g.transform.position=q;g.transform.localScale=new Vector3(.55f,.015f,.55f);g.GetComponent<Renderer>().sharedMaterial=stone;UnityEngine.Object.DestroyImmediate(g.GetComponent<Collider>());

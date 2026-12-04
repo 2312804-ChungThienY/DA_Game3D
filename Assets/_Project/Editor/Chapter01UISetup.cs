@@ -47,7 +47,7 @@ public static class Chapter01UISetup
     }
     public static void Prepare()
     {
-        Chapter01CompletionArt.Folder("Assets/_Project/Art/Chapter01Completion/UI");const string src="Assets/A28 - Fantasy UI Borders/PNG/Double/Transparent center/panel-transparent-center-001.png",dest="Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png";
+        Chapter01CompletionArt.Folder("Assets/_Project/UI/Chapter01Completion");const string src="Assets/_Project/UI/Vendor/A28 - Fantasy UI Borders/PNG/Double/Transparent center/panel-transparent-center-001.png",dest="Assets/_Project/UI/Chapter01Completion/Panel_Frame.png";
         if(!File.Exists(dest)&&File.Exists(src))AssetDatabase.CopyAsset(src,dest);
         if(File.Exists(dest)){var importer=(TextureImporter)AssetImporter.GetAtPath(dest);importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.spriteBorder=new Vector4(16,16,16,16);importer.SaveAndReimport();frame=AssetDatabase.LoadAssetAtPath<Sprite>(dest);}
     }
@@ -61,7 +61,7 @@ public static class Chapter01UISetup
     }
     public static void SharedUI(Action<string> check)
     {
-        Prepare();const string path="Assets/_Project/Resources/PF_AppRootUI.prefab";var root=PrefabUtility.LoadPrefabContents(path);
+        Prepare();const string path="Assets/_Project/Prefabs/UI/Resources/PF_AppRootUI.prefab";var root=PrefabUtility.LoadPrefabContents(path);
         try
         {
             var ui=root.GetComponent<AppRootUI>()??root.GetComponentInChildren<AppRootUI>(true);if(root.transform.Find("C1_UI_Theme")){check("Shared UI theme retained from completed prefab step.");return;}new GameObject("C1_UI_Theme").transform.SetParent(root.transform,false);
@@ -86,7 +86,7 @@ public static class Chapter01UISetup
     {
         Prepare();var menu=All<MainMenuController>(scene).Single();var canvas=All<Canvas>(scene).First();if(canvas.transform.Find("C1_MainMenu_Theme")){check("Main menu theme retained from completed scene step.");return;}
         foreach(var graphic in All<Graphic>(scene))graphic.enabled=false;var theme=Panel("C1_MainMenu_Theme",canvas.transform,Vector2.one*.5f,Vector2.one*.5f,Vector2.zero,Vector2.zero);Stretch((RectTransform)theme.transform,canvas.transform);theme.transform.SetAsFirstSibling();theme.color=new Color(.035f,.07f,.07f);
-        string dest="Assets/_Project/Art/Chapter01Completion/UI/Menu_Cave.png";if(!File.Exists(dest)){File.Copy("docs/images/c1-expanded-main-camp-2026-11-05.png",dest);AssetDatabase.ImportAsset(dest);}
+        string dest="Assets/_Project/UI/Chapter01Completion/Menu_Cave.png";if(!File.Exists(dest)){File.Copy("docs/images/c1-expanded-main-camp-2026-11-05.png",dest);AssetDatabase.ImportAsset(dest);}
         var importer=(TextureImporter)AssetImporter.GetAtPath(dest);importer.textureType=TextureImporterType.Sprite;importer.maxTextureSize=2048;importer.SaveAndReimport();var picture=new GameObject("Cave_Backdrop",typeof(RectTransform),typeof(Image));Stretch((RectTransform)picture.transform,theme.transform);var image=picture.GetComponent<Image>();image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(dest);image.color=new Color(.46f,.56f,.54f);image.raycastTarget=false;
         var shade=Panel("Title_Shade",theme.transform,new Vector2(0,.5f),new Vector2(0,.5f),Vector2.zero,new Vector2(840,1300));shade.color=new Color(.025f,.055f,.052f,.94f);
         var title=Text("Title_SonDoong",canvas.transform,"SƠN ĐOÒNG",78,new Vector2(0,1),new Vector2(0,1),new Vector2(118,-134),new Vector2(900,120));title.fontStyle=FontStyles.Bold;
@@ -181,7 +181,7 @@ public static class Chapter01UISetup
         }
         foreach(var image in root.GetComponentsInChildren<Image>(true).Where(i=>i.name=="Cave_Backdrop"))
         {
-            const string path="Assets/_Project/Art/Chapter01Completion/UI/Menu_Cave.png";var importer=(TextureImporter)AssetImporter.GetAtPath(path);importer.spriteImportMode=SpriteImportMode.Single;importer.SaveAndReimport();image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);image.color=new Color(.75f,.82f,.77f);image.preserveAspect=false;
+            const string path="Assets/_Project/UI/Chapter01Completion/Menu_Cave.png";var importer=(TextureImporter)AssetImporter.GetAtPath(path);importer.spriteImportMode=SpriteImportMode.Single;importer.SaveAndReimport();image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);image.color=new Color(.75f,.82f,.77f);image.preserveAspect=false;
         }
         foreach(var boss in root.GetComponentsInChildren<StoneGuardian>(true))
         {
@@ -197,7 +197,7 @@ public static class Chapter01UISetup
         try
         {
             player.gameObject.SetActive(false);UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=target});RenderTexture.active=target;texture.ReadPixels(new Rect(0,0,1920,1080),0,0);texture.Apply();
-            const string dest="Assets/_Project/Art/Chapter01Completion/UI/Menu_Cave.png";File.WriteAllBytes(dest,texture.EncodeToPNG());AssetDatabase.ImportAsset(dest);check("Updated menu backdrop rendered from current camp without the placeholder An model; existing Sprite GUID retained.");
+            const string dest="Assets/_Project/UI/Chapter01Completion/Menu_Cave.png";File.WriteAllBytes(dest,texture.EncodeToPNG());AssetDatabase.ImportAsset(dest);check("Updated menu backdrop rendered from current camp without the placeholder An model; existing Sprite GUID retained.");
         }
         finally{player.gameObject.SetActive(wasActive);RenderTexture.active=previous;target.Release();UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(texture);UnityEngine.Object.DestroyImmediate(go);}
     }

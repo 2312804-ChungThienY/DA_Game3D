@@ -123,7 +123,7 @@ public static class Chapter01RevisionSetup
                 foreach(var t in animator.GetComponentsInChildren<Transform>().Where(t=>t.name.IndexOf("head",StringComparison.OrdinalIgnoreCase)>=0||t.name.IndexOf("spine",StringComparison.OrdinalIgnoreCase)>=0))r.checks.Add("BONE "+t.name+" local="+t.localRotation.eulerAngles+" forward="+t.forward+" up="+t.up);
                 CaptureActor(visual.gameObject,health.name,r.checks.Add);
             }
-            foreach(string path in new[]{"Assets/A20 - Trống đồng/source/filetex.fbx",Art+"/Models/Portal_A22.fbx",Art+"/Models/Mirror_A23.fbx",Art+"/Models/Pedestal_A24.fbx","Assets/A16 - Survival Pack/FBX/WoodLog.fbx"})
+            foreach(string path in new[]{"Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/source/filetex.fbx",Art+"/Models/Portal_A22.fbx",Art+"/Models/Mirror_A23.fbx",Art+"/Models/Pedestal_A24.fbx","Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/WoodLog.fbx"})
             {var model=AssetDatabase.LoadAssetAtPath<GameObject>(path);if(model)r.checks.Add("MODEL "+path+" "+CampEnvironmentSetup.BoundsOf(model)+" meshes="+string.Join(",",model.GetComponentsInChildren<MeshFilter>().Select(m=>m.sharedMesh?m.sharedMesh.vertexCount.ToString():"none")));else r.checks.Add("MODEL NOT READY "+path);}
         }
         finally{EditorSceneManager.RestoreSceneManagerSetup(setup);}

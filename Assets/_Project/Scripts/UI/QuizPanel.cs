@@ -73,6 +73,7 @@ public class QuizPanel : MonoBehaviour, IUiPauseOwner
 
         if (index != current.correctIndex)
         {
+            SoundscapeRuntime.Play(SoundCue.PuzzleWrong);
             firstChoice = false;
             worldState.TryAdd(StateSet.Flags,WorldIds.QuizMistakeFlag(current.quizId));
             awaitingRetry=true;
@@ -89,6 +90,7 @@ public class QuizPanel : MonoBehaviour, IUiPauseOwner
         if(worldState.TryAddBatch(result,out bool changed)&&changed)worldState.PublishChange();
 
         Action callback = onSolved;
+        SoundscapeRuntime.Play(SoundCue.QuizCorrect);
         Close();
         callback?.Invoke();
     }

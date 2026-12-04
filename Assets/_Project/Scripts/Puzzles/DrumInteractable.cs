@@ -29,7 +29,10 @@ public class DrumInteractable : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         if (!CanInteract(interactor) || !puzzle.TryHit(note)) return;
+        GetComponent<DrumHeadRumble>()?.Strike();
         if (audioSource != null && hitSound != null) audioSource.PlayOneShot(hitSound);
+        else SoundscapeRuntime.Play(SoundCue.Drum, transform.position, .8f,
+            note == DrumNote.A ? .85f : note == DrumNote.B ? 1f : 1.18f);
         if (hitIndicator != null)
         {
             StopAllCoroutines();

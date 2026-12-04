@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -10,7 +11,7 @@ public static class AnAnimationBuilder
 {
     private const string Folder = "Assets/_Project/Animations";
     private const string SourceController =
-        "Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/StarterAssetsThirdPerson.controller";
+        "Assets/_Project/Animations/Vendor/Imported/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/StarterAssetsThirdPerson.controller";
     private const string ControllerPath = Folder + "/AC_An.controller";
     private const string PrefabPath = "Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab";
 
@@ -67,11 +68,7 @@ public static class AnAnimationBuilder
             K(0f, M("Left Arm Down-Up", -0.15f), M("Left Arm Front-Back", 0.7f), M("Left Forearm Stretch", 0.15f), M("Left Hand Down-Up", 0.2f)),
             K(1f, M("Left Arm Down-Up", -0.12f), M("Left Arm Front-Back", 0.72f), M("Left Forearm Stretch", 0.15f), M("Left Hand Down-Up", 0.2f))
         });
-        var tuck = new[] { M("Spine Front-Back", 1f), M("Chest Front-Back", 1f), M("Head Nod Down-Up", -1f),
-            M("Left Upper Leg Front-Back", 1f), M("Right Upper Leg Front-Back", 1f), M("Left Lower Leg Stretch", -1f), M("Right Lower Leg Stretch", -1f),
-            M("Left Arm Down-Up", -0.3f), M("Right Arm Down-Up", -0.3f), M("Left Arm Front-Back", 0.7f), M("Right Arm Front-Back", 0.7f),
-            M("Left Forearm Stretch", -0.6f), M("Right Forearm Stretch", -0.6f) };
-        AnimationClip roll = Clip("AN_Roll", 0.45f, false, new[] { K(0f, tuck), K(0.45f, tuck) });
+        AnimationClip roll = BuildRollClip();
         AnimationClip death = Clip("AN_Death", 0.8f, false, new[]
         {
             K(0f, M("Spine Front-Back", 0f), M("Left Upper Leg Front-Back", 0f), M("Right Upper Leg Front-Back", 0f), M("Left Lower Leg Stretch", 1f), M("Right Lower Leg Stretch", 1f), M("Left Arm Down-Up", -0.55f), M("Right Arm Down-Up", -0.55f), M("Head Nod Down-Up", 0f)),
@@ -107,7 +104,9 @@ public static class AnAnimationBuilder
         AnimatorStateMachine full = AddLayer(controller, "FullBody", null, 1f);
         AnimatorState emptyF = full.AddState("Empty");
         full.defaultState = emptyF;
-        AnyTrigger(full, OneShot(full, emptyF, roll, "Roll", 1f), "Roll");
+        var rollState = OneShot(full, emptyF, roll, "Roll", 1f);
+        AnyTrigger(full, rollState, "Roll");
+        TuneRollTransitions(full, rollState);
         AnimatorState dead = full.AddState("Dead");
         dead.motion = death;
         AnimatorStateTransition toDead = full.AddAnyStateTransition(dead);
@@ -136,6 +135,107 @@ public static class AnAnimationBuilder
         PrefabUtility.UnloadPrefabContents(root);
         Debug.Log("AnAnimationBuilder: đã tạo AC_An và 7 clip, gán vào PF_An_Prototype.");
         MeleeVisualSetup.Rebuild();
+    }
+
+    [MenuItem("Tools/Son Doong/Refresh An Roll Animation")]
+    public static void RebuildRoll()
+    {
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+        var full = controller.layers.Single(layer => layer.name == "FullBody").stateMachine;
+        var state = full.states.Single(child => child.state.name == "Roll").state;
+        var clip = BuildRollClip();
+        state.motion = clip;
+        TuneRollTransitions(full, state);
+        EditorUtility.SetDirty(state);
+        EditorUtility.SetDirty(controller);
+        AssetDatabase.SaveAssetIfDirty(clip);
+        AssetDatabase.SaveAssetIfDirty(controller);
+    }
+
+    private static void TuneRollTransitions(AnimatorStateMachine layer, AnimatorState state)
+    {
+        var enter = layer.anyStateTransitions.Single(transition => transition.destinationState == state);
+        enter.hasFixedDuration = true;
+        enter.duration = .025f;
+        enter.canTransitionToSelf = false;
+        var exit = state.transitions.Single(transition => transition.destinationState == layer.defaultState);
+        exit.exitTime = .88f;
+        exit.hasFixedDuration = true;
+        exit.duration = .055f;
+        EditorUtility.SetDirty(enter);
+        EditorUtility.SetDirty(exit);
+    }
+
+    private static AnimationClip BuildRollClip()
+    {
+        const float length = .45f;
+        var clip = Clip("AN_Roll", length, false, new[]
+        {
+            // Plant a foot, then bring one shoulder and knee forward first.
+            RollPose(0f,       .04f, 0f,    .04f, -.04f, .88f, .94f, .12f, -.12f, .65f, .75f),
+            RollPose(.055f,    .30f, -.25f, .40f, .23f, .12f, .42f, .66f, .26f,  .18f, .42f),
+            RollPose(.127f,    .70f, -.68f, .87f, .65f, -.83f,-.61f, .82f, .60f, -.40f,-.10f),
+            RollPose(.220f,    .85f, -.80f, .94f, .88f, -.92f,-.86f, .56f, .71f, -.56f,-.41f),
+            // Open the tuck and catch the recovery on the lead leg before standing.
+            RollPose(.307f,    .50f, -.29f, .73f, .43f, -.51f,-.20f, .46f, .72f, -.02f, .25f),
+            RollPose(.380f,    .23f,  .05f, .22f, .39f, .64f, .18f, .09f, .31f, .52f, .31f),
+            RollPose(length,   .02f,  .07f, -.05f,.06f, .93f, .90f, -.12f,.12f, .74f, .67f)
+        });
+        // Humanoid foot translations are relative to the body. Missing tracks pin the feet to the torso.
+        float[] times = { 0f, .055f, .127f, .220f, .307f, .380f, length };
+        float[] bodyHeight = { .98f, .80f, .59f, .53f, .58f, .78f, .98f };
+        void SetTrack(string property, float[] values)
+        {
+            var keys = times.Select((time, index) => new Keyframe(time, values[index])).ToArray();
+            AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), property),
+                new AnimationCurve(keys));
+        }
+
+        SetTrack("RootT.y", bodyHeight);
+        SetTrack("LeftFootT.x", new[] { -.13f, -.14f, -.11f, -.10f, -.12f, -.14f, -.13f });
+        SetTrack("RightFootT.x", new[] { .13f, .15f, .12f, .10f, .12f, .15f, .13f });
+        SetTrack("LeftFootT.y", new[] { .025f, .045f, .30f, .43f, .24f, .035f, .025f }
+            .Select((height, i) => height - bodyHeight[i]).ToArray());
+        SetTrack("RightFootT.y", new[] { .025f, .07f, .24f, .38f, .35f, .12f, .025f }
+            .Select((height, i) => height - bodyHeight[i]).ToArray());
+        SetTrack("LeftFootT.z", new[] { .12f, .20f, .04f, .13f, .37f, .22f, .09f });
+        SetTrack("RightFootT.z", new[] { -.12f, -.19f, -.19f, .02f, .24f, -.06f, -.11f });
+
+        var locomotion = AssetDatabase.LoadAssetAtPath<AnimatorController>(SourceController);
+        var idle = locomotion.animationClips.First(source => source.name == "Idle");
+        foreach (var binding in AnimationUtility.GetCurveBindings(idle)
+                     .Where(binding => binding.propertyName.StartsWith("LeftFootQ.") || binding.propertyName.StartsWith("RightFootQ.")))
+        {
+            float angle = AnimationUtility.GetEditorCurve(idle, binding).Evaluate(0f);
+            SetTrack(binding.propertyName, Enumerable.Repeat(angle, times.Length).ToArray());
+        }
+        var settings = AnimationUtility.GetAnimationClipSettings(clip);
+        settings.loopBlendPositionY = true;
+        settings.keepOriginalPositionY = true;
+        AnimationUtility.SetAnimationClipSettings(clip, settings);
+        foreach (var binding in AnimationUtility.GetCurveBindings(clip))
+        {
+            var curve = AnimationUtility.GetEditorCurve(clip, binding);
+            for (int i = 0; i < curve.length; i++)
+            {
+                AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.ClampedAuto);
+                AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.ClampedAuto);
+            }
+            AnimationUtility.SetEditorCurve(clip, binding, curve);
+        }
+        return clip;
+    }
+
+    private static Key RollPose(float time, float bend, float chin, float leftHip, float rightHip,
+        float leftKnee, float rightKnee, float leftArm, float rightArm, float leftElbow, float rightElbow)
+    {
+        return K(time, M("Spine Front-Back", bend), M("Chest Front-Back", bend * .75f),
+            M("Chest Twist Left-Right", (leftArm - rightArm) * .27f), M("Head Nod Down-Up", chin),
+            M("Left Upper Leg Front-Back", leftHip), M("Right Upper Leg Front-Back", rightHip),
+            M("Left Lower Leg Stretch", leftKnee), M("Right Lower Leg Stretch", rightKnee),
+            M("Left Arm Down-Up", -.50f + bend * .30f), M("Right Arm Down-Up", -.50f + bend * .25f),
+            M("Left Arm Front-Back", leftArm), M("Right Arm Front-Back", rightArm),
+            M("Left Forearm Stretch", leftElbow), M("Right Forearm Stretch", rightElbow));
     }
 
     private struct Key { public float time; public KeyValuePair<string, float>[] values; }

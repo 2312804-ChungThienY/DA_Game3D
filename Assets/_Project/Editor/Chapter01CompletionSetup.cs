@@ -71,7 +71,7 @@ public static class Chapter01CompletionSetup
                 }
                 else if(r.action=="refine-ui")
                 {
-                    const string prefab="Assets/_Project/Resources/PF_AppRootUI.prefab";var ui=PrefabUtility.LoadPrefabContents(prefab);try{Chapter01UISetup.Refine(ui);PrefabUtility.SaveAsPrefabAsset(ui,prefab);}finally{PrefabUtility.UnloadPrefabContents(ui);}
+                    const string prefab="Assets/_Project/Prefabs/UI/Resources/PF_AppRootUI.prefab";var ui=PrefabUtility.LoadPrefabContents(prefab);try{Chapter01UISetup.Refine(ui);PrefabUtility.SaveAsPrefabAsset(ui,prefab);}finally{PrefabUtility.UnloadPrefabContents(ui);}
                     var setup=EditorSceneManager.GetSceneManagerSetup();try{foreach(string path in new[]{"Assets/_Project/Scenes/01_MainMenu.unity",Main,"Assets/_Project/Scenes/92_EnvironmentPreview.unity"}){var scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Single);foreach(var root in scene.GetRootGameObjects())Chapter01UISetup.Refine(root);EditorSceneManager.SaveScene(scene);}AssetDatabase.SaveAssets();}finally{EditorSceneManager.RestoreSceneManagerSetup(setup);}r.checks.Add("Frame centers transparent; menu Sprite Single assigned; dropdown and guardian health palette matched.");
                 }
                 else if(r.action=="install-props")
@@ -82,7 +82,7 @@ public static class Chapter01CompletionSetup
                 }
                 else if(r.action=="install-ui")
                 {
-                    string folder="SourceAssets/SceneBackups/2026-11-05_Chapter01Completion/UI_"+DateTime.UtcNow.ToString("HHmmssfff");Directory.CreateDirectory(folder);File.Copy("Assets/_Project/Resources/PF_AppRootUI.prefab",folder+"/PF_AppRootUI.prefab");var setup=EditorSceneManager.GetSceneManagerSetup();
+                    string folder="SourceAssets/SceneBackups/2026-11-05_Chapter01Completion/UI_"+DateTime.UtcNow.ToString("HHmmssfff");Directory.CreateDirectory(folder);File.Copy("Assets/_Project/Prefabs/UI/Resources/PF_AppRootUI.prefab",folder+"/PF_AppRootUI.prefab");var setup=EditorSceneManager.GetSceneManagerSetup();
                     try
                     {
                         Chapter01UISetup.SharedUI(r.checks.Add);
@@ -119,7 +119,7 @@ public static class Chapter01CompletionSetup
     static void RepairImport(Report r)
     {
         string backup="SourceAssets/SceneBackups/2026-11-05_Chapter01Completion/Metadata_"+DateTime.UtcNow.ToString("HHmmssfff");Directory.CreateDirectory(backup);
-        foreach(string path in new[]{"Assets/DungeonModularPack/Textures/T_Step_N.tga","Assets/DungeonModularPack/Textures/T_Tile_N.tga","Assets/DungeonModularPack/Prefabs/Torch_B.prefab"})
+        foreach(string path in new[]{"Assets/_Project/Art/Vendor/Imported/DungeonModularPack/Textures/T_Step_N.tga","Assets/_Project/Art/Vendor/Imported/DungeonModularPack/Textures/T_Tile_N.tga","Assets/_Project/Art/Vendor/Imported/DungeonModularPack/Prefabs/Torch_B.prefab"})
         {
             string meta=path+".meta",before=AssetDatabase.AssetPathToGUID(path);File.Copy(meta,backup+"/"+Path.GetFileName(meta));
             using(var stream=new FileStream(meta,FileMode.Open,FileAccess.ReadWrite,FileShare.ReadWrite))r.checks.Add("Unity process can open metadata for writing: "+meta);
@@ -133,7 +133,7 @@ public static class Chapter01CompletionSetup
     }
     static void Inventory(Report r)
     {
-        foreach(string path in AssetDatabase.FindAssets("t:Model",new[]{"Assets/A08 - Ultimate Monsters","Assets/Kevin Iglesias"}).Select(AssetDatabase.GUIDToAssetPath).Where(p=>p.Contains("Ghost")||p.Contains("Golem")))
+        foreach(string path in AssetDatabase.FindAssets("t:Model",new[]{"Assets/_Project/Art/Vendor/Imported/A08 - Ultimate Monsters","Assets/_Project/Art/Vendor/Imported/Kevin Iglesias"}).Select(AssetDatabase.GUIDToAssetPath).Where(p=>p.Contains("Ghost")||p.Contains("Golem")))
         {
             var model=AssetDatabase.LoadAssetAtPath<GameObject>(path);var clips=AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview__"));
             r.checks.Add(path+" | "+CampEnvironmentSetup.BoundsOf(model)+" | clips="+string.Join(",",clips.Select(c=>c.name+":"+c.length.ToString("F2"))));

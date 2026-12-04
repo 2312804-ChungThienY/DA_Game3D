@@ -1,0 +1,16 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_Project/Scenes/02_HangLinhMach.unity"||scene.isDirty||UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Saved stopped C1 required.");
+var med=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<ItemPickup>(true)).Single(x=>x.name=="Pickup_thuoc_mau_01");
+var kit=med.transform.Find("VIS_C1_FirstAidKit");
+int environment=UnityEngine.LayerMask.NameToLayer("Environment");
+var hits=UnityEngine.Physics.RaycastAll(new Ray(med.transform.position+Vector3.up*3,Vector3.down),6,1<<environment).OrderByDescending(x=>x.point.y).ToArray();
+if(hits.Length==0)throw new System.Exception("No environment floor below C1 FirstAidKit.");
+var render=kit.GetComponent<Renderer>();
+float desiredBottom=hits[0].point.y+.015f;
+float newY=kit.position.y+desiredBottom-render.bounds.min.y;
+UnityEditor.Undo.RecordObject(kit,"Ground C1 FirstAidKit");kit.position=new Vector3(kit.position.x,newY,kit.position.z);
+UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(kit);
+if(System.Math.Abs(render.bounds.min.y-desiredBottom)>.03f)throw new System.Exception("FirstAidKit grounding failed.");
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new System.Exception("C1 scene save failed.");
+return "FirstAidKit floor="+hits[0].point.y+" visualBottom="+render.bounds.min.y+" worldPosition="+kit.position;

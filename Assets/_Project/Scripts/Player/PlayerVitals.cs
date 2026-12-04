@@ -42,6 +42,7 @@ public class PlayerVitals : MonoBehaviour, IDamageable
         }
 
         currentHealth = Mathf.Max(0f, currentHealth - damage.Amount);
+        if (!IsDead) SoundscapeRuntime.Play(SoundCue.Hurt);
         Changed?.Invoke();
 
         if (IsDead)

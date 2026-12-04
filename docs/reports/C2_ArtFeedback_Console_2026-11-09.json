@@ -1,0 +1,56 @@
+﻿{
+  "success": true,
+  "command": "command console",
+  "data": {
+    "command": "console",
+    "parameters": {
+      "level": "error",
+      "since": "86",
+      "tail": "5"
+    },
+    "result": {
+      "entries": [],
+      "cursor": 89,
+      "session": "2a62ca3fa824444bb28fdb6eaf9603cb",
+      "returned": 0,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 0,
+        "warn": 85,
+        "log": 4
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-11-08T23:45:41.7282169Z",
+        "ageMs": 303,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 3,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\DoAnGame3D\\Doan_Game3D"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "notifications": [
+    {
+      "code": "CLI_UPDATE_AVAILABLE",
+      "message": "A new version of the Unity CLI is available: 1.0.0-beta.13 → 1.0.0-beta.17",
+      "data": {
+        "current": "1.0.0-beta.13",
+        "latest": "1.0.0-beta.17"
+      },
+      "remediation": {
+        "command": "unity self-update",
+        "requiresUserApproval": true
+      }
+    }
+  ]
+}

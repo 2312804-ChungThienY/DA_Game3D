@@ -10,13 +10,13 @@ using Unity.AI.Navigation;
 public static class Chapter01CompletionArt
 {
     public const string Art="Assets/_Project/Art/Chapter01Completion";
-    const string Cave="Assets/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
+    const string Cave="Assets/_Project/Art/Vendor/Imported/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
     public static void Folder(string path){if(AssetDatabase.IsValidFolder(path))return;var p=System.IO.Path.GetDirectoryName(path).Replace('\\','/');Folder(p);AssetDatabase.CreateFolder(p,System.IO.Path.GetFileName(path));}
     public static Transform Group(string name,Transform parent=null){var g=new GameObject(name);g.transform.SetParent(parent,false);return g.transform;}
-    public static Material Rock=>AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Chapter01Expanded/Materials/Limestone_Moss.mat");
+    public static Material Rock=>AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Expanded/Limestone_Moss.mat");
     public static Material Material(string name,Color color,float emission=0)
     {
-        Folder(Art+"/Materials");var path=Art+"/Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+        Folder("Assets/_Project/Materials/Chapter01Completion");var path="Assets/_Project/Materials/Chapter01Completion/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,path);}
         m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",.12f);m.SetFloat("_Cull",0);
         if(emission>0){m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",color*emission);}EditorUtility.SetDirty(m);return m;
@@ -82,7 +82,7 @@ public static class Chapter01CompletionArt
             v.Add(points[i]-right*5.8f-Vector3.up*.06f);v.Add(points[i]+right*5.8f-Vector3.up*.06f);
             if(i>0){int n=i*2;t.AddRange(new[]{n-2,n,n-1,n-1,n,n+1});}
         }
-        Surface("Neck_Safety_Floor_"+key,parent,Mesh("NeckFloor_"+key,v,t),AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Chapter01Expanded/Materials/Cave_Soil.mat"),true);
+        Surface("Neck_Safety_Floor_"+key,parent,Mesh("NeckFloor_"+key,v,t),AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Expanded/Cave_Soil.mat"),true);
     }
     public static void RepairHull(Scene scene,Action<string> check)
     {

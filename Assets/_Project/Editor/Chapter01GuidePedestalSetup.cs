@@ -34,7 +34,7 @@ public static class Chapter01GuidePedestalSetup
     {
         if(All<PuzzleCluePickup>(scene).Any(c=>c.ClueId==id))return;
         var stone=Stone(parent,"Guide_Reading_Stone_"+name,foot,.72f,.8f,true);var paper=Chapter01CompletionArt.Group(name,parent).gameObject;paper.layer=8;paper.transform.position=foot+Vector3.up*.745f;
-        var visual=Chapter01CompletionArt.Group("Paper_Visual",paper.transform);var parchment=AssetDatabase.LoadAssetAtPath<Material>(Art+"/Materials/Paper_Parchment.mat");var ink=AssetDatabase.LoadAssetAtPath<Material>(Art+"/Materials/Paper_Ink.mat");
+        var visual=Chapter01CompletionArt.Group("Paper_Visual",paper.transform);var parchment=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Revision/Paper_Parchment.mat");var ink=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Revision/Paper_Ink.mat");
         VisualCube("Parchment",visual,paper.transform.position,new Vector3(.48f,.025f,.34f),parchment);
         for(int row=0;row<4;row++)VisualCube("Handwritten_Line_"+row,visual,paper.transform.position+new Vector3(0,.015f,-.1f+row*.062f),new Vector3(.32f-row%2*.08f,.004f,.012f),ink);
         var col=paper.AddComponent<BoxCollider>();col.size=new Vector3(.62f,.18f,.48f);var clue=paper.AddComponent<PuzzleCluePickup>();BuilderUtil.Set(clue,"worldState",All<WorldStateStore>(scene).Single());BuilderUtil.Set(clue,"storyPanel",All<StoryCardPanel>(scene).Single());BuilderUtil.Set(clue,"clueId",id);BuilderUtil.Set(clue,"paperVisual",visual.gameObject);BuilderUtil.Set(clue,"interactionCollider",col);

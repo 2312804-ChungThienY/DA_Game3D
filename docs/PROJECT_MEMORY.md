@@ -1,8 +1,34 @@
 # Ghi nhớ thiết kế hiện hành — Sơn Đoòng: Cõi Mộng Kỳ Thần
 
-**Đồng bộ04/11, cập nhật06/11/2026, Asia/Bangkok.** Tài liệu này giữ quyết định/yêu cầu, không tự chứng nhận chức năng hoàn thành. Trạng thái thật ở [PROJECT_STATUS](PROJECT_STATUS.md); component/API/ID ở [CURRENT_ARCHITECTURE](CURRENT_ARCHITECTURE.md); khoảng thiếu ở [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md); nguồn chi tiết ở [SPEC_INDEX](SPEC_INDEX.md).
+**Tượng kết chương 26/11:** người dùng giao thay tượng Kim Quy ở C1 và Chim Lạc Thần ở C2 theo hai bản vẽ, với phong thái cổ tích và uy nghiêm. Boss Chim Lạc lấy cùng dáng mỏ dài, cổ cong, đồng patina và hoa văn mặt trời làm nhận diện, cánh triển khai cho trận đấu. [Kim Quy](images/c1-kim-quy-statue-concept-2026-11-26.png) · [Chim Lạc Thần](images/c2-chim-lac-statue-concept-2026-11-26.png).
+
+**Menu chính 26/11:** người dùng duyệt bản vẽ giếng trời, cổng đá và Lồng Đèn Sen cùng bốn nút Tiếp tục, Chơi mới, Cài đặt, Thoát. Giữ phong cách ngọc xanh, viền đồng và chữ ngà. [Bản vẽ đã duyệt](images/main-menu-proposal-2026-11-26.png).
+
+**Quyết định UI 19–26/11:** người dùng duyệt trọn bộ HUD, Túi đồ và Cài đặt phong cách ngọc xanh/đồng/chữ ngà cho C1–C2; giữ 12 ô túi, biểu tượng **Túi sơ cứu**, ba thanh Master/Music/SFX và dữ liệu gameplay thật. Người dùng đã thử và xác nhận lỗi W + Focus của An đã hết ở cả hai chương. [Bản áp dụng và kiểm chứng](UI_HUD_PROPOSAL_2026-11-19.md).
+
+**Quyết định 13/11 về An:** người dùng chọn **Quaternius A02+A03 Standard miễn phí**, An **nam tóc đen ngắn**. Nhân vật phải là **nhà khảo cổ học dạng người**, không dùng hình robot A01 làm hình cuối; giữ motor, camera, input, chiến đấu, dao, đèn, ID/save khi đổi hình. [Bản tích hợp để duyệt mỹ thuật](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md).
+
+**Phản hồi 12/11 về gương và đòn đánh:** C1 cần nguồn sáng vật thể đặt trên đất chiếu vào gương; cảnh báo đòn **màu đỏ** của enemy/boss C1–C2 được bỏ về mặt hình ảnh nhưng giữ VFX skill và nhịp gameplay. [Hiện trạng](C1_MIRROR_AND_WARNING_REVISION_2026-11-12.md).
+
+**Phản hồi C2 ngày11/11 (tiếp):** cả ba chuông GLB phải tương tác được khi ngắm vào thân chuông; checkpoint C2 dùng **ngọn lửa đang cháy** theo khu đầu, thay đèn sen. Giữ ID/save/spawn và cơ chế câu đố. [Trạng thái và kiểm chứng](C2_BELL_FIRE_REPAIR_2026-11-11.md).
+
+**Yêu cầu C2 ngày11/11:** dùng ba GLB người dùng đưa cho chuông, lông trên bệ và lông trên sàn; sửa khối đá che lối qua cầu vuông. Vòng ngọc phải nằm đúng trong vòm cổng thoát và **giữ vị trí cổng**. Khoảng nhảy cầu gãy là chủ ý trong đặc tả C2. Bằng chứng thực thi ở [lượt GLB C2](C2_USER_GLB_REVISION_2026-11-11.md).
+
+**Đồng bộ04/11, cập nhật quyết định UI 26/11/2026, Asia/Bangkok.** Tài liệu này giữ quyết định/yêu cầu, không tự chứng nhận chức năng hoàn thành. Trạng thái thật ở [PROJECT_STATUS](PROJECT_STATUS.md); component/API/ID ở [CURRENT_ARCHITECTURE](CURRENT_ARCHITECTURE.md); khoảng thiếu ở [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md); nguồn chi tiết ở [SPEC_INDEX](SPEC_INDEX.md).
 
 ## 1. Quyết định mới nhất và nguồn ưu tiên
+
+**Phản hồi C2 ngày09–10/11:** rải đúng **3 Lá cẩm và 3 Linh chi** dễ nhận trên toàn tuyến; sửa hai cánh cửa vào Chim Lạc đúng bên, sát nền và đủ lớn; cho thấy cổng rời chương sau khi hạ chim/phục dựng tượng, giữ điều kiện vấn đáp để kết. Hoàn thiện lông chim trên bệ, chuông và gợi ý giải chuông; khi Hắc Ảnh bị đèn làm choáng, chỉ lắc nhẹ trái/phải thay vì quay vòng. Ưu tiên asset đã có, chỉ tìm nguồn free nếu thiếu. Trạng thái thực thi và bằng chứng ở [C2 follow-up](C2_FOLLOWUP_2026-11-10.md).
+
+**Phản hồi mỹ thuật C2 tiếp08/11:** người dùng yêu cầu đèn hoa sen; căn cổng rời chương; hai cánh cửa vào đàn **mở lùi vào trong bằng bản lề**, thay cách trượt ngang; khi khóa đấu trường không hiện khối vuông tím. Làm Lá cẩm dễ nhận ra và hoàn thiện các bệ đặt lông chim. Giữ cơ chế, ID/save và model/rig An; bệ nhận lông đầu chương cần tồn tại sau khi nhặt.
+
+**Cột gió C2 được duyệt08/11/2026:** người dùng chọn **Vefects, gió trắng ngọc xoắn nhẹ** theo nguồn Wind VFX Unity URP đã đề xuất; dải hướng lên, lá/bụi mỏng ở chân, giữ cơ chế/điều kiện nâng hiện có. Được nhập nguồn này và chỉnh visual riêng C2. Quyết định này thay trạng thái chờ duyệt cột gió trong lượt bia/Túi sơ cứu.
+
+**C2 điều chỉnh 08/11/2026:** người dùng giao dùng `bia-a-chua-hien.zip` cho bia; giữ cơ chế chế trong túi như C1, rải khoảng 2–3 nguyên liệu mỗi khu; chọn FirstAidKit của Survival Pack và xác nhận tên **Túi sơ cứu**. Giữ ID vật phẩm/công thức 1 Lá cẩm + 1 Linh chi/hồi35. Cổng cuối hai cánh mở chậm, bệ sau khi hạ Chim Lạc dùng kiểu C1. Cột gió cần tìm nguồn/xem trước để người dùng duyệt trước khi thay. [Chi tiết](C2_USER_REVISION_2026-11-08.md).
+
+**Bia đá 08/11/2026:** khi tìm nguồn model thiếu C2, người dùng chọn **bia đá cổ khắc chữ/hoa văn**. Đây là nhu cầu visual/model; chưa chọn mẫu nguồn, số lượng/vị trí mới hoặc cơ chế bổ sung. [Nguồn để lựa chọn](C2_ASSET_SOURCES_2026-11-08.md).
+
+**Chương 02 đã duyệt, tiếp tục dựng 08/11/2026:** người dùng duyệt bộ hình C2 và yêu cầu hoàn thiện toàn map theo từng khu, ưu tiên địa hình/item/đạo cụ 3D bằng asset có sẵn. Bối cảnh **hang Sơn Đoòng giả tưởng, huyền bí Việt Nam**, tập trung **đá khối lớn và thạch nhũ tự nhiên**, chuẩn Mid Poly Stylized Việt Nam. Chim Lạc giữ hướng **thần điểu trang nghiêm**; cả ba mẫu chim miễn phí đã đề xuất bị loại vì không phù hợp. Model còn thiếu ghi vào [danh sách bổ sung](C2_MISSING_MODELS.md), không tự coi hình/FBX thử nghiệm là model cuối. Được thực hiện tuyến vòng P1–P5 theo [bộ concept đã duyệt](C2_VISUAL_DESIGN_2026-11-07.md), giữ gameplay/ID/save và model/rig An.
 
 **Phong cách mỹ thuật 06/11/2026 — quyết định mới nhất:** người dùng chọn **Mid Poly Stylized Việt Nam**, texture **1K mặc định**, **2K cho nhân vật và công trình chính**, material **URP Lit**, **LOD cho vật thể lớn**. Đây là chuẩn áp dụng cho art mới/phần được giao chỉnh, chưa phải bằng chứng asset cũ đã chuyển đổi. Bảng màu số, ngân sách polygon, ngưỡng chuyển LOD và phạm vi chuyển art C1/C2 chưa được chốt. Quyết định “3D hoạt hình low poly” ngày 04/11 và “Stylized Semi-Realistic” trong kế hoạch là các mốc trước, không dùng làm ràng buộc phong cách hiện hành; xem [ART_BIBLE](ART_BIBLE.md) và [PROJECT_STATUS](PROJECT_STATUS.md).
 

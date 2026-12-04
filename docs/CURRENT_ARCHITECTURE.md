@@ -1,4 +1,10 @@
-# Kiến trúc và cấu hình hiện có — cập nhật 06/11/2026
+# Kiến trúc và cấu hình hiện có — cập nhật 10/11/2026
+
+**C2 follow-up10/11:** `ChapterExit.revealPuzzleId` là cờ tùy chọn để hiện vòm trước khi `requiredPuzzleId` cho phép rời chương; C2 dùng `c2_relic_restored` để hiện và `c2_linhthan_done` để mở thật, C1 bỏ trống nên giữ nhánh cũ. `SequencePuzzleController` có hai lời gợi ý tùy chọn cho sai lần đầu/sai tiếp, bộ đếm reset khi restore/giải xong; C2 vẫn chuỗi2–3–1. Scene C2 giữ12 pickup ID lịch sử nhưng chỉ kích hoạt3 Lá cẩm+3 Linh chi, bốn ghost dùng `AC_C2_HacAnh_Sway.overrideController` riêng. Không đổi save schema hoặc WorldIds. [Ảnh, kiểm chứng](C2_FOLLOWUP_2026-11-10.md).
+
+**C2 phản hồi mỹ thuật, kiểm tra tiếp09/11:** `DoubleLeafGate.swingInward` cho hai cánh quay quanh bản lề ngoài95° vào trong đàn, giữ thời gian2,8s và blocker đến khi mở hết. `ArenaGate.doorPresentation` là ref tùy chọn: khóa trận đóng cùng hai cánh, hạ trùm mở lại; collider chặn cũ giữ, renderer tím tắt. `requestedOpen` theo cửa đã mở và `arenaLocked` tạm thời được tính riêng; không thêm ID hoặc dữ liệu save. Nhánh C1 không gán ref này. Đèn A21, Lá cẩm A11, cổng ra A10 và các bệ Đông Sơn chỉ thay visual dưới root cũ. [Chi tiết](C2_ART_FEEDBACK_2026-11-08.md).
+
+**C2 điều chỉnh08/11:** `InventoryPanel` C2 đã gắn nút chế cùng giao dịch như C1; checkpoint C2 không còn mở bảng chế. Vật phẩm `item_thuoc_mau` hiển thị **Túi sơ cứu**, giữ công thức1 Lá cẩm+1 Linh chi/hồi35/cooldown/schema4. `WorldIds.Pickups` cộng thêm `c2_pickup_la_cam_03..07` và `c2_pickup_linh_chi_03..06`; không đổi hoặc tái dùng ID cũ. `DoubleLeafGate` là presentation tùy chọn trên object `RequirementDoor.door`: mở thường chạy2,8s rồi nhả blocker; `RestoreVersion` thay đổi thì áp pose tức thì, kể cả rollback save lỗi. C1 không có component này nên giữ nhánh SetActive cũ. [Phạm vi và kiểm chứng](C2_USER_REVISION_2026-11-08.md).
 
 **Trống C1 mới06/11:** `DongSonDrumSetup` thay riêng `VIS_DongSon_Playable` dưới `Drum_A/Drum_B/Drum_C` trong Main/Preview, giữ component/collider/ref/ID/transform root. FBX ndnguyen3d ở `Art/DongSonDrum/Source`, vật liệu `DongSon_EngravedBronze`: BaseMap2K, BC5 normal, BC7 metallic R/smoothness A (1−roughness), mipmap/trilinear/aniso16, không giảm mesh. Bảng ký hiệu nhỏ tách khỏi thân, có chân đỡ và ba spot không shadow. Không bake lại NavMesh. Không gọi `Chapter01RevisionArt.Install` để áp bản thay này vì author cũ vẫn chọn A20. [Worklog/credit](DONGSON_DRUM_WORKLOG.md).
 
@@ -73,7 +79,7 @@ Nguồn: `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json`, `Packag
 
 ## Dịch vụ và vòng đời
 
-`Scripts/Core/AppRoot.cs` tự tạo trước scene đầu và tồn tại qua scene. Nó tạo **SettingsService, InputReader, GameSession, SoundscapeRuntime** và nạp `Assets/_Project/Resources/PF_AppRootUI.prefab`. UI giữ một EventSystem và các panel chung.
+`Scripts/Core/AppRoot.cs` tự tạo trước scene đầu và tồn tại qua scene. Nó tạo **SettingsService, InputReader, GameSession, SoundscapeRuntime** và nạp `Assets/_Project/Prefabs/UI/Resources/PF_AppRootUI.prefab`. UI giữ một EventSystem và các panel chung.
 
 Object **`GameSession` trong scene chương** chứa dữ liệu/runtime khác với component `GameSession` trên AppRoot: `WorldStateStore`, `InventoryService`, `SaveService`, reward và các tham chiếu chương nằm theo scene. Chuyển chương mang snapshot qua `GameSession.LoadChapter`; không mô tả World/Inventory là đã chuyển lên AppRoot như spec đích.
 
@@ -102,7 +108,7 @@ Asset input đang dùng là `Assets/_Project/Input/PlayerControls.inputactions`,
 | I / J | Inventory / Journal |
 | Esc / F9 | Pause / DebugLoad; tải debug chỉ Editor/Development |
 
-`Prefabs/Player/PF_An_Prototype.prefab` giữ model/Animator/CharacterController từ A01, remove ba component `ThirdPersonController`, `StarterAssetsInputs`, `PlayerInput` qua override. Actor dùng `PlayerActionState`, `PlayerMotor`, `PlayerCameraController`, `PlayerVitals`, `PlayerStamina`, `CombatController`, `DodgeController`, `PlayerAbilities`, `PlayerAnimator`, `LockOnController`, scanner/đèn. Các source Starter Assets vẫn tồn tại để nhập/biên dịch không chứng minh chúng đang điều khiển An.
+`Prefabs/Player/PF_An_Prototype.prefab` giữ Animator/CharacterController và gameplay root từ A01, nhưng visual/Avatar đã thay bằng [Quaternius Humanoid](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md). `KnifeGrip` nằm trên `hand_r` của rig mới; `LanternSocket` vẫn ở player root. Prefab remove ba component `ThirdPersonController`, `StarterAssetsInputs`, `PlayerInput` qua override. Actor dùng `PlayerActionState`, `PlayerMotor`, `PlayerCameraController`, `PlayerVitals`, `PlayerStamina`, `CombatController`, `DodgeController`, `PlayerAbilities`, `PlayerAnimator`, `LockOnController`, scanner/đèn. Các source Starter Assets vẫn tồn tại để nhập/biên dịch không chứng minh chúng đang điều khiển An.
 
 - Motor: đi 3.5, chạy 5.5, Focus 2 m/s; nhảy 1.2 m, gravity −20; capsule cao 1.8, radius .3, center Y .9, step .3. `PlayerMotor` sở hữu dịch chuyển, tăng/giảm tốc 30/45 m/s², xoay tối đa .06 s, đệm nhảy .15 s và coyote .12 s. Ground check SphereCast xét normal, chạm trần xóa vận tốc đi lên; chia bước dịch chuyển lớn và đo vận tốc tổng. Teleport hủy đòn/lộn, trả capsule đứng và reset pose/bộ đệm. Có `Teleport`, `RequestLift`, `AddExternalVelocity`, `BeginDash/CancelDash`, `SetLow`.
 - `PlayerActionState` chia quyền theo sống/pause/focus/hit reaction .18 s/đánh/lộn. Nhận sát thương hủy đòn và dash; E và Q bị chặn trong hành động xung đột, E yêu cầu chạm nền hoặc hover. Lộn vẫn phải có movement_kit.

@@ -41,6 +41,7 @@ public class CheckpointAltar : MonoBehaviour, IInteractable, ICheckpoint
         if (!CanInteract(interactor)) return;
 
         bool saved = saveService.SaveAt(checkpointId);
+        if (saved) SoundscapeRuntime.Play(SoundCue.Checkpoint);
         if (saved && craftingPanel != null) craftingPanel.Open(this);
     }
 

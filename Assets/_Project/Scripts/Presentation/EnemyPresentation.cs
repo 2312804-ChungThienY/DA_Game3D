@@ -28,13 +28,14 @@ public sealed class EnemyPresentation:MonoBehaviour
         {
             pose=next;animator.CrossFadeInFixedTime(pose,.09f,0,0);struck=false;
             if(next=="Death")SoundscapeRuntime.Play(guardian?SoundCue.Stone:SoundCue.Ghost,health.transform.position,.7f);
+            if(next=="Stunned")SoundscapeRuntime.Play(SoundCue.Stunned,health.transform.position,.65f);
             if(brain&&next=="Walk"&&Time.time>=nextVoice){SoundscapeRuntime.Play(SoundCue.Ghost,health.transform.position,.23f);nextVoice=Time.time+7;}
         }
         if(attack&&!struck)
         {
             float elapsed=guardian?guardian.StateElapsed:brain.StateElapsed;
             float windup=guardian?guardian.AttackWindup:brain.Definition.attackTelegraph;
-            if(elapsed>=windup){struck=true;SoundscapeRuntime.Play(guardian?SoundCue.Stone:SoundCue.Hit,health.transform.position,.8f);}
+            if(elapsed>=windup){struck=true;if(!guardian)SoundscapeRuntime.Play(SoundCue.Throw,health.transform.position,.62f);}
         }
         if(guardian&&!health.IsDead&&Time.deltaTime>0){stepDistance+=delta.magnitude;if(stepDistance>1.2f){stepDistance=0;SoundscapeRuntime.Play(SoundCue.Stone,health.transform.position,.22f);}}
     }

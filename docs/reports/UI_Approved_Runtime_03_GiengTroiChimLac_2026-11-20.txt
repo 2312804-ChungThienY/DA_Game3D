@@ -1,0 +1,5 @@
+03_GiengTroiChimLac slots=12 focusRing=UI_Focus_Reticle craftIcon=Assets/_Project/Art/Chapter02Approved/Revision/Icon_FirstAidKit.png
+inventory.Open=True
+inventory.Close=True
+settings.Open=true master=1.00 music=0.70 sfx=1.00
+settings.Close=True

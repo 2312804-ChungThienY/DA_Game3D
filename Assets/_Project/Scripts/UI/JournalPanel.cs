@@ -50,6 +50,7 @@ public class JournalPanel : MonoBehaviour, IUiPauseOwner
         // Gameplay đã tắt; bật riêng phím J để đóng bằng chính phím mở.
         input.Journal.Enable();
         panel.SetActive(true);
+        SoundscapeRuntime.Play(SoundCue.PanelOpen);
         Refresh();
         Canvas.ForceUpdateCanvases();
         var scroll=knowledgeText.GetComponentInParent<ScrollRect>();
@@ -59,6 +60,7 @@ public class JournalPanel : MonoBehaviour, IUiPauseOwner
     public void Close()
     {
         if (!IsOpen) return;
+        SoundscapeRuntime.Play(SoundCue.PanelClose);
         panel.SetActive(false);
         if (AppRoot.Instance != null) AppRoot.Instance.Session.PopUiPause(this);
         if (input != null && !input.GameplayEnabled) input.Journal.Disable();

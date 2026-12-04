@@ -73,6 +73,7 @@ public class LanternController : MonoBehaviour
 
     private void Update()
     {
+        bool wasFocusing = IsFocusing;
         IsFocusing = false;
 
         // Không tiêu hao hoặc hồi năng lượng khi gameplay bị khóa.
@@ -90,6 +91,7 @@ public class LanternController : MonoBehaviour
         if (hasLantern && input.WasPressed(toggleAction))
         {
             lanternOn = !lanternOn;
+            SoundscapeRuntime.Play(SoundCue.Lantern, transform.position, .7f, lanternOn ? 1f : .81f);
         }
 
         bool focusHeld = input.IsHeld(focusAction);
@@ -113,6 +115,7 @@ public class LanternController : MonoBehaviour
 
         if (IsFocusing)
         {
+            if (!wasFocusing) SoundscapeRuntime.Play(SoundCue.Focus);
             timeSinceFocus = 0f;
             energy = Mathf.Max(
                 0f, energy - focusCost * Time.deltaTime);
@@ -121,6 +124,7 @@ public class LanternController : MonoBehaviour
             {
                 IsFocusing = false;
                 exhaustedUntilRelease = true;
+                SoundscapeRuntime.Play(SoundCue.FocusEmpty);
 
                 Debug.Log(
                     "Hết năng lượng. Thả chuột phải để chờ hồi.",

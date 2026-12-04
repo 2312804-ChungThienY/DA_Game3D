@@ -1,5 +1,175 @@
 # Trạng thái thực tế — Sơn Đoòng
 
+## Chuyển động lướt né của An — 27/11/2026
+
+Đã chỉnh clip `AN_Roll` trên rig nhà khảo cổ của An. Cú lộn có nhịp hạ thân, đưa một vai và gối tới trước, thu người rồi duỗi chân đứng lại. Đường cong Humanoid gồm chuyển động thân và điểm đặt riêng của hai bàn chân. Xoay phần hình ảnh tăng tốc khi thu người rồi chậm lại trước khi đứng. Animator vào và ra trạng thái Roll nhanh hơn, còn lớp tay cầm đèn nhường chỗ cho cú lộn. Clip giữ GUID và thời lượng 0,45 giây. PlayerMotor và luật lướt như quãng đường, thể lực và cửa sổ né giữ nguyên.
+
+Đã biên dịch với Unity 6000.4.8f1 và lấy mẫu trạng thái Roll trên prefab An trong Play Mode C2. Clip có 29 đường cong. Trong các mốc đo, phần thân hạ trong lúc thu người rồi trở lại độ cao ban đầu, hai chân tách nhịp khi lấy đà và hạ xuống khi kết thúc. Console hiện có 0 lỗi. Phép thử điều khiển trạng thái animation và pha lộn bằng script. Chưa thử phím né và tiếp xúc mặt đất bằng chơi tay.
+
+## Con lăn chuyển góc thứ nhất và thứ ba — 27/11/2026
+
+C1 và C2 dùng hai góc nhìn. Lăn lên để vào góc thứ nhất ở tầm mắt An khoảng 1,82 m. Lăn xuống để trở về camera góc thứ ba với khoảng cách gốc 4 m. Lăn tiếp ở cùng phía giữ góc hiện tại. Cinemachine giữ hướng ngắm và xử lý va chạm như trước. Các phần thân có da của An chỉ đổ bóng trong góc thứ nhất và hiện lại khi về góc thứ ba. Con lăn UI giữ binding riêng khi mở bảng.
+
+Play Mode C1/C2 đã kiểm bằng giá trị cuộn giả lập truyền vào bộ điều khiển. Camera Main ở cách điểm tầm mắt dự kiến 0,008 m, chín renderer chuyển sang chỉ đổ bóng và phục hồi đúng chế độ khi trở về góc thứ ba. Hướng ngắm, rig 4 m và near clip gốc trở về đúng cấu hình. Khi mở túi, action cuộn gameplay tắt và action cuộn UI vẫn bật. Chưa thử bằng con lăn vật lý trong môi trường này.
+
+## Con lăn đổi tầm nhìn camera — 26/11/2026
+
+C1 và C2 có ba mức camera góc nhìn thứ ba. Lăn lên để đưa camera gần An, lăn xuống để lấy khung cảnh rộng hơn. Mức mặc định là 4 m, gần 2,72 m và rộng 6,20 m trên camera hiện tại. Camera chuyển mượt và tiếp tục dùng chống xuyên vách của Cinemachine. Điều khiển xoay, lock-on và Focus đi qua cơ chế hiện có. Con lăn của UI tiếp tục hoạt động khi gameplay tắt.
+
+Đã kiểm binding Gameplay/CameraZoom trỏ tới trục dọc con lăn. Play Mode C1/C2 kiểm bằng trục chuột giả lập và truyền giá trị vào bộ điều khiển camera. Các phép thử đạt cho ba mức, giới hạn hai đầu và tách input khi mở túi. Editor mất focus trong môi trường điều khiển nên chưa thử con lăn vật lý trong Game View. Console không có lỗi mới. Editor trở về menu sạch.
+
+## Dọn các gói môi trường và VFX — 26/11/2026
+
+Đã kiểm 3.677 tài nguyên trong Unity 6000.4.8f1, gồm 54 scene và 197 prefab trước khi dọn. Phạm vi gồm 12 thư mục trong ảnh, cùng ba tài liệu Readme mẫu có tham chiếu đến TutorialInfo. Đối chiếu dependency Unity từ 2.878 mục dự kiến giữ lại, GUID trong văn bản tuần tự hóa, cấu hình, đường dẫn dựng cảnh và tài nguyên của importer. Phần URP trong Settings, lõi TextMesh Pro và các asset gắn nhãn bundle của Eric VFX được giữ theo vai trò hiện có. Vefects giữ đường dẫn gốc và quy tắc Git hiện hành. Giữ prefab/nguồn cột gió, đuốc, sương, Hộ Vệ và VFX đòn đánh.
+
+Đã xóa 798 tệp không còn dùng, tổng 597.329.130 byte tính cả .meta. Nhóm chính gồm nguồn Dungeon Modular Pack, mẫu Kevin Iglesias, Unity Particle Pack, bản mẫu URP và phần ví dụ TextMesh Pro. Biên dịch phát hiện một script camera của AURW vẫn được UI editor của gói dùng trực tiếp. Đã khôi phục script cùng GUID từ bản sao lưu. Danh sách đã xóa cuối cùng nằm trong `Builds/VendorCleanup-2026-11-26/deleted.tsv`. Bản sao lưu `removed-assets.zip` được kiểm SHA-256 và có cả mục camera đã khôi phục.
+
+Sáu gói còn dùng được chuyển vào `Assets/_Project/Art/Vendor/Imported/`, gồm Dungeon Modular Pack, Eric VFX Studio, Fog Particles, Kevin Iglesias, Phantom Studios và UnityTechnologies. Chuyển 184 tài nguyên bằng AssetDatabase, giữ GUID và đường dẫn nội bộ của từng gói. Cập nhật sáu công cụ dựng cảnh và kiểm thử. Dọn 87 thư mục rỗng, gồm Screenshots. Công cụ chụp ảnh sẽ tạo lại thư mục khi cần. Các đường dẫn trước/sau ở `Builds/VendorCleanup-2026-11-26/moves-applied.tsv`.
+
+Sau khi dọn, Unity phân giải đúng cả 2.879 GUID còn lại và khớp dependency của 275 tài nguyên, gồm scene, prefab, Resources và các mục đã chuyển. Bốn khóa Resources và 11 prefab/model kiểm riêng đều tải được. Các nhãn asset bundle đã giữ khớp bản gốc. Tuyến build cùng Resources vẫn có 1.916 đường dẫn dependency.
+
+Play Mode mở được menu và hai chương. Cả C1 và C2 có đủ 3 Lá cẩm và 3 Linh chi với hình hiện hành. C2 có đủ 7 cột và 7 cụm Vefects. Console sau bản sửa có 0 lỗi mới. Build Windows x64 thành công với 0 lỗi và 485 cảnh báo. Tệp kiểm thử ở `Builds/VendorCleanup-2026-11-26/Windows/SonDoong.exe`. Editor được trả về menu sạch ở Edit Mode. Phép thử bao phủ khởi chạy, tải scene và kiểm tham chiếu của hiệu ứng. Chưa chơi tay toàn tuyến.
+
+## Dọn các gói nguồn A01–A24 — 26/11/2026
+
+Đã kiểm 9.550 tài nguyên bằng Unity 6000.4.8f1, gồm 57 scene và 369 prefab. Truy dependency theo GUID từ scene, prefab, asset ngoài các gói được giao, tài nguyên nạp động và công cụ dựng cảnh. Kiểm thêm GUID trong tệp tuần tự hóa, nguồn giấy phép và tệp đi cùng importer. Đã dùng AssetDatabase chuyển 15 gói chứa 298 tài nguyên cần giữ. Gói điều khiển và animation A01 ở `Assets/_Project/Animations/Vendor/Imported/`. Các gói model, môi trường và vật phẩm ở `Assets/_Project/Art/Vendor/Imported/` cùng cấu trúc nội bộ. Các bản A21/A22 đã nằm dưới `Art/Vendor/` từ lượt trước.
+
+Trong C1/C2, bỏ 28 object hình hoặc đèn cũ đã tắt bên dưới các điểm nhặt. Ba điểm Linh chi của scene preview chuyển từ mẫu Mushroom_2 sang cụm nấm hiện tại. C1 và C2 giữ ba Lá cẩm, ba Linh chi, các ID vật phẩm/điểm nhặt và collider. Model Plant_2 tiếp tục được dùng cho mẫu Lá cẩm hiện hành và cảnh quan. Các asset còn được prefab hoặc scene thử tham chiếu vẫn được giữ.
+
+Đã xóa 5.867 tệp nguồn sau khi kiểm dependency từ 3.683 tài nguyên sẽ giữ lại. Dung lượng ra khỏi Assets là 1.124.901.666 byte tính cả .meta. Bản sao lưu được kiểm SHA-256, kèm đường dẫn khôi phục tại `Builds/PackCleanup-2026-11-26/removed-assets.zip`. Các scene trước khi bỏ hình cũ ở `Builds/PackCleanup-2026-11-26/BeforeHerbs/`, bảng đường dẫn chuyển ở `Builds/PackCleanup-2026-11-26/moves.tsv`.
+
+Dọn thêm 6 tệp cũ của Lá cẩm/Linh chi gồm hai định nghĩa IT_, ba vật liệu và một icon. Tổng cộng xóa 5.873 tệp tài nguyên và 46 thư mục rỗng. Dung lượng giảm 1.124.931.699 byte tính tệp tài nguyên và meta đi kèm. Bản sao lưu sáu tệp ở `Builds/PackCleanup-2026-11-26/old-herb-assets.zip`. Các GUID còn lại (3.677) phân giải đúng. Đối chiếu dependency theo GUID cho 589 tài nguyên, gồm tất cả scene/prefab còn lại, tài nguyên đã chuyển và mục Resources. Bốn khóa Resources của game đều tải được. Có 1.916 dependency thuộc tuyến build và bốn khóa này, không thấy GUID đã xóa.
+
+Play Mode sau khi dọn đã mở qua Boot vào menu rồi tải trực tiếp C1 và C2. Cả hai chương đọc đúng nhạc, bảng âm, UI và mixer. An dùng AC_An và mỗi chương hiển thị đủ 3 Lá cẩm, 3 Linh chi. Console ghi 0 lỗi mới. Phiên thử bao phủ khởi chạy/chuyển scene và hình vật phẩm. Chưa chơi tay toàn tuyến.
+
+Build Windows x64 thành công với bốn scene, 0 lỗi và 485 cảnh báo. BuildReport ghi 333.027.153 byte, giảm 1.140.496 byte so với bản build của lượt sắp xếp trước. Tệp kiểm thử ở `Builds/PackCleanup-2026-11-26/Windows/SonDoong.exe`. Editor đã về menu sạch ở Edit Mode.
+
+## Sắp xếp và dọn tài nguyên Unity — 26/11/2026
+
+Đã chuyển 76 tệp/thư mục gốc qua Unity AssetDatabase, tương ứng 850 tài nguyên trước khi dọn. Trong `Assets/_Project/`, `Art` chứa mesh, model, texture môi trường và nguồn A21/A22; `Materials` chứa vật liệu theo chương/nhóm; `Animations` chứa clip, controller và override; `Prefabs` chứa mẫu C1/C2 và UI dùng chung; `UI` chứa sprite, font và icon. `Audio` chứa clip, mixer và nguồn audio bên thứ ba; `Data/Audio` chứa hai bảng âm. Cập nhật các đường dẫn trong 47 tệp công cụ. Asset và `.meta` đi cùng nhau, giữ GUID và bốn khóa tải `Resources`.
+
+Trước khi xóa, Unity 6000.4.8f1 kiểm 9.727 tài nguyên, gồm 57 scene và 369 prefab. Đối chiếu đường dẫn, GUID tuần tự hóa, dependency importer, `Resources`, nhãn bundle và công cụ nạp theo tên. Play Mode mở menu qua Boot rồi tải C1 và C2 để kiểm UI, mixer, bảng âm, nhạc và Animator của An. Sau khi ghi và kiểm SHA-256 của bản sao lưu (kể cả `.meta`), xóa 176 biến thể âm A32/A33/A34/A39 và `Assets/AllModels.blend` trùng SHA-256 với bản còn lại trong gói A11. Tổng cộng 41.746.763 byte (39,81 MiB) ra khỏi `Assets`. Bản sao lưu và bảng đường dẫn nằm ở `Builds/AssetOrganization-2026-11-26/unused-assets-verified.zip` và `Builds/AssetOrganization-2026-11-26/moves.tsv`.
+
+Sau khi dọn, 9.550 GUID còn lại phân giải đúng. So khớp dependency theo GUID cho 1.200 tài nguyên bao gồm mọi scene, prefab, mục `Resources`, mục gắn nhãn bundle và các tài nguyên đã chuyển và được giữ lại; tuyến build và tài nguyên nạp động vẫn có 1.921 đường dẫn dependency, cả bốn khóa nạp được. Giữ cây gói 3D và VFX có quan hệ importer/đường dẫn nội bộ, cùng scene thử, bản phục hồi và nguồn tác giả. Mục ngoài nhóm đã xác minh vẫn cần đối chiếu workflow trước khi dọn.
+
+Build Windows x64 với bốn scene thành công, 334.167.649 byte, 0 lỗi và 492 cảnh báo, chủ yếu cảnh báo shader ConvGeneric và API cũ. Tệp kiểm thử cục bộ ở `Builds/AssetOrganization-2026-11-26/Windows/SonDoong.exe`. Đã kiểm lại Play Mode sau khi dọn: menu, C1 và C2 đọc đúng bảng âm, nhạc, UI và mixer; An hiện mesh và chạy AC_An ở cả hai chương. Console có 0 lỗi mới. Editor trở về scene menu sạch ở Edit Mode. Phép thử bao phủ khởi chạy và chuyển scene; chưa chơi tay toàn tuyến.
+
+## Âm thanh từ menu đến hết C2 — 26/11/2026
+
+Đã bổ sung 21 tệp âm thanh và cấu hình bảng âm theo chương. Menu phát **Dark Shrine Loop**. C1/C2 chuyển nhạc khám phá sang nhạc giao chiến khi AI vào trận và phát **Rising Moon** ở màn kết. Hai chương có bước chân và tiếp đất đã có, chém, lộn né, bật và Focus đèn, nhặt đồ, chế và dùng Túi sơ cứu, mở/đóng giao diện, lưu ở điểm lửa, cửa đá, phản hồi câu đố, phục dựng, thắng và thua. C1 giữ ba âm trống và có tiếng Hộ Vệ quét/nện. C2 giữ ba cao độ chuông và cột gió, thêm âm Hắc Ảnh ném/va chạm và Chim Lạc vỗ cánh, quạt gió, lao/đáp, choáng. Đặt tám nguồn lửa/nước 3D trong hai scene. [Nguồn và giấy phép](AUDIO_JOURNEY_CREDITS.md).
+
+Giữ Master/Music/SFX. Các hiệu ứng 3D dùng tối đa 12 nguồn tái sử dụng, được dừng khi chuyển scene. Tiếng cửa phát lúc mở/đóng hoặc xóa phong ấn. C2 dùng đúng bảng âm cả khi mở thẳng scene để thử. Cơ chế và thông tin lưu giữ nguyên.
+
+Unity 6000.4.8f1 compile đạt. Play Mode xác nhận nhạc menu, 35 cue có clip ở C1, 38 ở C2, 4 nguồn môi trường 3D mỗi chương, nhạc đấu trường khi kích hoạt AI Chim Lạc, nhạc màn kết ở cả hai chương và UI có tiếng khi thế giới tạm dừng. Đã gọi tương tác trống và sát thương An thật ở C1. Đo peak đầu ra menu 0,04250 và nhạc kết C1 0,02222 trong các cửa sổ 1.024 mẫu. Console không có lỗi mới kể cả khi đóng C1. Hai lỗi `WorldAudio_Door` trước lượt này còn trong lịch sử và compiler báo cảnh báo API cũ. Editor trở về Boot sạch. Kiểm trận và kết dùng kích hoạt AI và thẻ kết trong phiên thử. Bỏ qua Chơi mới vì có tệp lưu. Chưa chơi tay liền mạch hai chương, nghe cân âm trên loa/tai nghe hoặc chạy bản Windows.
+
+## Tượng kết C1–C2 và boss Chim Lạc — 26/11/2026
+
+- **C1, Đàn Kim Quy:** tượng đồng xanh, khảm mặt trời trên mai và bệ đá khắc sóng. Tượng đứng sau bệ Trống Đồng 3,95 m. Collider tương tác của bệ giữ vị trí cũ. Collider của tượng cũ được thay bằng hộp chặn khớp chân bệ tượng mới. Ánh vàng trên mai bật khi phục dựng. [Ảnh trong Unity](images/c1-kim-quy-statue-in-game-2026-11-26.png).
+- **C2, Đỉnh Tổ Chim:** tượng Chim Lạc Thần dùng dáng thu cánh, cùng mỏ dài, cổ cong, đồng patina và khảm mặt trời với boss. Chuyển tượng và điểm ngắm Vấn Đáp sang bên cạnh bệ phục dựng, trên nền cao độ 18 m. Tượng hiện sau `c2_relic_restored` và vẫn dùng `QuizSequence` hiện có. [Ảnh tượng](images/c2-chim-lac-statue-in-game-2026-11-26.png).
+- **Boss C2:** cánh, cổ và đuôi chuyển động theo trạng thái AI, với thế đậu, quạt gió, mở cánh trước khi lao, thu cánh khi lao và gục đầu khi choáng. Thanh máu, sao choáng, VFX đòn, hitbox, Focus và root do gameplay hiện có điều khiển. [Ảnh boss](images/c2-chim-lac-boss-in-game-2026-11-26.png).
+
+Ba mẫu dựng trực tiếp trong Blender từ bản vẽ của dự án. Tệp nguồn và script xuất ở `SourceAssets/Models/EndingStatues/`. FBX, vật liệu URP Lit và texture patina 1K ở `Assets/_Project/Art/EndingStatues/`. Unity đọc LOD0/LOD1 lần lượt là 7.104/3.338 tam giác cho Kim Quy, 7.198/3.382 cho tượng Chim Lạc và 9.178/4.310 cho boss. Mép chạm và hoa văn là cách điệu hư cấu lấy cảm hứng Đông Sơn.
+
+Unity 6000.4.8f1 biên dịch đạt. Play Mode kiểm đèn C1 theo cờ phục dựng, tượng C2 trước/sau phục dựng, bệ C2 chạm sàn và ray hướng vào collider Vấn Đáp. Kiểm các dáng boss bằng cách đặt trạng thái trong phiên thử và gọi kích hoạt AI thật để quan sát bay đến cột rồi quạt gió. Ảnh chụp bằng camera tạm trong các scene thật, với cờ phục dựng và tư thế boss đặt để kiểm hình. Khi dừng C1 tái hiện lỗi dọn `WorldAudio_Door` đã ghi từ trước. Editor trở về Boot sạch. Chưa chơi tay trọn hai đoạn kết hoặc chạy Windows build.
+
+## Menu chính theo bản vẽ đã duyệt — 26/11/2026
+
+Đã lưu bố cục mới vào `01_MainMenu.unity`. Menu dùng nền minh họa tĩnh tách từ bản vẽ đã duyệt, với cổng đá, ánh giếng trời và Lồng Đèn Sen. Canvas có bốn nút thật, các trạng thái rê chuột, chọn và vô hiệu. Khi có bản lưu hợp lệ, menu chọn Tiếp tục. Khi chưa có bản lưu, menu làm mờ Tiếp tục và chọn Chơi mới. Khi mở Cài đặt hoặc hộp xác nhận từ menu, lựa chọn bàn phím chuyển sang hộp thoại và trở lại nút trước đó khi đóng. Font Noto Serif và bản giấy phép SIL OFL 1.1 nằm trong `Assets/_Project/Art/UIApproved/MainMenu/`. [Bản duyệt](images/main-menu-proposal-2026-11-26.png) · [Ảnh menu trong Unity](images/main-menu-applied-title-2026-11-26.png) · [Ảnh Cài đặt](images/main-menu-applied-settings-2026-11-26.png) · [Nguồn Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserif).
+
+Play Mode Unity 6000.4.8f1 ở 1920×1080. Đã kiểm Boot vào menu, trạng thái chưa có bản lưu, điều hướng dọc, mở/đóng Cài đặt và chuyển lựa chọn khi hủy hộp xác nhận. Nút Chơi mới đã mở `02_HangLinhMach` tới trạng thái Playing trong phiên không có tệp save. Compile đạt. Khi dừng Play sau khi vào C1, Console ghi lại lỗi dọn `WorldAudio_Door` đã biết và còn các cảnh báo biên dịch từ mã cũ. Editor trở về `00_Boot` sạch. Chưa chạy nhánh Tiếp tục với bản lưu hợp lệ hoặc build Windows. Công cụ dựng lại menu ở `SourceAssets/Tools/ApplyMainMenuConcept.cs`.
+
+## Giao diện HUD, Túi đồ, Cài đặt đã duyệt — 26/11/2026
+
+Người dùng đã duyệt cả ba mẫu giao diện và xác nhận lỗi W + Focus của An đã hết khi chơi thật ở C1/C2. Đã áp phong cách đá ngọc/đồng/chữ ngà lên menu chính, HUD, Túi đồ, tạm dừng, Cài đặt và các hộp xác nhận trong `PF_AppRootUI`, scene C1 và C2. HUD có biểu tượng Máu/Thể lực/Đèn, ô nhanh Túi sơ cứu, tâm ngắm đổi sáng/kích thước khi Focus; C2 thêm tên chương trên thẻ nhiệm vụ. Túi giữ 12 ô, hiện icon vật phẩm chọn và hình Túi sơ cứu cạnh công thức. Các nút và thanh Cài đặt giữ binding runtime cũ. Bản áp dụng có thể chạy lại bằng `SourceAssets/Tools/ApplyApprovedUI.cs`; asset mới kèm `.meta` ở `Assets/_Project/Art/UIApproved/`. [Mẫu đã duyệt, ảnh áp dụng và giới hạn](UI_HUD_PROPOSAL_2026-11-19.md).
+
+Unity 6000.4.8f1 Play Mode 1920×1080: [C1 HUD](images/ui-applied-02_HangLinhMach-hud-2026-11-26.png), [C2 HUD](images/ui-applied-03_GiengTroiChimLac-hud-2026-11-26.png), [C2 Túi đồ](images/ui-applied-03_GiengTroiChimLac-inventory-2026-11-26.png), [C1 Cài đặt](images/ui-applied-02_HangLinhMach-settings-2026-11-26.png). [Probe C1](reports/UI_Approved_Runtime_02_HangLinhMach_2026-11-26.txt) và [probe C2](reports/UI_Approved_Runtime_03_GiengTroiChimLac_2026-11-26.txt) đều xác nhận 12 slot, Focus ring, icon Túi sơ cứu, Open/Close Túi và Cài đặt, Master/Music/SFX có binding. So với bản sao trước UI, C1 thêm 13 GameObject, C2 thêm 17, số collider giữ nguyên (553 và 153 theo các loại đếm trong YAML). Sau áp dụng, Editor ở Boot sạch, Play tắt, compile đạt và Console hiện thời 0 error/0 warning. Chưa kiểm chơi tay toàn bộ điều hướng menu, màn hình khác 16:9 hoặc Windows build.
+
+## An Focus và mẫu HUD chờ duyệt — 19/11/2026
+
+Đã sửa **hướng hình An khi Animator chạy** trong prefab chung C1/C2: bỏ yaw 180° của `An_HumanVisual`, giữ actor/motor/input/camera/dao/đèn và không lưu scene. Play Mode đo hướng mặt so với hướng tiến từ −0,862 lên +0,864 ở C1, C2 sau sửa +0,864; dao vẫn bám tay, tay trái gần đèn hơn. [Nguyên nhân, bản sao lưu, phép đo và giới hạn](FOCUS_DIRECTION_AND_UI_REVIEW_2026-11-19.md).
+
+Phần W + RMB làm *tọa độ* An đi về camera chưa được tái hiện bằng input ảo vì Editor không có OS focus; `PlayerMotor` hiện không có nhánh đảo hướng khi Focus. Cần chơi tay sau sửa để xác nhận cảm giác và vị trí. [Bộ mẫu HUD/Túi đồ/Cài đặt](UI_HUD_PROPOSAL_2026-11-19.md) đã vẽ để duyệt; **Canvas/UI runtime chưa thay**. Editor cuối lượt ở Boot sạch, Play tắt, compile đạt; Console hiện thời 0 lỗi, lịch sử có lỗi dọn `WorldAudio_Door` khi đóng C1 như trước.
+
+## An dạng người Quaternius — 13–14/11/2026
+
+Đã tải và kiểm ZIP Standard miễn phí CC0 của A02/A03, chọn An **nam tóc đen ngắn**, ghép đầu/tóc với trang phục vải, gán 5 material URP Lit (texture tối đa 2K), dùng túi A17 đã có. `PF_An_Prototype` giữ motor/input/camera/HP/dao/đèn/ID/save; Avatar Humanoid hợp lệ. C1 bỏ đúng override vị trí dao cũ; C2 chỉ nhận prefab chung. [Ảnh Game View, nguồn, file và giới hạn](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md).
+
+Unity 6000.4.8f1 Play Mode C1: Animator hoạt động, dao bám bàn tay phải, Console trong lúc chạy 0 error/0 warning; một lần dừng/đóng C1 ở phiên Editor trước báo lỗi dọn `WorldAudio_Door` của hệ âm thanh cảnh. Ngày 14/11, Play Mode C2 phát hiện túi A17 quá lớn; đã thu nhỏ và chuyển ra sau hông, [ảnh cuối](images/an-quaternius-c2-play-fitted-2026-11-14.png) không còn che thân. C2 kiểm Avatar/Idle/dao, Console trong và sau Play 0 error/0 warning, Editor về Boot clean. Chưa chơi tay đủ mọi clip, kiểm từ camera sau lưng trên Windows build hoặc duyệt gương mặt/trang phục cuối. Hai ZIP lớn giữ cục bộ ngoài Git; bản Blender, FBX chọn, texture và giấy phép lưu trong dự án.
+
+Kiểm thêm 14/11 trong preview scene: [7 clip Humanoid lấy mẫu thành công](reports/An_Quaternius_Retarget_2026-11-14.txt) trên Avatar An mới; 5 clip đầu đổi góc xương, Roll/LanternHold đổi vị trí tay tại thời điểm lấy mẫu. Đây là kiểm retarget tĩnh, chưa thay cho chơi tay để duyệt chuyển động. Editor cuối lượt ở `00_Boot.unity` sạch, Play tắt, Console 0 error/0 warning, compile không lỗi.
+
+## C1 gương có nguồn sáng và C1–C2 bỏ cảnh báo đỏ — 12/11/2026
+
+Đã đặt đèn sen A21 trên bệ đá A24 ngay tại `BeamSource` C1, thêm lõi/đèn cục bộ; nguồn ray giữ nguyên và tia đầu tiên vẫn trúng `MirrorSurface`. Ẩn 12 renderer cảnh báo đỏ của enemy/boss hai chương; giữ nhịp ra đòn, sát thương và VFX kỹ năng. Sửa gợi ý HUD Chim Lạc để không nhắc vệt đỏ. [Ảnh, file và audit](C1_MIRROR_AND_WARNING_REVISION_2026-11-12.md). Unity 6000.4.8f1 compile đạt, Console hiện hành 0 error; chưa chơi tay/Play Mode toàn puzzle và trận đánh.
+
+Ở thời điểm 12/11, An vẫn là mesh robot A01 và đã [đề xuất model người miễn phí](AN_HUMAN_MODEL_OPTIONS_2026-11-12.md); phần thay người được ghi riêng ở mốc 13/11 bên trên. Không cần asset skill mới cho các đòn hiện tại.
+
+## C1–C2 — rung trống/chuông và VFX đòn enemy/boss — 12/11/2026
+
+Đã gắn chuyển động tắt dần cho **3 mặt trống C1** và **3 thân chuông C2**, cùng VFX có sẵn A25 cho Hắc Ảnh hai chương, Hắc Ảnh Ném, Hộ Vệ Đá và Chim Lạc. VFX phát đúng nhịp cận chiến/ném/va chạm/quét/nện/quạt gió/lao xuống; pooling một instance mỗi kiểu đòn/actor. Giữ root, collider, damage, câu đố, ID/save. [Thay đổi và giới hạn](C1C2_ATTACK_VISUALS_2026-11-12.md).
+
+Unity 6000.4.8f1 biên dịch đạt; [audit scene](reports/C1C2_AttackVisual_Verify_2026-11-11.txt) xác nhận 3 trống + 3 chuông + 8 actor gắn VFX; [Play Mode fixture](reports/C1C2_AttackVisual_PlayMode_2026-11-11.txt) **19/19, 0 lỗi runtime**. Chưa chơi tay/duyệt bằng Game View các đòn thực trong cả hai chương hoặc chạy Windows build.
+
+## C1 — đèn sen và nguyên liệu đồng bộ với C2 — 11/11/2026
+
+Đã lưu scene Hàng Linh Mạch với model sen A21 và quai đồng C2 ở tay An và trên bệ nhặt đèn; 3 Lá cẩm dùng cây hai màu C2, 3 Linh chi dùng cụm ba nấm C2. Giữ `LanternController`, actor/socket, ID/vị trí/trigger, 4 checkpoint và NavMesh; hình cũ ẩn. [Ảnh và chi tiết](C1_SON_DOONG_REVISION_2026-11-11.md), [audit Edit Mode](reports/C1_C2_VisualMatch_Audit_2026-11-11.txt): 7/7 điểm nhặt gần NavMesh, 0 collider mới, Console không có lỗi mới. Chưa kiểm Play Mode/chơi tay/Windows build mới.
+
+## C1 — hang Sơn Đoòng, Túi sơ cứu và Hắc Ảnh — 11/11/2026
+
+Đã lưu riêng scene Hàng Linh Mạch: đổi hình vật phẩm hồi máu trước Hộ Vệ Đá thành FirstAidKit/Túi sơ cứu A16, làm rõ 3 Lá cẩm và 3 Linh chi hiện có, cho 2 Hắc Ảnh dùng clip choáng lắc thân riêng, thêm 40 thạch nhũ LOD tại bốn khu và ba lối nối. Giữ 7 pickup ID, 4 checkpoint, vị trí nhặt, collider/NavMesh, AI, save và model An. [Chi tiết và ảnh](C1_SON_DOONG_REVISION_2026-11-11.md); [audit Edit Mode](reports/C1_SonDoong_Audit_2026-11-11.txt) xác nhận 7/7 pickup gần NavMesh, 40 LOD/0 collider mới, Túi sơ cứu hiển thị. Unity 6000.4.8f1 compile thành công, Console hiện hành 0 lỗi mới. Chưa chạy Play Mode mới, chơi tay tuyến C1, Windows build hoặc benchmark.
+
+## C2 — chuông tương tác và lửa checkpoint — 11/11/2026
+
+Đã hạ collider của **3 chuông** xuống đúng thân model GLB (tâm y17,32 →14,77) để `InteractionScanner` bắt được khi ngắm; giữ node/controller/ID/thứ tự câu đố. Hai checkpoint tương tác C2 đổi visual đèn sen thành củi, lửa và tàn lửa chuyển động theo mẫu C1; giữ ID/spawn/logic lưu. Checkpoint tự động ở đấu trường không có đèn sen nên giữ nguyên. [Ảnh, nguyên nhân và chi tiết](C2_BELL_FIRE_REPAIR_2026-11-11.md).
+
+[Audit Edit Mode 11/11](reports/C2_BellFire_Audit_2026-11-11.txt) kiểm raycast đúng cả ba chuông và visual hai checkpoint; [Play Mode chạy lại 29/29, 0 failure/0 runtime error](reports/C2_Followup_PlayMode_2026-11-09.json) kiểm thêm tia ngắm và hạt lửa runtime. Unity6000.4.8f1 compile thành công, không có lỗi mới trong Console. Chưa chơi tay bấm E với focus Game View hoặc chạy Windows build mới.
+
+## C2 — chuông và lông chim GLB, cầu tây, vòng cổng thoát — 11/11/2026
+
+Đã nhập ba GLB người dùng cung cấp thành FBX/prefab URP dẫn xuất, thay hình cho **3 chuông**, **3 bệ lông**, **13 lông sàn** trong scene C2; giữ root tương tác, ID và bản nguồn. Ẩn khối đá che gần nửa lối cầu tây và dựng lại NavMesh C2; khoảng nhảy cầu gãy vẫn nguyên. Khôi phục đúng transform cổng thoát từ bản sao scene chưa lưu rồi căn vòng ngọc vào lòng vòm bằng tọa độ local, không dịch root cổng khi căn vòng. [Ảnh, nguồn và chi tiết](C2_USER_GLB_REVISION_2026-11-11.md).
+
+[Audit Edit Mode 10/10](reports/C2_UserGLB_FinalAudit_2026-11-11.txt), [Play Mode chạy lại 25/25, 0 failure/0 runtime error](reports/C2_Followup_PlayMode_2026-11-09.json); Unity 6000.4.8f1 compile thành công, Console cuối lượt 0 lỗi. Chưa chơi tay toàn tuyến, chạy Windows build mới hoặc benchmark. Ba GLB chưa có hồ sơ tác giả/giấy phép đủ để công bố.
+
+## C2 — nguyên liệu, cửa, bệ lông chim, chuông và choáng Hắc Ảnh — 10/11/2026
+
+Đã lưu scene C2 với **3 Lá cẩm + 3 Linh chi** đang nhặt được, rải P1/P3/P5; Lá cẩm A11 được làm rõ bằng lá xanh tím. Cửa vào Chim Lạc dùng đúng hai cánh vòm A10, chạm nền và cao gần4m; giữ bản lề mở lùi vào trong và collider. Cổng ra dời gần bệ phục dựng, vòm/viền ngọc hiện sau `c2_relic_restored` nhưng chỉ kết chương sau `c2_linhthan_done`; cây không collider che lối nhìn đã dời. Ba bệ lông xếp quạt; ba chuông lớn hơn, khắc vòng/dấu lông, phù điêu có ánh sáng và gợi ý tăng dần khi giải sai. Bốn Hắc Ảnh C2 dùng clip lắc thân ±7° riêng, không xoay actor; C1 và ID/schema save giữ nguyên. Không nhập asset ngoài vì A10/A11/mesh chuông/lông/clip nguồn đã có. [Chi tiết và ảnh](C2_FOLLOWUP_2026-11-10.md).
+
+[Play Mode25 đạt/0 lỗi/0 runtime error](reports/C2_Followup_PlayMode_2026-11-09.json) kiểm số lượng/độ rải, NavMesh, cổng trước/sau phục dựng và vấn đáp, chuông2–3–1, clip xương choáng. [Craft/native Continue19 đạt/0 lỗi/0 runtime error/1 nhóm bỏ qua](reports/C2_UserRevision_PlayMode_2026-11-08.json) chạy lại, save cá nhân nguyên byte; Q hồi35/cooldown chưa kiểm vì thiếu focus OS. Unity6000.4.8f1 compile không lỗi. Chưa chơi tay toàn tuyến, build Windows mới hay benchmark; model Chim Lạc cuối vẫn cần bổ sung. Các ghi nhận09/11 bên dưới là trạng thái trước lượt sửa này.
+
+## C2 — đèn sen, cổng vào/ra, Lá cẩm và bệ lông chim — 09/11/2026
+
+Đã lưu riêng scene C2: thay đèn prototype bằng model sen **A21 sẵn có**, đồng bộ đèn checkpoint; cổng rời chương dùng vòm A10 đối xứng, chân sát sàn/tâm interaction. Hai cánh cửa vào đàn quay quanh bản lề ngoài95° lùi vào trong2,8s, đóng khi khóa trận/mở sau hạ trùm. Giữ collider chặn, tắt renderer khối tím. Sáu Lá cẩm đổi từ cỏ nhỏ sang lá rộng A11 có icon, hai cây P1 dời ra tuyến tiếp cận; sáu Linh chi giữ. Bốn bệ thưởng, bệ đầu và đàn cuối dùng đá giật cấp/mặt đồng Đông Sơn1K; bệ đầu tồn tại sau nhặt, Túi sơ cứu P4 đặt khay cạnh. Giữ ID/schema4/ref/gameplay, C1 và model/rig An. A21 còn thiếu tác giả/URL/license trong RAR; hồ sơ và nguồn giữ riêng. [Thay đổi, ảnh, nguồn](C2_ART_FEEDBACK_2026-11-08.md).
+
+[Kiểm dựng17/0](reports/C2_ArtFeedback_2026-11-08.json); [Play Mode29/0, runtime errors0](reports/C2_ArtFeedback_PlayMode_2026-11-08.json) có trigger khóa trận thật và kiểm hướng mở. [Craft/native Continue chạy lại19 đạt/0 lỗi kiểm tra/0 runtime errors/1 nhóm bỏ qua](reports/C2_UserRevision_PlayMode_2026-11-08.json): giữ pickup đã nhận, cửa đã mở, công thức/không autosave và điều kiện đàn cuối. Hồi35/cooldown bị bỏ qua do thiếu OS focus, không bypass guard. Save cá nhân chính/bak/tmp được bảo toàn nguyên byte. Unity6000.4.8f1 compile không lỗi; còn warning API/mã cũ. Editor cuối stopped/C2 sạch, không Prefab Stage. Có fixture tiến trình/AI cô lập; chưa chơi tay toàn tuyến, build Windows hoặc benchmark mới. Model Chim Lạc cuối còn cần bổ sung. Các ghi nhận08/11 bên dưới mô tả trạng thái trước phản hồi này.
+
+## C2 — cột gió Vefects trắng ngọc đã duyệt — 08/11/2026
+
+Đã nhập phần VFX của Wind URP từ release Vefects chính thức v1.0.0, tạo prefab/material dẫn xuất trắng ngọc xoắn nhẹ, lá/bụi mỏng ở chân và lưu lên cả bảy cột C2. [Báo cáo đối chiếu9/0](reports/C2_WindVefects_2026-11-08.json) xác nhận nguyên vẹn visual/world ref, ID, điều kiện mở, transform, collider, liftSpeed và hoverTopY. [Play Mode49/0, runtime errors0](reports/C2_WindVefects_PlayMode_2026-11-08.json): hạt chuyển động qua frame/time thật, trigger nâng P1, puzzle/công cụ bật tắt/restore và shader; save cá nhân không bị ghi. Có fixture năng lực/world và AI cô lập, không phải chơi tay toàn tuyến/kiểm nhảy đáp. Compile không lỗi, Console hiện hành không error/warning. Không đổi runtime/package hoặc cơ chế. [Nguồn, license, ảnh và chuyển máy](C2_WIND_VEFECTS_WORKLOG.md); vendor/derivative bỏ qua Git theo giới hạn mirror nguồn của license, cần sao chép riêng cùng meta/LICENSE khi chuyển dự án riêng sang máy khác. Chưa build Windows/benchmark mới.
+
+## C2 — bia ZIP, Túi sơ cứu, nguyên liệu và cửa hai cánh — 08/11/2026
+
+Đã lưu đúng scene C2: năm bia dùng bản dẫn xuất từ ZIP người dùng giao, atlas nhúng GLB chuyển1K/URP Lit, LOD22.256/7.790 mặt; giữ lore/ref/ID. Túi I thêm chế **Túi sơ cứu** (FirstAidKit A16), giữ `item_thuoc_mau`, công thức1+1/hồi35/cooldown; E checkpoint C2 chỉ lưu/hồi phục, chế trong túi không tự lưu. Chín pickup mới có ID cộng thêm (không đổi ID cũ/schema4), tổng12 nguyên liệu, mỗi khu3/2/2/3/2. Cổng A10 tách hai cánh trượt2,8s giữ blocker đến khi mở xong; đàn cuối dùng bệ A24 của C1, giữ yêu cầu hạ chim/phục dựng/Vấn Đáp. [Thay đổi, nguồn và ảnh](C2_USER_REVISION_2026-11-08.md), [kiểm cấu hình](reports/C2_Approved_user_revision_2026-11-08.json).
+
+[Play Mode](reports/C2_UserRevision_PlayMode_2026-11-08.json): **19 kiểm tra đạt/0 lỗi kiểm tra/0 runtime errors/1 nhóm bỏ qua** — craft/không autosave, cửa/collider, native Continue/pickup và bệ cuối bằng API tương tác thật, fixture C1 và AI cô lập; save cá nhân chính/bak/tmp khôi phục nguyên byte. Bỏ qua hồi35/cooldown dùng đồ vì thiếu OS focus; guard focus vẫn giữ, không giả lập phím Q. Compile hoàn tất không lỗi. Không build Windows/chơi tay toàn tuyến trong lượt này. Cột gió đã tìm nguồn Vefects miễn phí Unity6/URP, đang chờ duyệt; bảy cột gameplay giữ nguyên. ZIP bia chưa có tác giả/URL/LICENSE trong gói, đã ghi khoảng thiếu credit.
+
+## Tìm nguồn model C2 và bia đá cổ — 08/11/2026
+
+Theo yêu cầu tìm toàn bộ nguồn còn thiếu và lựa chọn **bia đá cổ khắc chữ/hoa văn**, đã lập [danh sách 12 nguồn cụ thể](C2_ASSET_SOURCES_2026-11-08.md), cập nhật [model thiếu](C2_MISSING_MODELS.md). Bao phủ Chim Lạc/Linh Thần, cổ vật/ba mảnh, Lông Gió Lớn, hai vai trò Hắc Ảnh và bia. Phân biệt nguồn free cần chỉnh, nguồn đã có trong project, mẫu trả phí và tư liệu chưa có quyền tải; không đánh dấu Chim Lạc đúng concept là đã tìm được bản free hoàn chỉnh. Bia ưu tiên nguồn thân đá stylized để thay mặt khắc theo C2; mẫu Việt Chùa Trầm chỉ tham khảo khi chưa xác minh quyền dùng.
+
+Đã đọc trang/metadata nguồn và kho cục bộ; một số trang Sketchfab403, thông tin tương ứng ghi rõ dựa trên trang được lập chỉ mục. Chưa tải model/kiểm archive/rig/license trong gói, nhập Unity, tạo asset hoặc thay scene/runtime. Không chạy Play/build vì lượt này chỉ nghiên cứu và sửa tài liệu. URL/license gốc A22/A24 vẫn là khoảng thiếu riêng, chưa suy từ tên `portal_COMPLETE.fbx`/`pillar_04.obj`.
+
+## C2 map vòng theo concept đã duyệt — 08/11/2026
+
+Đã dựng/lưu toàn tuyến **P1–P5** trong `03_GiengTroiChimLac`: bố cục vòng, ba đoạn nối có collider/ranh giới, vỏ/trần hang và lỗ giếng trời, đá vôi khối lớn, thạch nhũ bám trần, rêu/cây có nền đỡ, hình xem trước vật phẩm trên bệ và lát sàn nhà bằng asset có sẵn. Đổi vùng tên khu của `Chapter02Atmosphere` sang không gian XZ; mở rộng KillZone **trong scene**, giữ source `KillZone.cs`, An, gameplay/ID/schema4 và GUID NavMesh C2. Material URP Lit/texture đá painted dẫn xuất **1K**, mesh UV riêng và LOD cho cụm lớn; không nhập/mua pack mới. [Ảnh từng khu, tọa độ, nguồn và giới hạn](C2_APPROVED_WORLD_WORKLOG.md).
+
+[Editor cuối](reports/C2_Approved_validate_2026-11-08.json): **368 checks/0 failures**. [Play Mode sau sửa lối vào cầu](reports/C2_Approved_PlayMode_2026-11-08.json): **44 checks/0 failures/0 runtime errors/0 skipped** — trigger gió/Space P1, bốn đoạn nối bằng InputReader thật, tên khu, năm Game View, Save→menu→Continue ba checkpoint và khôi phục save chính/bak/tmp nguyên byte. Có fixture C1 hoàn tất/năng lực và cô lập AI; không phải chơi tay toàn tuyến. Bài đã phát hiện/sửa lan can đầu cầu chặn hướng rẽ từ P3; lỗi focus và lần va lan can lưu riêng trong report attempt. Lượt chỉnh **chỉ material/đạo cụ cuối** nằm sau Play44, được kiểm Editor368 và chụp lại ảnh Editor; ảnh Game View vẫn thuộc palette trước đó.
+
+Model cuối **Chim Lạc/Linh Thần, Hắc Ảnh theo concept, ba mảnh cổ vật và Lông Gió Lớn** còn cần bổ sung theo [danh sách](C2_MISSING_MODELS.md); bản thử Chim Lạc v01 không gắn làm boss cuối. Không coi lượt địa hình này là nghiệm thu toàn bộ đồ họa/animation hoặc cân bằng chương. Chưa build Windows mới, chơi tay chuông/cầu/trùm/kết liên tục hoặc benchmark bố cục mới; các kết quả ngày06/11 thuộc map cũ. C1 và model/rig An không sửa; thay đổi atlas TMP tự phát sinh trong Editor được trả về nguồn ban đầu.
+
+## Bộ hình duyệt đầy đủ C2 — 07/11/2026 (chờ xác nhận trước khi dựng)
+
+Đã bổ sung [bảy hình concept và thuyết minh](C2_VISUAL_DESIGN_2026-11-07.md): P1–P5, mười vật phẩm/đạo cụ và Hắc Ảnh/Hắc Ảnh Ném/Chim Lạc dáng thần điểu trang nghiêm theo lựa chọn mới. Giữ đề xuất tuyến vòng ngày06/11 và đối chiếu luật gió/chuông/cầu/trùm/save; nêu rủi ro LOS, camera, vị trí checkpoint và thời lượng khi đổi địa hình. Kiểm kho A08–A11/A17/A19 và prefab/mesh C2 trên đĩa; chỉ model/rig Chim Lạc cuối còn là thiếu hụt rõ, kèm ba link nguồn free để thử trước khi tạo. Hình là bản duyệt, không phải asset game hoặc kiểm chứng scene. **Chưa sửa scene, prefab, script, ID/save, import asset, Play Mode hay build**; Unity MCP không có trong phiên này. Chờ người dùng xác nhận hình trước khi dựng từng khu và kiểm cơ chế toàn tuyến.
+
 ## Bản vẽ đề xuất bố cục mới C2 — 06/11/2026 (chờ duyệt)
 
 Theo yêu cầu mới, đã vẽ [phối cảnh và sơ đồ toàn map](C2_MAP_PROPOSAL.md) với tuyến vòng P1 tây nam → P2 đông nam → P3 đông bắc → P4 qua vực → P5 tây bắc. Đối chiếu đặc tả C2, ảnh Game View cũ và asset có trên đĩa; liệt kê ba link thử model chim miễn phí vì Chim Lạc hiện còn hình/rig tạm. Đây là đề xuất hình ảnh, **chưa sửa scene, collider, NavMesh, gameplay, ID, save, prefab hay nhập asset**. SVG parse XML thành công; Unity MCP không có trong phiên nên chưa kiểm Editor/Console/Play Mode. Chờ người dùng duyệt hình trước khi dựng.
