@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Túi 12 ô (I), chế bình máu qua giao dịch InventoryService; dùng thuốc bằng Q ngoài menu.
+// Túi 12 ô (I), chế túi sơ cứu qua giao dịch InventoryService; dùng thuốc bằng Q ngoài menu.
 public class InventoryPanel : MonoBehaviour, IUiPauseOwner
 {
     [SerializeField] private InventoryService inventory;
@@ -20,6 +20,8 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
     [SerializeField] private TMP_Text recipeText;
     [SerializeField] private TMP_Text craftingStatusText;
     [SerializeField] private Image[] slotIcons;
+    [SerializeField] private Image selectedItemIcon;
+    [SerializeField] private Sprite craftResultIcon;
     [SerializeField] private Color normalColor = new Color(0.15f, 0.15f, 0.18f, 0.95f);
     [SerializeField] private Color selectedColor = new Color(0.55f, 0.42f, 0.12f, 0.95f);
 
@@ -52,7 +54,14 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
             slotButtons[i].onClick.AddListener(() => Select(index));
         }
         closeButton.onClick.AddListener(Close);
-        if(craftPotionButton)craftPotionButton.onClick.AddListener(()=>TryCraftPotion());
+        if(craftPotionButton)
+        {
+            craftPotionButton.onClick.AddListener(()=>TryCraftPotion());
+            var label=craftPotionButton.GetComponentInChildren<TMP_Text>();
+            if(label)label.text="Chế Túi sơ cứu";
+            var title=craftPotionButton.transform.parent.Find("Recipe_Title");
+            if(title&&title.TryGetComponent<TMP_Text>(out var titleText))titleText.text="CHẾ TÚI SƠ CỨU";
+        }
         panel.SetActive(false);
     }
 
@@ -85,12 +94,14 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
         // Gameplay đã tắt; bật riêng phím I để đóng túi bằng chính phím mở.
         input.Inventory.Enable();
         panel.SetActive(true);
+        SoundscapeRuntime.Play(SoundCue.PanelOpen);
         Refresh();
     }
 
     public void Close()
     {
         if (!IsOpen) return;
+        SoundscapeRuntime.Play(SoundCue.PanelClose);
         panel.SetActive(false);
         if (AppRoot.Instance != null) AppRoot.Instance.Session.PopUiPause(this);
         if (input != null && !input.GameplayEnabled) input.Inventory.Disable();
@@ -107,15 +118,15 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
         {if(craftingStatusText)craftingStatusText.text=reason;RefreshCrafting();return false;}
         nextCraft=Time.unscaledTime+.25f;
         noticeUntil=Time.unscaledTime+2.5f;
-        if(craftingStatusText)craftingStatusText.text="Đã chế 1 Bình máu. Lưu tại điểm lửa để giữ tiến trình.";
-        SoundscapeRuntime.Play(SoundCue.Pickup);RefreshCrafting();return true;
+        if(craftingStatusText)craftingStatusText.text="Đã chế 1 Túi sơ cứu. Lưu tại điểm lửa để giữ tiến trình.";
+        SoundscapeRuntime.Play(SoundCue.Craft);RefreshCrafting();return true;
     }
     private void RefreshCrafting()
     {
         if(!craftPotionButton)return;
         bool ready=inventory.CanCraft(PotionRecipe,InventoryService.ThuocMau,1,out string reason);
         craftPotionButton.interactable=IsOpen&&ready&&Time.unscaledTime>=nextCraft;
-        if(recipeText)recipeText.text=$"<b>1 Lá cẩm</b>  ({inventory.Count(InventoryService.LaCam)}/1)\n+ <b>1 Linh chi</b>  ({inventory.Count(InventoryService.LinhChi)}/1)\n\nTạo 1 Bình máu · hồi 35 máu bằng Q";
+        if(recipeText)recipeText.text=$"<b>1 Lá cẩm</b>  ({inventory.Count(InventoryService.LaCam)}/1)\n+ <b>1 Linh chi</b>  ({inventory.Count(InventoryService.LinhChi)}/1)\n\nTạo 1 Túi sơ cứu · hồi 35 máu bằng Q";
         if(craftingStatusText&&!ready&&Time.unscaledTime>=noticeUntil)craftingStatusText.text=reason;
     }
 
@@ -140,6 +151,11 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
 
         InventoryService.Slot current = inventory.GetSlot(selected);
         ItemDefinition currentDef = current.IsEmpty ? null : inventory.GetDefinition(current.itemId);
+        if (selectedItemIcon != null)
+        {
+            selectedItemIcon.sprite = currentDef != null && currentDef.icon != null ? currentDef.icon : craftResultIcon;
+            selectedItemIcon.enabled = selectedItemIcon.sprite != null;
+        }
         detailText.text = currentDef == null
             ? "Ô trống"
             : $"<b>{currentDef.displayName}</b> x{current.quantity} (tối đa {currentDef.maxStack})\n{currentDef.description}";

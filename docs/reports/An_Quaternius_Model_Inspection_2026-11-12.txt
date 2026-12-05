@@ -1,0 +1,117 @@
+MODEL Base_Female.fbx loaded=True rig=Generic scale=1
+  avatar=null human= valid=
+  Base_Female(Clone) pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Armature pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+      root pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+        pelvis pos=(0.00, 0.05, 0.93) scale=(1.00, 1.00, 1.00)
+          spine_01 pos=(0.00, 0.13, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_l pos=(-0.11, 0.01, -0.01) scale=(1.00, 1.00, 1.00)
+          thigh_r pos=(0.11, 0.01, -0.01) scale=(1.00, 1.00, 1.00)
+    Eyebrows pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Eyes pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Superhero_Female pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  SMR Eyebrows mesh=Eyebrows bones=65 root=root bounds=Center: (0.00, 1.67, -0.07), Extents: (0.06, 0.02, 0.02) mats=MI_Hair_2
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Eyes mesh=Eyes bones=65 root=root bounds=Center: (0.00, 1.66, -0.06), Extents: (0.05, 0.02, 0.02) mats=MI_Eyes
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Superhero_Female mesh=Superhero_Female bones=65 root=root bounds=Center: (0.00, 0.84, 0.01), Extents: (0.83, 0.93, 0.22) mats=MI_Superhero_Female
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+MODEL Base_Male.fbx loaded=True rig=Generic scale=1
+  avatar=null human= valid=
+  Base_Male(Clone) pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Armature pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+      root pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+        pelvis pos=(0.00, 0.04, 0.95) scale=(1.00, 1.00, 1.00)
+          spine_01 pos=(0.00, 0.13, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_l pos=(-0.11, 0.02, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_r pos=(0.11, 0.02, 0.00) scale=(1.00, 1.00, 1.00)
+    Eyebrows pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Eyes pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    SuperHero_Male pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  SMR Eyebrows mesh=Eyebrows bones=65 root=root bounds=Center: (0.00, 1.71, -0.08), Extents: (0.06, 0.02, 0.02) mats=MI_Hair_1
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Eyes mesh=Eyes bones=65 root=root bounds=Center: (0.00, 1.70, -0.07), Extents: (0.05, 0.02, 0.02) mats=MI_Eyes
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR SuperHero_Male mesh=SuperHero_Male bones=65 root=root bounds=Center: (0.00, 0.86, 0.04), Extents: (0.93, 0.96, 0.22) mats=MI_Superhero_Male
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+MODEL Outfit_Female_Ranger.fbx loaded=True rig=Generic scale=1
+  avatar=null human= valid=
+  Outfit_Female_Ranger(Clone) pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Armature pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+      root pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+        pelvis pos=(0.00, 0.05, 0.93) scale=(1.00, 1.00, 1.00)
+          spine_01 pos=(0.00, 0.13, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_l pos=(-0.11, 0.01, -0.01) scale=(1.00, 1.00, 1.00)
+          thigh_r pos=(0.11, 0.01, -0.01) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Acc_Pauldrons pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Arms pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Arms_Bracer pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Body pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Body_Belt_1 pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Body_Belt_2 pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Feet pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Head_Hood pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Female_Ranger_Legs pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  SMR Female_Ranger_Acc_Pauldrons mesh=Female_Ranger_Acc_Pauldrons bones=65 root=root bounds=Center: (0.22, 1.46, 0.07), Extents: (0.11, 0.06, 0.10) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Arms mesh=Female_Ranger_Arms bones=65 root=root bounds=Center: (0.00, 1.41, 0.05), Extents: (0.83, 0.08, 0.08) mats=MI_Ranger,MI_Regular_Female
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Arms_Bracer mesh=Female_Ranger_Arms_Bracer bones=65 root=root bounds=Center: (0.00, 1.42, 0.05), Extents: (0.72, 0.10, 0.08) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Body mesh=Female_Ranger_Body bones=65 root=root bounds=Center: (0.00, 1.24, 0.00), Extents: (0.27, 0.34, 0.23) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Body_Belt_1 mesh=Female_Ranger_Body_Belt_1 bones=65 root=root bounds=Center: (0.00, 1.19, -0.03), Extents: (0.12, 0.07, 0.12) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Body_Belt_2 mesh=Female_Ranger_Body_Belt_2 bones=65 root=root bounds=Center: (0.00, 1.14, -0.02), Extents: (0.12, 0.06, 0.11) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Feet mesh=Female_Ranger_Feet bones=65 root=root bounds=Center: (0.00, 0.24, 0.01), Extents: (0.20, 0.34, 0.19) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Head_Hood mesh=Female_Ranger_Head_Hood bones=65 root=root bounds=Center: (0.00, 1.62, 0.04), Extents: (0.21, 0.22, 0.22) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Female_Ranger_Legs mesh=Female_Ranger_Legs bones=65 root=root bounds=Center: (0.00, 0.75, 0.03), Extents: (0.21, 0.35, 0.17) mats=MI_Ranger
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+MODEL Outfit_Male_Peasant.fbx loaded=True rig=Generic scale=1
+  avatar=null human= valid=
+  Outfit_Male_Peasant(Clone) pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Armature pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+      root pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+        pelvis pos=(0.00, 0.04, 0.95) scale=(1.00, 1.00, 1.00)
+          spine_01 pos=(0.00, 0.13, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_l pos=(-0.09, 0.02, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_r pos=(0.09, 0.02, 0.00) scale=(1.00, 1.00, 1.00)
+    Male_Peasant_Arms pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Male_Peasant_Body pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Male_Peasant_Feet pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Male_Peasant_Legs pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  SMR Male_Peasant_Arms mesh=Male_Peasant_Arms bones=65 root=root bounds=Center: (0.00, 1.45, 0.07), Extents: (0.90, 0.10, 0.12) mats=MI_Regular_Male,MI_Peasant
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Male_Peasant_Body mesh=Male_Peasant_Body bones=65 root=root bounds=Center: (0.00, 1.24, 0.04), Extents: (0.38, 0.36, 0.23) mats=MI_Peasant
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Male_Peasant_Feet mesh=Male_Peasant_Feet bones=65 root=root bounds=Center: (0.00, 0.17, 0.00), Extents: (0.18, 0.28, 0.21) mats=MI_Peasant
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+  SMR Male_Peasant_Legs mesh=Male_Peasant_Legs bones=65 root=root bounds=Center: (0.00, 0.75, 0.04), Extents: (0.21, 0.36, 0.16) mats=MI_Peasant
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+MODEL Hair_SimpleParted.fbx loaded=True rig=Generic scale=1
+  avatar=null human= valid=
+  Hair_SimpleParted(Clone) pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Armature pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+      root pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+        pelvis pos=(0.00, 0.04, 0.95) scale=(1.00, 1.00, 1.00)
+          spine_01 pos=(0.00, 0.13, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_l pos=(-0.09, 0.02, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_r pos=(0.09, 0.02, 0.00) scale=(1.00, 1.00, 1.00)
+    Hair_SimpleParted pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  SMR Hair_SimpleParted mesh=Hair_SimpleParted bones=65 root=root bounds=Center: (0.00, 1.75, 0.01), Extents: (0.09, 0.09, 0.10) mats=MI_Hair_1
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r
+MODEL Hair_Buns.fbx loaded=True rig=Generic scale=1
+  avatar=null human= valid=
+  Hair_Buns(Clone) pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+    Armature pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+      root pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+        pelvis pos=(0.00, 0.05, 0.93) scale=(1.00, 1.00, 1.00)
+          spine_01 pos=(0.00, 0.13, 0.00) scale=(1.00, 1.00, 1.00)
+          thigh_l pos=(-0.11, 0.01, -0.01) scale=(1.00, 1.00, 1.00)
+          thigh_r pos=(0.11, 0.01, -0.01) scale=(1.00, 1.00, 1.00)
+    Hair_Buns pos=(0.00, 0.00, 0.00) scale=(1.00, 1.00, 1.00)
+  SMR Hair_Buns mesh=Hair_Buns bones=65 root=root bounds=Center: (0.00, 1.66, 0.02), Extents: (0.15, 0.13, 0.12) mats=MI_Hair_2
+    bones=root,pelvis,spine_01,spine_02,spine_03,neck_01,Head,clavicle_l,upperarm_l,lowerarm_l,hand_l,index_01_l,index_02_l,index_03_l,index_04_leaf_l,middle_01_l,middle_02_l,middle_03_l,middle_04_leaf_l,pinky_01_l,pinky_02_l,pinky_03_l,pinky_04_leaf_l,ring_01_l,ring_02_l,ring_03_l,ring_04_leaf_l,thumb_01_l,thumb_02_l,thumb_03_l,thumb_04_leaf_l,clavicle_r,upperarm_r,lowerarm_r,hand_r,index_01_r,index_02_r,index_03_r,index_04_leaf_r,middle_01_r,middle_02_r,middle_03_r,middle_04_leaf_r,pinky_01_r,pinky_02_r,pinky_03_r,pinky_04_leaf_r,ring_01_r,ring_02_r,ring_03_r,ring_04_leaf_r,thumb_01_r,thumb_02_r,thumb_03_r,thumb_04_leaf_r,thigh_l,calf_l,foot_l,ball_l,ball_leaf_l,thigh_r,calf_r,foot_r,ball_r,ball_leaf_r

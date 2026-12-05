@@ -10,8 +10,11 @@ public class SequencePuzzleController : MonoBehaviour
     [SerializeField] private SequencePuzzleDefinition definition;
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private UnityEvent onSolved;
+    [SerializeField, TextArea] private string firstMistakeHint;
+    [SerializeField, TextArea] private string repeatedMistakeHint;
 
     private int currentIndex;
+    private int mistakeCount;
     private bool busy;
     private uint restoreVersion;
 
@@ -59,7 +62,11 @@ public class SequencePuzzleController : MonoBehaviour
 
         if (nodeId != definition.sequence[currentIndex])
         {
+            SoundscapeRuntime.Play(SoundCue.PuzzleWrong);
             if (statusText != null) statusText.text = "Sai thứ tự. Thử lại!";
+            mistakeCount++;
+            string hint = mistakeCount > 1 && !string.IsNullOrEmpty(repeatedMistakeHint) ? repeatedMistakeHint : firstMistakeHint;
+            if (!string.IsNullOrEmpty(hint)) AppRoot.Instance?.UI?.ShowToast(hint, 5);
             yield return new WaitForSeconds(definition.failDelay);
             currentIndex = 0;
             busy = false;
@@ -72,6 +79,7 @@ public class SequencePuzzleController : MonoBehaviour
         if (currentIndex >= definition.sequence.Length)
         {
             currentIndex = 0;
+            mistakeCount = 0;
             worldState.TryAdd(StateSet.Puzzles, definition.puzzleId);
             onSolved?.Invoke();
         }
@@ -87,6 +95,7 @@ public class SequencePuzzleController : MonoBehaviour
             StopAllCoroutines();
             busy = false;
             currentIndex = 0;
+            mistakeCount = 0;
         }
         // Snapshot restore or an external solve invalidates a delayed input.
         if (IsSolved && busy) { StopAllCoroutines(); busy = false; currentIndex = 0; }

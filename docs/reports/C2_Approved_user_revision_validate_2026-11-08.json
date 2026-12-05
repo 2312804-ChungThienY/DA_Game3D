@@ -1,0 +1,20 @@
+{
+    "action": "user_revision_validate",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "Five lore roots retained",
+        "Five source stele visuals",
+        "Twelve herb pickups",
+        "All herb IDs unique and registered",
+        "Inventory crafting button wired",
+        "One animated double gate",
+        "Seven wind columns retained pending visual approval",
+        "Existing final altar retained",
+        "No missing scripts",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [],
+    "gameplay": []
+}

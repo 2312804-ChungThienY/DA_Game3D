@@ -58,7 +58,7 @@ public static class Chapter02ArtSetup
         if(art)check(!art.GetComponentsInChildren<Collider>(true).Any(c=>c.enabled),"Environment decoration adds no enabled traversal colliders");
         check(All<WindColumn>(s).Length==7&&All<QuizPedestal>(s).Length==4&&All<LoreStele>(s).Length==5&&All<SequenceInputNode>(s).Length==3,"Seven winds, four pedestals, five steles and three bells retained");
         check(All<Chapter02Atmosphere>(s).Length==1,"One chapter atmosphere owner");
-        check(AssetDatabase.LoadAssetAtPath<SoundPalette>("Assets/_Project/Resources/C2SoundPalette.asset"),"Chapter-specific audio palette");
+        check(AssetDatabase.LoadAssetAtPath<SoundPalette>("Assets/_Project/Data/Audio/Resources/C2SoundPalette.asset"),"Chapter-specific audio palette");
         check(All<Unity.Cinemachine.CinemachineCamera>(s).All(c=>c.GetComponent<CaveCameraCollisionGuard>()),"Cinemachine collision guard retained");
         foreach(var cp in All<MonoBehaviour>(s).OfType<ICheckpoint>())
         {

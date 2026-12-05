@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "Existing A21 lotus FBX reused on the original hand anchor and checkpoint bowls; focus/energy/An rig unchanged.",
+    "Visible broad-leaf herb, original pickup/item ID: c2_pickup_la_cam_01",
+    "Visible broad-leaf herb, original pickup/item ID: c2_pickup_la_cam_03",
+    "Visible broad-leaf herb, original pickup/item ID: c2_pickup_la_cam_04",
+    "Visible broad-leaf herb, original pickup/item ID: c2_pickup_la_cam_05",
+    "Visible broad-leaf herb, original pickup/item ID: c2_pickup_la_cam_06",
+    "Visible broad-leaf herb, original pickup/item ID: c2_pickup_la_cam_07",
+    "Entry leaves fitted to 3.2m opening with outer hinge pivots; 95-degree inward swing replaces side translation.",
+    "Arena keeps its original blocker/trigger/boss refs, hides purple blockout mesh and closes the same carved doors while locked.",
+    "Final A10 symmetric round arch aligned and grounded on the original exit root/collider; A22 trial kept inactive.",
+    "Stepped carved stone pedestal and Dong Son sun crown: QuizPedestal_C2_P1",
+    "Stepped carved stone pedestal and Dong Son sun crown: QuizPedestal_C2_P2",
+    "Stepped carved stone pedestal and Dong Son sun crown: QuizPedestal_C2_P3",
+    "Stepped carved stone pedestal and Dong Son sun crown: QuizPedestal_C2_P4",
+    "First feather altar persists after ability collection; final restoration altar uses the same visual language without changing rewards, quiz or restoration refs.",
+    "Item IDs, lantern/focus refs, progression door requirements, exit, quiz rewards and final altar contracts retained.",
+    "Saved only assigned C2 scene."
+  ],
+  "failures": [],
+  "notes": [
+    "Six leaf/six mushroom pickups remain. Two P1 leaf positions moved onto the approach route; other pickup IDs, colliders and counts unchanged. Leaf appearance is a stylized collectible, not botanical reconstruction.",
+    "Final visual review used the existing A21 MC_10003.fbx extracted from the project archive, with supplied atlas and thin bronze handle.",
+    "Medical reward preview moved to a side tray so the feather and sun engraving remain visible.",
+    "C1 triangle-petal and A22 exit trials are inactive; final Editor pictures show A21 and the A10 symmetric arch."
+  ]
+}

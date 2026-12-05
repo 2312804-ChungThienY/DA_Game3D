@@ -113,7 +113,7 @@ public static class Chapter02KnowledgeSetup
     static void Glyph(Transform p,string name,Vector3 position,int feathers)
     {
         var g=Group(name,p);g.position=position;var scale=p.lossyScale;g.localScale=new Vector3(1/scale.x,1/scale.y,1/scale.z);g.gameObject.AddComponent<FaceCameraBillboard>();
-        var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(Chapter02OpeningSetup.Art+"/Feather_LowPoly.asset");var mat=AssetDatabase.LoadAssetAtPath<Material>(Chapter02OpeningSetup.Art+"/Feather_Gold.mat");
+        var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(Chapter02OpeningSetup.Art+"/Feather_LowPoly.asset");var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter02Opening/Feather_Gold.mat");
         for(int i=0;i<feathers;i++){var f=Group("Carved_Feather",g);f.localPosition=new Vector3((i-(feathers-1)*.5f)*.19f,0,0);f.localScale=Vector3.one*.3f;f.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;f.gameObject.AddComponent<MeshRenderer>().sharedMaterial=mat;}
     }
     static void Apply(Scene s)

@@ -1,0 +1,58 @@
+active=Assets/_Project/Scenes/00_Boot.unity dirty=False
+SCENE Assets/_Project/Scenes/02_HangLinhMach.unity dirty=False
+MIRROR_EMITTER Gameplay/Puzzle_Mirror_01/BeamSource pos=(25.00, 1.50, 211.00) source=Gameplay/Puzzle_Mirror_01/BeamSource sourcePos=(25.00, 1.50, 211.00) fwd=(0.00, 0.00, 1.00)
+OBJECT Gameplay/Puzzle_Mirror_01/BeamSource active=True pos=(25.00, 1.50, 211.00) scale=(1.00, 1.00, 1.00) colliders=0
+  R Gameplay/Puzzle_Mirror_01/BeamSource type=LineRenderer enabled=True mat=M_MirrorBronze color=RGBA(0.680, 0.380, 0.130, 1.000)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01 pos=(25.00, 0.00, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/BeamSource pos=(25.00, 1.50, 211.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Receiver pos=(30.00, 1.50, 220.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Receiver/Base pos=(30.00, 0.53, 220.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Receiver/VIS_ReceiverCrystal pos=(30.00, 1.15, 220.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Receiver/VIS_ReceiverCrystal/Fit pos=(30.00, 1.51, 220.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Receiver/VIS_ReceiverCrystal/Fit/Crystal3 pos=(30.00, 1.51, 220.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01 pos=(25.00, 1.50, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/MirrorSurface pos=(25.00, 1.50, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/FrontMarker pos=(24.86, 1.50, 214.86)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/Base pos=(25.00, 0.38, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/VIS_C1_MirrorFrame pos=(25.00, 1.50, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/VIS_C1_MirrorFrame/Mirror_Frame pos=(25.08, 1.50, 215.08)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/Front_Silver_Face pos=(24.94, 1.54, 214.94)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/VIS_A23_Mirror pos=(25.00, 0.59, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/VIS_A23_Mirror/Fit pos=(25.00, 1.50, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/VIS_A23_Mirror/Fit/Mirror_A23 pos=(25.00, 1.50, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_01/Back_Bronze_Face pos=(25.07, 1.54, 215.07)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_02 pos=(30.00, 1.50, 215.00)
+  SOURCE_FAMILY Gameplay/Puzzle_Mirror_01/Mirror_02/MirrorSurface pos=(30.00, 1.50, 215.00)
+PLAYER Gameplay/PrototypeRig/PF_An_Prototype pos=(0.00, 0.20, -5.00) prefab=Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab
+  PLAYER_MESH Gameplay/PrototypeRig/PF_An_Prototype/Geometry/Armature_Mesh active=True mat=M_Armature_Body
+  PLAYER_MESH Gameplay/PrototypeRig/PF_An_Prototype/LanternSocket/LanternVisual/VIS_C1_C2_LotusLantern_Hand/VIS_Lotus_A21/Fit/MC_10003/MC_M_10003 active=True mat=A21_Lotus_URP
+OBJECT Gameplay/Enemies/HacAnh_01/Telegraph active=False pos=(25.00, 0.03, 206.40) scale=(1.20, 0.03, 1.60) colliders=0
+  R Gameplay/Enemies/HacAnh_01/Telegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Enemies/HacAnh_02/Telegraph active=False pos=(32.00, 0.03, 208.90) scale=(1.20, 0.03, 1.60) colliders=0
+  R Gameplay/Enemies/HacAnh_02/Telegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Zone_KimQuy/HoVeDa_Guardian/SweepTelegraph active=True pos=(0.00, 0.03, 290.40) scale=(3.00, 0.03, 2.40) colliders=0
+  R Gameplay/Zone_KimQuy/HoVeDa_Guardian/SweepTelegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Zone_KimQuy/HoVeDa_Guardian/SlamTelegraph active=True pos=(0.00, 0.03, 292.00) scale=(6.00, 0.02, 6.00) colliders=0
+  R Gameplay/Zone_KimQuy/HoVeDa_Guardian/SlamTelegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+SCENE Assets/_Project/Scenes/03_GiengTroiChimLac.unity dirty=False
+PLAYER Gameplay/PrototypeRig/PF_An_Prototype pos=(-6.00, 0.20, 0.00) prefab=Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab
+  PLAYER_MESH Gameplay/PrototypeRig/PF_An_Prototype/Geometry/Armature_Mesh active=True mat=M_Armature_Body
+  PLAYER_MESH Gameplay/PrototypeRig/PF_An_Prototype/LanternSocket/LanternVisual/VIS_LotusLantern_C2/VIS_Lotus_A21/Fit/MC_10003/MC_M_10003 active=True mat=A21_Lotus_URP
+OBJECT Gameplay/Enemies/HacAnh_C2_1/Telegraph active=False pos=(33.65, 18.03, 29.00) scale=(1.20, 0.03, 1.60) colliders=0
+  R Gameplay/Enemies/HacAnh_C2_1/Telegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Enemies/HacAnh_C2_2/Telegraph active=False pos=(21.15, 18.03, 29.00) scale=(1.20, 0.03, 1.60) colliders=0
+  R Gameplay/Enemies/HacAnh_C2_2/Telegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Enemies/HacAnhNem_L/AimTelegraph active=True pos=(24.25, 21.00, 23.50) scale=(1.00, 1.00, 1.00) colliders=0
+  R Gameplay/Enemies/HacAnhNem_L/AimTelegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Enemies/HacAnhNem_L/MeleeTelegraph active=True pos=(25.35, 21.03, 23.50) scale=(1.20, 0.03, 1.60) colliders=0
+  R Gameplay/Enemies/HacAnhNem_L/MeleeTelegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Enemies/HacAnhNem_R/AimTelegraph active=True pos=(24.25, 21.00, 34.50) scale=(1.00, 1.00, 1.00) colliders=0
+  R Gameplay/Enemies/HacAnhNem_R/AimTelegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Enemies/HacAnhNem_R/MeleeTelegraph active=True pos=(25.35, 21.03, 34.50) scale=(1.20, 0.03, 1.60) colliders=0
+  R Gameplay/Enemies/HacAnhNem_R/MeleeTelegraph type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/DiveTelegraph_C2 active=True pos=(-6.25, 18.00, 29.00) scale=(1.00, 1.00, 1.00) colliders=0
+  R Gameplay/DiveTelegraph_C2 type=MeshRenderer enabled=True mat=M_BO_Telegraph color=RGBA(1.000, 0.150, 0.100, 1.000)
+OBJECT Gameplay/Boss_ChimLac/GustTelegraph active=True pos=(-6.25, 25.20, 36.00) scale=(5.00, 5.00, 5.00) colliders=0
+  R Gameplay/Boss_ChimLac/GustTelegraph type=MeshRenderer enabled=True mat=M_BO_Mechanic color=RGBA(0.300, 0.900, 1.000, 0.280)
+OBJECT World_Geometry/ART_C2_Arena/Dive_Landing_Marker active=False pos=(75.75, 0.00, 24.00) scale=(2.40, 0.01, 2.40) colliders=0
+  R World_Geometry/ART_C2_Arena/Dive_Landing_Marker type=MeshRenderer enabled=True mat=Dive_Warning color=RGBA(0.800, 0.120, 0.080, 1.000)

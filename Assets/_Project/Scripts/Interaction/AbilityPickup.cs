@@ -48,6 +48,7 @@ public class AbilityPickup : MonoBehaviour, IInteractable
     {
         if (!CanInteract(interactor)) return;
         if (!worldState.TryAdd(StateSet.Abilities, abilityId)) return;
+        SoundscapeRuntime.Play(SoundCue.Ability);
         if (card != null) storyPanel.Show(card);
     }
 

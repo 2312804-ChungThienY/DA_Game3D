@@ -1,0 +1,7 @@
+Idle: human=True sample=ok handDelta=13.33deg footDelta=10.70deg rightHand=(-0.324, 1.198, -0.058)
+Walk_N: human=True sample=ok handDelta=24.23deg footDelta=10.99deg rightHand=(-0.272, 1.176, -0.154)
+Run_N: human=True sample=ok handDelta=35.86deg footDelta=14.04deg rightHand=(-0.260, 1.160, -0.198)
+JumpStart: human=True sample=ok handDelta=40.72deg footDelta=48.14deg rightHand=(-0.293, 1.644, -0.536)
+AN_Slash1: human=True sample=ok handDelta=38.00deg footDelta=10.72deg rightHand=(0.030, 1.581, -0.256)
+AN_Roll: human=True sample=ok handDelta=0.00deg footDelta=0.00deg rightHand=(-0.338, 0.328, -0.177)
+AN_LanternHold: human=True sample=ok handDelta=0.00deg footDelta=0.00deg rightHand=(-0.290, 0.495, -0.316)

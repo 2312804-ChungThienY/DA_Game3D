@@ -1,0 +1,13 @@
+SCENE Assets/_Project/Scenes/02_HangLinhMach.unity dirty=False roots=7 player=PF_An_Prototype
+  playerPos=(0.00, 0.20, -5.00) colliders=1 prefab=Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab
+  grip=KnifeGrip local=(0.000000, 0.000000, 0.000000) parent=hand_r
+  overrides=223
+  mod Knife m_LocalPosition.x=0.005035797
+  mod Knife m_LocalPosition.y=-0.00000012060627
+  mod Knife m_LocalPosition.z=-0.0008961763
+  checkpoints=4 navSurfaces=1
+SCENE Assets/_Project/Scenes/03_GiengTroiChimLac.unity dirty=False roots=8 player=PF_An_Prototype
+  playerPos=(-6.00, 0.20, 0.00) colliders=1 prefab=Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab
+  grip=KnifeGrip local=(0.000000, 0.000000, 0.000000) parent=hand_r
+  overrides=21
+  checkpoints=3 navSurfaces=1

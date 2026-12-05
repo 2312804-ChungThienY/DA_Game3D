@@ -1,0 +1,1 @@
+var s=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var a=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Where(t=>t.name.ToLower().Contains("palm")||t.name.ToLower().Contains("fern"));return string.Join("\n",a.Where(t=>t.position.y>16&&t.position.x<0&&t.position.z>20).Take(35).Select(t=>t.name+" "+t.position.ToString("F2")));

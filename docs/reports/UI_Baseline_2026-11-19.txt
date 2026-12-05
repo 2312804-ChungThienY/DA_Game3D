@@ -1,0 +1,2069 @@
+=== PF_AppRootUI ===
+PF_AppRootUI [on] rect=(100,100) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) AppRootUI
+  Canvas_AppRoot [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0)
+    Panel_Pause [off] rect=(0,0) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+      TXT_Title [on] rect=(1200,102) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 220) text="Tạm dừng" size=64 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      Card_JadeBronze [on] rect=(620,460) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+        REV_Border_Right [on] rect=(1,458) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Left [on] rect=(1,458) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Bottom [on] rect=(618,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Top [on] rect=(618,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        Kenney_Frame [off] rect=(620,460) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+        Title [on] rect=(540,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="TẠM DỪNG" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_Resume [on] rect=(420,62) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -120) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(404,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Tiếp tục hành trình" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_Settings [on] rect=(420,62) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -205) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(404,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Cài đặt" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_MainMenu [on] rect=(420,62) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -290) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(404,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Về menu chính" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+    Panel_Death [off] rect=(0,0) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+      TXT_Title [on] rect=(1200,115) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 160) text="Bạn đã gục ngã" size=72 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      Card_JadeBronze [on] rect=(700,420) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+        REV_Border_Right [on] rect=(1,418) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Left [on] rect=(1,418) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Bottom [on] rect=(698,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Top [on] rect=(698,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        Kenney_Frame [off] rect=(700,420) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+        Title [on] rect=(620,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="LINH MẠCH CHƯA TẮT" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Respawn_Hint [on] rect=(600,80) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 12) text="Trở lại mốc đã lưu để tiếp tục hành trình." size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_Respawn [on] rect=(270,60) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(-14, 55) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(254,44) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Hồi sinh" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_MainMenu [on] rect=(270,60) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(14, 55) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(254,44) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Về menu" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+    Panel_Settings [off] rect=(0,0) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+      TXT_Title [on] rect=(1200,102) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 260) text="Cài đặt" size=64 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      TXT_Volume [on] rect=(1200,51) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 150) text="Âm lượng tổng" size=32 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      TXT_Sensitivity [on] rect=(1200,51) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 30) text="Độ nhạy chuột" size=32 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      Card_JadeBronze [on] rect=(760,700) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+        REV_Border_Right [on] rect=(1,698) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Left [on] rect=(1,698) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Bottom [on] rect=(758,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Top [on] rect=(758,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        Kenney_Frame [off] rect=(760,700) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+        Title [on] rect=(680,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="CÀI ĐẶT" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        SLD_Volume [on] rect=(390,30) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(110, -126) Slider
+          Background [on] rect=(390,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(0, 0) img=RGBA(0.13, 0.24, 0.22, 1.00) sprite= type=Sliced
+          Fill Area [on] rect=(370,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(-5, 0)
+            Fill [on] rect=(10,15) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.38, 0.67, 0.52, 1.00) sprite= type=Sliced
+          Handle Slide Area [on] rect=(370,30) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+            Handle [on] rect=(20,30) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 1.00) sprite= type=Simple
+        Label_Âm lượng tổng [on] rect=(240,34) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -125) text="Âm lượng tổng" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Value_Âm lượng tổng [on] rect=(95,28) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-40, -95) text="" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        SLD_Music [on] rect=(390,30) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(110, -204) Slider
+          Background [on] rect=(390,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(0, 0) img=RGBA(0.13, 0.24, 0.22, 1.00) sprite= type=Sliced
+          Fill Area [on] rect=(370,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(-5, 0)
+            Fill [on] rect=(10,15) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.38, 0.67, 0.52, 1.00) sprite= type=Sliced
+          Handle Slide Area [on] rect=(370,30) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+            Handle [on] rect=(20,30) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 1.00) sprite= type=Simple
+        Label_Nhạc [on] rect=(240,34) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -203) text="Nhạc" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Value_Nhạc [on] rect=(95,28) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-40, -173) text="" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        SLD_SFX [on] rect=(390,30) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(110, -282) Slider
+          Background [on] rect=(390,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(0, 0) img=RGBA(0.13, 0.24, 0.22, 1.00) sprite= type=Sliced
+          Fill Area [on] rect=(370,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(-5, 0)
+            Fill [on] rect=(10,15) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.38, 0.67, 0.52, 1.00) sprite= type=Sliced
+          Handle Slide Area [on] rect=(370,30) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+            Handle [on] rect=(20,30) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 1.00) sprite= type=Simple
+        Label_Hiệu ứng [on] rect=(240,34) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -281) text="Hiệu ứng" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Value_Hiệu ứng [on] rect=(95,28) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-40, -251) text="" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        SLD_Sensitivity [on] rect=(390,30) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(110, -360) Slider
+          Background [on] rect=(390,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(0, 0) img=RGBA(0.13, 0.24, 0.22, 1.00) sprite= type=Sliced
+          Fill Area [on] rect=(370,15) anchor=(0.00, 0.25)/(1.00, 0.75) pos=(-5, 0)
+            Fill [on] rect=(10,15) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.38, 0.67, 0.52, 1.00) sprite= type=Sliced
+          Handle Slide Area [on] rect=(370,30) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+            Handle [on] rect=(20,30) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 1.00) sprite= type=Simple
+        Label_Độ nhạy chuột [on] rect=(240,34) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -359) text="Độ nhạy chuột" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Value_Độ nhạy chuột [on] rect=(95,28) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-40, -329) text="" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        TGL_Fullscreen [on] rect=(620,42) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -508)
+          Background [on] rect=(20,20) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(10, -10) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Sliced
+            Checkmark [on] rect=(20,20) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+          Label [on] rect=(360,40) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(40, 0) text="Toàn màn hình" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Quality_Label [on] rect=(240,40) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -432) text="Chất lượng" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        DD_Quality [on] rect=(390,44) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-40, -429) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Sliced Dropdown
+          Label [on] rect=(355,31) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(-8, -1) text="Thấp" size=20 color=RGBA(0.94, 0.92, 0.83, 1.00)
+          Arrow [on] rect=(20,20) anchor=(1.00, 0.50)/(1.00, 0.50) pos=(-15, 0) img=RGBA(0.68, 0.55, 0.30, 1.00) sprite= type=Simple
+          Template [off] rect=(390,150) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 2) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Sliced
+            Viewport [on] rect=(372,150) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Sliced
+              Content [on] rect=(372,28) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0)
+            Scrollbar [on] rect=(20,150) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Sliced
+              Sliding Area [on] rect=(0,130) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        BTN_Back [on] rect=(250,56) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 36) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(234,40) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Trở lại" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+    Panel_Confirm [off] rect=(0,0) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+      Card_JadeBronze [on] rect=(720,410) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+        REV_Border_Right [on] rect=(1,408) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Left [on] rect=(1,408) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Bottom [on] rect=(718,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        REV_Border_Top [on] rect=(718,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+        Kenney_Frame [off] rect=(720,410) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+        Title [on] rect=(640,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="XÁC NHẬN" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        TXT_Message [on] rect=(620,120) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 12) text="" size=23 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_Yes [on] rect=(250,58) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(-14, 42) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(234,42) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đồng ý" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        BTN_No [on] rect=(250,58) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(14, 42) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+          Label [on] rect=(234,42) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Quay lại" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+    Toast_Jade [off] rect=(900,62) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 52) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+      REV_Border_Right [on] rect=(1,60) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      REV_Border_Left [on] rect=(1,60) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      REV_Border_Bottom [on] rect=(898,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      REV_Border_Top [on] rect=(898,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      Kenney_Frame [off] rect=(900,62) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+      TXT_Toast [off] rect=(872,34) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+  EventSystem [on]
+  C1_UI_Theme [on]
+=== Assets/_Project/Scenes/01_MainMenu.unity dirty=False ===
+Canvas_MainMenu [on] rect=(1920,1080) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(960, 540)
+  C1_MainMenu_Theme [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.04, 0.07, 0.07, 1.00) sprite= type=Simple
+    Kenney_Frame [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+    Cave_Backdrop [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.75, 0.82, 0.77, 1.00) sprite=Assets/_Project/Art/Chapter01Completion/UI/Menu_Cave.png type=Simple
+    Title_Shade [on] rect=(840,1300) anchor=(0.00, 0.50)/(0.00, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+      REV_Border_Right [on] rect=(1,1298) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      REV_Border_Left [on] rect=(1,1298) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      REV_Border_Bottom [on] rect=(838,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      REV_Border_Top [on] rect=(838,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+      Kenney_Frame [off] rect=(840,1300) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+  TXT_Title [on] rect=(1600,126) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 300) text="Sơn Đoòng: Cõi Mộng Kỳ Thần" size=84 color=RGBA(1.00, 0.85, 0.45, 1.00)
+  TXT_Subtitle [on] rect=(1600,51) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 215) text="Echoes of the Ancient Realm" size=34 color=RGBA(0.80, 0.80, 0.75, 1.00)
+  BTN_NewGame [on] rect=(470,62) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(126, -511) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+    Label [on] rect=(454,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Chơi mới" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+  BTN_Continue [on] rect=(470,62) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(126, -427) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+    Label [on] rect=(454,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Tiếp tục" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+  BTN_Settings [on] rect=(470,62) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(126, -595) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+    Label [on] rect=(454,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Cài đặt" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+  BTN_Quit [on] rect=(470,62) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(126, -679) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+    Label [on] rect=(454,46) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Thoát" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+  Title_SonDoong [on] rect=(900,120) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(118, -134) text="SƠN ĐOÒNG" size=78 color=RGBA(0.94, 0.92, 0.83, 1.00)
+  Subtitle [on] rect=(700,60) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(124, -264) text="CÕI MỘNG KỲ THẦN" size=27 color=RGBA(0.68, 0.55, 0.30, 1.00)
+  Chapter [on] rect=(720,40) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(124, -326) text="CHƯƠNG I  /  LINH MẠCH KIM QUY" size=18 color=RGBA(0.69, 0.77, 0.70, 1.00)
+  Journey [on] rect=(780,42) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(126, 85) text="Khám phá lòng hang. Đánh thức linh mạch." size=19 color=RGBA(0.72, 0.79, 0.73, 1.00)
+=== Assets/_Project/Scenes/02_HangLinhMach.unity dirty=False ===
+Gameplay [on]
+  Checkpoint_CampSpawn [on]
+  Seal_CampExit [on]
+    Barrier [on]
+      VIS_SealedDoor_FBX [on]
+        Fit [on]
+          Doors_RoundArch [on]
+            Doors_RoundArch_L [on]
+            Doors_RoundArch_R [on]
+        Seal_Sigil [on]
+          Rune_0 [on]
+          Rune_1 [on]
+          Rune_2 [on]
+          Rune_3 [on]
+          Rune_4 [on]
+          Rune_5 [on]
+      VIS_Portal_A22 [on]
+        Fit [on]
+          Portal_A22 [on]
+      Sealed_Stone_Leaf [on]
+      VIS_Seal_Emblem [on]
+        Bronze_Inlay_0 [on]
+        Bronze_Inlay_1 [on]
+        Bronze_Inlay_2 [on]
+        Seal_Ray_0 [on]
+        Seal_Ray_1 [on]
+        Seal_Ray_2 [on]
+        Seal_Ray_3 [on]
+        Seal_Ray_4 [on]
+        Seal_Ray_5 [on]
+        Seal_Ray_6 [on]
+        Seal_Ray_7 [on]
+        Seal_Ray_8 [on]
+        Seal_Ray_9 [on]
+        Seal_Ray_10 [on]
+        Seal_Ray_11 [on]
+    AimPoint [on]
+  PrototypeRig [on]
+    PlayerFollowCamera [on]
+    MainCamera [on]
+    PF_An_Prototype [on]
+      PlayerCameraRoot [on]
+      Skeleton [on]
+        An_HumanVisual [on]
+          An_Eyebrows [on]
+          An_Eyes [on]
+          An_Hair_SimpleParted [on]
+          An_Head [on]
+          An_Male_Peasant_Arms [on]
+          An_Male_Peasant_Body [on]
+          An_Male_Peasant_Feet [on]
+          An_Male_Peasant_Legs [on]
+          An_Rig [on]
+            root [on]
+              pelvis [on]
+      InteractionOrigin [on]
+      LanternSocket [on]
+        LanternVisual [on]
+          Body [on]
+          LanternLight [on]
+          FocusLight [on]
+          VIS_LotusLantern [off]
+            Lotus_Petals [on]
+            Lotus_Heart [on]
+            Bronze_Handle [on]
+          VIS_C1_C2_LotusLantern_Hand [on]
+            VIS_Lotus_A21 [on]
+              Fit [on]
+            Bronze_Handle [on]
+      SlashFX [off]
+    Canvas_Gameplay [on] rect=(1920,1080) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(960, 540)
+      C1_HUD_Theme [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Vitals_Frame [on] rect=(348,176) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -38) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+          REV_Border_Right [on] rect=(1,174) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Left [on] rect=(1,174) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Bottom [on] rect=(346,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Top [on] rect=(346,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          Kenney_Frame [off] rect=(348,176) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+          Resource_0 [on] rect=(312,48) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(18, -10) img=RGBA(0.00, 0.00, 0.00, 0.00) sprite= type=Simple
+            Kenney_Frame [off] rect=(312,48) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+            Label [on] rect=(312,25) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) text="Bar_Health" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Track [on] rect=(312,10) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 4) img=RGBA(0.12, 0.19, 0.18, 1.00) sprite= type=Simple
+              Kenney_Frame [on] rect=(312,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+              Fill [on] rect=(312,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.76, 0.20, 0.22, 1.00) sprite= type=Simple
+          Resource_1 [on] rect=(312,48) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(18, -62) img=RGBA(0.00, 0.00, 0.00, 0.00) sprite= type=Simple
+            Kenney_Frame [off] rect=(312,48) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+            Label [on] rect=(312,25) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) text="Bar_Stamina" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Track [on] rect=(312,10) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 4) img=RGBA(0.12, 0.19, 0.18, 1.00) sprite= type=Simple
+              Kenney_Frame [on] rect=(312,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+              Fill [on] rect=(312,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.28, 0.65, 0.46, 1.00) sprite= type=Simple
+          Resource_2 [on] rect=(312,48) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(18, -114) img=RGBA(0.00, 0.00, 0.00, 0.00) sprite= type=Simple
+            Kenney_Frame [off] rect=(312,48) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+            Label [on] rect=(312,25) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) text="Bar_Lantern" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Track [on] rect=(312,10) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 4) img=RGBA(0.12, 0.19, 0.18, 1.00) sprite= type=Simple
+              Kenney_Frame [on] rect=(312,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+              Fill [on] rect=(312,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.91, 0.64, 0.22, 1.00) sprite= type=Simple
+        Potion_Quickslot [on] rect=(286,56) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(42, 42) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+          REV_Border_Right [on] rect=(1,54) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Left [on] rect=(1,54) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Bottom [on] rect=(284,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Top [on] rect=(284,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          Kenney_Frame [off] rect=(286,56) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+          TXT_Potions [on] rect=(260,30) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(13, -13) text="[Q] Thuốc máu: 0" size=20 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        Quest_Frame [on] rect=(480,186) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-42, -38) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+          REV_Border_Right [on] rect=(1,184) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Left [on] rect=(1,184) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Bottom [on] rect=(478,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          REV_Border_Top [on] rect=(478,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+          Kenney_Frame [off] rect=(480,186) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+          Quest_Header [on] rect=(435,28) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(22, -16) text="LINH MẠCH KIM QUY" size=18 color=RGBA(0.68, 0.55, 0.30, 1.00)
+          TXT_QuestObjective [on] rect=(435,65) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(22, -57) text="MUC TIEU" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+          Quest_Progress [on] rect=(435,30) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(22, 16) text="Mảnh trống  0/3     •     Câu đố  0/2" size=18 color=RGBA(0.69, 0.83, 0.73, 1.00)
+        TXT_InteractionPrompt [on] rect=(950,60) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 154) text="Nhấn E để tương tác" size=24 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        TXT_LanternEnergy [on] rect=(465,38) anchor=(1.00, 0.00)/(1.00, 0.00) pos=(-42, 94) text="100/100 Giữ chuột để chiếu" size=18 color=RGBA(0.68, 0.55, 0.30, 1.00)
+        Controls [on] rect=(1020,32) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(90, 42) text="WASD  Di chuyển     E  Tương tác     I  Túi đồ     J  Nhật ký     Esc  Tạm dừng" size=17 color=RGBA(0.72, 0.80, 0.75, 0.90)
+        Area_Title [on] rect=(550,45) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -44) text="" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        TXT_SealProgress [on] rect=(900,38) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 226) text="Đã xóa phong ấn" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        TXT_DrumPuzzleStatus [on] rect=(900,38) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 226) text="Thu tu trong: 0/3" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+        TXT_MirrorStatus [on] rect=(900,38) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 226) text="Ngoc nhan sang: 0.0/1.0" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+      TXT_PlayerHealth [off] rect=(600,40) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(30, -30) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      TXT_PlayerStamina [off] rect=(600,40) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(30, -70) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      HUD_Bars [on] rect=(420,170) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(30, -30) HudBars
+        Bar_Health [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+        Bar_Stamina [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, -36) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+        LanternGroup [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, -72)
+          Bar_Lantern [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+      LockOnMarker [on] rect=(36,36) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(1.00, 0.30, 0.20, 0.90) sprite= type=Simple
+      BossBar [off] rect=(560,60) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -112) img=RGBA(0.04, 0.08, 0.07, 0.96) sprite= type=Simple
+        Fill [on] rect=(556,56) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(2, 0) img=RGBA(0.56, 0.22, 0.19, 1.00) sprite= type=Simple
+        Label [on] rect=(560,60) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Hộ vệ Đá" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+      UI_Inventory [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) InventoryPanel
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+          Window [on] rect=(1200,680) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.08, 0.08, 0.10, 0.96) sprite= type=Simple
+            Title [on] rect=(1100,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 300) text="Túi đồ  (I hoặc Esc để đóng)" size=34 color=RGBA(1.00, 1.00, 1.00, 1.00)
+          Card_JadeBronze [on] rect=(1200,820) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+            REV_Border_Right [on] rect=(1,818) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Left [on] rect=(1,818) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Bottom [on] rect=(1198,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Top [on] rect=(1198,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            Kenney_Frame [off] rect=(1200,820) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+            Title [on] rect=(960,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="TÚI ĐỒ  /  CHẾ TẠO" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Slot_0 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -118) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_1 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(188, -118) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_2 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(336, -118) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_3 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(484, -118) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_4 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -264) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_5 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(188, -264) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_6 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(336, -264) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_7 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(484, -264) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_8 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -410) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_9 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(188, -410) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_10 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(336, -410) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_11 [on] rect=(134,132) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(484, -410) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(124,42) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 9) text="—" size=17 color=RGBA(0.94, 0.92, 0.83, 1.00)
+              Item_Icon [on] rect=(68,68) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            TXT_Detail [on] rect=(560,120) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(44, -584) text="" size=20 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_KeyItems [on] rect=(465,168) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-34, -514) text="" size=18 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            BTN_Close [on] rect=(270,54) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 28) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(254,38) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đóng túi" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            REV_Recipe [on] rect=(468,366) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-34, -118) img=RGBA(0.06, 0.15, 0.13, 0.98) sprite= type=Simple
+              REV_Border_Right [on] rect=(1,364) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Left [on] rect=(1,364) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Bottom [on] rect=(466,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Top [on] rect=(466,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              Recipe_Title [on] rect=(420,38) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(24, -20) text="CHẾ BÌNH MÁU" size=25 color=RGBA(0.84, 0.72, 0.44, 1.00)
+              Recipe_Ingredients [on] rect=(420,124) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(24, -76) text="" size=21 color=RGBA(0.92, 0.95, 0.89, 1.00)
+              Recipe_Status [on] rect=(420,53) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(24, 83) text="Thu thập nguyên liệu quanh hang." size=17 color=RGBA(0.71, 0.82, 0.74, 1.00)
+              BTN_CraftHealthPotion [on] rect=(420,52) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 22) img=RGBA(0.24, 0.39, 0.27, 1.00) sprite= type=Simple Button
+      UI_Crafting [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+          Window [on] rect=(760,460) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.08, 0.08, 0.10, 0.96) sprite= type=Simple
+            Title [on] rect=(700,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 185) text="Chế thuốc tại lửa trại" size=34 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Ingredients [on] rect=(320,120) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-170, 70) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Result [on] rect=(340,120) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(180, 70) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Reason [on] rect=(700,60) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -50) text="" size=24 color=RGBA(1.00, 0.85, 0.50, 1.00)
+            BTN_Craft [on] rect=(220,60) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-130, -165) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(220,60) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Chế thuốc" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Close [on] rect=(220,60) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(130, -165) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(220,60) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đóng" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      UI_Quiz [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.70) sprite= type=Simple
+          Window [on] rect=(1150,720) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.07, 0.07, 0.09, 0.97) sprite= type=Simple
+            TXT_Header [on] rect=(1080,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 310) text="Bệ Vấn Đáp" size=28 color=RGBA(1.00, 0.80, 0.45, 1.00)
+            TXT_Question [on] rect=(1060,120) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 220) text="" size=32 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Option0 [on] rect=(1000,70) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 100) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(1000,70) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Option1 [on] rect=(1000,70) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(1000,70) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Option2 [on] rect=(1000,70) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -64) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(1000,70) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Option3 [on] rect=(1000,70) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -146) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(1000,70) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Explanation [on] rect=(1060,110) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -250) text="" size=24 color=RGBA(1.00, 0.90, 0.60, 1.00)
+            BTN_Retry [on] rect=(240,56) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -320) img=RGBA(0.25, 0.20, 0.12, 0.95) sprite= type=Simple Button
+              Label [on] rect=(240,56) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Thử lại" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      UI_Journal [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+          Window [on] rect=(1400,800) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.08, 0.07, 0.06, 0.97) sprite= type=Simple
+            Title [on] rect=(1300,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 360) text="Nhật ký  (J hoặc Esc để đóng)" size=34 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            Viewport [on] rect=(880,640) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(200, 10) img=RGBA(1.00, 1.00, 1.00, 0.03) sprite= type=Simple
+            REV_Scrollbar [on] rect=(7,640) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(1087, 10) img=RGBA(0.10, 0.20, 0.17, 1.00) sprite= type=Simple
+              Handle [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 1.00) sprite= type=Simple
+          Card_JadeBronze [on] rect=(1040,700) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+            REV_Border_Right [on] rect=(1,698) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Left [on] rect=(1,698) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Bottom [on] rect=(1038,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Top [on] rect=(1038,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            Kenney_Frame [off] rect=(1040,700) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+            Title [on] rect=(960,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="NHẬT KÝ HÀNH TRÌNH" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_Objective [on] rect=(350,260) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -120) text="" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_Points [on] rect=(350,70) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(40, 130) text="" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Scroll_TXT_Knowledge [on] rect=(570,430) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(425, -115) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+              REV_Border_Right [on] rect=(1,428) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Left [on] rect=(1,428) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Bottom [on] rect=(568,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Top [on] rect=(568,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              Kenney_Frame [off] rect=(570,430) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+              TXT_Knowledge [on] rect=(546,414) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) text="" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            BTN_Close [on] rect=(250,54) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 30) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(234,38) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đóng nhật ký" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            REV_Scrollbar [on] rect=(7,430) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(1002, -115) img=RGBA(0.10, 0.20, 0.17, 1.00) sprite= type=Simple
+              Handle [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 1.00) sprite= type=Simple
+            REV_ScrollHelp [on] rect=(570,25) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(425, 120) text="Cuộn chuột để đọc toàn bộ ghi chép." size=16 color=RGBA(0.69, 0.77, 0.70, 1.00)
+      UI_StoryCard [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+          Card_JadeBronze [on] rect=(1060,760) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+            REV_Border_Right [on] rect=(1,758) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Left [on] rect=(1,758) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Bottom [on] rect=(1058,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            REV_Border_Top [on] rect=(1058,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+            Kenney_Frame [off] rect=(1060,760) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+            Title [on] rect=(980,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_Title [on] rect=(975,88) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -34) text="" size=30 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Scroll_TXT_Body [on] rect=(975,460) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -148) img=RGBA(0.04, 0.11, 0.10, 0.98) sprite= type=Simple
+              REV_Border_Right [on] rect=(1,458) anchor=(1.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Left [on] rect=(1,458) anchor=(0.00, 0.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Bottom [on] rect=(973,1) anchor=(0.00, 0.00)/(1.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              REV_Border_Top [on] rect=(973,1) anchor=(0.00, 1.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 0.50) sprite= type=Simple
+              Kenney_Frame [off] rect=(975,460) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.68, 0.55, 0.30, 0.55) sprite=Assets/_Project/Art/Chapter01Completion/UI/Panel_Frame.png type=Sliced
+              TXT_Body [on] rect=(951,444) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) text="" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            BTN_Continue [on] rect=(360,58) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 36) img=RGBA(0.10, 0.20, 0.18, 1.00) sprite= type=Simple Button
+              Label [on] rect=(344,42) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Về menu chính" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            REV_Scrollbar [on] rect=(7,460) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(1024, -148) img=RGBA(0.10, 0.20, 0.17, 1.00) sprite= type=Simple
+              Handle [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 1.00) sprite= type=Simple
+  Spawn_Camp [on]
+  Spawn_Marker [on]
+  Campfire_Placeholder [on]
+    Fire_Base [on]
+    Fire_OrangeMarker [on]
+    Fire_TopMarker [on]
+    VIS_Checkpoint_Fire [on]
+      Bonfire [on]
+        ModelFit [on]
+          Bonfire_Fire [off]
+      FireRing_0 [on]
+        ModelFit [on]
+          Rock_1 [on]
+      FireRing_1 [on]
+        ModelFit [on]
+          Rock_2 [on]
+      FireRing_2 [on]
+        ModelFit [on]
+          Rock_3 [on]
+      FireRing_3 [on]
+        ModelFit [on]
+          Rock_1 [on]
+      FireRing_4 [on]
+        ModelFit [on]
+          Rock_2 [on]
+      FireRing_5 [on]
+        ModelFit [on]
+          Rock_3 [on]
+      FireRing_6 [on]
+        ModelFit [on]
+          Rock_1 [on]
+      FireRing_7 [on]
+        ModelFit [on]
+          Rock_2 [on]
+      FireRing_8 [on]
+        ModelFit [on]
+          Rock_3 [on]
+      FireRing_9 [on]
+        ModelFit [on]
+          Rock_1 [on]
+  Camp_Interactables [on]
+    PF_LanternPickup [on]
+      VIS_Lantern_Core [on]
+      VIS_Lantern_Base [on]
+      VIS_Lantern_Cap [on]
+      VIS_Lantern_Rib [on]
+      VIS_Lantern_Rib [on]
+      VIS_Lantern_Rib [on]
+      VIS_Lantern_Rib [on]
+      VIS_Lantern_Rib [on]
+      VIS_Lantern_Rib [on]
+      VIS_LotusLantern [off]
+        Lotus_Petals [on]
+        Lotus_Heart [on]
+        Bronze_Handle [on]
+      VIS_C1_C2_LotusLantern_Pickup [on]
+        VIS_Lotus_A21 [on]
+          Fit [on]
+            MC_10003 [on]
+              Dummy001 [on]
+              EF_Model_collecte_aura  [on]
+              EF_Model_collecte_obj2 [on]
+              MC_M_10003 [on]
+        Bronze_Handle [on]
+    LanternPedestal [on]
+      VIS_LanternPedestal_A24 [on]
+        Fit [on]
+          Pedestal_A24 [on]
+    Lantern_YellowMarker [off]
+    Lantern_AreaMarker [on]
+  Passage_To_MossGarden [on]
+  Puzzle_Drum_01 [on]
+    Drum_A [on]
+      DrumLabel_A [on]
+      HitIndicator [off]
+      VIS_C1_DrumPedestal [on]
+        Bronze_Body [on]
+        Bronze_Foot [on]
+        Bronze_Head [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+      ART_Drum_ReadingLight [on]
+      VIS_DongSon_Playable [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+    Drum_B [on]
+      DrumLabel_B [on]
+      HitIndicator [off]
+      VIS_C1_DrumPedestal [on]
+        Bronze_Body [on]
+        Bronze_Foot [on]
+        Bronze_Head [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+      ART_Drum_ReadingLight [on]
+      VIS_DongSon_Playable [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+    Drum_C [on]
+      DrumLabel_C [on]
+      HitIndicator [off]
+      VIS_C1_DrumPedestal [on]
+        Bronze_Body [on]
+        Bronze_Foot [on]
+        Bronze_Head [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+        Drum_Stud [on]
+      ART_Drum_ReadingLight [on]
+      VIS_DongSon_Playable [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+    Door [on]
+      VIS_DrumDoor_Engraving [on]
+        SunDisc_DrumDoor [on]
+        Engraved_Ring_DrumDoor_0 [on]
+        Engraved_Ring_DrumDoor_1 [on]
+        Engraved_Ring_DrumDoor_2 [on]
+        Sun_Rays_DrumDoor [on]
+      VIS_SealedDoor_FBX [on]
+        Fit [on]
+          Doors_RoundArch [on]
+            Doors_RoundArch_L [on]
+            Doors_RoundArch_R [on]
+        Seal_Sigil [on]
+          Rune_0 [on]
+          Rune_1 [on]
+          Rune_2 [on]
+          Rune_3 [on]
+          Rune_4 [on]
+          Rune_5 [on]
+      VIS_Portal_A22 [on]
+        Fit [on]
+          Portal_A22 [on]
+      Sealed_Stone_Leaf [on]
+      VIS_Seal_Emblem [on]
+        Bronze_Inlay_0 [on]
+        Bronze_Inlay_1 [on]
+        Bronze_Inlay_2 [on]
+        Seal_Ray_0 [on]
+        Seal_Ray_1 [on]
+        Seal_Ray_2 [on]
+        Seal_Ray_3 [on]
+        Seal_Ray_4 [on]
+        Seal_Ray_5 [on]
+        Seal_Ray_6 [on]
+        Seal_Ray_7 [on]
+        Seal_Ray_8 [on]
+        Seal_Ray_9 [on]
+        Seal_Ray_10 [on]
+        Seal_Ray_11 [on]
+    RewardDisplay [off]
+      RewardPedestal [on]
+      RewardMarker_B [off]
+      Pickup_DrumB [on]
+        VIS_BronzeFragment [on]
+        VIS_DrumFragment [on]
+          Bronze_Arc [on]
+          Engraved_Ring [on]
+    ResetPedestal [on]
+      VIS_ResetPedestal_A24 [on]
+        Fit [on]
+          Pedestal_A24 [on]
+  Puzzle_Mirror_01 [on]
+    BeamSource [on]
+      VIS_C1_GroundedLotusProjector [on]
+        A24_StoneStand [on]
+          Fit [on]
+            Pedestal_A24 [on]
+        A21_LotusLamp [on]
+          Fit [on]
+            MC_10003 [on]
+              Dummy001 [on]
+              EF_Model_collecte_aura  [on]
+              EF_Model_collecte_obj2 [on]
+              MC_M_10003 [on]
+        Ivory_LightCore [on]
+        Warm_LocalLight [on]
+        Mirror_FocusLight [on]
+    Receiver [on]
+      Base [on]
+      VIS_ReceiverCrystal [on]
+        Fit [on]
+          Crystal3 [on]
+    Mirror_01 [on]
+      MirrorSurface [on]
+      FrontMarker [on]
+      Base [on]
+      VIS_C1_MirrorFrame [on]
+        Mirror_Frame [on]
+      Front_Silver_Face [on]
+      VIS_A23_Mirror [on]
+        Fit [on]
+          Mirror_A23 [on]
+      Back_Bronze_Face [on]
+    Mirror_02 [on]
+      MirrorSurface [on]
+      FrontMarker [on]
+      Base [on]
+      VIS_C1_MirrorFrame [on]
+        Mirror_Frame [on]
+      Front_Silver_Face [on]
+      VIS_A23_Mirror [on]
+        Fit [on]
+          Mirror_A23 [on]
+      Back_Bronze_Face [on]
+    Door_Test [on]
+      VIS_SealedDoor_FBX [on]
+        Fit [on]
+          Doors_RoundArch [on]
+            Doors_RoundArch_L [on]
+            Doors_RoundArch_R [on]
+        Seal_Sigil [on]
+          Rune_0 [on]
+          Rune_1 [on]
+          Rune_2 [on]
+          Rune_3 [on]
+          Rune_4 [on]
+          Rune_5 [on]
+      VIS_Portal_A22 [on]
+        Fit [on]
+          Portal_A22 [on]
+      Sealed_Stone_Leaf [on]
+      VIS_Seal_Emblem [on]
+        Bronze_Inlay_0 [on]
+        Bronze_Inlay_1 [on]
+        Bronze_Inlay_2 [on]
+        Seal_Ray_0 [on]
+        Seal_Ray_1 [on]
+        Seal_Ray_2 [on]
+        Seal_Ray_3 [on]
+        Seal_Ray_4 [on]
+        Seal_Ray_5 [on]
+        Seal_Ray_6 [on]
+        Seal_Ray_7 [on]
+        Seal_Ray_8 [on]
+        Seal_Ray_9 [on]
+        Seal_Ray_10 [on]
+        Seal_Ray_11 [on]
+    RewardDisplay [off]
+      RewardPedestal [on]
+      RewardMarker_Bronze [off]
+      Pickup_DrumC [on]
+        VIS_BronzeFragment [on]
+        VIS_DrumFragment [on]
+          Bronze_Arc [on]
+          Engraved_Ring [on]
+  CP_DienTrong [on]
+    Altar [on]
+    SpawnPoint [on]
+    VIS_CheckpointBowl [on]
+    VIS_CheckpointJade [on]
+    VIS_CheckpointCrystal [on]
+      Fit [on]
+        Crystal2 [on]
+    VIS_Checkpoint_A24 [on]
+      Fit [on]
+        Pedestal_A24 [on]
+    Checkpoint_Heart [on]
+      Fit [on]
+        Crystal2 [on]
+  CP_TruocDan [on]
+    Altar [on]
+    SpawnPoint [on]
+    VIS_CheckpointBowl [on]
+    VIS_CheckpointJade [on]
+    VIS_CheckpointCrystal [on]
+      Fit [on]
+        Crystal2 [on]
+    VIS_Checkpoint_A24 [on]
+      Fit [on]
+        Pedestal_A24 [on]
+    Checkpoint_Heart [on]
+      Fit [on]
+        Crystal2 [on]
+  Enemies [on]
+    HacAnh_01 [on]
+      Body [on]
+      Face [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      Telegraph [off]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          Ghost [on]
+            CharacterArmature [on]
+              Root [on]
+            Ghost [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+    Patrol_A [on]
+    Patrol_B [on]
+    HacAnh_02 [on]
+      Body [on]
+      Face [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      Telegraph [off]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          Ghost [on]
+            CharacterArmature [on]
+              Root [on]
+            Ghost [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+  Zone_KimQuy [on]
+    Gate_DanKimQuy [on]
+      Door [on]
+        VIS_SealedDoor_FBX [on]
+          Fit [on]
+            Doors_RoundArch [on]
+              Doors_RoundArch_L [on]
+              Doors_RoundArch_R [on]
+          Seal_Sigil [on]
+            Rune_0 [on]
+            Rune_1 [on]
+            Rune_2 [on]
+            Rune_3 [on]
+            Rune_4 [on]
+            Rune_5 [on]
+        VIS_Portal_A22 [on]
+          Fit [on]
+            Portal_A22 [on]
+        Sealed_Stone_Leaf [on]
+        VIS_Seal_Emblem [on]
+          Bronze_Inlay_0 [on]
+          Bronze_Inlay_1 [on]
+          Bronze_Inlay_2 [on]
+          Seal_Ray_0 [on]
+          Seal_Ray_1 [on]
+          Seal_Ray_2 [on]
+          Seal_Ray_3 [on]
+          Seal_Ray_4 [on]
+          Seal_Ray_5 [on]
+          Seal_Ray_6 [on]
+          Seal_Ray_7 [on]
+          Seal_Ray_8 [on]
+          Seal_Ray_9 [on]
+          Seal_Ray_10 [on]
+          Seal_Ray_11 [on]
+    HoVeDa_Guardian [on]
+      Body [on]
+      Head [on]
+      FaceGlow [on]
+      Arm_L [on]
+      Arm_R [on]
+      SweepTelegraph [on]
+      SlamTelegraph [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          GiantModel01_Flat - Golem_Flat [on]
+            Rig [on]
+              B-root [on]
+            SkinnedMeshes [on]
+              Body [on]
+              Head [on]
+              Jaw [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+    Gate_ArenaLock [on]
+      VIS_SealedDoor_FBX [on]
+        Fit [on]
+          Doors_RoundArch [on]
+            Doors_RoundArch_L [on]
+            Doors_RoundArch_R [on]
+        Seal_Sigil [on]
+          Rune_0 [on]
+          Rune_1 [on]
+          Rune_2 [on]
+          Rune_3 [on]
+          Rune_4 [on]
+          Rune_5 [on]
+      VIS_Portal_A22 [on]
+        Fit [on]
+          Portal_A22 [on]
+      Sealed_Stone_Leaf [on]
+      VIS_Seal_Emblem [on]
+        Bronze_Inlay_0 [on]
+        Bronze_Inlay_1 [on]
+        Bronze_Inlay_2 [on]
+        Seal_Ray_0 [on]
+        Seal_Ray_1 [on]
+        Seal_Ray_2 [on]
+        Seal_Ray_3 [on]
+        Seal_Ray_4 [on]
+        Seal_Ray_5 [on]
+        Seal_Ray_6 [on]
+        Seal_Ray_7 [on]
+        Seal_Ray_8 [on]
+        Seal_Ray_9 [on]
+        Seal_Ray_10 [on]
+        Seal_Ray_11 [on]
+    ArenaTrigger [on]
+    Altar_TrongDong [on]
+      Base [on]
+      RestoredDrum [on]
+        VIS_DongSon_Restored [on]
+          Restored_DongSon_Drum [on]
+            Fit [on]
+              filetex [on]
+      ReadyGlow [on]
+      VIS_C1_KimQuy_Statue [on]
+        Statue_Plinth [on]
+        Plinth_Cornice [on]
+        KimQuy_Shell [on]
+        KimQuy_Shell_Rim [on]
+        KimQuy_Neck [on]
+        KimQuy_Head [on]
+        KimQuy_Foot [on]
+        KimQuy_Foot [on]
+        KimQuy_Eye [on]
+        KimQuy_Foot [on]
+        KimQuy_Foot [on]
+        KimQuy_Eye [on]
+        Shell_Inlay_0 [on]
+        Shell_Inlay_1 [on]
+        Shell_Inlay_2 [on]
+    CP_KimQuy [on]
+      Altar [on]
+      SpawnPoint [on]
+      VIS_CheckpointBowl [on]
+      VIS_CheckpointJade [on]
+      VIS_CheckpointCrystal [on]
+        Fit [on]
+          Crystal2 [on]
+      VIS_Checkpoint_A24 [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Checkpoint_Heart [on]
+        Fit [on]
+          Crystal2 [on]
+    ChapterExit_C1 [on]
+      Portal [on]
+  Pickups [on]
+    Pickup_la_cam_01 [on]
+      VIS_Herb [on]
+        ModelFit [on]
+          Plant_1 [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Plant_2 [off]
+      VIS_C1_LaCam_PurpleLeaves [off]
+      VIS_C1_LaCam_VioletLight [on]
+      VIS_C1_C2_LaCam_BroadLeaf [on]
+        Fit [on]
+          Plant_2 [on]
+      VIS_C1_C2_LaCam_PurpleLeaves [on]
+        Fit [on]
+          Plant_2 [on]
+    Pickup_la_cam_02 [on]
+      VIS_Herb [on]
+        ModelFit [on]
+          Plant_1 [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Plant_2 [off]
+      VIS_C1_LaCam_PurpleLeaves [off]
+      VIS_C1_LaCam_VioletLight [on]
+      VIS_C1_C2_LaCam_BroadLeaf [on]
+        Fit [on]
+          Plant_2 [on]
+      VIS_C1_C2_LaCam_PurpleLeaves [on]
+        Fit [on]
+          Plant_2 [on]
+    Pickup_la_cam_03 [on]
+      VIS_Herb [on]
+        ModelFit [on]
+          Plant_1 [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Plant_2 [off]
+      VIS_C1_LaCam_PurpleLeaves [off]
+      VIS_C1_LaCam_VioletLight [on]
+      VIS_C1_C2_LaCam_BroadLeaf [on]
+        Fit [on]
+          Plant_2 [on]
+      VIS_C1_C2_LaCam_PurpleLeaves [on]
+        Fit [on]
+          Plant_2 [on]
+    Pickup_linh_chi_01 [on]
+      VIS_MushroomStem [on]
+      VIS_MushroomCap [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Mushroom_2 [off]
+      VIS_C1_LinhChi_AmberLight [on]
+      VIS_C1_C2_LinhChi_Triplet [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+    Pickup_linh_chi_02 [on]
+      VIS_MushroomStem [on]
+      VIS_MushroomCap [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Mushroom_2 [off]
+      VIS_C1_LinhChi_AmberLight [on]
+      VIS_C1_C2_LinhChi_Triplet [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+    Pickup_linh_chi_03 [on]
+      VIS_MushroomStem [on]
+      VIS_MushroomCap [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Mushroom_2 [off]
+      VIS_C1_LinhChi_AmberLight [on]
+      VIS_C1_C2_LinhChi_Triplet [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+        LinhChi_Stem [on]
+        LinhChi_Cap [on]
+    Pickup_thuoc_mau_01 [on]
+      VIS_PotionBottle [on]
+        ModelFit [on]
+          WaterBottle_1 [on]
+      VIS_Item_FBX [on]
+        Fit [on]
+          Potion1_Filled [on]
+      VIS_C1_FirstAidKit [on]
+  LoreSteles [on]
+    Lore_C1_SonDoong [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+    Lore_C1_DongSon [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+    Lore_C1_KimQuy [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+  Pickup_DrumA [on]
+    VIS_BronzeFragment [on]
+    VIS_DrumFragment [on]
+      Bronze_Arc [on]
+      Engraved_Ring [on]
+  KillZone [on]
+  VIS_C1_MatchedC2_Nov11 [on]
+=== Assets/_Project/Scenes/03_GiengTroiChimLac.unity dirty=False ===
+Gameplay [on]
+  Spawn_Default [on]
+  PrototypeRig [on]
+    PlayerFollowCamera [on]
+    MainCamera [on]
+    PF_An_Prototype [on]
+      PlayerCameraRoot [on]
+      Skeleton [on]
+        An_HumanVisual [on]
+          An_Eyebrows [on]
+          An_Eyes [on]
+          An_Hair_SimpleParted [on]
+          An_Head [on]
+          An_Male_Peasant_Arms [on]
+          An_Male_Peasant_Body [on]
+          An_Male_Peasant_Feet [on]
+          An_Male_Peasant_Legs [on]
+          An_Rig [on]
+            root [on]
+              pelvis [on]
+      InteractionOrigin [on]
+      LanternSocket [on]
+        LanternVisual [on]
+          Body [on]
+          LanternLight [on]
+          FocusLight [on]
+          VIS_LotusLantern_C2_C1Trial [off]
+            Lotus_Petals [on]
+            Lotus_Heart [on]
+            Bronze_Handle [on]
+          VIS_LotusLantern_C2 [on]
+            VIS_Lotus_A21 [on]
+              Fit [on]
+            Bronze_Handle [on]
+      SlashFX [off]
+    Canvas_Gameplay [on] rect=(1920,1080) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(960, 540)
+      C2_HUD_Theme [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Resource_Card [on] rect=(330,176) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(32, -28) img=RGBA(0.03, 0.07, 0.06, 0.91) sprite= type=Simple
+          Resource_0 [on] rect=(298,48) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(16, -10) img=RGBA(0.00, 0.00, 0.00, 0.00) sprite= type=Simple
+            Label [on] rect=(298,26) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) text="Bar_Health" size=18 color=RGBA(0.93, 0.93, 0.84, 1.00)
+            Track [on] rect=(298,10) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 4) img=RGBA(0.12, 0.17, 0.15, 1.00) sprite= type=Simple
+              Fill [on] rect=(298,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.72, 0.22, 0.22, 1.00) sprite= type=Simple
+          Resource_1 [on] rect=(298,48) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(16, -62) img=RGBA(0.00, 0.00, 0.00, 0.00) sprite= type=Simple
+            Label [on] rect=(298,26) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) text="Bar_Stamina" size=18 color=RGBA(0.93, 0.93, 0.84, 1.00)
+            Track [on] rect=(298,10) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 4) img=RGBA(0.12, 0.17, 0.15, 1.00) sprite= type=Simple
+              Fill [on] rect=(298,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.27, 0.61, 0.43, 1.00) sprite= type=Simple
+          Resource_2 [on] rect=(298,48) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(16, -114) img=RGBA(0.00, 0.00, 0.00, 0.00) sprite= type=Simple
+            Label [on] rect=(298,26) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) text="Bar_Lantern" size=18 color=RGBA(0.93, 0.93, 0.84, 1.00)
+            Track [on] rect=(298,10) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 4) img=RGBA(0.12, 0.17, 0.15, 1.00) sprite= type=Simple
+              Fill [on] rect=(298,10) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.85, 0.64, 0.29, 1.00) sprite= type=Simple
+        Potion_Quickslot [on] rect=(285,56) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(32, 30) img=RGBA(0.03, 0.07, 0.06, 0.91) sprite= type=Simple
+          TXT_Potions [on] rect=(260,35) anchor=(0.00, 0.50)/(0.00, 0.50) pos=(14, 0) text="[Q] Túi sơ cứu: 0" size=21 color=RGBA(1.00, 1.00, 1.00, 1.00)
+        Quest_Card [on] rect=(455,176) anchor=(1.00, 1.00)/(1.00, 1.00) pos=(-32, -28) img=RGBA(0.03, 0.07, 0.06, 0.91) sprite= type=Simple
+          TXT_QuestObjective [on] rect=(415,140) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(20, -18) text="MUC TIEU" size=21 color=RGBA(1.00, 1.00, 1.00, 1.00)
+          Chapter_Progress [on] rect=(420,30) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(20, 9) text="" size=18 color=RGBA(0.80, 0.76, 0.53, 1.00)
+        TXT_InteractionPrompt [on] rect=(1000,55) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 146) text="Nhấn E để tương tác" size=24 color=RGBA(0.97, 0.91, 0.73, 1.00)
+      TXT_LanternEnergy [on] rect=(550,35) anchor=(1.00, 0.00)/(1.00, 0.00) pos=(-32, 35) text="100/100 Giữ chuột để chiếu" size=19 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      TXT_PlayerHealth [off] rect=(600,40) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(30, -30) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      TXT_PlayerStamina [off] rect=(600,40) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(30, -70) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      HUD_Bars [on] rect=(420,170) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(30, -30) HudBars
+        Bar_Health [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+        Bar_Stamina [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, -36) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+        LanternGroup [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, -72)
+          Bar_Lantern [off] rect=(400,30) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+      LockOnMarker [on] rect=(36,36) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(1.00, 0.30, 0.20, 0.90) sprite= type=Simple
+      BossBar [off] rect=(760,65) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -30) img=RGBA(0.03, 0.07, 0.09, 0.95) sprite= type=Simple
+        Fill [on] rect=(760,65) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.12, 0.37, 0.43, 1.00) sprite= type=Simple
+        Label [on] rect=(740,40) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -16) text="Hộ vệ Đá" size=25 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      UI_Inventory [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) InventoryPanel
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.06, 0.05, 0.96) sprite= type=Simple
+          Window [on] rect=(1200,820) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.08, 0.08, 0.10, 0.96) sprite= type=Simple
+            Title [on] rect=(1100,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 365) text="TÚI ĐỒ / CHẾ TẠO" size=34 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            Slot_0 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-440, 240) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_1 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-290, 240) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_2 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-140, 240) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_3 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(10, 240) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_4 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-440, 100) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_5 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-290, 100) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_6 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-140, 100) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_7 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(10, 100) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_8 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-440, -40) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_9 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-290, -40) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_10 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-140, -40) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            Slot_11 [on] rect=(140,130) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(10, -40) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(132,43) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 6) text="—" size=17 color=RGBA(1.00, 1.00, 1.00, 1.00)
+              REV_ItemIcon [on] rect=(64,64) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 18) img=RGBA(1.00, 1.00, 1.00, 1.00) sprite= type=Simple
+            TXT_Detail [on] rect=(650,150) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-220, -250) text="" size=22 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_KeyItems [on] rect=(390,210) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(370, -230) text="" size=18 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Close [on] rect=(240,52) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -365) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(240,52) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đóng" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            REV_Recipe [on] rect=(400,360) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(370, 145) img=RGBA(0.05, 0.12, 0.11, 0.98) sprite= type=Simple
+              Recipe_Title [on] rect=(360,42) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 140) text="CHẾ TÚI SƠ CỨU" size=25 color=RGBA(0.91, 0.94, 0.87, 1.00)
+              Recipe_Ingredients [on] rect=(360,145) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 35) text="" size=20 color=RGBA(0.91, 0.94, 0.87, 1.00)
+              Recipe_Status [on] rect=(360,58) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -76) text="Thu thập nguyên liệu quanh hang." size=17 color=RGBA(0.91, 0.94, 0.87, 1.00)
+              BTN_CraftFirstAid [on] rect=(360,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -140) img=RGBA(0.24, 0.39, 0.27, 1.00) sprite= type=Simple Button
+      UI_Crafting [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.00, 0.00, 0.00, 0.60) sprite= type=Simple
+          Window [on] rect=(760,460) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.08, 0.08, 0.10, 0.96) sprite= type=Simple
+            Title [on] rect=(700,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 185) text="Chế thuốc tại lửa trại" size=34 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Ingredients [on] rect=(320,120) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-170, 70) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Result [on] rect=(340,120) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(180, 70) text="" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            TXT_Reason [on] rect=(700,60) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, -50) text="" size=24 color=RGBA(1.00, 0.85, 0.50, 1.00)
+            BTN_Craft [on] rect=(220,60) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-130, -165) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(220,60) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Chế thuốc" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            BTN_Close [on] rect=(220,60) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(130, -165) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(220,60) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đóng" size=26 color=RGBA(1.00, 1.00, 1.00, 1.00)
+      UI_Quiz [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.01, 0.03, 0.03, 0.90) sprite= type=Simple
+          Window [on] rect=(1150,720) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.07, 0.07, 0.09, 0.97) sprite= type=Simple
+          C2_Quiz_Card [on] rect=(1060,820) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.09, 0.09, 1.00) sprite= type=Simple
+            TXT_Header [on] rect=(975,55) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -32) text="Bệ Vấn Đáp" size=26 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            TXT_Question [on] rect=(975,125) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -100) text="" size=25 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            BTN_Option0 [on] rect=(475,100) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -245) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(447,80) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(14, 10) text="" size=20 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            BTN_Option1 [on] rect=(475,100) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(537, -245) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(447,80) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(14, 10) text="" size=20 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            BTN_Option2 [on] rect=(475,100) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -365) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(447,80) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(14, 10) text="" size=20 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            BTN_Option3 [on] rect=(475,100) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(537, -365) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(447,80) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(14, 10) text="" size=20 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            Explanation_Scroll [on] rect=(975,205) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -495) img=RGBA(0.03, 0.06, 0.06, 1.00) sprite= type=Simple
+              TXT_Explanation [on] rect=(940,185) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -10) text="" size=21 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            BTN_Retry [on] rect=(350,55) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(650, -735) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(322,35) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(14, 10) text="Thử lại" size=20 color=RGBA(0.94, 0.95, 0.88, 1.00)
+            C2_CloseQuiz [on] rect=(280,55) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -735) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(252,35) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(14, 10) text="Đóng (Esc)" size=20 color=RGBA(0.94, 0.95, 0.88, 1.00)
+      UI_Journal [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+          Window [on] rect=(1400,800) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.08, 0.07, 0.06, 0.97) sprite= type=Simple
+            Title [on] rect=(1300,50) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 360) text="Nhật ký  (J hoặc Esc để đóng)" size=34 color=RGBA(1.00, 1.00, 1.00, 1.00)
+            Viewport [on] rect=(880,640) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(200, 10) img=RGBA(1.00, 1.00, 1.00, 0.03) sprite= type=Simple
+            REV_Scrollbar [on] rect=(7,640) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(1087, 10) img=RGBA(0.10, 0.20, 0.17, 1.00) sprite= type=Simple
+              Handle [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 1.00) sprite= type=Simple
+          Card_JadeBronze [on] rect=(1040,700) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.08, 0.07, 0.96) sprite= type=Simple
+            Title [on] rect=(960,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="NHẬT KÝ HÀNH TRÌNH" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_Objective [on] rect=(350,260) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -120) text="" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_Points [on] rect=(350,70) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(40, 130) text="" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Scroll_TXT_Knowledge [on] rect=(570,430) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(425, -115) img=RGBA(0.03, 0.06, 0.06, 0.50) sprite= type=Simple
+              TXT_Knowledge [on] rect=(546,414) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) text="" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            BTN_Close [on] rect=(250,54) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 30) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(234,38) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Đóng nhật ký" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            REV_Scrollbar [on] rect=(7,430) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(1002, -115) img=RGBA(0.10, 0.20, 0.17, 1.00) sprite= type=Simple
+              Handle [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 1.00) sprite= type=Simple
+            REV_ScrollHelp [on] rect=(570,25) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(425, 120) text="Cuộn chuột để đọc toàn bộ ghi chép." size=16 color=RGBA(0.69, 0.77, 0.70, 1.00)
+      UI_StoryCard [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Panel [off] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.02, 0.03, 0.03, 0.84) sprite= type=Simple
+          Card_JadeBronze [on] rect=(1060,760) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 0) img=RGBA(0.04, 0.08, 0.07, 0.96) sprite= type=Simple
+            Title [on] rect=(980,50) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(40, -32) text="" size=32 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            TXT_Title [on] rect=(975,88) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -34) text="" size=30 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            Scroll_TXT_Body [on] rect=(975,460) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(42, -148) img=RGBA(0.03, 0.06, 0.06, 0.50) sprite= type=Simple
+              TXT_Body [on] rect=(951,444) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -8) text="" size=21 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            BTN_Continue [on] rect=(360,58) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 36) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+              Label [on] rect=(344,42) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="Về menu chính" size=22 color=RGBA(0.94, 0.92, 0.83, 1.00)
+            REV_Scrollbar [on] rect=(7,460) anchor=(0.00, 1.00)/(0.00, 1.00) pos=(1024, -148) img=RGBA(0.10, 0.20, 0.17, 1.00) sprite= type=Simple
+              Handle [on] rect=(0,0) anchor=(0.00, 0.00)/(0.00, 0.00) pos=(0, 0) img=RGBA(0.67, 0.52, 0.27, 1.00) sprite= type=Simple
+      C2_Arena_HUD [on] rect=(1920,1080) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0)
+        Combat_Hint_Backdrop [off] rect=(1100,65) anchor=(0.50, 0.00)/(0.50, 0.00) pos=(0, 205) img=RGBA(0.03, 0.07, 0.08, 0.94) sprite= type=Simple
+          Combat_Hint [on] rect=(1050,57) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -7) text="" size=22 color=RGBA(0.94, 0.94, 0.87, 1.00)
+        Focus_Progress [on] rect=(660,36) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -178) img=RGBA(0.02, 0.07, 0.08, 0.92) sprite= type=Simple
+          Fill [on] rect=(660,36) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) img=RGBA(0.10, 0.35, 0.40, 1.00) sprite= type=Simple
+          Label [on] rect=(650,30) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -5) text="" size=20 color=RGBA(0.94, 0.94, 0.87, 1.00)
+        Victory_Save_Retry [off] rect=(790,270) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -300) img=RGBA(0.03, 0.07, 0.08, 0.99) sprite= type=Simple
+          Title [on] rect=(740,45) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -22) text="CHIM LẠC ĐÃ ĐƯỢC GIẢI THOÁT" size=27 color=RGBA(0.94, 0.94, 0.87, 1.00)
+          Body [on] rect=(730,95) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -85) text="Chưa lưu được chiến thắng. Hãy thử lưu lại trước khi thoát. Bạn vẫn có thể trở lại trò chơi và dùng bệ để lưu." size=23 color=RGBA(0.94, 0.94, 0.87, 1.00)
+          Retry [on] rect=(310,55) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(-175, -190) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+            Label [on] rect=(295,35) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -12) text="Thử lưu lại" size=22 color=RGBA(0.94, 0.94, 0.87, 1.00)
+          Dismiss [on] rect=(310,55) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(175, -190) img=RGBA(0.07, 0.20, 0.18, 0.98) sprite= type=Simple Button
+            Label [on] rect=(295,35) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -12) text="Trở lại trò chơi" size=22 color=RGBA(0.94, 0.94, 0.87, 1.00)
+      C2_ZoneBanner [on] rect=(680,50) anchor=(0.50, 1.00)/(0.50, 1.00) pos=(0, -105) img=RGBA(0.03, 0.08, 0.08, 0.88) sprite= type=Simple
+        ZoneName [on] rect=(680,50) anchor=(0.00, 0.00)/(1.00, 1.00) pos=(0, 0) text="" size=23 color=RGBA(0.92, 0.86, 0.64, 1.00)
+  WindColumn_P1_Tut [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+  CP_C2_Start [on]
+    Altar [on]
+    Flame [on]
+    SpawnPoint [on]
+    VIS_C2_Art [on]
+      Checkpoint_Carved_Stone [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Resting_Lantern_Bowl [off]
+      Checkpoint_Flame [on]
+    VIS_C2_Checkpoint_BurningFire [on]
+      Fire_AshBed [on]
+      Hearth_Log_0 [on]
+      Hearth_Log_1 [on]
+      Hearth_Log_2 [on]
+      Fire_Flames [on]
+      Fire_Embers [on]
+  Pickup_LongChimLac [on]
+    Feather [on]
+    VIS_WindFeather [on]
+      Golden_Vane [on]
+      Ivory_Spine [on]
+  LoreSteles [on]
+    Lore_C2_P1 [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+      VIS_C2_Art [off]
+        Lore_Stone [on]
+          Fit [on]
+            Cave_Pillar_A [on]
+        Inscribed_Face [on]
+      VIS_ChuaHienStele [on]
+        ChuaHien_LOD0 [on]
+        ChuaHien_LOD1 [on]
+    Lore_C2_P2 [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+      VIS_C2_Art [off]
+        Lore_Stone [on]
+          Fit [on]
+            Cave_Pillar_A [on]
+        Inscribed_Face [on]
+      VIS_ChuaHienStele [on]
+        ChuaHien_LOD0 [on]
+        ChuaHien_LOD1 [on]
+    Lore_C2_P3 [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+      VIS_C2_Art [off]
+        Lore_Stone [on]
+          Fit [on]
+            Cave_Pillar_A [on]
+        Inscribed_Face [on]
+      VIS_ChuaHienStele [on]
+        ChuaHien_LOD0 [on]
+        ChuaHien_LOD1 [on]
+    Lore_C2_P4 [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+      VIS_C2_Art [off]
+        Lore_Stone [on]
+          Fit [on]
+            Cave_Pillar_A [on]
+        Inscribed_Face [on]
+      VIS_ChuaHienStele [on]
+        ChuaHien_LOD0 [on]
+        ChuaHien_LOD1 [on]
+    Lore_C2_P5 [on]
+      Slab [on]
+      RevealContent [on]
+        Text [on] rect=(1,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 1) text="Văn tự" size=1 color=RGBA(1.00, 0.85, 0.45, 1.00)
+      RevealPoint [on]
+      VIS_C2_Art [off]
+        Lore_Stone [on]
+          Fit [on]
+            Cave_Pillar_A [on]
+        Inscribed_Face [on]
+      VIS_ChuaHienStele [on]
+        ChuaHien_LOD0 [on]
+        ChuaHien_LOD1 [on]
+  QuizPedestal_C2_P1 [on]
+    Base [on]
+    ClosedVisual [on]
+      VIS_C2_RewardPreview [on]
+        Fragment_Feather_1 [on]
+        Fragment_Index_Inlay [on]
+        VIS_Feather_FanLeft [on]
+        VIS_Feather_FanRight [on]
+        VIS_User_PeacockFeather [on]
+          CoarseBristles_geo_CoarseBristles_0 [on]
+          Ink_geo_Ink_0 [on]
+          Ink_geo_Ink_0.001 [on]
+          Ink_geo_Ink_0.002 [on]
+          SoftHighlighter_geo_SoftHighlighter_0 [on]
+          VelvetInk_geo_VelvetInk_0 [on]
+          Wire_geo_Wire_0 [on]
+      VIS_Feather_WarmLight [on]
+    OpenedVisual [off]
+    VIS_C2_Art [off]
+      Question_Altar [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Feather_Inlay [on]
+    VIS_Feather_RitualAltar [on]
+      Stepped_Stone_Foot [on]
+        Fit [on]
+          Floor_Standard_Half [on]
+      Carved_Stone_Core [on]
+        Fit [on]
+          Column_Square [on]
+      DongSon_Sun_Crown [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+  Pickup_c2_la_cam_01 [on]
+    Visual [on]
+    VIS_C2_Art [off]
+      Medicinal_Leaves [on]
+        Fit [on]
+          Grass_Large [on]
+    VIS_LaCam_BroadLeaf [on]
+      Fit [on]
+        Plant_2 [on]
+    VIS_LaCam_PurpleLeaves [on]
+      Fit [on]
+        Plant_2 [on]
+    VIS_LaCam_JadeVioletLight [on]
+  Pickup_c2_linh_chi_01 [on]
+    Visual [on]
+    VIS_C2_Art [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+  WindColumn_P2_1 [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+    Sign_Tutorial [on] rect=(7,3) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(-8, -2) text="Quà Kim Quy Ctrl + hướng: lộn né  •  Lộn rồi chém: đâm tới Chuột giữa: khóa mục tiêu  •  Space khi lơ lửng: nhảy" size=1 color=RGBA(1.00, 0.90, 0.60, 1.00)
+  WindColumn_P2_2 [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+  QuizPedestal_C2_P2 [on]
+    Base [on]
+    ClosedVisual [on]
+      VIS_C2_RewardPreview [on]
+        Fragment_Feather_2 [on]
+        Fragment_Index_Inlay [on]
+        Fragment_Index_Inlay [on]
+        VIS_Feather_FanLeft [on]
+        VIS_Feather_FanRight [on]
+        VIS_User_PeacockFeather [on]
+          CoarseBristles_geo_CoarseBristles_0 [on]
+          Ink_geo_Ink_0 [on]
+          Ink_geo_Ink_0.001 [on]
+          Ink_geo_Ink_0.002 [on]
+          SoftHighlighter_geo_SoftHighlighter_0 [on]
+          VelvetInk_geo_VelvetInk_0 [on]
+          Wire_geo_Wire_0 [on]
+      VIS_Feather_WarmLight [on]
+    OpenedVisual [off]
+    VIS_C2_Art [off]
+      Question_Altar [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Feather_Inlay [on]
+    VIS_Feather_RitualAltar [on]
+      Stepped_Stone_Foot [on]
+        Fit [on]
+          Floor_Standard_Half [on]
+      Carved_Stone_Core [on]
+        Fit [on]
+          Column_Square [on]
+      DongSon_Sun_Crown [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+  Puzzle_C2_Bells [on]
+    Status [on] rect=(4,1) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 5) text="0/3" size=1 color=RGBA(1.00, 1.00, 1.00, 1.00)
+    Bell_1 [on]
+      Post [on]
+      Bell [on]
+      HitIndicator [off]
+      Label [on] rect=(2,1) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 2) text="Chim 1" size=1 color=RGBA(1.00, 0.90, 0.50, 1.00)
+      C2_Bell_Glyph [on]
+        Carved_Feather [on]
+      VIS_C2_BellFrame [on]
+        Bronze_Hanger [on]
+        Bronze_Hanger [on]
+        Crossbeam [on]
+        Bell_Suspension [on]
+      VIS_Bell_EngravedBronze [on]
+        Upper_Incised_Ring [on]
+        Lower_Incised_Ring [on]
+        Clapper [on]
+      VIS_WarmBellGlow [on]
+      VIS_User_BronzeBell [on]
+        Object_2 [on]
+        Object_3 [on]
+        Object_4 [on]
+    Bell_2 [on]
+      Post [on]
+      Bell [on]
+      HitIndicator [off]
+      Label [on] rect=(2,1) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 2) text="Chim 2" size=1 color=RGBA(1.00, 0.90, 0.50, 1.00)
+      C2_Bell_Glyph [on]
+        Carved_Feather [on]
+        Carved_Feather [on]
+      VIS_C2_BellFrame [on]
+        Bronze_Hanger [on]
+        Bronze_Hanger [on]
+        Crossbeam [on]
+        Bell_Suspension [on]
+      VIS_Bell_EngravedBronze [on]
+        Upper_Incised_Ring [on]
+        Lower_Incised_Ring [on]
+        Clapper [on]
+      VIS_WarmBellGlow [on]
+      VIS_User_BronzeBell [on]
+        Object_2 [on]
+        Object_3 [on]
+        Object_4 [on]
+    Bell_3 [on]
+      Post [on]
+      Bell [on]
+      HitIndicator [off]
+      Label [on] rect=(2,1) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 2) text="Chim 3" size=1 color=RGBA(1.00, 0.90, 0.50, 1.00)
+      C2_Bell_Glyph [on]
+        Carved_Feather [on]
+        Carved_Feather [on]
+        Carved_Feather [on]
+      VIS_C2_BellFrame [on]
+        Bronze_Hanger [on]
+        Bronze_Hanger [on]
+        Crossbeam [on]
+        Bell_Suspension [on]
+      VIS_Bell_EngravedBronze [on]
+        Upper_Incised_Ring [on]
+        Lower_Incised_Ring [on]
+        Clapper [on]
+      VIS_WarmBellGlow [on]
+      VIS_User_BronzeBell [on]
+        Object_2 [on]
+        Object_3 [on]
+        Object_4 [on]
+  Relief_C2_Order [on]
+    Slab [on]
+    RevealContent [on]
+      Text [on] rect=(4,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 3) text="ĐỌC BA DẤU LÔNG TỪ TRÁI SANG PHẢI Gõ chuông mang cùng số lông." size=1 color=RGBA(1.00, 0.85, 0.40, 1.00)
+      C2_Relief_Glyphs [on]
+        Order_Glyph_0 [on]
+          Carved_Feather [on]
+          Carved_Feather [on]
+        Order_Glyph_1 [on]
+          Carved_Feather [on]
+          Carved_Feather [on]
+          Carved_Feather [on]
+        Order_Glyph_2 [on]
+          Carved_Feather [on]
+    RevealPoint [on]
+    VIS_BellHint_Approach [on] rect=(4,2) anchor=(0.50, 0.50)/(0.50, 0.50) pos=(0, 2) text="SOI VÁCH ĐÁ BẰNG ĐÈN SEN Đếm dấu lông trên từng chuông." size=1 color=RGBA(1.00, 0.85, 0.40, 1.00)
+  WindColumn_P3_Final [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+  CP_C2_Mid [on]
+    Altar [on]
+    Flame [on]
+    SpawnPoint [on]
+    VIS_C2_Art [on]
+      Checkpoint_Carved_Stone [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Resting_Lantern_Bowl [on]
+    VIS_C2_Checkpoint_BurningFire [on]
+      Fire_AshBed [on]
+      Hearth_Log_0 [on]
+      Hearth_Log_1 [on]
+      Hearth_Log_2 [on]
+      Fire_Flames [on]
+      Fire_Embers [on]
+  QuizPedestal_C2_P3 [on]
+    Base [on]
+    ClosedVisual [on]
+      VIS_C2_RewardPreview [on]
+        Fragment_Feather_3 [on]
+        Fragment_Index_Inlay [on]
+        Fragment_Index_Inlay [on]
+        Fragment_Index_Inlay [on]
+        VIS_Feather_FanLeft [on]
+        VIS_Feather_FanRight [on]
+        VIS_User_PeacockFeather [on]
+          CoarseBristles_geo_CoarseBristles_0 [on]
+          Ink_geo_Ink_0 [on]
+          Ink_geo_Ink_0.001 [on]
+          Ink_geo_Ink_0.002 [on]
+          SoftHighlighter_geo_SoftHighlighter_0 [on]
+          VelvetInk_geo_VelvetInk_0 [on]
+          Wire_geo_Wire_0 [on]
+      VIS_Feather_WarmLight [on]
+    OpenedVisual [off]
+    VIS_C2_Art [off]
+      Question_Altar [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Feather_Inlay [on]
+    VIS_Feather_RitualAltar [on]
+      Stepped_Stone_Foot [on]
+        Fit [on]
+          Floor_Standard_Half [on]
+      Carved_Stone_Core [on]
+        Fit [on]
+          Column_Square [on]
+      DongSon_Sun_Crown [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+  Pickup_c2_linh_chi_02 [on]
+    Visual [on]
+    VIS_C2_Art [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+  Pickup_c2_la_cam_02 [on]
+    Visual [on]
+    VIS_C2_Art [off]
+      Medicinal_Leaves [on]
+        Fit [on]
+          Grass_Large [on]
+    VIS_LaCam_BroadLeaf [on]
+      Fit [on]
+        Plant_2 [on]
+    VIS_LaCam_PurpleLeaves [on]
+      Fit [on]
+        Plant_2 [on]
+    VIS_LaCam_JadeVioletLight [on]
+  Pickup_c2_la_cam_03 [on]
+    Visual [on]
+    VIS_C2_Art [off]
+      Medicinal_Leaves [on]
+        Fit [on]
+          Grass_Large [on]
+    VIS_LaCam_BroadLeaf [on]
+      Fit [on]
+        Plant_2 [on]
+    VIS_LaCam_PurpleLeaves [on]
+      Fit [on]
+        Plant_2 [on]
+    VIS_LaCam_JadeVioletLight [on]
+  Pickup_c2_linh_chi_03 [on]
+    Visual [on]
+    VIS_C2_Art [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+      LinhChi_Stem [on]
+      LinhChi_Cap [on]
+  WindColumn_P4_L [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+  WindColumn_P4_R [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+  Enemies [on]
+    HacAnhNem_L [on]
+      Body [on]
+      Face [on]
+      Hand [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      AimTelegraph [on]
+      MeleeTelegraph [on]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          Ghost [on]
+            CharacterArmature [on]
+              Root [on]
+            Ghost [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+    HacAnhNem_R [on]
+      Body [on]
+      Face [on]
+      Hand [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      AimTelegraph [on]
+      MeleeTelegraph [on]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          Ghost [on]
+            CharacterArmature [on]
+              Root [on]
+            Ghost [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+    HacAnh_C2_1 [on]
+      Body [on]
+      Face [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      Telegraph [off]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          Ghost [on]
+            CharacterArmature [on]
+              Root [on]
+            Ghost [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+    HacAnh_C2_1_PatrolA [on]
+    HacAnh_C2_1_PatrolB [on]
+    HacAnh_C2_2 [on]
+      Body [on]
+      Face [on]
+      AimPoint [on]
+      LanternHitbox [on]
+      Telegraph [off]
+      VIS_ImportedEnemy [on]
+        Fit [on]
+          Ghost [on]
+            CharacterArmature [on]
+              Root [on]
+            Ghost [on]
+      VIS_StunStars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+    HacAnh_C2_2_PatrolA [on]
+    HacAnh_C2_2_PatrolB [on]
+  QuizPedestal_C2_P4 [on]
+    Base [on]
+    ClosedVisual [on]
+      VIS_C2_RewardPreview [on]
+        Long_Gio_Lon [on]
+      VIS_FirstAidKit_RewardPreview [on]
+        FirstAidKit [on]
+      VIS_Reward_SideTray [on]
+        Fit [on]
+          Floor_Standard_Half [on]
+    OpenedVisual [off]
+    VIS_C2_Art [off]
+      Question_Altar [on]
+        Fit [on]
+          Pedestal_A24 [on]
+      Feather_Inlay [on]
+    VIS_Feather_RitualAltar [on]
+      Stepped_Stone_Foot [on]
+        Fit [on]
+          Floor_Standard_Half [on]
+      Carved_Stone_Core [on]
+        Fit [on]
+          Column_Square [on]
+      DongSon_Sun_Crown [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+  CP_C2_Arena [on]
+    SpawnPoint [on]
+  Door_C2_Arena [on]
+    Door [on]
+      VIS_C2_Art [off]
+        Carved_Arena_Gate [on]
+          Fit [on]
+            Portal_A22 [on]
+      VIS_DoubleGate [on]
+        Leaf_Left [on]
+          VIS_ArchedPanel_Left [on]
+        Leaf_Right [on]
+          VIS_ArchedPanel_Right [on]
+  Gate_C2_Back [off]
+  WindColumn_Arena [on]
+    Visual [on]
+      VIS_C2_WindParticles [off]
+      VIS_Vefects_JadeUpdraft [on]
+        VFX_Wind_Flows_01 [on]
+          Wind Particles [on]
+        VFX_Wind_Flows_Trails_01 [on]
+          Wind Trails [on]
+        VFX_Wind_Debris_Tree_Leaves_01 [on]
+          Wind Debris Particles [on]
+        VFX_Wind_Dust_Specs_01 [on]
+          Dust Specs [on]
+  Boss_ChimLac [on]
+    Body [on]
+    Wing_L [on]
+    Wing_R [on]
+    Beak [on]
+    AimPoint [on]
+    FocusHitbox [on]
+    GustTelegraph [on]
+    VIS_ChimLac_Combat [on]
+      Body [on]
+      Neck [on]
+        Neck_Length [on]
+        Head [on]
+        Beak [on]
+        Crest [on]
+          Feather_Inlay [on]
+          Feather_Inlay [on]
+          Feather_Inlay [on]
+      Left_Wing [on]
+        Flight_Feather_0 [on]
+        Flight_Feather_1 [on]
+        Flight_Feather_2 [on]
+        Flight_Feather_3 [on]
+        Flight_Feather_4 [on]
+      Right_Wing [on]
+        Flight_Feather_0 [on]
+        Flight_Feather_1 [on]
+        Flight_Feather_2 [on]
+        Flight_Feather_3 [on]
+        Flight_Feather_4 [on]
+      Tail_0 [on]
+      Tail_1 [on]
+      Tail_2 [on]
+      Stun_Stars [off]
+        Star_0 [on]
+        Star_1 [on]
+        Star_2 [on]
+  DiveTelegraph_C2 [on]
+  ArenaGate_C2 [on]
+  RelicAltar_C2 [on]
+    Base [on]
+    RestoredVisual [off]
+      VIS_C2_Art [on]
+        Restored_Sun [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+        Feather_Inlay [on]
+    ReadyGlow [on]
+    VIS_C2_AltarBase [off]
+      Restoration_Pedestal [on]
+        Fit [on]
+          Pedestal_A24 [on]
+    VIS_C1Style_FinalAltar [off]
+      C1_Carved_Altar [on]
+        Fit [on]
+          Pedestal_A24 [on]
+    VIS_Final_RitualAltar [on]
+      Stepped_Stone_Foot [on]
+        Fit [on]
+          Floor_Standard_Half [on]
+      Carved_Stone_Core [on]
+        Fit [on]
+          Column_Square [on]
+      DongSon_Sun_Crown [on]
+        Fit [on]
+          TrongDongDongSonArt [on]
+            Circle.005 [on]
+            Circle.007 [on]
+            Circle.020 [on]
+            Circle.021 [on]
+            Circle.022 [on]
+            Circle.023 [on]
+            Circle.024 [on]
+            Circle.025 [on]
+            Circle.026 [on]
+            Circle.027 [on]
+            Circle.028 [on]
+            Circle.029 [on]
+            Circle.030 [on]
+            Circle.031 [on]
+            Circle.032 [on]
+            Circle.033 [on]
+            Circle.034 [on]
+            Circle.035 [on]
+            Circle.036 [on]
+            Empty [on]
+            Empty.001 [on]
+            Empty.002 [on]
+            Empty.003 [on]
+            Empty.004 [on]
+            Empty.005 [on]
+            Empty.006 [on]
+  LinhThan_C2 [on]
+    Visual [on]
+      VIS_C2_Spirit [on]
+        Body [on]
+        Neck [on]
+          Neck_Length [on]
+          Head [on]
+          Beak [on]
+          Crest [on]
+            Feather_Inlay [on]
+            Feather_Inlay [on]
+            Feather_Inlay [on]
+        Left_Wing [on]
+          Flight_Feather_0 [on]
+          Flight_Feather_1 [on]
+          Flight_Feather_2 [on]
+          Flight_Feather_3 [on]
+          Flight_Feather_4 [on]
+        Right_Wing [on]
+          Flight_Feather_0 [on]
+          Flight_Feather_1 [on]
+          Flight_Feather_2 [on]
+          Flight_Feather_3 [on]
+          Flight_Feather_4 [on]
+        Tail_0 [on]
+        Tail_1 [on]
+        Tail_2 [on]
+        Stun_Stars [off]
+          Star_0 [on]
+          Star_1 [on]
+          Star_2 [on]
+  ChapterExit_C2 [on]
+    Portal [on]
+      VIS_C2_Art [off]
+        Wind_Gateway [on]
+          Fit [on]
+            Portal_A22 [on]
+      VIS_ExitGate_A22_Trial [off]
+        Fit [on]
+          Portal_A22 [on]
+      VIS_ExitGate_Aligned [on]
+        Fit [on]
+          Arch_Round_RoundColumn [on]
+      VIS_Exit_JadeHalo [on]
+      VIS_Exit_JadeLight [on]

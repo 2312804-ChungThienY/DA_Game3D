@@ -15,7 +15,7 @@ public static class Chapter01RevisionArt
     static Transform Group(string name,Transform parent)=>Chapter01CompletionArt.Group(name,parent);
     static Material Mat(string name,Color color,float metallic=0,float smooth=.2f,Texture texture=null)
     {
-        Chapter01RevisionSetup.Folder(Art+"/Materials");string path=Art+"/Materials/"+name+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,path);}mat.SetColor("_BaseColor",color);mat.SetFloat("_Metallic",metallic);mat.SetFloat("_Smoothness",smooth);mat.SetFloat("_Cull",0);if(texture)mat.SetTexture("_BaseMap",texture);EditorUtility.SetDirty(mat);return mat;
+        Chapter01RevisionSetup.Folder("Assets/_Project/Materials/Chapter01Revision");string path="Assets/_Project/Materials/Chapter01Revision/"+name+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,path);}mat.SetColor("_BaseColor",color);mat.SetFloat("_Metallic",metallic);mat.SetFloat("_Smoothness",smooth);mat.SetFloat("_Cull",0);if(texture)mat.SetTexture("_BaseMap",texture);EditorUtility.SetDirty(mat);return mat;
     }
     static Texture TextureIn(string folder,string contains)
     {
@@ -52,14 +52,14 @@ public static class Chapter01RevisionArt
             if(t.name=="Bonfire_Fire"){Hide(t);t.gameObject.SetActive(false);}else if(t.name.StartsWith("Fire_")||t.name=="WoodLog")Hide(t);
         var p=Group("Camp_Fire",root);var wood=Mat("Fire_Wood",new Color(.24f,.10f,.035f));var ash=Mat("Fire_Ash",new Color(.12f,.13f,.12f));
         var bed=GameObject.CreatePrimitive(PrimitiveType.Cylinder);bed.name="Ash_Bed";bed.layer=2;bed.transform.SetParent(p,false);bed.transform.position=new Vector3(-4,.035f,0);bed.transform.localScale=new Vector3(1.45f,.035f,1.45f);bed.GetComponent<Renderer>().sharedMaterial=ash;UnityEngine.Object.DestroyImmediate(bed.GetComponent<Collider>());
-        for(int i=0;i<5;i++)Model("Assets/A16 - Survival Pack/FBX/WoodLog.fbx","Hearth_Log_"+i,p,new Vector3(-4,.05f+i%2*.05f,0),.25f,i*72,wood);
+        for(int i=0;i<5;i++)Model("Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/WoodLog.fbx","Hearth_Log_"+i,p,new Vector3(-4,.05f+i%2*.05f,0),.25f,i*72,wood);
         var seats=new[]{new Vector3(-3.8f,0,-2.5f),new Vector3(-6.1f,0,-2.0f),new Vector3(-5.4f,0,-3.8f)};
         for(int i=0;i<seats.Length;i++)
-        {var log=Model("Assets/A16 - Survival Pack/FBX/WoodLog.fbx","Camp_Seat_Log_"+i,p,seats[i],.43f,25+i*65,wood);var b=CampEnvironmentSetup.BoundsOf(log);var col=log.AddComponent<BoxCollider>();col.center=log.transform.InverseTransformPoint(b.center);col.size=b.size;}
-        var flame=Particle("Fire_Flames",p,new Vector3(-4,.35f,0),TextureIn("Assets/Fog Particles/Bonus","LavaSphere.png"),true);var main=flame.main;main.startLifetime=new ParticleSystem.MinMaxCurve(.6f,1.05f);main.startSpeed=new ParticleSystem.MinMaxCurve(.55f,.9f);main.startSize=new ParticleSystem.MinMaxCurve(.17f,.40f);main.maxParticles=72;main.gravityModifier=-.08f;main.simulationSpace=ParticleSystemSimulationSpace.World;main.startColor=new Color(1,.55f,.17f,.8f);var emission=flame.emission;emission.rateOverTime=35;var shape=flame.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.radius=.31f;shape.angle=7;shape.rotation=new Vector3(-90,0,0);
+        {var log=Model("Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/WoodLog.fbx","Camp_Seat_Log_"+i,p,seats[i],.43f,25+i*65,wood);var b=CampEnvironmentSetup.BoundsOf(log);var col=log.AddComponent<BoxCollider>();col.center=log.transform.InverseTransformPoint(b.center);col.size=b.size;}
+        var flame=Particle("Fire_Flames",p,new Vector3(-4,.35f,0),TextureIn("Assets/_Project/Art/Vendor/Imported/Fog Particles/Bonus","LavaSphere.png"),true);var main=flame.main;main.startLifetime=new ParticleSystem.MinMaxCurve(.6f,1.05f);main.startSpeed=new ParticleSystem.MinMaxCurve(.55f,.9f);main.startSize=new ParticleSystem.MinMaxCurve(.17f,.40f);main.maxParticles=72;main.gravityModifier=-.08f;main.simulationSpace=ParticleSystemSimulationSpace.World;main.startColor=new Color(1,.55f,.17f,.8f);var emission=flame.emission;emission.rateOverTime=35;var shape=flame.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.radius=.31f;shape.angle=7;shape.rotation=new Vector3(-90,0,0);
         var size=flame.sizeOverLifetime;size.enabled=true;size.size=new ParticleSystem.MinMaxCurve(1,new AnimationCurve(new Keyframe(0,.8f),new Keyframe(.35f,1),new Keyframe(1,0)));
         var color=flame.colorOverLifetime;color.enabled=true;var gradient=new Gradient();gradient.SetKeys(new[]{new GradientColorKey(new Color(1,.88f,.35f),0),new GradientColorKey(new Color(1,.34f,.055f),.5f),new GradientColorKey(new Color(.55f,.08f,.01f),1)},new[]{new GradientAlphaKey(.8f,0),new GradientAlphaKey(.5f,.6f),new GradientAlphaKey(0,1)});color.color=gradient;
-        var sparks=Particle("Fire_Embers",p,new Vector3(-4,.55f,0),TextureIn("Assets/Fog Particles/Bonus","LavaSphere.png"),true);main=sparks.main;main.startLifetime=1.4f;main.startSpeed=1.1f;main.startSize=.035f;main.maxParticles=12;main.startColor=new Color(1,.54f,.12f);emission=sparks.emission;emission.rateOverTime=4;shape=sparks.shape;shape.radius=.25f;shape.angle=12;shape.rotation=new Vector3(-90,0,0);
+        var sparks=Particle("Fire_Embers",p,new Vector3(-4,.55f,0),TextureIn("Assets/_Project/Art/Vendor/Imported/Fog Particles/Bonus","LavaSphere.png"),true);main=sparks.main;main.startLifetime=1.4f;main.startSpeed=1.1f;main.startSize=.035f;main.maxParticles=12;main.startColor=new Color(1,.54f,.12f);emission=sparks.emission;emission.rateOverTime=4;shape=sparks.shape;shape.radius=.25f;shape.angle=12;shape.rotation=new Vector3(-90,0,0);
         var light=All<Light>(scene).FirstOrDefault(l=>l.name=="Camp_Fire");if(light){light.intensity=8;light.color=new Color(1,.55f,.26f);light.range=8;var flicker=p.gameObject.AddComponent<CampFireAnimation>();BuilderUtil.Set(flicker,"fireLight",light);}
         AddMist(p,new Vector3(-4,1.4f,0),new Vector3(.8f,1,.8f),new Color(.27f,.29f,.29f,.08f),3,.75f,"Fire_Smoke");
         check("Craft station removed; stationary cone/log visuals disabled. Uniform-scale wide log seats and three animated fire/smoke/ember particle systems installed, east checkpoint approach kept clear.");
@@ -67,11 +67,11 @@ public static class Chapter01RevisionArt
     static ParticleSystem Particle(string name,Transform parent,Vector3 position,Texture texture,bool additive)
     {
         var g=Group(name,parent).gameObject;g.layer=2;g.transform.position=position;var ps=g.AddComponent<ParticleSystem>();var main=ps.main;main.playOnAwake=true;main.loop=true;main.useUnscaledTime=false;
-        string path=Art+"/Materials/"+(additive?"Particle_Fire":"Particle_Mist")+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));AssetDatabase.CreateAsset(mat,path);}mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",additive?2:0);mat.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);mat.SetFloat("_DstBlend",(float)(additive?BlendMode.One:BlendMode.OneMinusSrcAlpha));mat.SetFloat("_ZWrite",0);mat.SetColor("_BaseColor",Color.white);mat.SetFloat("_Cull",0);mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");if(texture)mat.SetTexture("_BaseMap",texture);mat.renderQueue=3000;EditorUtility.SetDirty(mat);var renderer=ps.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;return ps;
+        string path="Assets/_Project/Materials/Chapter01Revision/"+(additive?"Particle_Fire":"Particle_Mist")+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));AssetDatabase.CreateAsset(mat,path);}mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",additive?2:0);mat.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);mat.SetFloat("_DstBlend",(float)(additive?BlendMode.One:BlendMode.OneMinusSrcAlpha));mat.SetFloat("_ZWrite",0);mat.SetColor("_BaseColor",Color.white);mat.SetFloat("_Cull",0);mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");if(texture)mat.SetTexture("_BaseMap",texture);mat.renderQueue=3000;EditorUtility.SetDirty(mat);var renderer=ps.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;return ps;
     }
     public static GameObject Pedestal(Transform root,string name,Vector3 foot,float height,float width,bool solid=false)
     {
-        var mat=Mat("Pedestal_A24",new Color(.69f,.72f,.69f),.1f,.18f,TextureIn("Assets/A24 - Bệ đàn","Albedo"));var model=Model(Art+"/Models/Pedestal_A24.fbx",name,root,foot,height,0,mat);Width(model,width,width);
+        var mat=Mat("Pedestal_A24",new Color(.69f,.72f,.69f),.1f,.18f,TextureIn("Assets/_Project/Art/Vendor/Imported/A24 - Bệ đàn","Albedo"));var model=Model(Art+"/Models/Pedestal_A24.fbx",name,root,foot,height,0,mat);Width(model,width,width);
         if(solid){var col=model.AddComponent<BoxCollider>();col.center=Vector3.up*height*.5f;col.size=new Vector3(width*.8f,height,width*.8f);model.layer=3;}
         return model;
     }
@@ -89,18 +89,18 @@ public static class Chapter01RevisionArt
         {
             foreach(var rr in cp.GetComponentsInChildren<Renderer>(true))if(!rr.GetComponent<TMP_Text>())rr.enabled=false;
             Pedestal(cp.transform,"VIS_Checkpoint_A24",cp.transform.position,.88f,.86f);
-            var crystal=Model("Assets/A17 - Ultimate RPG Pack/FBX/Crystal2.fbx","Checkpoint_Heart",cp.transform,cp.transform.position+Vector3.up*.96f,.38f,10,Mat("Checkpoint_Glow",new Color(.18f,.69f,.53f),.25f,.5f));var material=crystal.GetComponentInChildren<Renderer>().sharedMaterial;material.EnableKeyword("_EMISSION");material.SetColor("_EmissionColor",new Color(.08f,.36f,.25f));EditorUtility.SetDirty(material);
+            var crystal=Model("Assets/_Project/Art/Vendor/Imported/A17 - Ultimate RPG Pack/FBX/Crystal2.fbx","Checkpoint_Heart",cp.transform,cp.transform.position+Vector3.up*.96f,.38f,10,Mat("Checkpoint_Glow",new Color(.18f,.69f,.53f),.25f,.5f));var material=crystal.GetComponentInChildren<Renderer>().sharedMaterial;material.EnableKeyword("_EMISSION");material.SetColor("_EmissionColor",new Color(.08f,.36f,.25f));EditorUtility.SetDirty(material);
         }
         check("A24 carved pedestals installed for three relics and three checkpoint altars; fragment engraved faces now point toward the south approach. Original pickup/checkpoint collider IDs/spawn refs retained.");
     }
     static void Drums(Scene scene,Transform root,Action<string> check)
     {
-        var p=Group("Revised_Drums",root);var bronze=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Chapter01Expanded/Materials/DongSon_Bronze.mat");
+        var p=Group("Revised_Drums",root);var bronze=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Expanded/DongSon_Bronze.mat");
         foreach(var drum in All<DrumInteractable>(scene))
         {
             Hide(drum.transform);var note=(DrumNote)new SerializedObject(drum).FindProperty("note").enumValueIndex;
             foreach(var text in drum.GetComponentsInChildren<TMP_Text>(true))text.gameObject.SetActive(false);
-            Model("Assets/A20 - Trống đồng/source/filetex.fbx","VIS_DongSon_Playable",drum.transform,new Vector3(drum.transform.position.x,.12f,drum.transform.position.z),1.02f,0,bronze);
+            Model("Assets/_Project/Art/Vendor/Imported/A20 - Trống đồng/source/filetex.fbx","VIS_DongSon_Playable",drum.transform,new Vector3(drum.transform.position.x,.12f,drum.transform.position.z),1.02f,0,bronze);
             Symbol(p,new Vector3(drum.transform.position.x,.83f,drum.transform.position.z-.68f),note);
         }
         foreach(var text in All<TMP_Text>(scene).Where(t=>t.name=="HintText"&&t.text.Contains("A")))text.text="Có một bản chép quanh Điện Trống.\nTheo dấu Mặt Trời, Cánh Chim và Sóng Nước.";
@@ -118,7 +118,7 @@ public static class Chapter01RevisionArt
     }
     static void Mirrors(Scene scene,Transform root,Action<string> check)
     {
-        var p=Group("Revised_Mirrors",root);var frameMat=Mat("Mirror_A23",new Color(.84f,.73f,.46f),.75f,.42f,TextureIn("Assets/A23 - Gương","gltf_embedded_0"));
+        var p=Group("Revised_Mirrors",root);var frameMat=Mat("Mirror_A23",new Color(.84f,.73f,.46f),.75f,.42f,TextureIn("Assets/_Project/Art/Vendor/Imported/A23 - Gương","gltf_embedded_0"));
         foreach(var mirror in All<MirrorRotator>(scene))
         {
             Hide(mirror.transform);var model=Model(Art+"/Models/Mirror_A23.fbx","VIS_A23_Mirror",mirror.transform,mirror.transform.position+new Vector3(0,-.91f,0),1.82f,0,frameMat);Width(model,1.16f,.16f);model.transform.rotation=mirror.transform.rotation;
@@ -129,7 +129,7 @@ public static class Chapter01RevisionArt
     }
     static void Portals(Scene scene,Transform root,Action<string> check)
     {
-        var p=Group("Revised_Portals",root);var stone=Chapter01CompletionArt.Rock;var portalMat=Mat("Portal_A22",new Color(.72f,.76f,.71f),.12f,.2f,TextureIn("Assets/A22 - Cửa phong ấn","BaseColor"));
+        var p=Group("Revised_Portals",root);var stone=Chapter01CompletionArt.Rock;var portalMat=Mat("Portal_A22",new Color(.72f,.76f,.71f),.12f,.2f,TextureIn("Assets/_Project/Art/Vendor/Imported/A22 - Cửa phong ấn","BaseColor"));
         var doors=new HashSet<GameObject>();foreach(var seal in All<SealTarget>(scene)){var barrier=Ref<GameObject>(seal,"barrier");if(barrier)doors.Add(barrier);}foreach(var t in All<Transform>(scene).Where(t=>(t.name=="Door"||t.name=="Door_Test"||t.name=="Gate_ArenaLock")&&t.GetComponent<BoxCollider>()))doors.Add(t.gameObject);
         foreach(var door in doors)
         {
@@ -180,7 +180,7 @@ public static class Chapter01RevisionArt
     }
     public static void RepairMirrors(Scene scene,Action<string> check)
     {
-        var frame=Mat("Mirror_A23",new Color(.84f,.73f,.46f),.75f,.42f,TextureIn("Assets/A23 - Gương","gltf_embedded_0"));var bronze=Mat("Mirror_Bronze_Back",new Color(.20f,.15f,.075f),.65f,.3f);
+        var frame=Mat("Mirror_A23",new Color(.84f,.73f,.46f),.75f,.42f,TextureIn("Assets/_Project/Art/Vendor/Imported/A23 - Gương","gltf_embedded_0"));var bronze=Mat("Mirror_Bronze_Back",new Color(.20f,.15f,.075f),.65f,.3f);
         foreach(var mirror in All<MirrorRotator>(scene))
         {
             var old=mirror.transform.Find("VIS_A23_Mirror");if(old)UnityEngine.Object.DestroyImmediate(old.gameObject);
@@ -199,11 +199,11 @@ public static class Chapter01RevisionArt
     }
     static void AddMist(Transform parent,Vector3 position,Vector3 box,Color tint,float rate,float size,string name)
     {
-        var asset=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Fog Particles/Prefabs/Whitish Fog.prefab");if(!asset)throw new InvalidOperationException("Imported Whitish Fog prefab missing.");var root=(GameObject)PrefabUtility.InstantiatePrefab(asset,parent);root.name=name;root.transform.position=position;
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Vendor/Imported/Fog Particles/Prefabs/Whitish Fog.prefab");if(!asset)throw new InvalidOperationException("Imported Whitish Fog prefab missing.");var root=(GameObject)PrefabUtility.InstantiatePrefab(asset,parent);root.name=name;root.transform.position=position;
         foreach(var ps in root.GetComponentsInChildren<ParticleSystem>(true))
         {
             ps.gameObject.layer=2;var main=ps.main;main.maxParticles=24;main.startLifetime=10;main.startSize=new ParticleSystem.MinMaxCurve(size*.7f,size*1.2f);main.startColor=tint;main.startSpeed=.05f;main.useUnscaledTime=false;main.simulationSpace=ParticleSystemSimulationSpace.World;var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=box;var emission=ps.emission;emission.rateOverTime=rate;
-            var renderer=ps.GetComponent<ParticleSystemRenderer>();var source=renderer.sharedMaterial;string path=Art+"/Materials/Fog_URP.mat";var material=AssetDatabase.LoadAssetAtPath<Material>(path);if(!material){material=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));material.SetTexture("_BaseMap",source?source.mainTexture:null);material.SetColor("_BaseColor",Color.white);material.SetFloat("_Surface",1);material.SetFloat("_Blend",0);material.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);material.SetFloat("_DstBlend",(float)BlendMode.OneMinusSrcAlpha);material.SetFloat("_ZWrite",0);material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");material.renderQueue=3000;AssetDatabase.CreateAsset(material,path);}renderer.sharedMaterial=material;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;PrefabUtility.RecordPrefabInstancePropertyModifications(ps);PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+            var renderer=ps.GetComponent<ParticleSystemRenderer>();var source=renderer.sharedMaterial;string path="Assets/_Project/Materials/Chapter01Revision/Fog_URP.mat";var material=AssetDatabase.LoadAssetAtPath<Material>(path);if(!material){material=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));material.SetTexture("_BaseMap",source?source.mainTexture:null);material.SetColor("_BaseColor",Color.white);material.SetFloat("_Surface",1);material.SetFloat("_Blend",0);material.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);material.SetFloat("_DstBlend",(float)BlendMode.OneMinusSrcAlpha);material.SetFloat("_ZWrite",0);material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");material.renderQueue=3000;AssetDatabase.CreateAsset(material,path);}renderer.sharedMaterial=material;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;PrefabUtility.RecordPrefabInstancePropertyModifications(ps);PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
         }
     }
 }

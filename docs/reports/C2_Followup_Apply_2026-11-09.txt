@@ -1,0 +1,6 @@
+Three visible Lá cẩm and three visible Linh chi across P1, P3, P5; other existing IDs parked inactive, not deleted.
+Existing two arch panels put on correct sides; 3.2m wide x approximately 4m high, grounded at floor y=18, original hinge and collider retained.
+Exit relocated to visible NavMesh near altar, facing altar; arch appears at relic restoration, interaction still requires final Chim Lạc answer.
+Three reward feathers now use layered jade/gold fan from existing Feather_LowPoly mesh and warm local light; reward roots unchanged.
+Three larger engraved bronze bells with clappers and readable feather tallies; lantern-lit relief plus graduated mistake hints, sequence unchanged.
+Four C2 ghosts use scoped override clip: static skeleton except torso +/-7° sway, no inherited spin; C1 controller untouched.

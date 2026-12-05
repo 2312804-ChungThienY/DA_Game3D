@@ -42,3 +42,15 @@ Desktop.ini
 sysinfo.txt
 crashlytics-build.properties
 ~UnityDirMonSyncFile~*
+
+# Vefects release license permits local/project use, not public source mirroring.
+# Reimport from the official package; authoring code and credit remain tracked.
+/Assets/Vefects/
+/Assets/Vefects.meta
+/Assets/_Project/Art/Chapter02Approved/WindVefects/
+/Assets/_Project/Art/Chapter02Approved/WindVefects.meta
+/SourceAssets/Vendor/VefectsWind/*.yaml
+
+# Free Quaternius distribution archives are kept locally; selected FBX, textures,
+# Blender source and the included CC0 license are tracked in the project.
+/SourceAssets/Models/Quaternius/*.zip

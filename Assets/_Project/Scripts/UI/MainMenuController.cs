@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +28,20 @@ public class MainMenuController : MonoBehaviour
     {
         // Tiếp tục chỉ bật khi có bản lưu hợp lệ.
         continueButton.interactable = SaveService.HasValidSave();
+        if (continueButton.interactable)
+        {
+            continueButton.Select();
+            return;
+        }
+
+        TMP_Text label = continueButton.GetComponentInChildren<TMP_Text>();
+        if (label != null)
+        {
+            Color color = label.color;
+            color.a = 0.5f;
+            label.color = color;
+        }
+        newGameButton.Select();
     }
 
     private void OnNewGame()

@@ -60,12 +60,22 @@ public class PlayerAnimator : MonoBehaviour
                 !dead && combat != null && combat.IsAttacking ? 1f : 0f,
                 (dead ? Time.unscaledDeltaTime : Time.deltaTime) * 12f));
         if (lantern != null && lanternLayer >= 0)
+        {
+            bool rolling = dodge != null && dodge.IsDodging;
             animator.SetLayerWeight(lanternLayer, Mathf.MoveTowards(animator.GetLayerWeight(lanternLayer),
-                lantern.IsLanternOn && !dead && (dodge == null || !dodge.IsDodging) ? 1f : 0f, (dead ? Time.unscaledDeltaTime : Time.deltaTime) * 6f));
+                lantern.IsLanternOn && !dead && !rolling ? 1f : 0f,
+                (dead ? Time.unscaledDeltaTime : Time.deltaTime) * (rolling ? 28f : 6f)));
+        }
 
         if (skeleton == null) return;
         deathTilt = Mathf.MoveTowards(deathTilt, dead ? 1f : 0f, (dead ? Time.unscaledDeltaTime : Time.deltaTime) * (dead ? 1.5f : 10f));
-        float pitch = dodge != null && dodge.IsDodging ? dodge.RollProgress * 360f : deathTilt * deathTiltAngle;
+        float pitch = deathTilt * deathTiltAngle;
+        if (!dead && dodge != null && dodge.IsDodging)
+        {
+            // Let the feet push off and land while the faster rotation happens in the tuck.
+            float turn = Mathf.InverseLerp(0.10f, 0.87f, dodge.RollProgress);
+            pitch = Mathf.SmoothStep(0f, 360f, turn);
+        }
         Quaternion r = Quaternion.Euler(pitch, 0f, 0f);
         skeleton.localRotation = skeletonRotation * r;
         skeleton.localPosition = skeletonPosition + bodyPivot - r * bodyPivot;

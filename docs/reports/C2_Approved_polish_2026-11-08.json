@@ -1,0 +1,15 @@
+{
+    "action": "polish",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "Existing limestone source converted to a muted, painted 1024x1024 derivative for C2 only.",
+        "Stone/soil/bridge palette and three house floor surfaces refined without collision or gameplay changes.",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [
+        "This visual-only pass follows the 44-check Play Mode regression. Final Editor captures reflect this palette; earlier Game View captures retain the previous palette."
+    ],
+    "gameplay": []
+}

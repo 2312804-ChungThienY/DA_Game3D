@@ -1,0 +1,5 @@
+lotus=(-0.35, 0.96, -4.75) scale=(1.00, 1.00, 1.00) local=(4.55, 4.55, 4.55)
+LOTUS MC_M_10003 bounds=Center: (-0.35, 1.12, -4.75), Extents: (0.15, 0.16, 0.15) enabled=True mat=A21_Lotus_URP
+A24=Pedestal_A24
+A24_RENDERER Pedestal_A24 bounds=Center: (2.14, 0.64, -2.19), Extents: (0.60, 0.64, 0.60) mat=default
+mirrorBase pos=(25.00, 0.38, 215.00) scale=(1.00, 0.75, 1.00) mat=Old_Bronze

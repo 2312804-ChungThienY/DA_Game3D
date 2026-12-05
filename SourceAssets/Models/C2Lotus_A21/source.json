@@ -1,0 +1,14 @@
+{
+  "source": "Existing project A21 archive MC_10003.rar",
+  "files": [
+    {
+      "name": "MC_10003.fbx",
+      "sha256": "40c880487db75de0808df7c0b8174886bc166c2376373e63cb2268c963e26e13"
+    },
+    {
+      "name": "MC_T_10003.png",
+      "sha256": "776240e15d1bb1d56533ccbddf40ab915d0261aabc4d3d9cd044b7502d42b843"
+    }
+  ],
+  "author_url_license": "Not included in the supplied source archive; credit provenance still pending."
+}

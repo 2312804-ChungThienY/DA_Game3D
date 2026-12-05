@@ -1,0 +1,23 @@
+Unity 6000.4.8f1 Editor Play Mode; opt-in visual fixture; no combat or puzzle simulation.
+checks=19
+failure=none
+runtimeErrors=0
+C1 engraved drumhead moves visibly upward/downward despite imported scale
+C1 drumhead returns exactly to rest
+C2 bell body swings from hanger
+C2 bell body returns exactly to rest
+Existing A25 URP VFX prefab is available
+Attack starts existing URP particle system
+Attack VFX adds no colliders
+Attack VFX stops after its short window
+Repeated attack reuses one VFX instance
+Existing attack source available: FX_Orange_Slash_1
+Attack effect plays in Editor: FX_Orange_Slash_1
+Attack effect stops: FX_Orange_Slash_1
+Existing attack source available: FX_Green_Hit
+Attack effect plays in Editor: FX_Green_Hit
+Attack effect stops: FX_Green_Hit
+Existing attack source available: FX_Greenlight_shrink
+Attack effect plays in Editor: FX_Greenlight_shrink
+Attack effect stops: FX_Greenlight_shrink
+No runtime error in visual probe

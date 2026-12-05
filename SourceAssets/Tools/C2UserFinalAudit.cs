@@ -1,0 +1,26 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_Project/Scenes/03_GiengTroiChimLac.unity"||scene.isDirty||UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Clean stopped C2 scene required.");
+var all=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.SelectMany(scene.GetRootGameObjects(),x=>x.GetComponentsInChildren<UnityEngine.Transform>(true)));
+var checks=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,name)=>{if(!ok)throw new System.InvalidOperationException(name);checks.Add(name);};
+check(System.Linq.Enumerable.Count(all,x=>x.name=="VIS_User_BronzeBell")==3,"Three user bronze bell models in puzzle roots");
+check(System.Linq.Enumerable.Count(all,x=>x.name=="VIS_User_PeacockFeather")==3,"Three user peacock feathers in reward previews");
+var floor=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(all,x=>x.name.StartsWith("VIS_User_FloorFeather_")));
+check(floor.Length==13&&System.Linq.Enumerable.All(floor,x=>x.GetComponentInChildren<UnityEngine.MeshRenderer>(true)&&x.GetComponentInChildren<UnityEngine.MeshRenderer>(true).bounds.size.magnitude>.3f),"Thirteen visible floor feathers at readable size");
+var cover=System.Linq.Enumerable.Single(all,x=>x.name=="Bridge_Cover_Stone"&&UnityEngine.Vector3.Distance(x.position,new UnityEngine.Vector3(17.35f,18.95f,28.10f))<.1f);
+check(!cover.gameObject.activeSelf,"West bridge half-blocking stone is inactive");
+var path=new UnityEngine.AI.NavMeshPath();
+check(UnityEngine.AI.NavMesh.CalculatePath(new UnityEngine.Vector3(9,18,29),new UnityEngine.Vector3(17,18,29),UnityEngine.AI.NavMesh.AllAreas,path)&&path.status==UnityEngine.AI.NavMeshPathStatus.PathComplete,"West bridge approach remains walkable to the intentional jump gap");
+var jump=new UnityEngine.AI.NavMeshPath();
+check(UnityEngine.AI.NavMesh.CalculatePath(new UnityEngine.Vector3(17,18,29),new UnityEngine.Vector3(20,18,29),UnityEngine.AI.NavMesh.AllAreas,jump)&&jump.status==UnityEngine.AI.NavMeshPathStatus.PathPartial,"Intentional broken-bridge jump gap remains in place");
+var exit=System.Linq.Enumerable.Single(System.Linq.Enumerable.Select(all,x=>x.GetComponent<ChapterExit>()),x=>x);
+check(UnityEngine.Vector3.Distance(exit.transform.position,new UnityEngine.Vector3(-10,18,26))<.02f,"Exit gate stays at captured position");
+var halo=System.Linq.Enumerable.Single(all,x=>x.name=="VIS_Exit_JadeHalo");var line=halo.GetComponent<UnityEngine.LineRenderer>();
+check(line&&!line.useWorldSpace&&UnityEngine.Vector3.Distance(halo.lossyScale,UnityEngine.Vector3.one)<.01f,"Exit circle follows gate in local coordinates at unit world scale");
+bool inside=true;for(int i=0;i<line.positionCount;i++){var delta=halo.TransformPoint(line.GetPosition(i))-exit.transform.position;var side=UnityEngine.Vector3.Dot(delta,exit.transform.right);var height=UnityEngine.Vector3.Dot(delta,exit.transform.up);if(System.Math.Abs(side)>1.04f||height<.2f||height>2.95f)inside=false;}
+check(inside,"Every exit circle point lies within the arch opening");
+var nav=System.Linq.Enumerable.Single(System.Linq.Enumerable.SelectMany(scene.GetRootGameObjects(),x=>x.GetComponentsInChildren<Unity.AI.Navigation.NavMeshSurface>(true)));
+check(nav.navMeshData&&UnityEditor.AssetDatabase.GetAssetPath(nav.navMeshData)=="Assets/_Project/Scenes/03_GiengTroiChimLac_NavMesh.asset","C2 NavMesh keeps its existing asset reference");
+var report="Unity 6000.4.8f1 Editor Edit Mode; C2 scene; checks="+checks.Count+"; errors=0\n"+string.Join("\n",checks);
+System.IO.File.WriteAllText("docs/reports/C2_UserGLB_FinalAudit_2026-11-11.txt",report);
+return report;

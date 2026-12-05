@@ -13,7 +13,7 @@
 ## Luật khi mở rộng bản đồ, nhân vật và vật phẩm
 
 - Bản đồ phải giữ đường đi/khóa tiến trình, tầm tương tác, camera, collider, NavMesh, mốc lưu và lối hồi sinh. Nhà sàn C2 hiện là art/bối cảnh; đừng suy từ mesh nhà rằng có hệ xây nhà hoặc NPC.
-- An và quái đã có gameplay root/visual tách nhau. Thay hình không được tự đổi motor, input, ID, damage hoặc save. Model/rig An hiện không thuộc phạm vi cho phép thay.
+- An và quái đã có gameplay root/visual tách nhau. An là nhà khảo cổ dạng người; [mẫu Quaternius nam tóc đen ngắn](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md) đã thay mesh robot A01 trong prefab chung C1/C2, giữ motor, input, ID, damage và save. Chờ duyệt diện mạo cuối và chơi tay đủ animation.
 - Vật phẩm có định nghĩa SO, ID bền, quy tắc túi và reward qua dịch vụ; nhặt/chế/thưởng phải kiểm đầy túi, chống nhận trùng và giữ trạng thái qua Continue. Không thêm item/cơ chế mới chỉ vì có model.
 - Tìm asset/model/NPC trong project trước khi đề xuất mới. **Chưa tìm thấy hệ NPC gameplay** trong `Assets/_Project/Scripts`; hành vi, hội thoại, nhiệm vụ và vai trò của NPC là đề xuất cần người dùng giao/duyệt.
 

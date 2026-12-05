@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 // Xoay điểm bám camera (PlayerCameraRoot) độc lập với hướng mô hình.
@@ -7,12 +8,22 @@ public class PlayerCameraController : MonoBehaviour
     [SerializeField] private Transform cameraTarget;
     [SerializeField] private float topClamp = 65f;
     [SerializeField] private float bottomClamp = -35f;
+    [SerializeField, Min(0f)] private float firstPersonEyeHeight = 1.82f;
 
     private InputReader input;
     private SettingsService settings;
     private float yaw;
     private float pitch;
     private LockOnController lockOn;
+    private CinemachineCamera playerCamera;
+    private CinemachineThirdPersonFollow cameraFollow;
+    private CameraBodyOcclusion bodyOcclusion;
+    private Vector3 thirdPersonShoulder;
+    private Vector3 thirdPersonDamping;
+    private float thirdPersonArmLength;
+    private float thirdPersonDistance;
+    private float thirdPersonNearClip;
+    private bool firstPerson;
 
     public float Yaw => yaw;
     public float Pitch => pitch;
@@ -38,6 +49,23 @@ public class PlayerCameraController : MonoBehaviour
         {
             Debug.LogError($"{name}: PlayerCameraController không tìm thấy InputReader.", this);
             enabled = false;
+            return;
+        }
+
+        foreach (var camera in FindObjectsByType<CinemachineCamera>(FindObjectsSortMode.None))
+        {
+            if (camera.Follow != cameraTarget || !camera.TryGetComponent(out CinemachineThirdPersonFollow follow) ||
+                follow.CameraDistance <= 0f) continue;
+            playerCamera = camera;
+            cameraFollow = follow;
+            thirdPersonShoulder = follow.ShoulderOffset;
+            thirdPersonArmLength = follow.VerticalArmLength;
+            thirdPersonDamping = follow.Damping;
+            thirdPersonDistance = follow.CameraDistance;
+            thirdPersonNearClip = camera.Lens.NearClipPlane;
+            if (!TryGetComponent(out bodyOcclusion))
+                bodyOcclusion = gameObject.AddComponent<CameraBodyOcclusion>();
+            break;
         }
     }
 
@@ -46,6 +74,7 @@ public class PlayerCameraController : MonoBehaviour
     private void Update()
     {
         if (!input.GameplayActive || Time.timeScale <= 0f) return;
+        UpdatePerspective(input.CameraZoomValue);
         Vector2 look = input.LookValue;
         if (look.sqrMagnitude >= 0.0001f && (lockOn == null || !lockOn.HasTarget))
         {
@@ -56,6 +85,30 @@ public class PlayerCameraController : MonoBehaviour
         yaw = Mathf.Repeat(yaw + 180f, 360f) - 180f;
         pitch = Mathf.Clamp(pitch, bottomClamp, topClamp);
     }
+
+    private void UpdatePerspective(float scroll)
+    {
+        if (scroll == 0f || cameraFollow == null) return;
+        SetFirstPerson(scroll > 0f);
+    }
+
+    private void SetFirstPerson(bool enabled)
+    {
+        if (firstPerson == enabled || cameraFollow == null) return;
+
+        firstPerson = enabled;
+        // Use the existing aim pivot, with a vertical offset to An's eyes.
+        float eyeOffset = transform.position.y + firstPersonEyeHeight - cameraTarget.position.y;
+        cameraFollow.ShoulderOffset = enabled ? Vector3.up * eyeOffset : thirdPersonShoulder;
+        cameraFollow.VerticalArmLength = enabled ? 0f : thirdPersonArmLength;
+        cameraFollow.Damping = enabled ? Vector3.zero : thirdPersonDamping;
+        cameraFollow.CameraDistance = enabled ? 0f : thirdPersonDistance;
+        playerCamera.Lens.NearClipPlane = enabled ? 0.05f : thirdPersonNearClip;
+        playerCamera.PreviousStateIsValid = false;
+        bodyOcclusion.SetFirstPerson(enabled);
+    }
+
+    private void OnDisable() => SetFirstPerson(false);
 
     private void LateUpdate()
     {

@@ -119,6 +119,7 @@ public class QuizSequence : MonoBehaviour, IInteractable
             running = awaitingSave = false;
             index = 0;
             if (changed) worldState.PublishChange();
+            if (changed) SoundscapeRuntime.Play(SoundCue.Restored);
             int ticket = ++generation;
             uint version = worldState.RestoreVersion;
             System.Action completed = () => { if (this && isActiveAndEnabled && ticket == generation && version == worldState.RestoreVersion && IsDone) onCompleted?.Invoke(); };

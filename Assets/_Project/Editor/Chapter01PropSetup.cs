@@ -41,7 +41,7 @@ public static class Chapter01PropSetup
         {
             if(door.transform.Find("VIS_SealedDoor_FBX"))continue;var col=door.GetComponent<Collider>()??door.GetComponentInChildren<Collider>();if(!col)continue;var bounds=col.bounds;
             foreach(var rr in door.GetComponentsInChildren<Renderer>(true)){rr.enabled=false;if(PrefabUtility.IsPartOfPrefabInstance(rr))PrefabUtility.RecordPrefabInstancePropertyModifications(rr);}
-            var root=Model("Assets/A10 - Ultimate Modular Ruins Pack/FBX/Doors_RoundArch.fbx","VIS_SealedDoor_FBX",null,new Vector3(bounds.center.x,bounds.min.y,bounds.center.z),bounds.size.y,0,Rock);
+            var root=Model("Assets/_Project/Art/Vendor/Imported/A10 - Ultimate Modular Ruins Pack/FBX/Doors_RoundArch.fbx","VIS_SealedDoor_FBX",null,new Vector3(bounds.center.x,bounds.min.y,bounds.center.z),bounds.size.y,0,Rock);
             var b=CampEnvironmentSetup.BoundsOf(root);var scale=root.transform.localScale;scale.x*=bounds.size.x/Mathf.Max(.01f,b.size.x);root.transform.localScale=scale;root.transform.SetParent(door.transform,true);
             var sigil=Group("Seal_Sigil",root.transform);sigil.position=new Vector3(bounds.center.x,bounds.center.y,bounds.min.z-.13f);
             var line=sigil.gameObject.AddComponent<LineRenderer>();line.sharedMaterial=jade;line.useWorldSpace=false;line.widthMultiplier=.028f;line.loop=true;line.positionCount=48;
@@ -56,14 +56,14 @@ public static class Chapter01PropSetup
         foreach(var receiver in All<LightPuzzleReceiver>(scene))
         {
             if(receiver.transform.Find("VIS_ReceiverCrystal"))continue;var rr=receiver.GetComponent<Renderer>();if(rr)rr.enabled=false;
-            Model("Assets/A17 - Ultimate RPG Pack/FBX/Crystal3.fbx","VIS_ReceiverCrystal",receiver.transform,receiver.transform.position-Vector3.up*.35f,.72f,15,jade);
+            Model("Assets/_Project/Art/Vendor/Imported/A17 - Ultimate RPG Pack/FBX/Crystal3.fbx","VIS_ReceiverCrystal",receiver.transform,receiver.transform.position-Vector3.up*.35f,.72f,15,jade);
         }
         foreach(var item in All<ItemPickup>(scene))
         {
             if(item.transform.Find("VIS_Item_FBX"))continue;var so=new SerializedObject(item);var id=so.FindProperty("itemId")?.stringValue??"";
-            if(item.name=="Pickup_linh_chi_01")item.transform.position=new Vector3(-5.5f,.35f,4.8f);
+            if (id == InventoryService.LinhChi || item.transform.Find("VIS_C1_C2_LaCam_BroadLeaf")) continue;
             foreach(var rr in item.GetComponentsInChildren<Renderer>(true))rr.enabled=false;
-            string source=id.Contains("thuoc")?"Assets/A17 - Ultimate RPG Pack/FBX/Potion1_Filled.fbx":id.Contains("linh_chi")?"Assets/A19 - Ultimate Crops Pack/FBX/Mushroom_2.fbx":"Assets/A11 - Ultimate Stylized Nature Pack/FBX/Plant_2.fbx";
+            string source=id.Contains("thuoc")?"Assets/_Project/Art/Vendor/Imported/A17 - Ultimate RPG Pack/FBX/Potion1_Filled.fbx":"Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/FBX/Plant_2.fbx";
             Model(source,"VIS_Item_FBX",item.transform,new Vector3(item.transform.position.x,.025f,item.transform.position.z),.48f,0);
         }
         foreach(var t in All<Transform>(scene))if(PrefabUtility.IsPartOfPrefabInstance(t))PrefabUtility.RecordPrefabInstancePropertyModifications(t);
@@ -97,7 +97,7 @@ public static class Chapter01PropSetup
         {
             if(mf.transform.Find("VIS_Crystal_FBX"))continue;var rr=mf.GetComponent<Renderer>();var b=rr.bounds;rr.enabled=false;
             bool purple=rr.sharedMaterial&&rr.sharedMaterial.name.Contains("Amethyst");var mat=Material(purple?"Crystal_Amethyst_FBX":"Crystal_Aqua_FBX",purple?new Color(.40f,.23f,.59f):new Color(.12f,.48f,.46f),.22f);
-            Model("Assets/A17 - Ultimate RPG Pack/FBX/Crystal3.fbx","VIS_Crystal_FBX",mf.transform,b.min+new Vector3(b.extents.x,0,b.extents.z),b.size.y,mf.transform.eulerAngles.y,mat);
+            Model("Assets/_Project/Art/Vendor/Imported/A17 - Ultimate RPG Pack/FBX/Crystal3.fbx","VIS_Crystal_FBX",mf.transform,b.min+new Vector3(b.extents.x,0,b.extents.z),b.size.y,mf.transform.eulerAngles.y,mat);
         }
         foreach(var relic in All<RelicPickup>(scene))
         {
@@ -117,7 +117,7 @@ public static class Chapter01PropSetup
             if(cp.transform.Find("VIS_CheckpointCrystal"))continue;
             foreach(var mf in cp.GetComponentsInChildren<MeshFilter>(true).Where(f=>f.sharedMesh&&f.sharedMesh.name=="Sphere"))mf.GetComponent<Renderer>().enabled=false;
             var col=cp.GetComponent<Collider>();var b=col?col.bounds:new Bounds(cp.transform.position,Vector3.one);
-            Model("Assets/A17 - Ultimate RPG Pack/FBX/Crystal2.fbx","VIS_CheckpointCrystal",cp.transform,new Vector3(cp.transform.position.x,b.max.y-.08f,cp.transform.position.z),.38f,20,Material("Checkpoint_Jade",new Color(.18f,.63f,.46f),.3f));
+            Model("Assets/_Project/Art/Vendor/Imported/A17 - Ultimate RPG Pack/FBX/Crystal2.fbx","VIS_CheckpointCrystal",cp.transform,new Vector3(cp.transform.position.x,b.max.y-.08f,cp.transform.position.z),.38f,20,Material("Checkpoint_Jade",new Color(.18f,.63f,.46f),.3f));
         }
         foreach(var meshFilter in world.GetComponentsInChildren<MeshFilter>(true).Where(f=>f.sharedMesh&&f.sharedMesh.name.StartsWith("Paved_")&&!f.sharedMesh.name.EndsWith("_Beveled")))
         {

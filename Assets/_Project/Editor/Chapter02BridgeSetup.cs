@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 public static class Chapter02BridgeSetup
 {
     const string Request="Library/SonDoongC2Bridge.request.json";
-    const string Ghost="Assets/A08 - Ultimate Monsters/Flying/FBX/Ghost.fbx";
+    const string Ghost="Assets/_Project/Art/Vendor/Imported/A08 - Ultimate Monsters/Flying/FBX/Ghost.fbx";
     const string C1Art=Chapter01CompletionArt.Art;
     [Serializable]class Command{public string action;}
     [Serializable]class Report{public string action;public List<string> checks=new List<string>(),failures=new List<string>(),notes=new List<string>();}
@@ -80,7 +80,7 @@ public static class Chapter02BridgeSetup
             model=Chapter01CompletionArt.Model(Ghost,"VIS_ImportedEnemy",health.transform,health.transform.position+Vector3.up*.08f,1.9f).transform;
             foreach(var rr in model.GetComponentsInChildren<Renderer>(true))
             {
-                rr.gameObject.layer=7;rr.sharedMaterials=rr.sharedMaterials.Select(m=>AssetDatabase.LoadAssetAtPath<Material>(C1Art+"/Materials/Shadow_"+m.name+".mat")??throw new InvalidOperationException("Project Ghost material missing: "+m.name)).ToArray();
+                rr.gameObject.layer=7;rr.sharedMaterials=rr.sharedMaterials.Select(m=>AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Completion/Shadow_"+m.name+".mat")??throw new InvalidOperationException("Project Ghost material missing: "+m.name)).ToArray();
                 if(rr is SkinnedMeshRenderer skinned)skinned.updateWhenOffscreen=true;
             }
             var animator=model.GetComponentInChildren<Animator>(true);if(!animator)animator=model.gameObject.AddComponent<Animator>();animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;animator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<AnimatorController>(C1Art+"/Animations/AC_HacAnh.controller");
@@ -94,7 +94,7 @@ public static class Chapter02BridgeSetup
         if(!health.GetComponent<EnemyStunIndicator>())
         {
             var marker=new GameObject("VIS_StunStars").transform;marker.SetParent(health.transform,false);var stars=new List<Transform>();
-            for(int i=0;i<3;i++){var star=new GameObject("Star_"+i,typeof(MeshFilter),typeof(MeshRenderer));star.layer=2;star.transform.SetParent(marker,false);star.GetComponent<MeshFilter>().sharedMesh=AssetDatabase.LoadAssetAtPath<Mesh>(C1Art+"/Meshes/Stun_Star.asset");star.GetComponent<Renderer>().sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(C1Art+"/Materials/Stun_Stars.mat");stars.Add(star.transform);}
+            for(int i=0;i<3;i++){var star=new GameObject("Star_"+i,typeof(MeshFilter),typeof(MeshRenderer));star.layer=2;star.transform.SetParent(marker,false);star.GetComponent<MeshFilter>().sharedMesh=AssetDatabase.LoadAssetAtPath<Mesh>(C1Art+"/Meshes/Stun_Star.asset");star.GetComponent<Renderer>().sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Completion/Stun_Stars.mat");stars.Add(star.transform);}
             var indicator=health.gameObject.AddComponent<EnemyStunIndicator>();BuilderUtil.Set(indicator,"receiver",receiver);BuilderUtil.Set(indicator,"indicator",marker);BuilderUtil.Set(indicator,"stars",stars.ToArray());BuilderUtil.Set(indicator,"height",2.25f);marker.gameObject.SetActive(false);
         }
     }

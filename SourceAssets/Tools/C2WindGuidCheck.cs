@@ -1,0 +1,3 @@
+var json=System.IO.File.ReadAllText("SourceAssets/Vendor/VefectsWind/package_inventory.json");
+var found=System.Text.RegularExpressions.Regex.Matches(json,"\"([a-f0-9]{32})\": \"([^\"]+)\"").Cast<System.Text.RegularExpressions.Match>().Where(m=>m.Groups[2].Value.StartsWith("Assets/Vefects/Wind VFX URP/VFX")).Select(m=>new { guid=m.Groups[1].Value, imported=UnityEditor.AssetDatabase.GUIDToAssetPath(m.Groups[1].Value), expected=m.Groups[2].Value }).Where(x=>!string.IsNullOrEmpty(x.imported)&&x.imported!=x.expected).ToArray();
+return found.Length==0?"No conflicting GUIDs in the active AssetDatabase":string.Join("\n",found.Select(x=>x.guid+" "+x.imported));

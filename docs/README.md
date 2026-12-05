@@ -10,6 +10,13 @@ Kiểm kê toàn dự án ngày **04/11/2026**, cập nhật môi trường C1 m
 | --- | --- |
 | [PROJECT_MEMORY](PROJECT_MEMORY.md) | Thiết kế và quyết định hiện hành; quy tắc phải giữ |
 | [PROJECT_STATUS](PROJECT_STATUS.md) | Trạng thái thật, bằng chứng kiểm thử và việc còn lại |
+| [C1_MIRROR_AND_WARNING_REVISION](C1_MIRROR_AND_WARNING_REVISION_2026-11-12.md) | Đèn có bệ cho gương C1, bỏ dấu đỏ đòn C1–C2, ảnh và audit |
+| [AN_HUMAN_MODEL_OPTIONS](AN_HUMAN_MODEL_OPTIONS_2026-11-12.md) | Nguồn model người miễn phí để chọn trước khi thay robot An |
+| [AN_QUATERNIUS_IMPLEMENTATION](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md) | An nam tóc đen ngắn từ A02/A03 Standard, nguồn CC0, prefab, ảnh và Play Mode C1 |
+| [FOCUS_DIRECTION_AND_UI_REVIEW](FOCUS_DIRECTION_AND_UI_REVIEW_2026-11-19.md), [UI đã duyệt](UI_HUD_PROPOSAL_2026-11-19.md) | An đã hết đi ngược khi Focus theo xác nhận chơi tay; HUD/Túi đồ/Cài đặt đã áp dụng và kiểm Play Mode C1/C2 |
+| [C1C2_ATTACK_VISUALS](C1C2_ATTACK_VISUALS_2026-11-12.md) | Rung trống/chuông và VFX skill enemy/boss hai chương |
+| [C2_BELL_FIRE_REPAIR](C2_BELL_FIRE_REPAIR_2026-11-11.md) | Sửa tương tác ba chuông và thay đèn sen checkpoint C2 bằng lửa động |
+| [C2_USER_GLB_REVISION](C2_USER_GLB_REVISION_2026-11-11.md) | Ba GLB người dùng đưa, cầu tây, vòng cổng thoát, ảnh và kiểm chứng 11/11 |
 | [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md) | Từng yêu cầu: nguồn, triển khai hiện có, khoảng thiếu và mức kiểm chứng |
 | [CURRENT_ARCHITECTURE](CURRENT_ARCHITECTURE.md) | Component/API/ID/save/input/scene thực tế sau merge |
 | [ART_BIBLE](ART_BIBLE.md) | Hướng Mid Poly Stylized Việt Nam, chuẩn texture/URP Lit/LOD và điều chưa chốt |
@@ -26,6 +33,12 @@ Kiểm kê toàn dự án ngày **04/11/2026**, cập nhật môi trường C1 m
 | [C2_ARENA_WORKLOG](C2_ARENA_WORKLOG.md) | Lượt5 cơ chế: pha2/hit/choáng/quạt, HUD, win/save-retry/Continue và chuỗi input thật; cân tay/art cuối7 |
 | [C2_ENDING_WORKLOG](C2_ENDING_WORKLOG.md) | Lượt6: phục dựng/ba câu/lời Chim Lạc, save lỗi/thử lại/Journal và menu/Continue; art/Windows có bằng chứng lượt7 |
 | [C2_ENVIRONMENT_WORKLOG](C2_ENVIRONMENT_WORKLOG.md), [asset/âm thanh C2](CHAPTER02_ASSET_CREDITS.md) | Lượt7: năm khu có đồ họa, HUD/túi C2 và âm thanh riêng; hồi quy/Windows và giới hạn nghiệm thu |
+| [C2_APPROVED_WORLD_WORKLOG](C2_APPROVED_WORLD_WORKLOG.md), [model C2 cần bổ sung](C2_MISSING_MODELS.md) | Bản đồ vòng theo concept đã duyệt 08/11: P1–P5, đá lớn/thạch nhũ/trần hang, item và kiểm chứng riêng cho tọa độ mới |
+| [Nguồn model thiếu C2 và bia đá cổ](C2_ASSET_SOURCES_2026-11-08.md) | Link cụ thể, license theo nguồn, mức phù hợp và phần cần chỉnh; phân biệt ứng viên với asset đã nhập |
+| [C2: bia, Túi sơ cứu và cổng hai cánh](C2_USER_REVISION_2026-11-08.md) | Bia ZIP, nguyên liệu/craft, cổng mở chậm, bệ cuối; nguồn cột gió đã được duyệt ở lượt tiếp |
+| [C2: cột gió Vefects trắng ngọc](C2_WIND_VEFECTS_WORKLOG.md) | Nguồn đã duyệt, license, bản hiệu ứng C2, ảnh và kiểm chứng riêng |
+| [C2: đèn sen, cửa, Lá cẩm và bệ lông chim](C2_ART_FEEDBACK_2026-11-08.md) | Phản hồi mỹ thuật: cửa mở vào trong/khóa trận, cổng ra, đèn A21 và các bệ Đông Sơn |
+| [C2: nguyên liệu, cửa, lông chim, chuông và Hắc Ảnh](C2_FOLLOWUP_2026-11-10.md) | Sửa phản hồi 09–10/11: 3+3 nguyên liệu, cổng vào/ra, gợi ý chuông và clip choáng C2; ảnh và Play Mode |
 | [C1_GUIDES_PEDESTALS](C1_GUIDES_PEDESTALS.md) | Mới nhất05/11: giấy giới thiệu/điều khiển/trước Kim Quy, bệ và vật phẩm đúng tâm, khôi phục bệ đèn |
 | [C1_REVISION_WORKLOG](C1_REVISION_WORKLOG.md) | Mới nhất 05/11: chế trong túi, giấy gợi ý, A20/A22/A23/A24, lửa động, choáng quái và sương |
 | [CHAPTER01_COMPLETION_WORKLOG](CHAPTER01_COMPLETION_WORKLOG.md) | C1 mới nhất: sửa meta/khe hang/camera, FBX quái/đèn/cửa, UI/audio, Play Mode và bản Windows |
@@ -38,7 +51,7 @@ Kiểm kê toàn dự án ngày **04/11/2026**, cập nhật môi trường C1 m
 
 ## Cách giải quyết khác biệt
 
-1. Yêu cầu mới nhất của người dùng ưu tiên cao nhất. Ngày06/11 chốt **Mid Poly Stylized Việt Nam**, texture 1K mặc định/2K cho nhân vật và công trình chính, URP Lit, LOD cho vật thể lớn; low poly ngày04/11 là mốc trước. Các quyết định **Master/Music/SFX**, HUD mở đầu **Vườn Rêu**, tiến độ **3mảnh/2câu đố** vẫn giữ. Ngày05/11 chuyển chế thuốc vào túi thay bàn, dùng A20/A22/A23/A24 thực tế, giấy gợi ý tùy chọn và choáng Hắc Ảnh4s/Hộ vệ2s; trống giải đố đã thay bằng model mới 06/11. Model An vẫn giữ nguyên.
+1. Yêu cầu mới nhất của người dùng ưu tiên cao nhất. Ngày06/11 chốt **Mid Poly Stylized Việt Nam**, texture 1K mặc định/2K cho nhân vật và công trình chính, URP Lit, LOD cho vật thể lớn; low poly ngày04/11 là mốc trước. Các quyết định **Master/Music/SFX**, HUD mở đầu **Vườn Rêu**, tiến độ **3mảnh/2câu đố** vẫn giữ. Ngày05/11 chuyển chế thuốc vào túi thay bàn, dùng A20/A22/A23/A24 thực tế, giấy gợi ý tùy chọn và choáng Hắc Ảnh4s/Hộ vệ2s; trống giải đố đã thay bằng model mới 06/11. Ngày13/11, An được thay hình thành người Quaternius nam, giữ gameplay root; đang chờ duyệt art cuối.
 2. `spec/chapters/` và kế hoạch §55 chi tiết hóa chương; §40–54 thay các điểm mâu thuẫn trong §1–39. Phần cũ còn giá trị khi chưa bị thay thế.
 3. Code/scene là bằng chứng của **cái đang có**. Code thiếu một yêu cầu không có nghĩa người dùng đã bỏ yêu cầu đó. Ghi khoảng thiếu vào bảng yêu cầu; không tự sửa thiết kế để hợp thức hóa code.
 4. File/prefab tồn tại, cấu hình đã đọc, thử Editor, thử Play Mode và thử Windows build là các mức khác nhau. Không chuyển kết quả của phiên bản trước merge sang phiên bản hiện tại.

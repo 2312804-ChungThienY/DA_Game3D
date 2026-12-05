@@ -1,0 +1,419 @@
+[
+  {
+    "file": "C:\\Users\\ACER\\Downloads\\chinese_bell_optimized.glb",
+    "bytes": 7153116,
+    "sha256": "bb74225183c36d4dd37f9f5cc14112e6f2a9080732dd215e70fa8b348661210d",
+    "meshes": [
+      {
+        "name": "Object_2",
+        "vertices": 8600,
+        "triangles": 15225,
+        "materials": [
+          "Campana_LR01"
+        ]
+      },
+      {
+        "name": "Object_3",
+        "vertices": 3331,
+        "triangles": 5092,
+        "materials": [
+          "Chain01"
+        ]
+      },
+      {
+        "name": "Object_4",
+        "vertices": 9047,
+        "triangles": 12009,
+        "materials": [
+          "Telaio_Baked01"
+        ]
+      }
+    ],
+    "bounds_min": [
+      -5.58313512802124,
+      -4.296536445617676,
+      -8.752367973327637
+    ],
+    "bounds_max": [
+      5.781239032745361,
+      3.721397638320923,
+      8.39626407623291
+    ],
+    "dimensions": [
+      11.364374160766602,
+      8.017934083938599,
+      17.148632049560547
+    ],
+    "materials": [
+      {
+        "name": "Campana_LR01",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_0",
+          "Image_1",
+          "Image_1.001",
+          "Image_2"
+        ]
+      },
+      {
+        "name": "Chain01",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_3"
+        ]
+      },
+      {
+        "name": "Telaio_Baked01",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_4",
+          "Image_5",
+          "Image_5.001",
+          "Image_6"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Image_0",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_1",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_1.001",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_2",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_3",
+        "width": 512,
+        "height": 512,
+        "packed": true
+      },
+      {
+        "name": "Image_4",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_5",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_5.001",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_6",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      }
+    ],
+    "animations": []
+  },
+  {
+    "file": "C:\\Users\\ACER\\Downloads\\abstract_peacock_feather.glb",
+    "bytes": 16005428,
+    "sha256": "e0167d84ed9dc310fd189467e17cc22a09029456ab67c0c53e39bbd7eae61e9f",
+    "meshes": [
+      {
+        "name": "Wire_geo_Wire_0",
+        "vertices": 2107,
+        "triangles": 3632,
+        "materials": [
+          "Wire"
+        ]
+      },
+      {
+        "name": "Ink_geo_Ink_0",
+        "vertices": 65532,
+        "triangles": 49200,
+        "materials": [
+          "material"
+        ]
+      },
+      {
+        "name": "Ink_geo_Ink_0.001",
+        "vertices": 65532,
+        "triangles": 49484,
+        "materials": [
+          "material"
+        ]
+      },
+      {
+        "name": "Ink_geo_Ink_0.002",
+        "vertices": 23564,
+        "triangles": 17676,
+        "materials": [
+          "material"
+        ]
+      },
+      {
+        "name": "SoftHighlighter_geo_SoftHighlighter_0",
+        "vertices": 50966,
+        "triangles": 38488,
+        "materials": [
+          "SoftHighlighter"
+        ]
+      },
+      {
+        "name": "CoarseBristles_geo_CoarseBristles_0",
+        "vertices": 9344,
+        "triangles": 4672,
+        "materials": [
+          "CoarseBristles"
+        ]
+      },
+      {
+        "name": "VelvetInk_geo_VelvetInk_0",
+        "vertices": 15978,
+        "triangles": 12226,
+        "materials": [
+          "VelvetInk"
+        ]
+      }
+    ],
+    "bounds_min": [
+      -0.5827172994613647,
+      -1.006900429725647,
+      0.0666847676038742
+    ],
+    "bounds_max": [
+      0.8572670221328735,
+      0.27105584740638733,
+      2.065420389175415
+    ],
+    "dimensions": [
+      1.4399843215942383,
+      1.2779562771320343,
+      1.9987356215715408
+    ],
+    "materials": [
+      {
+        "name": "CoarseBristles",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_2"
+        ]
+      },
+      {
+        "name": "material",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_0"
+        ]
+      },
+      {
+        "name": "SoftHighlighter",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_1"
+        ]
+      },
+      {
+        "name": "VelvetInk",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_3"
+        ]
+      },
+      {
+        "name": "Wire",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": []
+      }
+    ],
+    "images": [
+      {
+        "name": "Image_0",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_1",
+        "width": 512,
+        "height": 256,
+        "packed": true
+      },
+      {
+        "name": "Image_2",
+        "width": 1024,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_3",
+        "width": 512,
+        "height": 512,
+        "packed": true
+      }
+    ],
+    "animations": []
+  },
+  {
+    "file": "C:\\Users\\ACER\\Downloads\\3_great_feathers_pack.glb",
+    "bytes": 1605208,
+    "sha256": "b297f827acddfc0067ea7960c9fdb8d2c263e427cbb50504012cfb210407bc3f",
+    "meshes": [
+      {
+        "name": "Object_4",
+        "vertices": 50,
+        "triangles": 70,
+        "materials": [
+          "eagle"
+        ]
+      },
+      {
+        "name": "Object_6",
+        "vertices": 53,
+        "triangles": 76,
+        "materials": [
+          "sparrow"
+        ]
+      },
+      {
+        "name": "Object_8",
+        "vertices": 58,
+        "triangles": 84,
+        "materials": [
+          "fairy"
+        ]
+      }
+    ],
+    "bounds_min": [
+      -0.6075725555419922,
+      -0.04236960783600807,
+      -7.2776944470831495e-09
+    ],
+    "bounds_max": [
+      0.8766005039215088,
+      0.05891886353492737,
+      1.0000003576278687
+    ],
+    "dimensions": [
+      1.484173059463501,
+      0.10128847137093544,
+      1.000000364905563
+    ],
+    "materials": [
+      {
+        "name": "eagle",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_0"
+        ]
+      },
+      {
+        "name": "fairy",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_2"
+        ]
+      },
+      {
+        "name": "sparrow",
+        "base_color": [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          1.0
+        ],
+        "images": [
+          "Image_1"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Image_0",
+        "width": 256,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_1",
+        "width": 512,
+        "height": 1024,
+        "packed": true
+      },
+      {
+        "name": "Image_2",
+        "width": 256,
+        "height": 1024,
+        "packed": true
+      }
+    ],
+    "animations": []
+  }
+]

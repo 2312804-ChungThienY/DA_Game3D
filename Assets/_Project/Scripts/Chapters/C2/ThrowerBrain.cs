@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Hắc Ảnh Ném (C2 mục 3): đứng yên trên gờ, luôn quay về An, báo trước 0,6 s bằng vệt đỏ rồi ném cầu sương
+// Hắc Ảnh Ném (C2 mục 3): đứng yên trên gờ, luôn quay về An, nhắm 0,6 s rồi ném cầu sương
 // chậm (7 m/s, 12 sát thương). An lại gần trong 2 m thì đánh cận chiến (10 sát thương, hồi 1,6 s).
 [RequireComponent(typeof(EnemyHealth))]
 public class ThrowerBrain : MonoBehaviour
@@ -115,7 +115,9 @@ public class ThrowerBrain : MonoBehaviour
                 if (stateTime >= meleeTelegraphTime && !meleeFired)
                 {
                     meleeFired = true;
+                    SoundscapeRuntime.Play(SoundCue.Throw, transform.position, .62f);
                     if (meleeTelegraph != null) meleeTelegraph.SetActive(false);
+                    GetComponent<AttackVisualEffects>()?.PlayPrimary(transform.position + transform.forward * 0.9f + Vector3.up, transform.rotation);
                     if (toPlayer.magnitude <= meleeRange + 0.3f && HasLineOfSight())
                         player.TryTakeDamage(new DamageInfo(gameObject, meleeDamage, DamageTeam.Enemy) { AttackId = $"{name}_melee_{meleeAttacks}" });
                     nextMelee = Time.time + meleeCooldown;
@@ -151,6 +153,10 @@ public class ThrowerBrain : MonoBehaviour
         throws++;
         EnemyProjectile p = Instantiate(projectilePrefab, hand.position, Quaternion.identity);
         p.Launch(lockedTarget - hand.position, projectileSpeed, projectileDamage, gameObject, $"{name}_throw_{throws}");
+        Vector3 throwDirection = lockedTarget - hand.position;
+        Quaternion effectRotation = throwDirection.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(throwDirection) : transform.rotation;
+        GetComponent<AttackVisualEffects>()?.PlayPrimary(hand.position, effectRotation);
+        SoundscapeRuntime.Play(SoundCue.Throw, hand.position);
         Enter(ThrowerState.Cooldown);
     }
 

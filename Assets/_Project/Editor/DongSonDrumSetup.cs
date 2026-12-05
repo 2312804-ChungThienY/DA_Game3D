@@ -16,7 +16,7 @@ public static class DongSonDrumSetup
 {
     public const string Art="Assets/_Project/Art/DongSonDrum";
     public const string ModelPath=Art+"/Source/source/TrongDongDongSonArt.fbx";
-    public const string MaterialPath=Art+"/Materials/DongSon_EngravedBronze.mat";
+    public const string MaterialPath="Assets/_Project/Materials/DongSonDrum/DongSon_EngravedBronze.mat";
     const string Request="Library/SonDoongDongSonDrums.request.json";
     const string TexPrefix=Art+"/Source/textures/TrongDongDongSonArt_DefaultMaterial_";
     static bool busy;
@@ -83,7 +83,7 @@ public static class DongSonDrumSetup
     }
     static void Prepare(Report r)
     {
-        Folder(Art+"/Materials");Folder(Art+"/Textures");
+        Folder("Assets/_Project/Materials/DongSonDrum");Folder(Art+"/Textures");
         var model=(ModelImporter)AssetImporter.GetAtPath(ModelPath);
         model.importAnimation=false;model.addCollider=false;model.meshCompression=ModelImporterMeshCompression.Off;
         model.importTangents=ModelImporterTangents.CalculateMikk;model.materialImportMode=ModelImporterMaterialImportMode.None;

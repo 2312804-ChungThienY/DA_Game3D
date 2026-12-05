@@ -1,0 +1,15 @@
+{
+    "action": "layout",
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "date": "2026-11-08",
+    "checks": [
+        "Five legacy rooms, gameplay roots, patrol points, checkpoints and boss references moved with rigid XZ transforms.",
+        "Three connecting shelves and expanded KillZone cover the ring route.",
+        "Saved only Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+    ],
+    "failures": [],
+    "notes": [
+        "P1 origin=(0,0), P2=(22,-5), P3=(37.75,18), bridge west along Z29, arena=(-6.25,29). Elevations and both 1.5m bridge gaps retained."
+    ],
+    "gameplay": []
+}

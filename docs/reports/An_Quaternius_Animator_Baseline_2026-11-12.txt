@@ -1,0 +1,22 @@
+Animator avatar human=True valid=True rootMotion=False
+controller=Assets/_Project/Animations/AC_An.controller clips=19
+clip=Idle path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Stand--Idle.anim.fbx human=True legacy=False length=4.933333
+clip=Walk_N path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Locomotion--Walk_N.anim.fbx human=True legacy=False length=0.9666667
+clip=Run_N path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Locomotion--Run_N.anim.fbx human=True legacy=False length=0.6666667
+clip=InAir path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Jump--InAir.anim.fbx human=True legacy=False length=2.666667
+clip=JumpLand path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Jump--Jump.anim.fbx human=True legacy=False length=0.6333333
+clip=Walk_N_Land path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Locomotion--Walk_N_Land.anim.fbx human=True legacy=False length=0.5333334
+clip=Run_N_Land path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Locomotion--Run_N_Land.anim.fbx human=True legacy=False length=0.6666667
+clip=JumpStart path=Assets/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/Jump--Jump.anim.fbx human=True legacy=False length=0.4
+clip=AN_Slash1 path=Assets/_Project/Animations/AN_Slash1.anim human=True legacy=False length=0.65
+clip=AN_Slash2 path=Assets/_Project/Animations/AN_Slash2.anim human=True legacy=False length=0.65
+clip=AN_Hit path=Assets/_Project/Animations/AN_Hit.anim human=True legacy=False length=0.4
+clip=AN_Interact path=Assets/_Project/Animations/AN_Interact.anim human=True legacy=False length=0.5
+clip=AN_Slash1 path=Assets/_Project/Animations/AN_Slash1.anim human=True legacy=False length=0.65
+clip=AN_Slash2 path=Assets/_Project/Animations/AN_Slash2.anim human=True legacy=False length=0.65
+clip=AN_Lunge path=Assets/_Project/Animations/AN_Lunge.anim human=True legacy=False length=0.65
+clip=AN_Roll path=Assets/_Project/Animations/AN_Roll.anim human=True legacy=False length=0.45
+clip=AN_Death path=Assets/_Project/Animations/AN_Death.anim human=True legacy=False length=0.8
+clip=AN_LanternHold path=Assets/_Project/Animations/AN_LanternHold.anim human=True legacy=False length=1
+clip=AN_KnifeGrip path=Assets/_Project/Animations/AN_KnifeGrip.anim human=False legacy=False length=1
+Avatar importer animationType=Human avatarSetup=CreateFromThisModel

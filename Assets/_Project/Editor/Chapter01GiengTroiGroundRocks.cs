@@ -33,10 +33,10 @@ public static class Chapter01GiengTroiGroundRocks
             !GameObject.Find("Gameplay/Seal_CampExit"))
             throw new InvalidOperationException("Camp geometry or gameplay anchors differ from the surveyed scene.");
 
-        var soilSource = NeedMaterial("Assets/_Project/Art/Chapter01Expanded/Materials/Cave_Soil.mat");
-        var mossSource = NeedMaterial("Assets/_Project/Art/Chapter01Expanded/Materials/Moss_Soil.mat");
-        var stoneSource = NeedMaterial("Assets/_Project/Art/Chapter01Expanded/Materials/Limestone_Moss.mat");
-        var pathSource = NeedMaterial("Assets/_Project/Art/Chapter01Expanded/Materials/Worn_Path_Stone.mat");
+        var soilSource = NeedMaterial("Assets/_Project/Materials/Chapter01Expanded/Cave_Soil.mat");
+        var mossSource = NeedMaterial("Assets/_Project/Materials/Chapter01Expanded/Moss_Soil.mat");
+        var stoneSource = NeedMaterial("Assets/_Project/Materials/Chapter01Expanded/Limestone_Moss.mat");
+        var pathSource = NeedMaterial("Assets/_Project/Materials/Chapter01Expanded/Worn_Path_Stone.mat");
         var soil = CopyMaterial(soilSource, "M_GT_Ground_Fine", new Color(.64f, .62f, .53f), new Vector2(8, 8));
         var beaten = CopyMaterial(soilSource, "M_GT_Trail_Beaten", new Color(.49f, .50f, .44f), Vector2.one);
         var moss = CopyMaterial(mossSource, "M_GT_Ground_MossIslands", new Color(.37f, .48f, .28f), Vector2.one);
@@ -193,7 +193,7 @@ public static class Chapter01GiengTroiGroundRocks
         var names = new[] { "M_GT_Paver_Gray", "M_GT_Paver_Warm", "M_GT_Paver_Moss" };
         for (int i = 0; i < names.Length; i++)
         {
-            var mat = AssetDatabase.LoadAssetAtPath<Material>(ArtPath + "/" + names[i] + ".mat");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01GiengTroi/" + names[i] + ".mat");
             mat.SetTextureScale("_BaseMap", Vector2.one);
             mat.SetColor("_BaseColor", paverTints[i]);
             EditorUtility.SetDirty(mat);
@@ -247,7 +247,7 @@ public static class Chapter01GiengTroiGroundRocks
 
     private static Material CopyMaterial(Material source, string name, Color tint, Vector2 tiling)
     {
-        string path = ArtPath + "/" + name + ".mat";
+        string path = "Assets/_Project/Materials/Chapter01GiengTroi/" + name + ".mat";
         var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (mat) return mat;
         mat = new Material(source) { name = name, enableInstancing = true };

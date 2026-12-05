@@ -1,0 +1,7 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.isDirty||UnityEditor.EditorApplication.isPlaying)throw new System.InvalidOperationException("Clean stopped scene required.");
+const string path="Assets/_Project/Materials/Chapter02Approved/Feedback/Lantern_Handle_Bronze.mat";
+var material=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(path);if(!material){material=new Material(Shader.Find("Universal Render Pipeline/Lit")){name="Lantern_Handle_Bronze"};material.SetColor("_BaseColor",new Color(.3f,.16f,.06f));material.SetFloat("_Metallic",.55f);material.SetFloat("_Smoothness",.15f);UnityEditor.AssetDatabase.CreateAsset(material,path);}
+foreach(var root in scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Where(t=>t.name=="VIS_LotusLantern_C2"||t.name=="VIS_Checkpoint_Lotus")){var line=root.Find("Bronze_Handle").GetComponent<LineRenderer>();line.widthMultiplier=.006f;line.sharedMaterial=material;}
+var lantern=UnityEngine.Object.FindAnyObjectByType<LanternController>();var visual=(GameObject)new UnityEditor.SerializedObject(lantern).FindProperty("lanternVisual").objectReferenceValue;var point=visual.transform.Find("LanternLight").GetComponent<Light>();if(point.type==LightType.Point)point.intensity=Mathf.Min(point.intensity,.65f);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);UnityEditor.AssetDatabase.SaveAssets();
+return "Thin bronze handles and softer decorative lamp fill; focus spotlight unchanged.";

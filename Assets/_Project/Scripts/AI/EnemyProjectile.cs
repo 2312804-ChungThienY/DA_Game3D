@@ -58,6 +58,8 @@ public class EnemyProjectile : MonoBehaviour
     void Resolve(PlayerVitals player)
     {
         spent=true;
+        SoundscapeRuntime.Play(SoundCue.ProjectileImpact, transform.position);
+        if(owner){var effects=owner.GetComponent<AttackVisualEffects>();if(effects)effects.PlaySecondary(transform.position,Quaternion.identity);}
         if(player)player.TryTakeDamage(new DamageInfo(owner,damage,DamageTeam.Enemy){AttackId=attackId});
         Destroy(gameObject);
     }

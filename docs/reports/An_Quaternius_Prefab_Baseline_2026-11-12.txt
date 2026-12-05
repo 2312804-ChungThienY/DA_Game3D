@@ -1,0 +1,37 @@
+Editor scene=Assets/_Project/Scenes/00_Boot.unity dirty=False play=False prefabStage=none
+PREFAB Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab
+PF_An_Prototype active=True [Animator] [CharacterController] [BasicRigidBodyPush] [InteractionScanner] [LanternController] [LanternFocusScanner] [PlayerVitals] [PlayerStamina] [PlayerMotor] [PlayerCameraController] [CombatController] [PlayerAbilities] [LockOnController] [DodgeController] [PlayerAnimator] [PlayerActionState] [AudioSource] [PlayerMeleeVisual]
+  PlayerCameraRoot active=True
+  Geometry active=True
+    Armature_Mesh active=True [SkinnedMeshRenderer]
+  Skeleton active=True
+    Hips active=True
+      Left_UpperLeg active=True
+        Left_LowerLeg active=True
+          Left_Foot active=True
+            Left_Toes active=True
+              Left_ToesEnd active=True
+      Right_UpperLeg active=True
+        Right_LowerLeg active=True
+          Right_Foot active=True
+            Right_Toes active=True
+              Right_ToesEnd active=True
+      Spine active=True
+        Chest active=True
+          UpperChest active=True
+            Left_Shoulder active=True
+              Left_UpperArm active=True
+            Neck active=True
+              Head active=True
+              Neck_Twist_A active=True
+            Right_Shoulder active=True
+              Right_UpperArm active=True
+  InteractionOrigin active=True
+  LanternSocket active=True
+    LanternVisual active=True
+      Body active=True [MeshFilter] [MeshRenderer]
+      LanternLight active=True [Light] [UniversalAdditionalLightData]
+      FocusLight active=True [Light] [UniversalAdditionalLightData]
+  SlashFX active=False [MeshFilter] [MeshRenderer]
+Animator PF_An_Prototype avatar=ArmatureAvatar controller=AC_An applyRootMotion=False
+SMR Armature_Mesh mesh=Armature_Mesh bones=68 rootBone=Hips mats=M_Armature_Body,M_Armature_Arms,M_Armature_Legs

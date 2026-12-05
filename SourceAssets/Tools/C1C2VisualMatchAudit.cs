@@ -1,0 +1,32 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/_Project/Scenes/02_HangLinhMach.unity"||scene.isDirty||UnityEditor.EditorApplication.isPlaying)throw new System.Exception("Saved stopped C1 required.");
+var all=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<Transform>(true)).ToArray();
+var lamp=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<LanternController>(true)).Single();
+var holder=(GameObject)new UnityEditor.SerializedObject(lamp).FindProperty("lanternVisual").objectReferenceValue;
+var hand=holder.transform.Find("VIS_C1_C2_LotusLantern_Hand");
+var oldHand=holder.transform.Find("VIS_LotusLantern");
+if(!hand||!hand.gameObject.activeInHierarchy||!oldHand||oldHand.gameObject.activeSelf||hand.GetComponent<LotusLanternVisual>()==null)throw new System.Exception("Hand lotus invalid.");
+if(new UnityEditor.SerializedObject(hand.GetComponent<LotusLanternVisual>()).FindProperty("actor").objectReferenceValue!=lamp.transform)throw new System.Exception("Hand lotus actor reference wrong.");
+var handMeshes=hand.GetComponentsInChildren<Renderer>(true).Where(x=>!(x is LineRenderer)&&x.enabled&&x.gameObject.activeInHierarchy).ToArray();
+if(handMeshes.Length!=1||handMeshes[0].sharedMaterial.name!="A21_Lotus_URP"||handMeshes[0].bounds.extents.x<.10f)throw new System.Exception("A21 hand mesh missing or tiny.");
+var pickup=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<LanternPickup>(true)).Single();
+var pickupVisual=pickup.transform.Find("VIS_C1_C2_LotusLantern_Pickup");
+if(!pickupVisual||pickupVisual.GetComponent<LotusLanternVisual>()||pickupVisual.GetComponentsInChildren<Renderer>(true).Count(x=>!(x is LineRenderer)&&x.enabled&&x.gameObject.activeInHierarchy)!=1)throw new System.Exception("A21 pickup mesh invalid.");
+var lanternBox=pickup.GetComponent<BoxCollider>();
+if(!lanternBox||lanternBox.bounds.extents.x<.28f||lanternBox.bounds.extents.y<.18f)throw new System.Exception("Lantern pickup collider changed.");
+var items=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<ItemPickup>(true)).ToArray();
+var ids=items.Select(x=>new UnityEditor.SerializedObject(x).FindProperty("pickupId").stringValue).ToArray();
+if(items.Length!=7||ids.Distinct().Count()!=7)throw new System.Exception("Item pickup count/ID changed.");
+var leaves=items.Where(x=>new UnityEditor.SerializedObject(x).FindProperty("itemId").stringValue==InventoryService.LaCam).ToArray();
+var mushrooms=items.Where(x=>new UnityEditor.SerializedObject(x).FindProperty("itemId").stringValue==InventoryService.LinhChi).ToArray();
+if(leaves.Length!=3||mushrooms.Length!=3)throw new System.Exception("Ingredient counts changed.");
+var lines=new System.Collections.Generic.List<string>();
+lines.Add("C1 clean; hand A21="+handMeshes[0].bounds+" actorBound=yes; pickup A21="+pickupVisual.GetComponentInChildren<SkinnedMeshRenderer>().bounds+" lanternCollider="+lanternBox.bounds);
+foreach(var p in leaves){var b=p.transform.Find("VIS_C1_C2_LaCam_BroadLeaf");var a=p.transform.Find("VIS_C1_C2_LaCam_PurpleLeaves");if(!b||!a||b.GetComponentsInChildren<Renderer>(true).Any(x=>!x.enabled)||a.GetComponentsInChildren<Renderer>(true).Any(x=>!x.enabled))throw new System.Exception("Leaf visual invalid "+p.name);var r=b.GetComponentInChildren<Renderer>();var ar=a.GetComponentInChildren<Renderer>();if(r.bounds.extents.y<.25f||r.bounds.extents.x<.2f||r.sharedMaterial.name!="LaCam_BroadLeaf"||ar.sharedMaterial.name!="C2_LaCam_Violet")throw new System.Exception("Leaf size/material mismatch "+p.name);lines.Add("LEAF "+p.name+" base="+r.bounds+" accent="+ar.bounds);}
+foreach(var p in mushrooms){var v=p.transform.Find("VIS_C1_C2_LinhChi_Triplet");if(!v||v.GetComponentsInChildren<Renderer>(true).Count(x=>x.enabled&&x.gameObject.activeInHierarchy)!=6||v.GetComponentsInChildren<Collider>(true).Any(x=>x.enabled))throw new System.Exception("Mushroom triplet invalid "+p.name);lines.Add("MUSHROOM "+p.name+" rendererCount=6 pos="+v.position);}
+var newVisuals=all.Where(x=>x.name.StartsWith("VIS_C1_C2_")).ToArray();if(newVisuals.Any(x=>x.GetComponentsInChildren<Collider>(true).Any(c=>c.enabled)))throw new System.Exception("New visuals have active collider.");
+int navHits=items.Count(x=>UnityEngine.AI.NavMesh.SamplePosition(x.transform.position,out var hit,3,UnityEngine.AI.NavMesh.AllAreas));
+if(navHits!=7)throw new System.Exception("Item placement off NavMesh: "+navHits);
+lines.Add("Items=7 unique IDs=7; leaves=3 mushrooms=3; new visual colliders=0; nav samples=7/7; checkpoints="+scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<CheckpointAltar>(true)).Count());
+System.IO.File.WriteAllLines("docs/reports/C1_C2_VisualMatch_Audit_2026-11-11.txt",lines);
+return string.Join(" | ",lines.Take(1).Concat(lines.Skip(lines.Count-1)));

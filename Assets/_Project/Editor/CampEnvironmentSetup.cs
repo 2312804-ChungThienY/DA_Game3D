@@ -16,9 +16,9 @@ public static class CampEnvironmentSetup
     const string RequestPath = "Library/SonDoongCampEnvironment.request.json";
     const string ArtPath = "Assets/_Project/Prefabs/Environment/Camp/PF_ART_Camp.prefab";
     const string MaterialsPath = "Assets/_Project/Materials/Camp";
-    const string Cave = "Assets/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
-    const string Nature = "Assets/A11 - Ultimate Stylized Nature Pack/FBX/";
-    const string Survival = "Assets/A16 - Survival Pack/FBX/";
+    const string Cave = "Assets/_Project/Art/Vendor/Imported/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
+    const string Nature = "Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/FBX/";
+    const string Survival = "Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/";
     static double next;
     static bool running;
     [Serializable] class Request { public string action; }
@@ -161,7 +161,7 @@ public static class CampEnvironmentSetup
                     m = Mat("M_A11_" + n, bark ? new Color(.35f,.27f,.17f) : rock ? new Color(.36f,.40f,.34f) : new Color(.52f,.65f,.31f));
                     if (!rock)
                     {
-                        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/A11 - Ultimate Stylized Nature Pack/Textures/" + n + ".png");
+                        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/Textures/" + n + ".png");
                         if (tex) m.SetTexture("_BaseMap", tex);
                         if (!bark)
                         {

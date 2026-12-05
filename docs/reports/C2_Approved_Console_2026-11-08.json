@@ -1,0 +1,38 @@
+﻿{
+  "success": true,
+  "command": "command console",
+  "data": {
+    "command": "console",
+    "parameters": {},
+    "result": {
+      "entries": [],
+      "cursor": 1624,
+      "session": "702141c3101d4e44811fc33a5b979f35",
+      "returned": 0,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 1240,
+        "warn": 355,
+        "log": 29
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-11-08T01:24:21.1566334Z",
+        "ageMs": 163,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\DoAnGame3D\\Doan_Game3D"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

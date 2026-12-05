@@ -13,6 +13,7 @@ public class RequirementDoor : MonoBehaviour, IInteractable
     [SerializeField] private SaveService saveService;
     [SerializeField] private string saveCheckpointId;
     private bool opening;
+    private uint appliedRestoreVersion;
 
     public bool IsOpen => worldState != null && worldState.Has(StateSet.Doors, doorId);
 
@@ -71,14 +72,27 @@ public class RequirementDoor : MonoBehaviour, IInteractable
                 if(AppRoot.Instance?.UI!=null)AppRoot.Instance.UI.ShowToast("Chưa lưu được. Cổng vẫn đóng; hãy thử mở lại.");
                 return;
             }
-            if(changed)worldState.PublishChange();
+            if(changed)
+            {
+                worldState.PublishChange();
+                if (!door.TryGetComponent<DoubleLeafGate>(out _))
+                    DoorSoundCue.PlayMovement(transform.position);
+            }
         }
         finally{opening=false;}
     }
 
     private void Apply()
     {
-        if (door != null) door.SetActive(!IsOpen);
+        if (door == null) return;
+        var leaves = door.GetComponent<DoubleLeafGate>();
+        if (leaves != null)
+        {
+            bool restored = worldState != null && worldState.RestoreVersion != appliedRestoreVersion;
+            appliedRestoreVersion = worldState != null ? worldState.RestoreVersion : 0;
+            leaves.SetOpen(IsOpen, restored);
+        }
+        else door.SetActive(!IsOpen);
     }
 
     private string MissingText()

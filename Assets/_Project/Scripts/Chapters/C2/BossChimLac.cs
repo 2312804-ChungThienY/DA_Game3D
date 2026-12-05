@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 // Trùm Chim Lạc nhiễm Hắc Sương (C2 mục 3). Đậu luân phiên trên 3 cột; chiếu đèn 1,5 s khi đang đậu thì choáng
-// rơi xuống sàn; quạt gió đẩy An ra mép; lao theo vệt báo 1 giây. ≤ 100 máu: đậu ngắn hơn và lao 2 lần.
+// rơi xuống sàn; quạt gió đẩy An ra mép; lấy đà lao 1 giây. ≤ 100 máu: đậu ngắn hơn và lao 2 lần.
 public class BossChimLac : BossBase
 {
     public enum ChimState { Waiting, Perched, Gust, DiveTelegraph, Dive, Landed, Stunned, FlyToPerch, Dead }
@@ -108,12 +108,20 @@ public class BossChimLac : BossBase
         if (gustTelegraph != null) gustTelegraph.SetActive(true);
         yield return Wait(gustTelegraphTime);
         GustIsActive=true;
+        GetComponent<AttackVisualEffects>()?.PlayPrimary(transform.position + transform.forward * 2f, transform.rotation);
+        SoundscapeRuntime.Play(SoundCue.Gust, transform.position + transform.forward * 2f);
         float t = 0f;
+        bool secondPulse = false;
         while (t < gustTime || !CanAct)
         {
             if (CanAct)
             {
                 t += Time.deltaTime;
+                if (!secondPulse && t >= gustTime * 0.5f)
+                {
+                    secondPulse = true;
+                    GetComponent<AttackVisualEffects>()?.PlayPrimary(transform.position + transform.forward * 2f, transform.rotation);
+                }
                 // An trong cột gió đang bật thì không bị đẩy.
                 if (!WindColumn.PlayerInActiveColumn && playerMotor != null)
                 {
@@ -140,6 +148,8 @@ public class BossChimLac : BossBase
         diveTelegraph.gameObject.SetActive(false);
 
         State = ChimState.Dive;
+        SoundscapeRuntime.Play(SoundCue.Dive, transform.position);
+        GetComponent<AttackVisualEffects>()?.PlaySecondary(transform.position + transform.forward, transform.rotation);
         diveCount++;
         string attackId = $"chimlac_dive_{diveCount}";
         bool hit = false;
@@ -166,12 +176,15 @@ public class BossChimLac : BossBase
             }
             yield return null;
         }
+        GetComponent<AttackVisualEffects>()?.PlaySecondary(transform.position + Vector3.up * 0.1f, Quaternion.identity);
+        SoundscapeRuntime.Play(SoundCue.Slam, transform.position, .70f);
         if(diveLandingMarker)diveLandingMarker.gameObject.SetActive(false);
     }
 
     private IEnumerator Stun()
     {
         State = ChimState.Stunned;
+        SoundscapeRuntime.Play(SoundCue.Stunned, transform.position);
         Vector3 perch = PerchPoint(perchIndex);
         Vector3 toCenter = arenaCenter.position - perch;
         toCenter.y = 0f;
@@ -187,7 +200,11 @@ public class BossChimLac : BossBase
     // Bay bất tử tới điểm (FlyToPerch theo spec).
     private IEnumerator FlyTo(Vector3 destination, float duration, bool invulnerable = true)
     {
-        if (invulnerable) State = ChimState.FlyToPerch;
+        if (invulnerable)
+        {
+            State = ChimState.FlyToPerch;
+            SoundscapeRuntime.Play(SoundCue.Wingbeat, transform.position, .85f);
+        }
         Invulnerable = invulnerable;
         Vector3 from = transform.position;
         float t = 0f;

@@ -16,8 +16,8 @@ public class PlayerMotor : MonoBehaviour
     [SerializeField] private PlayerVitals vitals;
 
     [Header("Speed")]
-    [SerializeField] private float walkSpeed = 3.5f;
-    [SerializeField] private float sprintSpeed = 5.5f;
+    [SerializeField] private float walkSpeed = 5.0f;
+    [SerializeField] private float sprintSpeed = 7.5f;
     [SerializeField] private float focusSpeed = 2f;
     [SerializeField] private float sprintStaminaPerSecond = 8f;
     [SerializeField, Range(0f, 0.3f)] private float rotationSmoothTime = 0.12f;
@@ -288,6 +288,7 @@ public class PlayerMotor : MonoBehaviour
 
             if (IsHovering && jumpPressed)
             {
+                SoundscapeRuntime.Play(SoundCue.Jump, transform.position, .7f, 1.14f);
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 jumpQueuedUntil = float.NegativeInfinity;
                 lastGrounded = float.NegativeInfinity;
@@ -317,6 +318,7 @@ public class PlayerMotor : MonoBehaviour
 
             if (jumpPressed)
             {
+                SoundscapeRuntime.Play(SoundCue.Jump, transform.position);
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 jumpQueuedUntil = float.NegativeInfinity;
                 lastGrounded = float.NegativeInfinity;
@@ -330,6 +332,7 @@ public class PlayerMotor : MonoBehaviour
         {
             if (jumpPressed && Time.time - lastGrounded <= coyoteTime)
             {
+                SoundscapeRuntime.Play(SoundCue.Jump, transform.position);
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 jumpQueuedUntil = lastGrounded = float.NegativeInfinity;
                 nextJump = Time.time + jumpTimeout;

@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-05",
+  "state": "merge_contents_reviewed_known_C2_asset_dependency_deferred",
+  "worktree": "D:\\Unity\\DA_Game3D_Integration",
+  "branch": "integration/C5_ChungThienY",
+  "first_parent": "61bdccbd6c410c3d0a71e8332d61700a58c1deb9",
+  "incoming_commit": "3c4fb6dc2656964d86cf75375afa98c5a93b9c73",
+  "merge_base": "b7fb529c48102cd2b45d19531251e94469f0522e",
+  "merge_method": "git merge --no-ff --no-commit origin/2312804_ChungThienY",
+  "content_conflicts_resolved": [
+    "Assets/_Project/Scripts/Core/WorldIds.cs",
+    "docs/CURRENT_ARCHITECTURE.md",
+    "docs/PROJECT_MEMORY.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/REQUIREMENTS_MATRIX.md"
+  ],
+  "remaining_unmerged_index_entries": 0,
+  "auto_merged_and_reviewed": [
+    "Assets/_Project/Scripts/AI/StoneGuardian.cs",
+    "Assets/_Project/Scripts/Knowledge/QuizSequence.cs"
+  ],
+  "checks": {
+    "WorldIds_includes_all_parent_string_IDs": true,
+    "StoneGuardian_keeps_persistDefeat_and_incoming_audio_VFX": true,
+    "QuizSequence_keeps_speakerName_and_incoming_restoration_audio": true,
+    "C5_unchanged_asset_source_and_build_blobs": 225,
+    "C1_C2_scenes_An_prefab_and_input_match_incoming_commit": true,
+    "SaveService_GameSession_WorldStateStore_and_C5_build_registration_match_C5_commit": true,
+    "source_and_resolution_document_whitespace_check": "passed",
+    "Unity_version_and_package_manifests": "unchanged"
+  },
+  "root_preservation": {
+    "files_checked": 22116,
+    "changed_files": [],
+    "missing_files": [],
+    "status_identical": true,
+    "index_identical": true,
+    "head_identical": true,
+    "branch": "2312757_NguyenNgocBaoThinh"
+  },
+  "asset_audit": {
+    "tracked_paths": 8392,
+    "asset_GUIDs": 3314,
+    "duplicate_GUIDs": {},
+    "missing_asset_or_meta": [],
+    "orphan_meta": [
+      "Assets/Resources.meta",
+      "Assets/_Project/Art/Chapter01Revision/Meshes.meta",
+      "Assets/_Project/Art/Chapter02Traversal.meta",
+      "Assets/_Project/Audio/Vendor/A34 - Fantozzis Footsteps Grass Sand and Stone/Fantozzi-footsteps/flac.meta",
+      "Assets/_Project/Resources.meta"
+    ],
+    "package_GUIDs_resolved": 232,
+    "unresolved_GUIDs": {
+      "03cfc4915c15d504a9ed85ecc404e607": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "0fd9ee276a1023e439cf7a9c393195fa": [
+        "Assets/Settings/DefaultVolumeProfile.asset"
+      ],
+      "1f096e1a1edc1dc44a4a8494fa7249cd": [
+        "Assets/_Project/Art/Vendor/Imported/Eric VFX Studio/Resource/Mesh/Eric_Cylinder002.FBX.meta"
+      ],
+      "24ec0e140fb444a44ab96ee80844e18e": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "3bbd0fd4d24a650419d8cf3258f1f58d": [
+        "Assets/_Project/Art/Vendor/Imported/Eric VFX Studio/Resource/Mesh/FX_Eric_Plane001.FBX.meta"
+      ],
+      "3dd027b59897aee45928a4eebff95180": [
+        "Assets/_Project/Art/Vendor/Imported/DungeonModularPack/Materials/M_Torch.mat"
+      ],
+      "53a11f4ebaebf4049b3638ef78dc9664": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "57d7c4c16e2765b47a4d2069b311bffe": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "5a00a63fdd6bd2a45ab1f2d869305ffd": [
+        "Assets/Settings/DefaultVolumeProfile.asset"
+      ],
+      "60e1133243b97e347b653163a8c01b64": [
+        "Assets/_Project/Art/Vendor/Imported/UnityTechnologies/ParticlePack/Settings/URP_Renderer.asset"
+      ],
+      "60f3b30c03e6ba64d9a27dc9dba8f28d": [
+        "Assets/Settings/DefaultVolumeProfile.asset"
+      ],
+      "69e847bbff1cf5449a4ee0bbd045dbc9": [
+        "Assets/_Project/Art/Vendor/Imported/UnityTechnologies/ParticlePack/Scenes/Profiles/DefaultProfile(URP).asset"
+      ],
+      "74955a4b0b4243bc87231e8b59ed9140": [
+        "Assets/Settings/DefaultVolumeProfile.asset"
+      ],
+      "8f96cd657dc40064aa21efcc7e50a2e7": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "98722389ee8cbb244a356c661ac7b2a1": [
+        "Assets/_Project/Art/Vendor/Imported/Eric VFX Studio/Resource/Mesh/sphere_8pl.fbx.meta"
+      ],
+      "b3f65acccbf31ed458771f355601a725": [
+        "Assets/_Project/Art/Vendor/Imported/Phantom Studios/AURW/Material/AURW_URP_Free.mat"
+      ],
+      "b9a23f869c4fd45f19c5ada54dd82176": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "ba9e9cdc01086fc44bf46bf5b3cbdc83": [
+        "Assets/_Project/Art/Vendor/Imported/Eric VFX Studio/Resource/Mesh/Eric_PlaneDownCenter02.FBX.meta"
+      ],
+      "bb9597fb43434c159888f25af8670826": [
+        "Assets/_Project/Data/Combat/ATK_Guardian_Slam.asset",
+        "Assets/_Project/Data/Combat/ATK_Guardian_Sweep.asset"
+      ],
+      "d3b2083e086810047ab04d540db8afbc": [
+        "Assets/_Project/Animations/Vendor/Imported/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/StarterAssetsThirdPerson.controller"
+      ],
+      "dd4ebb065764821459b1bcabd28a6903": [
+        "Assets/_Project/Data/Items/IT_ThuocMau.asset"
+      ],
+      "e5c6678ed2aaa91408dd3df699057aae": [
+        "Assets/Settings/PC_Renderer.asset"
+      ],
+      "f87be2aab4ca93c46a1e78efae31cdc0": [
+        "Assets/_Project/Art/Vendor/Imported/Eric VFX Studio/Resource/Mesh/Eric_HalfSphere000.FBX.meta"
+      ],
+      "fc436daef083db74f9eb18c29b456957": [
+        "Assets/_Project/Scenes/03_GiengTroiChimLac.unity"
+      ]
+    },
+    "C5_dependency_paths_examined": 296,
+    "C5_unresolved_GUIDs": {
+      "d3b2083e086810047ab04d540db8afbc": [
+        "Assets/_Project/Animations/Vendor/Imported/A01 - First Person + Third Person  Character Controllers/Runtime/ThirdPersonController/Character/Animations/StarterAssetsThirdPerson.controller"
+      ]
+    },
+    "LFS_files": 161,
+    "LFS_missing_or_bad_files": [],
+    "missing_Vefects_prefab": {
+      "path": "Assets/_Project/Art/Chapter02Approved/WindVefects/PF_C2_Vefects_JadeUpdraft.prefab",
+      "guid": "fc436daef083db74f9eb18c29b456957",
+      "source_prefab_instance_count": 7,
+      "absent_in_integration_and_original": true,
+      "ignored_by_git": true,
+      "documented_private_transfer_required": "docs/C2_WIND_VEFECTS_WORKLOG.md"
+    },
+    "C5_direct_unresolved_GUIDs": {},
+    "inherited_C5_vendor_controller_motion_reference": {
+      "guid": "d3b2083e086810047ab04d540db8afbc",
+      "already_referenced_at_merge_base": true,
+      "guid_meta_absent_at_merge_base": true,
+      "interpretation": "Conservative dependency closure includes a legacy vendor controller; actual C5 Animator use requires Unity verification."
+    }
+  },
+  "LFS": {
+    "incoming_entries": 161,
+    "previously_missing_local_objects_fetched": 29,
+    "all_incoming_files_materialized_and_SHA256_verified": true,
+    "no_skip_smudge_or_pointer_substitution": true
+  },
+  "decisions": [
+    "User explicitly permits completing Git merge while the seven C2 wind instances retain their missing private prefab dependency.",
+    "Do not regenerate GUIDs/fileIDs, strip VFX, rebuild C2 or force-add ignored vendor content.",
+    "Transfer original private Vefects vendor and WindVefects derivative folders with complete meta/LICENSE, then repeat dependency checks.",
+    "Static GUID scanning reports unresolved legacy/configuration references and five orphan folder metas; Unity must interpret these before acceptance."
+  ],
+  "Unity_validation_not_run": [
+    "Import/compile in Unity 6000.4.8f1; Console, missing scripts/prefabs and URP materials.",
+    "Validate seven C2 Vefects wind instances after original private asset delivery.",
+    "Run C5 EditMode contracts and isolated-slot Save/Continue/Respawn/F9 tests for five checkpoints, phase state, quiz rewards and ending rollback.",
+    "Exercise C5 An rig/animation/camera/input and P1/P3/P4/P5/P6 regression.",
+    "Regress C1/C2 pickup/craft/gates/quizzes/combat/transfer using isolated test saves.",
+    "Windows build and Save-exit-Continue-Respawn acceptance remain pending."
+  ],
+  "known_asset_dependency": {
+    "path": "Assets/_Project/Art/Chapter02Approved/WindVefects/PF_C2_Vefects_JadeUpdraft.prefab",
+    "guid": "fc436daef083db74f9eb18c29b456957",
+    "source_prefab_instance_count": 7,
+    "absent_in_integration_and_original": true,
+    "ignored_by_git": true,
+    "documented_private_transfer_required": "docs/C2_WIND_VEFECTS_WORKLOG.md",
+    "blocks_Git_merge": false,
+    "user_instruction": "2026-12-05: complete normal Git merge; record missing C2 VFX for later delivery; keep GUID and references."
+  },
+  "merge_parents": [
+    "61bdccbd6c410c3d0a71e8332d61700a58c1deb9",
+    "3c4fb6dc2656964d86cf75375afa98c5a93b9c73"
+  ],
+  "post_merge_validation_report": "Builds/IntegrationValidation_2026-12-05/summary.json"
+}

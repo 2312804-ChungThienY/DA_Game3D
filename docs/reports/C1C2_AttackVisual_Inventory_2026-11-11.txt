@@ -1,0 +1,121 @@
+active=Assets/_Project/Scenes/00_Boot.unity dirty=False
+SCENE Assets/_Project/Scenes/02_HangLinhMach.unity dirty=False
+DRUM Drum_A path=Gameplay/Puzzle_Drum_01/Drum_A pos=(-17.00, 0.40, 144.00)
+  R Gameplay/Puzzle_Drum_01/Drum_A type=MeshRenderer mesh=Cylinder material=M_Blockout_Lantern bounds=Center: (-17.00, 0.40, 144.00), Extents: (0.50, 0.40, 0.50) collider=BoxCollider
+  R Gameplay/Puzzle_Drum_01/Drum_A/HitIndicator type=MeshRenderer mesh=Sphere material=M_Blockout_Lantern bounds=Center: (-17.00, 0.94, 144.00), Extents: (0.15, 0.06, 0.15) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Bronze_Body type=MeshRenderer mesh=Cylinder material=Old_Bronze bounds=Center: (-17.00, 0.40, 144.00), Extents: (0.46, 0.36, 0.46) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Bronze_Foot type=MeshRenderer mesh=Cylinder material=Old_Bronze bounds=Center: (-17.00, 0.08, 144.00), Extents: (0.52, 0.07, 0.52) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Bronze_Head type=MeshRenderer mesh=Cylinder material=Drum_Face bounds=Center: (-17.00, 0.76, 144.00), Extents: (0.53, 0.05, 0.53) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-16.51, 0.75, 144.00), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-16.58, 0.75, 144.25), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-16.76, 0.75, 144.42), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.00, 0.75, 144.49), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.25, 0.75, 144.42), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.42, 0.75, 144.25), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.49, 0.75, 144.00), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.42, 0.75, 143.76), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.25, 0.75, 143.58), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-17.00, 0.75, 143.51), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-16.76, 0.75, 143.58), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-16.58, 0.75, 143.76), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_A/VIS_DongSon_Playable/Fit/TrongDongDongSonArt/Circle.005 type=MeshRenderer mesh=Circle.005 material=DongSon_EngravedBronze bounds=Center: (-17.00, 1.23, 144.00), Extents: (0.65, 0.00, 0.65) collider=none
+DRUM Drum_B path=Gameplay/Puzzle_Drum_01/Drum_B pos=(-14.00, 0.40, 144.00)
+  R Gameplay/Puzzle_Drum_01/Drum_B type=MeshRenderer mesh=Cylinder material=M_Blockout_Spawn bounds=Center: (-14.00, 0.40, 144.00), Extents: (0.50, 0.40, 0.50) collider=BoxCollider
+  R Gameplay/Puzzle_Drum_01/Drum_B/HitIndicator type=MeshRenderer mesh=Sphere material=M_Blockout_Lantern bounds=Center: (-14.00, 0.94, 144.00), Extents: (0.15, 0.06, 0.15) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Bronze_Body type=MeshRenderer mesh=Cylinder material=Old_Bronze bounds=Center: (-14.00, 0.40, 144.00), Extents: (0.46, 0.36, 0.46) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Bronze_Foot type=MeshRenderer mesh=Cylinder material=Old_Bronze bounds=Center: (-14.00, 0.08, 144.00), Extents: (0.52, 0.07, 0.52) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Bronze_Head type=MeshRenderer mesh=Cylinder material=Drum_Face bounds=Center: (-14.00, 0.76, 144.00), Extents: (0.53, 0.05, 0.53) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-13.51, 0.75, 144.00), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-13.58, 0.75, 144.25), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-13.76, 0.75, 144.42), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.00, 0.75, 144.49), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.25, 0.75, 144.42), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.42, 0.75, 144.25), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.49, 0.75, 144.00), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.42, 0.75, 143.76), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.25, 0.75, 143.58), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-14.00, 0.75, 143.51), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-13.76, 0.75, 143.58), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-13.58, 0.75, 143.76), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_B/VIS_DongSon_Playable/Fit/TrongDongDongSonArt/Circle.005 type=MeshRenderer mesh=Circle.005 material=DongSon_EngravedBronze bounds=Center: (-14.00, 1.23, 144.00), Extents: (0.65, 0.00, 0.65) collider=none
+DRUM Drum_C path=Gameplay/Puzzle_Drum_01/Drum_C pos=(-11.00, 0.40, 144.00)
+  R Gameplay/Puzzle_Drum_01/Drum_C type=MeshRenderer mesh=Cylinder material=M_Drum_C_Red bounds=Center: (-11.00, 0.40, 144.00), Extents: (0.50, 0.40, 0.50) collider=BoxCollider
+  R Gameplay/Puzzle_Drum_01/Drum_C/HitIndicator type=MeshRenderer mesh=Sphere material=M_Blockout_Lantern bounds=Center: (-11.00, 0.94, 144.00), Extents: (0.15, 0.06, 0.15) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Bronze_Body type=MeshRenderer mesh=Cylinder material=Old_Bronze bounds=Center: (-11.00, 0.40, 144.00), Extents: (0.46, 0.36, 0.46) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Bronze_Foot type=MeshRenderer mesh=Cylinder material=Old_Bronze bounds=Center: (-11.00, 0.08, 144.00), Extents: (0.52, 0.07, 0.52) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Bronze_Head type=MeshRenderer mesh=Cylinder material=Drum_Face bounds=Center: (-11.00, 0.76, 144.00), Extents: (0.53, 0.05, 0.53) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-10.51, 0.75, 144.00), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-10.58, 0.75, 144.25), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-10.76, 0.75, 144.42), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.00, 0.75, 144.49), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.25, 0.75, 144.42), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.42, 0.75, 144.25), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.49, 0.75, 144.00), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.42, 0.75, 143.76), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.25, 0.75, 143.58), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-11.00, 0.75, 143.51), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-10.76, 0.75, 143.58), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_C1_DrumPedestal/Drum_Stud type=MeshRenderer mesh=Sphere_Faceted material=Old_Bronze bounds=Center: (-10.58, 0.75, 143.76), Extents: (0.03, 0.03, 0.03) collider=none
+  R Gameplay/Puzzle_Drum_01/Drum_C/VIS_DongSon_Playable/Fit/TrongDongDongSonArt/Circle.005 type=MeshRenderer mesh=Circle.005 material=DongSon_EngravedBronze bounds=Center: (-11.00, 1.23, 144.00), Extents: (0.65, 0.00, 0.65) collider=none
+ENEMY Gameplay/Enemies/HacAnh_01 pos=(25.00, 0.00, 207.50)
+ENEMY Gameplay/Enemies/HacAnh_02 pos=(32.00, 0.00, 210.00)
+GUARDIAN Gameplay/Zone_KimQuy/HoVeDa_Guardian pos=(0.00, 0.00, 292.00)
+SceneObjects=6793
+SCENE Assets/_Project/Scenes/03_GiengTroiChimLac.unity dirty=False
+NODE Bell_1 path=Gameplay/Puzzle_C2_Bells/Bell_1 pos=(33.25, 15.97, 16.00)
+  R Gameplay/Puzzle_C2_Bells/Bell_1/Post type=MeshRenderer mesh=Cylinder material=Feather_Bronze bounds=Center: (33.25, 16.57, 16.00), Extents: (0.06, 0.60, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/Bell type=MeshRenderer mesh=Bronze_Wind_Bell material=C2_Bell_Bronze bounds=Center: (33.25, 14.77, 16.00), Extents: (0.43, 0.41, 0.43) collider=SphereCollider
+  R Gameplay/Puzzle_C2_Bells/Bell_1/HitIndicator type=MeshRenderer mesh=Sphere material=Feather_Bronze bounds=Center: (33.25, 17.32, 16.00), Extents: (0.43, 0.43, 0.43) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/Label type=MeshRenderer mesh=TextMeshPro Mesh material=NotoSans-VariableFont_wdth,wght Atlas Material bounds=Center: (33.25, 18.27, 16.00), Extents: (0.00, 0.00, 0.00) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/C2_Bell_Glyph/Carved_Feather type=MeshRenderer mesh=Feather_LowPoly material=Feather_Gold bounds=Center: (33.25, 17.99, 16.01), Extents: (0.11, 0.22, 0.01) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_C2_BellFrame/Bronze_Hanger type=MeshRenderer mesh=Cylinder material=Source_M_CampWood bounds=Center: (32.53, 16.92, 16.00), Extents: (0.06, 0.95, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_C2_BellFrame/Bronze_Hanger type=MeshRenderer mesh=Cylinder material=Source_M_CampWood bounds=Center: (33.97, 16.92, 16.00), Extents: (0.06, 0.95, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_C2_BellFrame/Crossbeam type=MeshRenderer mesh=Cube material=Source_M_CampWood bounds=Center: (33.25, 17.95, 16.00), Extents: (0.85, 0.08, 0.09) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_C2_BellFrame/Bell_Suspension type=MeshRenderer mesh=Cylinder material=Feather_Bronze bounds=Center: (33.25, 17.72, 16.00), Extents: (0.02, 0.15, 0.02) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_Bell_EngravedBronze/Upper_Incised_Ring type=LineRenderer mesh=none material=C2_Feather_Gold bounds=Center: (33.25, 16.00, 16.00), Extents: (0.37, 0.01, 0.37) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_Bell_EngravedBronze/Lower_Incised_Ring type=LineRenderer mesh=none material=C2_Feather_Gold bounds=Center: (33.25, 15.62, 16.00), Extents: (0.42, 0.01, 0.42) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_Bell_EngravedBronze/Clapper type=MeshRenderer mesh=Sphere material=C2_Feather_Gold bounds=Center: (33.25, 16.81, 16.00), Extents: (0.06, 0.09, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_User_BronzeBell/Object_2 type=MeshRenderer mesh=Object_2 material=C2_User_Bell_Bronze bounds=Center: (33.26, 15.89, 15.98), Extents: (0.49, 0.68, 0.50) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_User_BronzeBell/Object_3 type=MeshRenderer mesh=Object_3 material=C2_User_Bell_Chain bounds=Center: (33.25, 16.30, 15.98), Extents: (0.10, 0.80, 0.10) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_1/VIS_User_BronzeBell/Object_4 type=MeshRenderer mesh=Object_4 material=C2_User_Bell_Wood bounds=Center: (33.25, 15.81, 16.00), Extents: (0.85, 1.28, 0.60) collider=none
+NODE Bell_2 path=Gameplay/Puzzle_C2_Bells/Bell_2 pos=(42.25, 15.97, 16.50)
+  R Gameplay/Puzzle_C2_Bells/Bell_2/Post type=MeshRenderer mesh=Cylinder material=Feather_Bronze bounds=Center: (42.25, 16.57, 16.50), Extents: (0.06, 0.60, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/Bell type=MeshRenderer mesh=Bronze_Wind_Bell material=C2_Bell_Bronze bounds=Center: (42.25, 14.77, 16.50), Extents: (0.43, 0.41, 0.43) collider=SphereCollider
+  R Gameplay/Puzzle_C2_Bells/Bell_2/HitIndicator type=MeshRenderer mesh=Sphere material=Feather_Bronze bounds=Center: (42.25, 17.32, 16.50), Extents: (0.43, 0.43, 0.43) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/Label type=MeshRenderer mesh=TextMeshPro Mesh material=NotoSans-VariableFont_wdth,wght Atlas Material bounds=Center: (42.25, 18.27, 16.50), Extents: (0.00, 0.00, 0.00) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/C2_Bell_Glyph/Carved_Feather type=MeshRenderer mesh=Feather_LowPoly material=Feather_Gold bounds=Center: (42.11, 17.99, 16.51), Extents: (0.11, 0.22, 0.01) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/C2_Bell_Glyph/Carved_Feather type=MeshRenderer mesh=Feather_LowPoly material=Feather_Gold bounds=Center: (42.39, 17.99, 16.51), Extents: (0.11, 0.22, 0.01) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_C2_BellFrame/Bronze_Hanger type=MeshRenderer mesh=Cylinder material=Source_M_CampWood bounds=Center: (41.53, 16.92, 16.50), Extents: (0.06, 0.95, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_C2_BellFrame/Bronze_Hanger type=MeshRenderer mesh=Cylinder material=Source_M_CampWood bounds=Center: (42.97, 16.92, 16.50), Extents: (0.06, 0.95, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_C2_BellFrame/Crossbeam type=MeshRenderer mesh=Cube material=Source_M_CampWood bounds=Center: (42.25, 17.95, 16.50), Extents: (0.85, 0.08, 0.09) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_C2_BellFrame/Bell_Suspension type=MeshRenderer mesh=Cylinder material=Feather_Bronze bounds=Center: (42.25, 17.72, 16.50), Extents: (0.02, 0.15, 0.02) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_Bell_EngravedBronze/Upper_Incised_Ring type=LineRenderer mesh=none material=C2_Feather_Gold bounds=Center: (42.25, 16.00, 16.50), Extents: (0.37, 0.01, 0.37) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_Bell_EngravedBronze/Lower_Incised_Ring type=LineRenderer mesh=none material=C2_Feather_Gold bounds=Center: (42.25, 15.62, 16.50), Extents: (0.42, 0.01, 0.42) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_Bell_EngravedBronze/Clapper type=MeshRenderer mesh=Sphere material=C2_Feather_Gold bounds=Center: (42.25, 16.81, 16.50), Extents: (0.06, 0.09, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_User_BronzeBell/Object_2 type=MeshRenderer mesh=Object_2 material=C2_User_Bell_Bronze bounds=Center: (42.26, 15.89, 16.48), Extents: (0.49, 0.68, 0.50) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_User_BronzeBell/Object_3 type=MeshRenderer mesh=Object_3 material=C2_User_Bell_Chain bounds=Center: (42.25, 16.30, 16.48), Extents: (0.10, 0.80, 0.10) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_2/VIS_User_BronzeBell/Object_4 type=MeshRenderer mesh=Object_4 material=C2_User_Bell_Wood bounds=Center: (42.25, 15.81, 16.50), Extents: (0.85, 1.28, 0.60) collider=none
+NODE Bell_3 path=Gameplay/Puzzle_C2_Bells/Bell_3 pos=(33.25, 15.97, 21.50)
+  R Gameplay/Puzzle_C2_Bells/Bell_3/Post type=MeshRenderer mesh=Cylinder material=Feather_Bronze bounds=Center: (33.25, 16.57, 21.50), Extents: (0.06, 0.60, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/Bell type=MeshRenderer mesh=Bronze_Wind_Bell material=C2_Bell_Bronze bounds=Center: (33.25, 14.77, 21.50), Extents: (0.43, 0.41, 0.43) collider=SphereCollider
+  R Gameplay/Puzzle_C2_Bells/Bell_3/HitIndicator type=MeshRenderer mesh=Sphere material=Feather_Bronze bounds=Center: (33.25, 17.32, 21.50), Extents: (0.43, 0.43, 0.43) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/Label type=MeshRenderer mesh=TextMeshPro Mesh material=NotoSans-VariableFont_wdth,wght Atlas Material bounds=Center: (33.25, 18.27, 21.50), Extents: (0.00, 0.00, 0.00) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/C2_Bell_Glyph/Carved_Feather type=MeshRenderer mesh=Feather_LowPoly material=Feather_Gold bounds=Center: (32.97, 17.99, 21.51), Extents: (0.11, 0.22, 0.01) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/C2_Bell_Glyph/Carved_Feather type=MeshRenderer mesh=Feather_LowPoly material=Feather_Gold bounds=Center: (33.25, 17.99, 21.51), Extents: (0.11, 0.22, 0.01) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/C2_Bell_Glyph/Carved_Feather type=MeshRenderer mesh=Feather_LowPoly material=Feather_Gold bounds=Center: (33.52, 17.99, 21.51), Extents: (0.11, 0.22, 0.01) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_C2_BellFrame/Bronze_Hanger type=MeshRenderer mesh=Cylinder material=Source_M_CampWood bounds=Center: (32.53, 16.92, 21.50), Extents: (0.06, 0.95, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_C2_BellFrame/Bronze_Hanger type=MeshRenderer mesh=Cylinder material=Source_M_CampWood bounds=Center: (33.97, 16.92, 21.50), Extents: (0.06, 0.95, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_C2_BellFrame/Crossbeam type=MeshRenderer mesh=Cube material=Source_M_CampWood bounds=Center: (33.25, 17.95, 21.50), Extents: (0.85, 0.08, 0.09) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_C2_BellFrame/Bell_Suspension type=MeshRenderer mesh=Cylinder material=Feather_Bronze bounds=Center: (33.25, 17.72, 21.50), Extents: (0.02, 0.15, 0.02) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_Bell_EngravedBronze/Upper_Incised_Ring type=LineRenderer mesh=none material=C2_Feather_Gold bounds=Center: (33.25, 16.00, 21.50), Extents: (0.37, 0.01, 0.37) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_Bell_EngravedBronze/Lower_Incised_Ring type=LineRenderer mesh=none material=C2_Feather_Gold bounds=Center: (33.25, 15.62, 21.50), Extents: (0.42, 0.01, 0.42) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_Bell_EngravedBronze/Clapper type=MeshRenderer mesh=Sphere material=C2_Feather_Gold bounds=Center: (33.25, 16.81, 21.50), Extents: (0.06, 0.09, 0.06) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_User_BronzeBell/Object_2 type=MeshRenderer mesh=Object_2 material=C2_User_Bell_Bronze bounds=Center: (33.26, 15.89, 21.48), Extents: (0.49, 0.68, 0.50) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_User_BronzeBell/Object_3 type=MeshRenderer mesh=Object_3 material=C2_User_Bell_Chain bounds=Center: (33.25, 16.30, 21.48), Extents: (0.10, 0.80, 0.10) collider=none
+  R Gameplay/Puzzle_C2_Bells/Bell_3/VIS_User_BronzeBell/Object_4 type=MeshRenderer mesh=Object_4 material=C2_User_Bell_Wood bounds=Center: (33.25, 15.81, 21.50), Extents: (0.85, 1.28, 0.60) collider=none
+ENEMY Gameplay/Enemies/HacAnh_C2_1 pos=(34.75, 18.00, 29.00)
+ENEMY Gameplay/Enemies/HacAnh_C2_2 pos=(22.25, 18.00, 29.00)
+THROWER Gameplay/Enemies/HacAnhNem_L pos=(24.25, 21.00, 23.50)
+THROWER Gameplay/Enemies/HacAnhNem_R pos=(24.25, 21.00, 34.50)
+CHIM Gameplay/Boss_ChimLac pos=(-6.25, 24.60, 36.00)
+SceneObjects=3391

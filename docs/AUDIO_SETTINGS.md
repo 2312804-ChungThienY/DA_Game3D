@@ -1,12 +1,14 @@
 ﻿# Âm thanh và cài đặt — 05/11/2026
 
+**Cập nhật 26/11/2026.** Hai bảng âm chương có nhạc menu, khám phá, chiến đấu, kết chương và các nhóm âm hiệu có thể đổi mẫu. Tám nguồn lửa và nước dùng group SFX. UI và âm xác nhận kết phát khi tạm dừng. Các nguồn 3D trong AppRoot tái sử dụng và dừng khi chuyển scene. Tiếng cửa phát theo thao tác mở, đóng hoặc xóa phong ấn. [Nguồn âm](AUDIO_JOURNEY_CREDITS.md) và [kiểm Play Mode](PROJECT_STATUS.md).
+
 Yêu cầu hiện hành giữ ba thanh **Âm lượng tổng / Nhạc / Hiệu ứng**. Bản hoàn thiện C1 đã nối đủ ba thanh trong `Resources/PF_AppRootUI.prefab`, cùng độ nhạy chuột, toàn màn hình và chất lượng Thấp/Vừa. Các báo cáo 02/11 là lịch sử trước merge.
 
 C2 lượt7 ngày06/11 có `Resources/C2SoundPalette.asset`: loop khám phá/đấu trường, gió, chuông và tiếng chim tổng hợp của dự án; giữ cue UI/va chạm C1 và group Music/SFX/UI. Soundscape chọn palette theo scene, chuyển nhạc khi quái ném/Chim Lạc giao chiến; gió cột là nguồn3D, chuông có ba cao độ. Pause dừng SFX, nhạc/UI theo hợp đồng cũ. [Worklog](C2_ENVIRONMENT_WORKLOG.md), [nguồn](CHAPTER02_ASSET_CREDITS.md); chưa nghiệm thu nghe cân âm qua loa/tai nghe.
 
 ## Cấu hình hiện hành
 
-`SettingsService` tải **`Assets/_Project/Resources/Audio/MainAudioMixer.mixer`**. Mixer được di chuyển bằng AssetDatabase, giữ GUID/group; đường dẫn `Audio/Mixers/MainAudioMixer.mixer` trong báo cáo cũ là vị trí trước lượt này. Nguồn footsteps/RoutedAudio giữ tham chiếu bằng GUID.
+`SettingsService` tải mixer bằng khóa `Audio/MainAudioMixer`. Tệp hiện ở `Assets/_Project/Audio/Mixers/Resources/Audio/MainAudioMixer.mixer`. Thao tác di chuyển bằng AssetDatabase giữ GUID, các nhóm mixer và tham chiếu từ footsteps/RoutedAudio.
 
 Ba tham số exposed: `MasterVolume`, `MusicVolume`, `SFXVolume`. Giá trị tuyến tính đổi sang dB bằng `20*log10(value)`, zero thành −80 dB. Khi có mixer, `AudioListener.volume=1` tránh nhân Master hai lần. Áp mixer ở Start/runtime, không giả định SetFloat trong Awake đã có hiệu lực.
 

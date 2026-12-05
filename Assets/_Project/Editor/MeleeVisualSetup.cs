@@ -12,7 +12,7 @@ public static class MeleeVisualSetup
 {
     const string RequestPath="Library/SonDoongMeleeVisual.request.json";
     const string PrefabPath="Assets/_Project/Prefabs/Player/PF_An_Prototype.prefab";
-    const string KnifePath="Assets/A16 - Survival Pack/FBX/Knife.fbx";
+    const string KnifePath="Assets/_Project/Art/Vendor/Imported/A16 - Survival Pack/FBX/Knife.fbx";
     const string ControllerPath="Assets/_Project/Animations/AC_An.controller";
     [Serializable] class Request { public string action; }
     [Serializable] public class Report

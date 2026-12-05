@@ -1,0 +1,7 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.isDirty||UnityEditor.EditorApplication.isPlaying||scene.path!="Assets/_Project/Scenes/03_GiengTroiChimLac.unity")throw new System.InvalidOperationException("Clean stopped C2 only.");
+var centers=new[]{new Vector3(38,15.6f,19.5f),new Vector3(-6.25f,19.5f,22.6f),new Vector3(3.75f,20,29),new Vector3(7,6.2f,-6)};
+var offsets=new[]{new Vector3(2,3,-7),new Vector3(0,1.8f,5),new Vector3(7,1.5f,3.5f),new Vector3(2,1.6f,2)};
+var names=new[]{"bell","exit","door","feather"};var cameraObject=new GameObject("C2_BeforeCamera");cameraObject.hideFlags=HideFlags.HideAndDontSave;var cam=cameraObject.AddComponent<Camera>();cam.fieldOfView=55;cam.nearClipPlane=.03f;cam.farClipPlane=100;
+var rt=new RenderTexture(1280,900,24);rt.Create();var prev=RenderTexture.active;
+try{for(int i=0;i<names.Length;i++){cam.transform.position=centers[i]+offsets[i];cam.transform.LookAt(centers[i]);UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});RenderTexture.active=rt;var t=new Texture2D(1280,900,TextureFormat.RGB24,false);t.ReadPixels(new Rect(0,0,1280,900),0,0);t.Apply();System.IO.File.WriteAllBytes("docs/images/c2-followup-before-"+names[i]+"-2026-11-09.png",t.EncodeToPNG());UnityEngine.Object.DestroyImmediate(t);}}
+finally{RenderTexture.active=prev;rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(cameraObject);}return "Four baseline images captured.";

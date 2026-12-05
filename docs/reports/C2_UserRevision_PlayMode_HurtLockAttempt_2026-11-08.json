@@ -1,0 +1,17 @@
+{
+    "environment": "Unity 6000.4.8f1 Editor Play Mode; direct production interaction APIs; C1 progression fixture, AI isolated. Not keyboard Q/E or a full chapter playthrough.",
+    "checks": [
+        "C2 session/save service ready",
+        "Runtime counts: 12 herbs, five steles, seven unchanged winds",
+        "New herb interactions grant exactly one each and hide claimed objects",
+        "Inventory opens and pauses gameplay",
+        "Wired craft button atomically consumes 1+1 and creates one FirstAidKit",
+        "Immediate repeat cannot grant a duplicate",
+        "Crafting does not write primary, backup or temporary save",
+        "Personal primary, backup and temporary saves restored byte-for-byte"
+    ],
+    "failures": [
+        "System.InvalidOperationException: Production potion-use command consumes one FirstAidKit and heals 35\r\n  at Chapter02UserRevisionProbe.Check (System.Boolean condition, System.String label) [0x0001b] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02UserRevisionProbe.cs:45 \r\n  at Chapter02UserRevisionProbe+<Run>d__22.MoveNext () [0x0048e] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02UserRevisionProbe.cs:88 \r\n  at Chapter02UserRevisionProbe+<Start>d__20.MoveNext () [0x00049] in E:\\DoAnGame3D\\Doan_Game3D\\Assets\\_Project\\Tests\\Chapter02UserRevisionProbe.cs:55 "
+    ],
+    "errors": []
+}

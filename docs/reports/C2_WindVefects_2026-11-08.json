@@ -1,0 +1,567 @@
+{
+    "scene": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+    "source": "Vefects official Free Unity VFX release v1.0.0",
+    "date": "2026-11-08",
+    "before": [
+        {
+            "name": "WindColumn_Arena",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "c2_tool_long_gio_lon",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-1648442791",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":7.5,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.75,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 24.5,
+            "position": {
+                "x": -6.249996185302734,
+                "y": 18.0,
+                "z": 29.000001907348634
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": -6.249996185302734,
+                "y": 21.75,
+                "z": 29.000001907348634
+            },
+            "colliderSize": {
+                "x": 2.40000057220459,
+                "y": 7.5,
+                "z": 2.4000015258789064
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P1_Tut",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-271825242",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":7.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.5,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 6.0,
+            "position": {
+                "x": 3.5,
+                "y": 0.0,
+                "z": -4.999999523162842
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 3.5,
+                "y": 3.5,
+                "z": -4.999999523162842
+            },
+            "colliderSize": {
+                "x": 2.40000057220459,
+                "y": 7.0,
+                "z": 2.40000057220459
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P2_1",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-796033390",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":6.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.0,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 10.0,
+            "position": {
+                "x": 18.600000381469728,
+                "y": 5.0,
+                "z": -7.599999904632568
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 18.600000381469728,
+                "y": 8.0,
+                "z": -7.599999904632568
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 6.0,
+                "z": 2.40000057220459
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P2_2",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-1361512729",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":6.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.0,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 14.0,
+            "position": {
+                "x": 22.200000762939454,
+                "y": 9.0,
+                "z": -5.400000095367432
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 22.200000762939454,
+                "y": 12.0,
+                "z": -5.400000095367432
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 6.0,
+                "z": 2.40000057220459
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P3_Final",
+            "id": "c2_wind_p3_final",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-133984422",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":7.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.5,\"z\":0.0}}}",
+            "startsActive": false,
+            "speed": 6.0,
+            "hover": 19.0,
+            "position": {
+                "x": 37.75,
+                "y": 13.0,
+                "z": 19.799999237060548
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 37.75,
+                "y": 16.5,
+                "z": 19.799999237060548
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 7.0,
+                "z": 2.4000015258789064
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "WindColumn_P4_L",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-2054015749",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":5.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":2.5,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 22.0,
+            "position": {
+                "x": 24.25,
+                "y": 18.0,
+                "z": 26.400001525878908
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 24.25,
+                "y": 20.5,
+                "z": 26.400001525878908
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 5.0,
+                "z": 2.4000015258789064
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P4_R",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-412260882",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":5.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":2.5,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 22.0,
+            "position": {
+                "x": 24.25,
+                "y": 18.0,
+                "z": 31.600000381469728
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 24.25,
+                "y": 20.5,
+                "z": 31.599998474121095
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 5.0,
+                "z": 2.3999996185302736
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        }
+    ],
+    "after": [
+        {
+            "name": "WindColumn_Arena",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "c2_tool_long_gio_lon",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-1648442791",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":7.5,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.75,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 24.5,
+            "position": {
+                "x": -6.249996185302734,
+                "y": 18.0,
+                "z": 29.000001907348634
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": -6.249996185302734,
+                "y": 21.75,
+                "z": 29.000001907348634
+            },
+            "colliderSize": {
+                "x": 2.40000057220459,
+                "y": 7.5,
+                "z": 2.4000015258789064
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P1_Tut",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-271825242",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":7.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.5,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 6.0,
+            "position": {
+                "x": 3.5,
+                "y": 0.0,
+                "z": -4.999999523162842
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 3.5,
+                "y": 3.5,
+                "z": -4.999999523162842
+            },
+            "colliderSize": {
+                "x": 2.40000057220459,
+                "y": 7.0,
+                "z": 2.40000057220459
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P2_1",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-796033390",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":6.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.0,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 10.0,
+            "position": {
+                "x": 18.600000381469728,
+                "y": 5.0,
+                "z": -7.599999904632568
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 18.600000381469728,
+                "y": 8.0,
+                "z": -7.599999904632568
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 6.0,
+                "z": 2.40000057220459
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P2_2",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-1361512729",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":6.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.0,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 14.0,
+            "position": {
+                "x": 22.200000762939454,
+                "y": 9.0,
+                "z": -5.400000095367432
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 22.200000762939454,
+                "y": 12.0,
+                "z": -5.400000095367432
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 6.0,
+                "z": 2.40000057220459
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P3_Final",
+            "id": "c2_wind_p3_final",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-133984422",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":7.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":3.5,\"z\":0.0}}}",
+            "startsActive": false,
+            "speed": 6.0,
+            "hover": 19.0,
+            "position": {
+                "x": 37.75,
+                "y": 13.0,
+                "z": 19.799999237060548
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 37.75,
+                "y": 16.5,
+                "z": 19.799999237060548
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 7.0,
+                "z": 2.4000015258789064
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+            }
+        },
+        {
+            "name": "WindColumn_P4_L",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-2054015749",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":5.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":2.5,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 22.0,
+            "position": {
+                "x": 24.25,
+                "y": 18.0,
+                "z": 26.400001525878908
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 24.25,
+                "y": 20.5,
+                "z": 26.400001525878908
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 5.0,
+                "z": 2.4000015258789064
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        },
+        {
+            "name": "WindColumn_P4_R",
+            "id": "",
+            "ability": "ability_wind",
+            "bossTool": "",
+            "worldGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-9300000002-0",
+            "visualGuid": "GlobalObjectId_V1-2-6ca7c0fbe1b4e77428fbe89957022a9b-3232674787901940792-412260882",
+            "colliderType": "CapsuleCollider",
+            "colliderConfig": "{\"CapsuleCollider\":{\"m_Material\":{\"instanceID\":0},\"m_IncludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_ExcludeLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":0},\"m_LayerOverridePriority\":0,\"m_IsTrigger\":true,\"m_ProvidesContacts\":false,\"m_Enabled\":true,\"serializedVersion\":\"2\",\"m_Radius\":1.2000000476837159,\"m_Height\":5.0,\"m_Direction\":1,\"m_Center\":{\"x\":0.0,\"y\":2.5,\"z\":0.0}}}",
+            "startsActive": true,
+            "speed": 6.0,
+            "hover": 22.0,
+            "position": {
+                "x": 24.25,
+                "y": 18.0,
+                "z": 31.600000381469728
+            },
+            "scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "colliderCenter": {
+                "x": 24.25,
+                "y": 20.5,
+                "z": 31.599998474121095
+            },
+            "colliderSize": {
+                "x": 2.4000015258789064,
+                "y": 5.0,
+                "z": 2.3999996185302736
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -0.7071068286895752,
+                "z": 0.0,
+                "w": 0.7071068286895752
+            }
+        }
+    ],
+    "checks": [
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_Arena",
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_P1_Tut",
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_P2_1",
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_P2_2",
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_P3_Final",
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_P4_L",
+        "White-jade upward ribbons, helix trails and thin base debris: WindColumn_P4_R",
+        "All seven original visual refs, world refs, IDs, prerequisites, lift speeds, hover heights, transforms and complete collider configurations retained.",
+        "Saved only assigned C2 scene; no runtime script or package change."
+    ],
+    "failures": []
+}

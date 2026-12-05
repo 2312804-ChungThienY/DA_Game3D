@@ -1,0 +1,11 @@
+date=2026-11-09 Asia/Bangkok
+scene=Assets/_Project/Scenes/03_GiengTroiChimLac.unity
+sceneDirty=False
+sceneCount=1
+playing=False
+compiling=False
+prefabStage=none
+missingScripts=0
+arenaPresentationRef=True
+closedDoorYaw=0
+passed=True

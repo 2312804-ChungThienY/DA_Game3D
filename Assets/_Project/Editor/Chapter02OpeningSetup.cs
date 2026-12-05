@@ -100,7 +100,7 @@ public static class Chapter02OpeningSetup
     }
     static Material Material(string name, Color color)
     {
-        string path = Art + "/" + name + ".mat";
+        string path = "Assets/_Project/Materials/Chapter02Opening/" + name + ".mat";
         var m = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!m) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
         m.color = color; m.SetFloat("_Smoothness", .25f); m.SetFloat("_Cull", 0); EditorUtility.SetDirty(m); return m;

@@ -45,12 +45,13 @@ public class PotionUser : MonoBehaviour
         var actions = GetComponent<PlayerActionState>();
         if ((actions != null && !actions.CanInteract) || !isActiveAndEnabled || vitals.IsDead || Time.timeScale == 0f) return false;
 
-        if (inventory.Count(InventoryService.ThuocMau) <= 0) { Toast("Không còn thuốc máu"); return false; }
+        if (inventory.Count(InventoryService.ThuocMau) <= 0) { Toast("Không còn Túi sơ cứu"); return false; }
         if (vitals.CurrentHealth >= vitals.MaxHealth) { Toast("Máu đang đầy"); return false; }
         if (Time.time < readyAt) return false;
 
         if (!inventory.TryRemove(InventoryService.ThuocMau, 1)) return false;
         vitals.Heal(healAmount);
+        SoundscapeRuntime.Play(SoundCue.Heal);
         readyAt = Time.time + cooldown;
         Toast($"Hồi {Mathf.RoundToInt(healAmount)} máu");
         return true;

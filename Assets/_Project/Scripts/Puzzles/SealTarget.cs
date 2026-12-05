@@ -92,6 +92,7 @@ public class SealTarget : MonoBehaviour, ILanternTarget
         solved = true;
 
         barrier.SetActive(false);
+        DoorSoundCue.PlayMovement(barrier.transform.position);
 
         Debug.Log(
             $"{name}: Đã xóa phong ấn.",

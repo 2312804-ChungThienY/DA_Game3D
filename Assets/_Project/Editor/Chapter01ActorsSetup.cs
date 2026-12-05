@@ -9,12 +9,12 @@ using static Chapter01CompletionArt;
 
 public static class Chapter01ActorsSetup
 {
-    const string Ghost="Assets/A08 - Ultimate Monsters/Flying/FBX/Ghost.fbx";
-    const string Golem="Assets/Kevin Iglesias/Characters/Humanoid Giant/Models/GiantModel01_Flat - Golem_Flat.fbx";
+    const string Ghost="Assets/_Project/Art/Vendor/Imported/A08 - Ultimate Monsters/Flying/FBX/Ghost.fbx";
+    const string Golem="Assets/_Project/Art/Vendor/Imported/Kevin Iglesias/Characters/Humanoid Giant/Models/GiantModel01_Flat - Golem_Flat.fbx";
     static T[] All<T>(Scene s)where T:Component=>s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).ToArray();
     public static void Install(Scene scene,Action<string> check)
     {
-        Folder(Art+"/Animations");
+        Folder("Assets/_Project/Animations/Chapter01Completion");
         foreach(var health in All<EnemyHealth>(scene))
         {
             if(health.transform.Find("VIS_ImportedEnemy"))continue;
@@ -48,7 +48,7 @@ public static class Chapter01ActorsSetup
     }
     static Material Convert(Material original,bool golem)
     {
-        string name=(golem?"Golem_":"Shadow_")+(original?original.name:"Body");Folder(Art+"/Materials");string path=Art+"/Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+        string name=(golem?"Golem_":"Shadow_")+(original?original.name:"Body");Folder("Assets/_Project/Materials/Chapter01Completion");string path="Assets/_Project/Materials/Chapter01Completion/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
         if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,path);}
         Color c=original?(original.HasProperty("_BaseColor")?original.GetColor("_BaseColor"):original.HasProperty("_Color")?original.color:Color.white):Color.white;
         if(original&&original.mainTexture)m.SetTexture("_BaseMap",original.mainTexture);
@@ -56,7 +56,7 @@ public static class Chapter01ActorsSetup
     }
     static AnimatorController Controller(string name,Dictionary<string,AnimationClip> clips)
     {
-        string path=Art+"/Animations/"+name+".controller";var c=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+        string path="Assets/_Project/Animations/Chapter01Completion/"+name+".controller";var c=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
         if(c)return c;c=AnimatorController.CreateAnimatorControllerAtPath(path);var sm=c.layers[0].stateMachine;
         foreach(var p in clips){var state=sm.AddState(p.Key);state.motion=p.Value;if(p.Key=="Idle")sm.defaultState=state;}
         EditorUtility.SetDirty(c);return c;
@@ -66,14 +66,14 @@ public static class Chapter01ActorsSetup
         var clips=AssetDatabase.LoadAllAssetsAtPath(Ghost).OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview__")).ToArray();
         AnimationClip Clip(string suffix)
         {
-            string path=Art+"/Animations/Shadow_"+suffix+".anim";var copy=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);if(copy)return copy;
+            string path="Assets/_Project/Animations/Chapter01Completion/Shadow_"+suffix+".anim";var copy=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);if(copy)return copy;
             copy=UnityEngine.Object.Instantiate(clips.Single(c=>c.name.EndsWith("|"+suffix)));copy.name="Shadow_"+suffix;copy.events=Array.Empty<AnimationEvent>();var settings=AnimationUtility.GetAnimationClipSettings(copy);settings.loopTime=suffix=="Flying_Idle"||suffix=="Fast_Flying";AnimationUtility.SetAnimationClipSettings(copy,settings);AssetDatabase.CreateAsset(copy,path);return copy;
         }
         return Controller("AC_HacAnh",new Dictionary<string,AnimationClip>{{"Idle",Clip("Flying_Idle")},{"Walk",Clip("Fast_Flying")},{"Attack",Clip("Punch")},{"Hurt",Clip("HitReact")},{"Death",Clip("Death")}});
     }
     static AnimatorController BuildGolemController(Animator animator,Transform actor,Action<string> check)
     {
-        string existing=Art+"/Animations/AC_Guardian.controller";var controller=AssetDatabase.LoadAssetAtPath<AnimatorController>(existing);if(controller)return controller;
+        string existing="Assets/_Project/Animations/Chapter01Completion/AC_Guardian.controller";var controller=AssetDatabase.LoadAssetAtPath<AnimatorController>(existing);if(controller)return controller;
         var names=new[]{"B-hips","B-spine","B-head","B-upperArm.L","B-upperArm.R","B-forearm.L","B-forearm.R","B-thigh.L","B-thigh.R","B-shin.L","B-shin.R"};
         var transforms=animator.GetComponentsInChildren<Transform>(true);var bones=names.ToDictionary(n=>n,n=>transforms.Single(t=>t.name==n));
         var original=bones.ToDictionary(p=>p.Key,p=>p.Value.localRotation);var positions=bones.ToDictionary(p=>p.Key,p=>p.Value.localPosition);
@@ -121,7 +121,7 @@ public static class Chapter01ActorsSetup
             }
             var clip=new AnimationClip{name="Guardian_"+state,frameRate=30};foreach(var b in bones)for(int channel=0;channel<4;channel++)AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(AnimationUtility.CalculateTransformPath(b.Value,animator.transform),typeof(Transform),"m_LocalRotation."+"xyzw"[channel]),curves[b.Key][channel]);
             for(int channel=0;channel<3;channel++)AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(AnimationUtility.CalculateTransformPath(bones["B-hips"],animator.transform),typeof(Transform),"m_LocalPosition."+"xyz"[channel]),hp[channel]);
-            clip.EnsureQuaternionContinuity();var settings=AnimationUtility.GetAnimationClipSettings(clip);settings.loopTime=state=="Idle"||state=="Walk";AnimationUtility.SetAnimationClipSettings(clip,settings);AssetDatabase.CreateAsset(clip,Art+"/Animations/Guardian_"+state+".anim");clips[state]=clip;
+            clip.EnsureQuaternionContinuity();var settings=AnimationUtility.GetAnimationClipSettings(clip);settings.loopTime=state=="Idle"||state=="Walk";AnimationUtility.SetAnimationClipSettings(clip,settings);AssetDatabase.CreateAsset(clip,"Assets/_Project/Animations/Chapter01Completion/Guardian_"+state+".anim");clips[state]=clip;
         }
         Reset();check("Authored six bone-rig clips for imported Golem: idle/walk/sweep/slam/hurt/death; root motion disabled.");return Controller("AC_Guardian",clips);
     }

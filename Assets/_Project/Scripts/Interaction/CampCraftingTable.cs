@@ -32,9 +32,9 @@ public sealed class CampCraftingTable : MonoBehaviour, IInteractable
         if (!CanInteract(interactor)) return;
         nextInteraction = Time.time + .35f;
         bool crafted = inventory.TryCraft(Recipe, InventoryService.ThuocMau, 1, out string reason);
-        SoundscapeRuntime.Play(crafted?SoundCue.Pickup:SoundCue.Hit,transform.position,.5f);
+        SoundscapeRuntime.Play(crafted ? SoundCue.Craft : SoundCue.PuzzleWrong);
         AppRoot.Instance.UI?.ShowToast(crafted
-            ? "Đã chế 1 Thuốc máu. Lưu tiến trình tại lửa trại."
+            ? "Đã chế 1 Túi sơ cứu. Lưu tiến trình tại lửa trại."
             : reason, 3f);
     }
 }

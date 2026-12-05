@@ -1,0 +1,6 @@
+C1 source=(25.00, 1.50, 211.00) pedestalMin=-2.980232E-08 pedestalTop=1 lotusBottom=1.000004 lights=2 noCollider=true
+C1 beam firstHit=MirrorSurface distance=3.929289
+Assets/_Project/Scenes/02_HangLinhMach.unity redWarningRenderersHidden=4 attackVfxActors=3 sceneClean=true
+Assets/_Project/Scenes/02_HangLinhMach.unity allWarningMaterialRenderersDisabled=6
+Assets/_Project/Scenes/03_GiengTroiChimLac.unity redWarningRenderersHidden=8 attackVfxActors=5 sceneClean=true
+Assets/_Project/Scenes/03_GiengTroiChimLac.unity allWarningMaterialRenderersDisabled=10

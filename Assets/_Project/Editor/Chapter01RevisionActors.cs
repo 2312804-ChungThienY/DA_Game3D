@@ -11,7 +11,7 @@ public static class Chapter01RevisionActors
 {
     public static void Install(Scene scene,Action<string> check)
     {
-        Chapter01RevisionSetup.Folder(Art+"/Animations");
+        Chapter01RevisionSetup.Folder("Assets/_Project/Animations/Chapter01Revision");
         foreach(var health in All<EnemyHealth>(scene))
         {
             var visual=health.transform.Find("VIS_ImportedEnemy");if(!visual)continue;
@@ -33,7 +33,7 @@ public static class Chapter01RevisionActors
     }
     static AnimationClip SaveClip(string name,AnimationClip clip)
     {
-        string path=Art+"/Animations/"+name+".anim";var existing=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);clip.name=name;
+        string path="Assets/_Project/Animations/Chapter01Revision/"+name+".anim";var existing=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);clip.name=name;
         if(existing){EditorUtility.CopySerialized(clip,existing);UnityEngine.Object.DestroyImmediate(clip);EditorUtility.SetDirty(existing);return existing;}AssetDatabase.CreateAsset(clip,path);return clip;
     }
     static void State(Animator animator,string name,AnimationClip clip,float speed=1)

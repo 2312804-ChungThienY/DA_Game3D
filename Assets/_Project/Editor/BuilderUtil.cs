@@ -12,7 +12,7 @@ using UnityEngine.UI;
 public static class BuilderUtil
 {
     public const string MaterialFolder = "Assets/_Project/Materials/Blockout/";
-    public const string FontPath = "Assets/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset";
+    public const string FontPath = "Assets/_Project/UI/Vendor/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset";
 
     public static int Layer(string name) => LayerMask.NameToLayer(name);
 

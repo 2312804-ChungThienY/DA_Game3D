@@ -1,0 +1,29 @@
+{
+    "environment": "Unity 6000.4.8f1 Editor Play Mode; direct production interaction APIs; C1 progression fixture, AI isolated. Not keyboard Q/E or a full chapter playthrough.",
+    "checks": [
+        "C2 session/save service ready",
+        "Runtime counts: 12 herbs, five steles, seven unchanged winds",
+        "New herb interactions grant exactly one each and hide claimed objects",
+        "Inventory opens and pauses gameplay",
+        "Wired craft button atomically consumes 1+1 and creates one FirstAidKit",
+        "Immediate repeat cannot grant a duplicate",
+        "Crafting does not write primary, backup or temporary save",
+        "Unfocused Editor correctly blocks consumable use without consuming",
+        "Progression gate stays closed when fragments/tool are missing",
+        "Valid opening commits the saved door state while collider waits for animation",
+        "Both leaves swing gradually into the arena rather than disappearing instantly",
+        "At 2.8 seconds doorway collider releases",
+        "Native progression-door save reads successfully",
+        "C2 session/save service ready",
+        "Native Continue restores open leaves instantly with a clear doorway",
+        "Native Continue retains new herb claims and crafted consumable",
+        "Final altar rejects restoration before the bird is defeated",
+        "Boss-defeated fixture unlocks original restoration; final quiz is still required",
+        "Personal primary, backup and temporary saves restored byte-for-byte"
+    ],
+    "failures": [],
+    "errors": [],
+    "skipped": [
+        "Healing 35 and live-use cooldown: Unity never obtained OS focus. Production PlayerActionState focus guard retained; Q keyboard was not simulated."
+    ]
+}

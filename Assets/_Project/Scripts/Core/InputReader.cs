@@ -9,6 +9,7 @@ public class InputReader : MonoBehaviour
 {
     private InputActionMap gameplay;
     private InputActionMap ui;
+    private InputAction cameraZoom;
 
     public InputAction Move { get; private set; }
     public InputAction Look { get; private set; }
@@ -77,6 +78,8 @@ public class InputReader : MonoBehaviour
     public Vector2 MoveValue => GameplayActive ? Move.ReadValue<Vector2>() : Vector2.zero;
     public Vector2 LookValue => GameplayActive && Time.frameCount > suppressLookThroughFrame
         ? Look.ReadValue<Vector2>() : Vector2.zero;
+    public float CameraZoomValue => GameplayActive && Time.frameCount > suppressLookThroughFrame
+        ? cameraZoom.ReadValue<float>() : 0f;
 
     private void Awake()
     {
@@ -101,6 +104,7 @@ public class InputReader : MonoBehaviour
 
         Move = gameplay.FindAction("Move", true);
         Look = gameplay.FindAction("Look", true);
+        cameraZoom = gameplay.FindAction("CameraZoom", true);
         Jump = gameplay.FindAction("Jump", true);
         Sprint = gameplay.FindAction("Sprint", true);
         Dodge = gameplay.FindAction("Dodge", true);

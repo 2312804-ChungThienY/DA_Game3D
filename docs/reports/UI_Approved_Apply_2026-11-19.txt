@@ -1,0 +1,4 @@
+Styled PF_AppRootUI settings/pause/death/confirm
+Styled Assets/_Project/Scenes/01_MainMenu.unity
+Styled Assets/_Project/Scenes/02_HangLinhMach.unity
+Styled Assets/_Project/Scenes/03_GiengTroiChimLac.unity

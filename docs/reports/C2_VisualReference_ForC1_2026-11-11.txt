@@ -1,0 +1,48 @@
+SCENE Assets/_Project/Scenes/03_GiengTroiChimLac.unity dirty=False roots=GameSession,World_Geometry,Gameplay,Lighting,Cameras,UI,ENV_C2_UserGLB_Nov11,ENV_C2_BellFireRepair_Nov11
+LANTERN holder=LanternVisual pos=(-5.75, 1.30, 0.35) scale=(1.00, 1.00, 1.00) active=True
+LAMP_NODE LanternLight parent=LanternVisual active=True local=(0.00, 0.00, 0.00) world=(-5.75, 1.30, 0.35) scale=(1.00, 1.00, 1.00) lossy=(1.00, 1.00, 1.00) components=Transform,Light,UniversalAdditionalLightData
+LAMP_NODE Bronze_Handle parent=VIS_LotusLantern_C2_C1Trial active=True local=(0.00, 0.00, 0.00) world=(-5.75, 1.08, 0.35) scale=(1.00, 1.00, 1.00) lossy=(0.22, 0.22, 0.22) components=Transform,LineRenderer
+LAMP_NODE VIS_LotusLantern_C2 parent=LanternVisual active=True local=(0.00, -0.22, 0.00) world=(-5.75, 1.08, 0.35) scale=(0.22, 0.22, 0.22) lossy=(0.22, 0.22, 0.22) components=Transform,LotusLanternVisual
+LAMP_NODE VIS_Lotus_A21 parent=VIS_LotusLantern_C2 active=True local=(0.00, -0.55, 0.00) world=(-5.75, 0.96, 0.35) scale=(4.55, 4.55, 4.55) lossy=(1.00, 1.00, 1.00) components=Transform
+LAMP_NODE Fit parent=VIS_Lotus_A21 active=True local=(0.02, 0.00, 0.00) world=(-5.73, 0.96, 0.35) scale=(116.16, 167.02, 110.55) lossy=(116.16, 167.02, 110.55) components=Transform
+LAMP_NODE MC_10003 parent=Fit active=True local=(0.00, 0.00, 0.00) world=(-5.73, 0.96, 0.35) scale=(1.00, 1.00, 1.00) lossy=(116.16, 167.02, 110.55) components=Transform
+LAMP_NODE Bronze_Handle parent=VIS_LotusLantern_C2 active=True local=(0.00, 0.00, 0.00) world=(-5.75, 1.08, 0.35) scale=(1.00, 1.00, 1.00) lossy=(0.22, 0.22, 0.22) components=Transform,LineRenderer
+LAMP_RENDER Body active=True enabled=False bounds=Center: (-5.75, 1.30, 0.35), Extents: (0.10, 0.13, 0.10) mat=MAT_LanternPrototype
+LAMP_RENDER Lotus_Petals active=False enabled=True bounds=Center: (-5.75, 1.07, 0.35), Extents: (0.16, 0.09, 0.16) mat=Lantern_Petal
+LAMP_RENDER Lotus_Heart active=False enabled=True bounds=Center: (-5.75, 1.08, 0.35), Extents: (0.05, 0.05, 0.05) mat=Lantern_Heart
+LAMP_RENDER Bronze_Handle active=False enabled=True bounds=Center: (-5.75, 1.24, 0.35), Extents: (0.10, 0.08, 0.00) mat=Lantern_Bronze
+LAMP_RENDER MC_M_10003 active=True enabled=True bounds=Center: (-5.75, 1.12, 0.35), Extents: (0.15, 0.16, 0.15) mat=A21_Lotus_URP
+LAMP_RENDER Bronze_Handle active=True enabled=True bounds=Center: (-5.75, 1.27, 0.35), Extents: (0.07, 0.03, 0.00) mat=Lantern_Handle_Bronze
+PICKUP Pickup_c2_la_cam_01 id=c2_pickup_la_cam_01 type=item_la_cam active=True pos=(-3.40, 0.33, -2.50) scale=(1.00, 1.00, 1.00)
+PICKUP_RENDER Plant_2 bounds=Center: (-3.40, 0.32, -2.50), Extents: (0.29, 0.34, 0.29) mat=LaCam_BroadLeaf
+PICKUP_RENDER Plant_2 bounds=Center: (-3.23, 0.25, -2.40), Extents: (0.22, 0.25, 0.23) mat=C2_LaCam_Violet
+PICKUP_LIGHT VIS_LaCam_JadeVioletLight color=RGBA(0.650, 0.540, 0.920, 1.000) intensity=0.55 range=2.2
+PICKUP Pickup_c2_linh_chi_01 id=c2_pickup_linh_chi_01 type=item_linh_chi active=True pos=(3.81, 0.38, 3.00) scale=(1.00, 1.00, 1.00)
+PICKUP_RENDER LinhChi_Stem bounds=Center: (3.81, 0.20, 3.14), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (3.81, 0.33, 3.14), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP_RENDER LinhChi_Stem bounds=Center: (3.91, 0.20, 3.00), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (3.91, 0.33, 3.00), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP_RENDER LinhChi_Stem bounds=Center: (3.81, 0.20, 2.86), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (3.81, 0.33, 2.86), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP Pickup_c2_linh_chi_02 id=c2_pickup_linh_chi_03 type=item_linh_chi active=True pos=(22.50, 9.36, -2.00) scale=(1.00, 1.00, 1.00)
+PICKUP_RENDER LinhChi_Stem bounds=Center: (22.50, 9.18, -1.86), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (22.50, 9.31, -1.86), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP_RENDER LinhChi_Stem bounds=Center: (22.60, 9.18, -2.00), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (22.60, 9.31, -2.00), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP_RENDER LinhChi_Stem bounds=Center: (22.50, 9.18, -2.14), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (22.50, 9.31, -2.14), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP Pickup_c2_la_cam_02 id=c2_pickup_la_cam_05 type=item_la_cam active=True pos=(42.00, 13.36, 20.00) scale=(1.00, 1.00, 1.00)
+PICKUP_RENDER Plant_2 bounds=Center: (42.00, 13.35, 20.00), Extents: (0.29, 0.34, 0.29) mat=LaCam_BroadLeaf
+PICKUP_RENDER Plant_2 bounds=Center: (42.17, 13.28, 20.10), Extents: (0.22, 0.25, 0.23) mat=C2_LaCam_Violet
+PICKUP_LIGHT VIS_LaCam_JadeVioletLight color=RGBA(0.650, 0.540, 0.920, 1.000) intensity=0.55 range=2.2
+PICKUP Pickup_c2_la_cam_03 id=c2_pickup_la_cam_07 type=item_la_cam active=True pos=(-8.00, 18.34, 34.00) scale=(1.00, 1.00, 1.00)
+PICKUP_RENDER Plant_2 bounds=Center: (-8.00, 18.33, 34.00), Extents: (0.29, 0.34, 0.29) mat=LaCam_BroadLeaf
+PICKUP_RENDER Plant_2 bounds=Center: (-7.83, 18.26, 34.10), Extents: (0.22, 0.25, 0.23) mat=C2_LaCam_Violet
+PICKUP_LIGHT VIS_LaCam_JadeVioletLight color=RGBA(0.650, 0.540, 0.920, 1.000) intensity=0.55 range=2.2
+PICKUP Pickup_c2_linh_chi_03 id=c2_pickup_linh_chi_06 type=item_linh_chi active=True pos=(-12.00, 18.37, 33.00) scale=(1.00, 1.00, 1.00)
+PICKUP_RENDER LinhChi_Stem bounds=Center: (-12.00, 18.19, 33.14), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (-12.00, 18.32, 33.14), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP_RENDER LinhChi_Stem bounds=Center: (-11.90, 18.19, 33.00), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (-11.90, 18.32, 33.00), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap
+PICKUP_RENDER LinhChi_Stem bounds=Center: (-12.00, 18.19, 32.86), Extents: (0.03, 0.12, 0.03) mat=Mushroom_Stem
+PICKUP_RENDER LinhChi_Cap bounds=Center: (-12.00, 18.32, 32.86), Extents: (0.10, 0.05, 0.12) mat=Mushroom_Cap

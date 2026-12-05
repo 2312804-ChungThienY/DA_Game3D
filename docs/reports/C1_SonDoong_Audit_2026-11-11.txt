@@ -1,0 +1,1 @@
+C1 saved clean; pickups=7 uniqueIDs=7 LaCam=3 LinhChi=3 kitVisible=yes oldBottleHidden=yes ghosts=2 swayRootSpin=no dripGroups=7 dripLODs=40 dripColliders=0 checkpointAltars=4 pickupNavSamples=7/7

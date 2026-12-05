@@ -71,6 +71,7 @@ public class LightPuzzleReceiver : MonoBehaviour
             if (worldState != null)
                 worldState.TrySolvePuzzle(WorldStateStore.MirrorPuzzleId);
             ApplySolvedState(true);
+            if (door) DoorSoundCue.PlayMovement(door.transform.position);
             Debug.Log("Đã giải câu đố gương pz_guong_01.", this);
         }
 

@@ -1,0 +1,31 @@
+scene=Assets/_Project/Scenes/03_GiengTroiChimLac.unity dirty=False loaded=1 play=False stage=False
+herb c2_pickup_la_cam_01 item_la_cam active=True pos=(-3.40, 0.43, -2.50) visible=2 bounds=(-3.35, 0.42, -2.48)/(0.68, 0.68, 0.62) layer=8
+herb c2_pickup_linh_chi_01 item_linh_chi active=True pos=(6.00, 0.35, 3.00) visible=6 bounds=(6.05, 0.20, 3.00)/(0.30, 0.30, 0.52) layer=8
+herb c2_pickup_linh_chi_02 item_linh_chi active=True pos=(43.25, 13.35, 23.50) visible=6 bounds=(43.25, 13.20, 23.55)/(0.52, 0.30, 0.30) layer=8
+herb c2_pickup_la_cam_03 item_la_cam active=False pos=(3.80, 0.43, -2.50) visible=0 bounds=(3.80, 0.43, -2.50)/(0.00, 0.00, 0.00) layer=8
+herb c2_pickup_la_cam_04 item_la_cam active=False pos=(20.00, 9.43, -2.00) visible=0 bounds=(20.00, 9.43, -2.00)/(0.00, 0.00, 0.00) layer=8
+herb c2_pickup_linh_chi_03 item_linh_chi active=False pos=(22.50, 9.43, -2.00) visible=0 bounds=(22.50, 9.43, -2.00)/(0.00, 0.00, 0.00) layer=8
+herb c2_pickup_la_cam_05 item_la_cam active=True pos=(42.00, 13.43, 20.00) visible=2 bounds=(42.05, 13.42, 20.02)/(0.68, 0.68, 0.62) layer=8
+herb c2_pickup_la_cam_06 item_la_cam active=False pos=(10.00, 18.43, 25.50) visible=0 bounds=(10.00, 18.43, 25.50)/(0.00, 0.00, 0.00) layer=8
+herb c2_pickup_linh_chi_04 item_linh_chi active=False pos=(9.00, 18.43, 27.00) visible=0 bounds=(9.00, 18.43, 27.00)/(0.00, 0.00, 0.00) layer=8
+herb c2_pickup_linh_chi_05 item_linh_chi active=False pos=(7.00, 18.43, 26.00) visible=0 bounds=(7.00, 18.43, 26.00)/(0.00, 0.00, 0.00) layer=8
+herb c2_pickup_la_cam_07 item_la_cam active=True pos=(-8.00, 18.43, 34.00) visible=2 bounds=(-7.95, 18.42, 34.02)/(0.68, 0.68, 0.62) layer=8
+herb c2_pickup_linh_chi_06 item_linh_chi active=True pos=(-12.00, 18.43, 33.00) visible=6 bounds=(-11.95, 18.28, 33.00)/(0.30, 0.30, 0.52) layer=8
+DOOR (3.75, 18.00, 29.00) euler=(0.0, 270.0, 0.0)
+ doorpart Door_C2_Arena active=True pos=(3.75, 18.00, 29.00) local=(3.75, 18.00, 29.00) euler=(0.0, 270.0, 0.0) bounds=(3.75, 20.00, 29.00)/(0.51, 4.00, 3.20)
+ doorpart Door active=True pos=(3.75, 20.00, 29.00) local=(0.00, 2.00, 0.00) euler=(0.0, 270.0, 0.0) bounds=(3.75, 20.00, 29.00)/(0.51, 4.00, 3.20)
+ doorpart Leaf_Left active=True pos=(3.75, 20.00, 27.40) local=(-1.60, 0.00, 0.00) euler=(0.0, 270.0, 0.0) bounds=(3.75, 20.00, 28.20)/(0.51, 4.00, 1.60)
+ doorpart Leaf_Right active=True pos=(3.75, 20.00, 30.60) local=(1.60, 0.00, 0.00) euler=(0.0, 270.0, 0.0) bounds=(3.75, 20.00, 29.80)/(0.51, 4.00, 1.60)
+EXIT (-10.00, 18.00, 26.00) required=c2_linhthan_done portal=Portal active=True p=(-10.00, 19.50, 26.00) collider=Center: (-6.25, 19.50, 22.60), Extents: (0.80, 1.50, 0.20)
+ exitpart VIS_C2_Art active=False pos=(-10.00, 19.50, 26.00)
+ exitpart Fit active=True pos=(-9.90, 19.34, 26.11)
+ exitpart VIS_ExitGate_A22_Trial active=False pos=(-10.00, 18.03, 26.00)
+ exitpart Fit active=True pos=(-9.96, 17.88, 25.96)
+ exitpart VIS_ExitGate_Aligned active=True pos=(-10.00, 18.03, 26.00)
+ exitpart Fit active=True pos=(-10.09, 18.02, 26.08)
+ exitpart VIS_Exit_JadeHalo active=True pos=(-10.00, 19.58, 26.00)
+ exitpart VIS_Exit_JadeLight active=True pos=(-10.00, 19.70, 26.00)
+ALTAR (-13.25, 18.00, 29.00)
+BELL Bell_1 (33.25, 14.50, 16.00) id=bell_1 active=True
+BELL Bell_2 (42.25, 14.50, 16.50) id=bell_2 active=True
+BELL Bell_3 (33.25, 14.50, 21.50) id=bell_3 active=True

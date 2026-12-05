@@ -1,0 +1,12 @@
+Unity 6000.4.8f1 Editor Edit Mode; C2 bell/fire checks=11; failures=0
+Three bell interaction roots retained
+Bell_1 collider aligns with bronze bell and scanner mask
+Bell_1 camera ray reaches interaction collider within E range
+Bell_2 collider aligns with bronze bell and scanner mask
+Bell_2 camera ray reaches interaction collider within E range
+Bell_3 collider aligns with bronze bell and scanner mask
+Bell_3 camera ray reaches interaction collider within E range
+Both C2 checkpoint IDs retained
+CP_C2_Mid has animated flames/embers and original spawn
+CP_C2_Start has animated flames/embers and original spawn
+Repair marker stored once

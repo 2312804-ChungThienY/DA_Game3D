@@ -41,7 +41,7 @@ public static class Chapter01RevisionUI
     }
     public static void Shared(Action<string> check)
     {
-        const string path="Assets/_Project/Resources/PF_AppRootUI.prefab";var root=PrefabUtility.LoadPrefabContents(path);try{Skin(root);PrefabUtility.SaveAsPrefabAsset(root,path);}finally{PrefabUtility.UnloadPrefabContents(root);}check("Shared pause/settings/death/confirm/toast cards restyled with clear jade surfaces and fine bronze borders; original controller refs retained.");
+        const string path="Assets/_Project/Prefabs/UI/Resources/PF_AppRootUI.prefab";var root=PrefabUtility.LoadPrefabContents(path);try{Skin(root);PrefabUtility.SaveAsPrefabAsset(root,path);}finally{PrefabUtility.UnloadPrefabContents(root);}check("Shared pause/settings/death/confirm/toast cards restyled with clear jade surfaces and fine bronze borders; original controller refs retained.");
     }
     public static void Gameplay(Scene scene,Action<string> check)
     {
@@ -72,12 +72,12 @@ public static class Chapter01RevisionUI
     }
     public static void Icons(Scene scene,Action<string> check)
     {
-        Chapter01RevisionSetup.Folder(Art+"/UI");var catalog=new SerializedObject(All<InventoryService>(scene).Single()).FindProperty("catalog");
+        Chapter01RevisionSetup.Folder("Assets/_Project/UI/Chapter01Revision");var catalog=new SerializedObject(All<InventoryService>(scene).Single()).FindProperty("catalog");
         for(int itemIndex=0;itemIndex<catalog.arraySize;itemIndex++)
         {
             var definition=(ItemDefinition)catalog.GetArrayElementAtIndex(itemIndex).objectReferenceValue;if(!definition||!definition.UsesSlot)continue;
             if(definition.itemId!=InventoryService.LaCam&&definition.itemId!=InventoryService.LinhChi&&definition.itemId!=InventoryService.ThuocMau)continue;
-            string path=Art+"/UI/Icon_"+definition.itemId+".png";
+            string path="Assets/_Project/UI/Chapter01Revision/Icon_"+definition.itemId+".png";
             if(!File.Exists(path))
             {
                 var item=All<ItemPickup>(scene).FirstOrDefault(p=>new SerializedObject(p).FindProperty("itemId").stringValue==definition.itemId);var source=item?item.transform.Find("VIS_Item_FBX"):null;

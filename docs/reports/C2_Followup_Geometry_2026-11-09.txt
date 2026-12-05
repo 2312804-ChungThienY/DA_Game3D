@@ -1,0 +1,155 @@
+Leaf_Left hinge=(-1.600, 0.000, 0.000) scale=(1.000, 2.300, 1.000) model=VIS_ArchedPanel_Left pos=(1.592, -0.866, 0.000) rot=(270.0, 0.0, 0.0) scale=(126.852, 181.463, 58.566) mesh=Assets/_Project/Art/Chapter02Approved/Gate/Gate_Leaf_Right.fbx
+Leaf_Right hinge=(1.600, 0.000, 0.000) scale=(1.000, 2.300, 1.000) model=VIS_ArchedPanel_Right pos=(-1.608, -0.866, 0.000) rot=(270.0, 0.0, 0.0) scale=(126.852, 181.463, 58.566) mesh=Assets/_Project/Art/Chapter02Approved/Gate/Gate_Leaf_Left.fbx
+nav (-10.00, 18.00, 26.00)=True (-10.00, 18.08, 26.00)
+nav (-13.25, 18.00, 29.00)=True (-13.25, 18.08, 29.00)
+nav (-9.00, 18.00, 25.00)=True (-9.00, 18.08, 25.00)
+nav (-10.00, 18.00, 26.00)=True (-10.00, 18.08, 26.00)
+nav (-8.00, 18.00, 29.00)=True (-8.00, 18.08, 29.00)
+nav (-11.00, 18.00, 25.00)=True (-11.00, 18.08, 25.00)
+bellpart Bell_1/Post p=(33.25, 15.10, 16.00) scale=(0.12, 0.60, 0.12) active=True renderer=False
+bellpart Bell_1/Bell p=(33.25, 15.85, 16.00) scale=(0.90, 0.90, 0.90) active=True renderer=True
+bellpart Bell_1/HitIndicator p=(33.25, 15.85, 16.00) scale=(0.85, 0.85, 0.85) active=False renderer=True
+bellpart Bell_1/Label p=(33.25, 16.80, 16.00) scale=(1.00, 1.00, 1.00) active=True renderer=True
+bellpart Bell_1/C2_Bell_Glyph p=(33.25, 16.50, 16.00) scale=(1.45, 1.45, 1.45) active=True renderer=none
+bellpart Bell_1/VIS_C2_BellFrame p=(33.25, 14.50, 16.00) scale=(1.00, 1.00, 1.00) active=True renderer=none
+bellpart Bell_1/VIS_Bell_EngravedBronze p=(33.25, 15.85, 16.00) scale=(1.00, 1.00, 1.00) active=True renderer=none
+bellpart Bell_2/Post p=(42.25, 15.10, 16.50) scale=(0.12, 0.60, 0.12) active=True renderer=False
+bellpart Bell_2/Bell p=(42.25, 15.85, 16.50) scale=(0.90, 0.90, 0.90) active=True renderer=True
+bellpart Bell_2/HitIndicator p=(42.25, 15.85, 16.50) scale=(0.85, 0.85, 0.85) active=False renderer=True
+bellpart Bell_2/Label p=(42.25, 16.80, 16.50) scale=(1.00, 1.00, 1.00) active=True renderer=True
+bellpart Bell_2/C2_Bell_Glyph p=(42.25, 16.50, 16.50) scale=(1.45, 1.45, 1.45) active=True renderer=none
+bellpart Bell_2/VIS_C2_BellFrame p=(42.25, 14.50, 16.50) scale=(1.00, 1.00, 1.00) active=True renderer=none
+bellpart Bell_2/VIS_Bell_EngravedBronze p=(42.25, 15.85, 16.50) scale=(1.00, 1.00, 1.00) active=True renderer=none
+bellpart Bell_3/Post p=(33.25, 15.10, 21.50) scale=(0.12, 0.60, 0.12) active=True renderer=False
+bellpart Bell_3/Bell p=(33.25, 15.85, 21.50) scale=(0.90, 0.90, 0.90) active=True renderer=True
+bellpart Bell_3/HitIndicator p=(33.25, 15.85, 21.50) scale=(0.85, 0.85, 0.85) active=False renderer=True
+bellpart Bell_3/Label p=(33.25, 16.80, 21.50) scale=(1.00, 1.00, 1.00) active=True renderer=True
+bellpart Bell_3/C2_Bell_Glyph p=(33.25, 16.50, 21.50) scale=(1.45, 1.45, 1.45) active=True renderer=none
+bellpart Bell_3/VIS_C2_BellFrame p=(33.25, 14.50, 21.50) scale=(1.00, 1.00, 1.00) active=True renderer=none
+bellpart Bell_3/VIS_Bell_EngravedBronze p=(33.25, 15.85, 21.50) scale=(1.00, 1.00, 1.00) active=True renderer=none
+relief Relief_C2_Order p=(37.75, 13.00, 21.90) active=True
+relief Slab p=(37.75, 15.50, 21.95) active=True
+relief RevealContent p=(37.75, 13.00, 21.90) active=True
+relief Text p=(37.75, 15.50, 21.85) active=True
+relief TMP SubMesh [NotoSans-VariableFont_wdth,wght Atlas Material + LiberationSans SDF Atlas] p=(37.75, 15.50, 21.85) active=True
+relief C2_Relief_Glyphs p=(37.75, 13.00, 21.90) active=True
+relief Order_Glyph_0 p=(36.95, 16.00, 21.70) active=True
+relief Carved_Feather p=(36.86, 16.00, 21.70) active=True
+relief Carved_Feather p=(37.05, 16.00, 21.70) active=True
+relief Order_Glyph_1 p=(37.75, 16.00, 21.70) active=True
+relief Carved_Feather p=(37.56, 16.00, 21.70) active=True
+relief Carved_Feather p=(37.75, 16.00, 21.70) active=True
+relief Carved_Feather p=(37.94, 16.00, 21.70) active=True
+relief Order_Glyph_2 p=(38.55, 16.00, 21.70) active=True
+relief Carved_Feather p=(38.55, 16.00, 21.70) active=True
+relief RevealPoint p=(37.75, 15.50, 21.70) active=True
+relief VIS_BellHint_Approach p=(37.75, 14.63, 21.70) active=True
+relief TMP SubMesh [NotoSans-VariableFont_wdth,wght Atlas Material + LiberationSans SDF Atlas] p=(37.75, 14.63, 21.70) active=True
+relief TMP SubMesh [NotoSans-VariableFont_wdth,wght Atlas Material + LiberationSans SDF Atlas] p=(37.75, 14.63, 21.70) active=True
+ghost VIS_ImportedEnemy actor=(34.75, 18.08, 29.00)
+ghost VIS_ImportedEnemy actor=(22.25, 18.08, 29.00)
+thrower VIS_ImportedEnemy actor=(24.25, 21.08, 23.50)
+thrower VIS_ImportedEnemy actor=(24.25, 21.08, 34.50)
+FEATHER Feather_Warm_Pool p=(-2.40, 2.80, -1.60) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(33.25, 14.52, 15.30) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(42.25, 14.52, 15.80) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(33.25, 14.52, 20.80) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-6.25, 24.01, 36.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-0.19, 24.01, 25.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-12.31, 24.01, 25.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(4.00, 22.50, 29.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(6.20, 5.02, -5.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(19.60, 9.02, -4.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(22.60, 13.02, -8.60) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(29.00, 13.02, -9.20) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(39.25, 13.02, 14.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(35.75, 13.02, 18.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(35.55, 13.02, 20.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(35.75, 13.02, 14.20) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(38.35, 18.02, 22.60) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_AbilityFeather_PersistentAltar p=(-2.40, 0.03, -1.60) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(-5.00, 0.92, 5.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather p=(-2.40, 1.10, -1.60) active=True render=False mesh=Library/unity default resources
+FEATHER VIS_WindFeather p=(-2.40, 1.10, -1.60) active=True render=none mesh=none
+FEATHER VIS_C2_RewardPreview p=(7.00, 6.35, -6.00) active=True render=none mesh=none
+FEATHER Fragment_Feather_1 p=(7.00, 6.35, -6.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Fragment_Index_Inlay p=(7.07, 6.05, -6.00) active=True render=True mesh=Library/unity default resources
+FEATHER VIS_Feather_FanLeft p=(6.83, 6.28, -5.95) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_FanRight p=(7.17, 6.28, -5.95) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_WarmLight p=(7.00, 6.55, -6.00) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(7.00, 6.07, -6.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_RitualAltar p=(7.00, 5.03, -6.00) active=True render=none mesh=none
+FEATHER VIS_C2_RewardPreview p=(23.80, 14.35, -9.50) active=True render=none mesh=none
+FEATHER Fragment_Feather_2 p=(23.80, 14.35, -9.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Fragment_Index_Inlay p=(23.87, 14.05, -9.44) active=True render=True mesh=Library/unity default resources
+FEATHER Fragment_Index_Inlay p=(23.87, 14.05, -9.56) active=True render=True mesh=Library/unity default resources
+FEATHER VIS_Feather_FanLeft p=(23.63, 14.28, -9.45) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_FanRight p=(23.97, 14.28, -9.45) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_WarmLight p=(23.80, 14.55, -9.50) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(23.80, 14.07, -9.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_RitualAltar p=(23.80, 13.03, -9.50) active=True render=none mesh=none
+FEATHER Carved_Feather p=(33.25, 16.50, 16.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(42.11, 16.50, 16.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(42.39, 16.50, 16.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(32.97, 16.50, 21.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(33.25, 16.50, 21.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(33.53, 16.50, 21.50) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(36.86, 16.00, 21.70) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(37.05, 16.00, 21.70) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(37.56, 16.00, 21.70) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(37.75, 16.00, 21.70) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(37.94, 16.00, 21.70) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Carved_Feather p=(38.55, 16.00, 21.70) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(38.95, 13.92, 12.40) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_C2_RewardPreview p=(39.35, 19.35, 23.60) active=True render=none mesh=none
+FEATHER Fragment_Feather_3 p=(39.35, 19.35, 23.60) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Fragment_Index_Inlay p=(39.23, 19.05, 23.67) active=True render=True mesh=Library/unity default resources
+FEATHER Fragment_Index_Inlay p=(39.35, 19.05, 23.67) active=True render=True mesh=Library/unity default resources
+FEATHER Fragment_Index_Inlay p=(39.47, 19.05, 23.67) active=True render=True mesh=Library/unity default resources
+FEATHER VIS_Feather_FanLeft p=(39.18, 19.28, 23.65) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_FanRight p=(39.52, 19.28, 23.65) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_WarmLight p=(39.35, 19.55, 23.60) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(39.35, 19.07, 23.60) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_RitualAltar p=(39.35, 18.03, 23.60) active=True render=none mesh=none
+FEATHER VIS_C2_RewardPreview p=(8.75, 19.35, 31.80) active=True render=none mesh=none
+FEATHER VIS_FirstAidKit_RewardPreview p=(8.75, 18.13, 32.60) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(8.75, 19.07, 31.80) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER VIS_Feather_RitualAltar p=(8.75, 18.03, 31.80) active=True render=none mesh=none
+FEATHER Feather_Inlay p=(-7.10, 26.87, 35.89) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-7.10, 26.87, 36.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-7.10, 26.87, 36.11) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_0 p=(-6.15, 25.67, 34.95) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_1 p=(-5.99, 25.67, 34.65) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_2 p=(-5.83, 25.67, 34.35) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_3 p=(-5.67, 25.67, 34.05) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_4 p=(-5.51, 25.67, 33.75) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_0 p=(-6.15, 25.67, 37.05) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_1 p=(-5.99, 25.67, 37.35) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_2 p=(-5.83, 25.67, 37.65) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_3 p=(-5.67, 25.67, 37.95) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_4 p=(-5.51, 25.67, 38.25) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.25, 19.26, 29.65) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.57, 19.26, 29.56) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.81, 19.26, 29.33) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.90, 19.26, 29.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.81, 19.26, 28.68) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.57, 19.26, 28.44) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-13.25, 19.26, 28.35) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-12.93, 19.26, 28.44) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-12.69, 19.26, 28.68) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-12.60, 19.26, 29.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-12.69, 19.26, 29.33) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-12.93, 19.26, 29.56) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-9.87, 19.65, 33.09) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-9.87, 19.65, 33.00) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Feather_Inlay p=(-9.87, 19.65, 32.91) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_0 p=(-10.78, 18.49, 33.71) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_1 p=(-10.89, 18.32, 33.90) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_2 p=(-11.00, 18.14, 34.08) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_3 p=(-11.10, 17.97, 34.26) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_4 p=(-11.21, 17.79, 34.45) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_0 p=(-10.78, 18.49, 32.29) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_1 p=(-10.89, 18.32, 32.10) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_2 p=(-11.00, 18.14, 31.92) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_3 p=(-11.10, 17.97, 31.74) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset
+FEATHER Flight_Feather_4 p=(-11.21, 17.79, 31.55) active=True render=True mesh=Assets/_Project/Art/Chapter02Opening/Feather_LowPoly.asset

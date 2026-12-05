@@ -12,17 +12,17 @@ using UnityEngine.UI;
 public static class Chapter02EnvironmentArt
 {
     public const string Art="Assets/_Project/Art/Chapter02Environment";
-    const string Cave="Assets/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
-    const string Nature="Assets/A11 - Ultimate Stylized Nature Pack/FBX/";
-    const string Ruins="Assets/A10 - Ultimate Modular Ruins Pack/FBX/";
-    const string C1="Assets/_Project/Art/Chapter01Expanded/Materials/";
+    const string Cave="Assets/_Project/Art/Vendor/Imported/A09 - Mines and Cave Set/MInesAndCaveSet/prefabs/Wall/";
+    const string Nature="Assets/_Project/Art/Vendor/Imported/A11 - Ultimate Stylized Nature Pack/FBX/";
+    const string Ruins="Assets/_Project/Art/Vendor/Imported/A10 - Ultimate Modular Ruins Pack/FBX/";
+    const string C1="Assets/_Project/Materials/Chapter01Expanded/";
     static Material rock,stone,bronze,leaf,wood,slate,lightStone;
     static T[] All<T>(Scene s)where T:Component=>s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).ToArray();
     static T Ref<T>(UnityEngine.Object o,string f)where T:UnityEngine.Object=>Chapter01RevisionSetup.Ref<T>(o,f);
     static Transform Group(string n,Transform p,Vector3 position=default){var g=new GameObject(n);g.layer=2;g.transform.SetParent(p,false);g.transform.position=position;return g.transform;}
     static Material Mat(string n,Color c,float metal=0)
     {
-        string p=Art+"/Materials/"+n+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(p);
+        string p="Assets/_Project/Materials/Chapter02Environment/"+n+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(p);
         if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,p);}
         m.color=c;m.SetFloat("_Metallic",metal);m.SetFloat("_Smoothness",.2f);m.SetFloat("_Cull",0);EditorUtility.SetDirty(m);return m;
     }
@@ -61,7 +61,7 @@ public static class Chapter02EnvironmentArt
     }
     public static void Install(Scene s)
     {
-        Chapter01CompletionArt.Folder(Art+"/Materials");Chapter01CompletionArt.Folder(Art+"/Meshes");
+        Chapter01CompletionArt.Folder("Assets/_Project/Materials/Chapter02Environment");Chapter01CompletionArt.Folder(Art+"/Meshes");
         rock=AssetDatabase.LoadAssetAtPath<Material>(C1+"Limestone_Moss.mat");stone=Mat("Weathered_Stone",new Color(.37f,.43f,.40f));lightStone=Mat("Sunlit_Stone",new Color(.55f,.59f,.49f));bronze=Mat("Feather_Bronze",new Color(.66f,.46f,.18f),.45f);leaf=AssetDatabase.LoadAssetAtPath<Material>(C1+"Fern_Leaf.mat");wood=AssetDatabase.LoadAssetAtPath<Material>(C1+"Source_M_CampWood.mat");slate=AssetDatabase.LoadAssetAtPath<Material>(C1+"Sanctum_Roof_Slate.mat");
         var world=All<Transform>(s).Single(t=>t.name=="World_Geometry");
         var previous=world.Find("ART_C2_Environment");if(previous)UnityEngine.Object.DestroyImmediate(previous.gameObject);
@@ -199,7 +199,7 @@ public static class Chapter02EnvironmentArt
         {
             string id=new SerializedObject(pickup).FindProperty("itemId").stringValue;var vis=ReplaceVisual(pickup.transform);var p=pickup.transform.position-Vector3.up*.3f;
             if(id==InventoryService.LaCam)Model(Nature+"Grass_Large.fbx","Medicinal_Leaves",vis,p,.42f,0,leaf);
-            else if(id==InventoryService.ThuocMau)Model("Assets/A17 - Ultimate RPG Pack/FBX/Potion1_Filled.fbx","Health_Potion",vis,p,.35f);
+            else if(id==InventoryService.ThuocMau)Model("Assets/_Project/Art/Vendor/Imported/A17 - Ultimate RPG Pack/FBX/Potion1_Filled.fbx","Health_Potion",vis,p,.35f);
             else
             {
                 var cap=Mat("Mushroom_Cap",new Color(.42f,.18f,.12f));var stem=Mat("Mushroom_Stem",new Color(.78f,.71f,.50f));
@@ -218,7 +218,7 @@ public static class Chapter02EnvironmentArt
             Shape("Resting_Lantern_Bowl",vis,PrimitiveType.Sphere,p+Vector3.up*.82f,new Vector3(.5f,.13f,.5f),bronze);Mark(vis,p+Vector3.up*.92f,.5f);
             if(cp.CheckpointId=="c2_cp_start")
             {
-                var fire=new GameObject("Checkpoint_Flame");fire.transform.SetParent(vis,false);fire.transform.position=p+Vector3.up*.86f;var ps=fire.AddComponent<ParticleSystem>();ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var m=ps.main;m.startLifetime=.7f;m.startSpeed=.55f;m.startSize=new ParticleSystem.MinMaxCurve(.10f,.2f);m.startColor=new Color(1,.40f,.08f,.8f);m.maxParticles=32;var e=ps.emission;e.rateOverTime=16;var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.radius=.10f;shape.angle=5;shape.rotation=new Vector3(-90,0,0);ps.GetComponent<ParticleSystemRenderer>().sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Chapter01Revision/Materials/Fog_URP.mat");ps.Play();
+                var fire=new GameObject("Checkpoint_Flame");fire.transform.SetParent(vis,false);fire.transform.position=p+Vector3.up*.86f;var ps=fire.AddComponent<ParticleSystem>();ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var m=ps.main;m.startLifetime=.7f;m.startSpeed=.55f;m.startSize=new ParticleSystem.MinMaxCurve(.10f,.2f);m.startColor=new Color(1,.40f,.08f,.8f);m.maxParticles=32;var e=ps.emission;e.rateOverTime=16;var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.radius=.10f;shape.angle=5;shape.rotation=new Vector3(-90,0,0);ps.GetComponent<ParticleSystemRenderer>().sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Revision/Fog_URP.mat");ps.Play();
                 var light=fire.AddComponent<Light>();light.type=LightType.Point;light.color=new Color(1,.48f,.16f);light.intensity=3;light.range=4;
             }
         }
@@ -285,16 +285,16 @@ public static class Chapter02EnvironmentArt
         foreach(var w in All<WindColumn>(s))
         {
             var v=Ref<GameObject>(w,"visual");var prior=v.transform.Find("VIS_C2_WindParticles");if(prior)UnityEngine.Object.DestroyImmediate(prior.gameObject);
-            string wp=Art+"/Materials/Wind_Readable.mat";var wm=AssetDatabase.LoadAssetAtPath<Material>(wp);if(!wm){wm=new Material(v.GetComponent<Renderer>().sharedMaterial);AssetDatabase.CreateAsset(wm,wp);}wm.color=new Color(.35f,.85f,.78f,.065f);EditorUtility.SetDirty(wm);v.GetComponent<Renderer>().sharedMaterial=wm;
+            string wp="Assets/_Project/Materials/Chapter02Environment/Wind_Readable.mat";var wm=AssetDatabase.LoadAssetAtPath<Material>(wp);if(!wm){wm=new Material(v.GetComponent<Renderer>().sharedMaterial);AssetDatabase.CreateAsset(wm,wp);}wm.color=new Color(.35f,.85f,.78f,.065f);EditorUtility.SetDirty(wm);v.GetComponent<Renderer>().sharedMaterial=wm;
             var g=new GameObject("VIS_C2_WindParticles");g.transform.SetParent(v.transform,false);g.transform.position=new Vector3(w.transform.position.x,w.transform.position.y+.1f,w.transform.position.z);g.transform.localScale=new Vector3(1/v.transform.lossyScale.x,1/v.transform.lossyScale.y,1/v.transform.lossyScale.z);
             var ps=g.AddComponent<ParticleSystem>();ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var main=ps.main;main.startLifetime=Mathf.Max(1,(w.HoverTopY-w.transform.position.y)/2);main.startSpeed=2;main.startSize=new ParticleSystem.MinMaxCurve(.025f,.07f);main.startColor=new Color(.7f,.95f,.9f,.35f);main.maxParticles=80;main.simulationSpace=ParticleSystemSimulationSpace.World;
             var em=ps.emission;em.rateOverTime=8;var sh=ps.shape;sh.shapeType=ParticleSystemShapeType.Circle;sh.radius=.7f;sh.rotation=new Vector3(-90,0,0);
-            var r=ps.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Chapter01Revision/Materials/Fog_URP.mat");r.shadowCastingMode=ShadowCastingMode.Off;ps.Play();
+            var r=ps.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Chapter01Revision/Fog_URP.mat");r.shadowCastingMode=ShadowCastingMode.Off;ps.Play();
         }
     }
     static void Audio()
     {
-        var original=AssetDatabase.LoadAssetAtPath<SoundPalette>("Assets/_Project/Resources/C1SoundPalette.asset");const string path="Assets/_Project/Resources/C2SoundPalette.asset";var p=AssetDatabase.LoadAssetAtPath<SoundPalette>(path);
+        var original=AssetDatabase.LoadAssetAtPath<SoundPalette>("Assets/_Project/Data/Audio/Resources/C1SoundPalette.asset");const string path="Assets/_Project/Data/Audio/Resources/C2SoundPalette.asset";var p=AssetDatabase.LoadAssetAtPath<SoundPalette>(path);
         if(!p){p=ScriptableObject.CreateInstance<SoundPalette>();AssetDatabase.CreateAsset(p,path);}EditorUtility.CopySerialized(original,p);p.name="C2SoundPalette";
         Func<string,AudioClip> clip=n=>{string f="Assets/_Project/Audio/C2/"+n+".wav";AssetDatabase.ImportAsset(f);var imp=(AudioImporter)AssetImporter.GetAtPath(f);var settings=imp.defaultSampleSettings;settings.loadType=n.StartsWith("Music")?AudioClipLoadType.Streaming:AudioClipLoadType.DecompressOnLoad;imp.defaultSampleSettings=settings;imp.SaveAndReimport();return AssetDatabase.LoadAssetAtPath<AudioClip>(f);};
         p.explorationMusic=clip("Music_Skylight");p.battleMusic=clip("Music_Arena");p.wind=p.ambience=clip("Wind_Through_Well");p.bell=clip("Bell_Bronze");p.bird=clip("ChimLac_Call");EditorUtility.SetDirty(p);
@@ -315,7 +315,7 @@ public static class Chapter02EnvironmentArt
         BuilderUtil.Set(a,"worldState",All<WorldStateStore>(s).Single());
         var questFrame=canvas.transform.Find("C2_HUD_Theme/Quest_Card");var progress=questFrame.Find("Chapter_Progress");if(!progress){progress=new GameObject("Chapter_Progress",typeof(RectTransform),typeof(TextMeshProUGUI)).transform;Rect(progress,questFrame,new Vector2(0,0),new Vector2(0,0),new Vector2(20,9),new Vector2(420,30));}
         var pt=progress.GetComponent<TMP_Text>();pt.font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BuilderUtil.FontPath);pt.fontSize=18;pt.color=new Color(.8f,.76f,.53f);pt.raycastTarget=false;BuilderUtil.Set(a,"progressText",pt);
-        var winds=All<WindColumn>(s);var sources=new List<AudioSource>();var palette=AssetDatabase.LoadAssetAtPath<SoundPalette>("Assets/_Project/Resources/C2SoundPalette.asset");
+        var winds=All<WindColumn>(s);var sources=new List<AudioSource>();var palette=AssetDatabase.LoadAssetAtPath<SoundPalette>("Assets/_Project/Data/Audio/Resources/C2SoundPalette.asset");
         foreach(var w in winds){var source=w.GetComponent<AudioSource>();if(!source)source=w.gameObject.AddComponent<AudioSource>();source.playOnAwake=false;source.loop=true;source.clip=palette.wind;source.outputAudioMixerGroup=palette.sfx;source.spatialBlend=1;source.volume=.16f;source.minDistance=1;source.maxDistance=8;source.rolloffMode=AudioRolloffMode.Linear;sources.Add(source);}
         BuilderUtil.Set(a,"winds",winds);BuilderUtil.Set(a,"windSources",sources.ToArray());
     }
