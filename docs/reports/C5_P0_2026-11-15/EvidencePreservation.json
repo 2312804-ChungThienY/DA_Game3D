@@ -1,0 +1,35 @@
+{
+  "restoredPriorReports": [
+    "docs/reports/C5_P1_2026-11-11/P1_Lantern_Off.png",
+    "docs/reports/C5_P1_2026-11-11/P1_Lantern_On.png",
+    "docs/reports/C5_P1_2026-11-11/PlayMode.json",
+    "docs/reports/C5_P1_2026-11-11/Progress.json",
+    "docs/reports/C5_P1_Content_2026-11-12/P1ContentPlayMode.json",
+    "docs/reports/C5_P1_Content_2026-11-12/P1InteractionPlayMode.json",
+    "docs/reports/C5_P3_2026-11-11/PlayMode.json",
+    "docs/reports/C5_P3_2026-11-11/Progress.json",
+    "docs/reports/C5_P4_2026-11-11/P4PlayMode.json",
+    "docs/reports/C5_P4_2026-11-11/SharedSavePlayMode.json",
+    "docs/reports/C5_P5A_2026-11-12/P5PlayMode.json",
+    "docs/reports/C5_P5B_2026-11-12/P5BPlayMode.json",
+    "docs/reports/C5_P5B_2026-11-12/P5BProgress.json",
+    "docs/reports/C5_P5B_2026-11-12/P5_Phase1_Shield.png",
+    "docs/reports/C5_P5B_2026-11-12/P5_Phase2_Stunned.png",
+    "docs/reports/C5_P5B_2026-11-12/P5_Phase2_WindFocus.png",
+    "docs/reports/C5_P6A_2026-11-12/ContinuePlayMode.json",
+    "docs/reports/C5_P6A_2026-11-12/Ending1_FirstCard.png",
+    "docs/reports/C5_P6A_2026-11-12/Ending2_KnowledgeCredits.png",
+    "docs/reports/C5_P6A_2026-11-12/P6PlayMode.json",
+    "docs/reports/C5_P6A_2026-11-12/P6Progress.json"
+  ],
+  "reportImagesRegeneratedWithoutInitialPngBackup": [
+    "docs/reports/C5_P1_Content_2026-11-12/P1_Lore_RealE.png",
+    "docs/reports/C5_P1_Content_2026-11-12/P1_Quiz_RealE.png"
+  ],
+  "fontFilesRestored": [
+    "Assets/A31 - Noto Sans/NotoSans-Italic-VariableFont_wdth,wght SDF.asset",
+    "Assets/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset",
+    "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+  ],
+  "note": "Fresh artifacts copied under RegressionArtifacts. Initial baseline covered text/source/assets but not PNG. Only the listed P1 report screenshots remain refreshed; no production art asset was changed."
+}

@@ -1,0 +1,59 @@
+{
+  "baselineFiles": 3471,
+  "changedAfterRefresh": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+    "Assets/_Project/Scripts/Core/WorldIds.cs",
+    "Assets/_Project/Scripts/Save/SaveService.cs",
+    "Assets/_Project/Tests/Chapter05P5BProbe.cs",
+    "ProjectSettings/EditorBuildSettings.asset"
+  ],
+  "sameExpectedChanges": true,
+  "newAssets": [
+    "Assets/_Project/Scripts/Chapters/C5/Chapter05P6Entry.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EndingController.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EndingShrine.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EscapeChallengeProof.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EscapePassageTrigger.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EscapeRunState.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EscapeSequence.cs",
+    "Assets/_Project/Scripts/Chapters/C5/EscapeWindProof.cs",
+    "Assets/_Project/Scripts/Chapters/C5/FallingRockSpawner.cs",
+    "Assets/_Project/Tests/Chapter05P6ContinueProbe.cs",
+    "Assets/_Project/Tests/Chapter05P6Probe.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P6ContractTests.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P6SaveCompatibilityTests.cs",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending1_01.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending1_02.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending1_03.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending1_04.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending2_01.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending2_02.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending2_03.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending2_04.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending2_05.asset",
+    "Assets/_Project/Data/Chapters/C5/P6/SC_Ending2_06.asset"
+  ],
+  "missingMeta": [],
+  "historicalReportsRestored": [
+    {
+      "group": "C5_P1_2026-11-11",
+      "allOriginalFilesMatch": true
+    },
+    {
+      "group": "C5_P3_2026-11-11",
+      "allOriginalFilesMatch": true
+    },
+    {
+      "group": "C5_P4_2026-11-11",
+      "allOriginalFilesMatch": true
+    },
+    {
+      "group": "C5_P5A_2026-11-12",
+      "allOriginalFilesMatch": true
+    },
+    {
+      "group": "C5_P5B_2026-11-12",
+      "allOriginalFilesMatch": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_C5_P1
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c5_lore_p1
+  tag: 0
+  title: "T\u1EEB V\u0103n Lang \u0111\u1EBFn \xC2u L\u1EA1c"
+  body: "V\u0103n Lang g\u1EAFn v\u1EDBi th\u1EDDi \u0111\u1EA1i c\xE1c vua H\xF9ng,
+    c\xF3 kinh \u0111\xF4 \u1EDF Phong Ch\xE2u. Sau V\u0103n Lang l\xE0 \xC2u L\u1EA1c,
+    do Th\u1EE5c Ph\xE1n An D\u01B0\u01A1ng V\u01B0\u01A1ng l\u1EADp n\xEAn v\xE0
+    \u0111\xF3ng \u0111\xF4 \u1EDF C\u1ED5 Loa.\n\nTh\u1EE9 t\u1EF1 hai nh\xE0 n\u01B0\u1EDBc
+    \u1EDF bu\u1ED5i \u0111\u1EA7u d\u1EF1ng n\u01B0\u1EDBc l\xE0 V\u0103n Lang r\u1ED3i
+    \u0111\u1EBFn \xC2u L\u1EA1c. Phong Ch\xE2u v\xE0 C\u1ED5 Loa l\xE0 t\xEAn kinh
+    \u0111\xF4."
+  sourceRef: "B\u1EA3o t\xE0ng L\u1ECBch s\u1EED Qu\u1ED1c gia, Nh\xE0 n\u01B0\u1EDBc
+    V\u0103n Lang - \xC2u L\u1EA1c (03/11/2017): https://baotanglichsu.vn/vi/Articles/4043/68967/nha-nuoc-van-lang-au-lac.html
+    ; C\xF3 bao nhi\xEAu \u0111\u1EDDi vua H\xF9ng? https://baotanglichsu.vn/VI/Articles/3096/6186/co-bao-nhieu-djoi-vua-hung.html
+    . \u0110\u1ED1i chi\u1EBFu 12/11/2026; kh\xF4ng \u0111\u01B0a s\u1ED1 \u0111\u1EDDi
+    vua ho\u1EB7c ni\xEAn \u0111\u1EA1i c\xF2n tranh lu\u1EADn v\xE0o c\xE2u h\u1ECFi."
+  verified: 1

@@ -1,0 +1,37 @@
+{
+    "checks": [
+        "Existing C5 session starts",
+        "Unique Editor slot selected before real camp E",
+        "Real Game View focus permits Gameplay input",
+        "Existing InteractionScanner selects CP_C5_Start through authored collider",
+        "Real camp E activates native SaveService",
+        "Real Game View focus permits Gameplay input",
+        "Existing InteractionScanner selects Lore_C5_P1 through authored collider",
+        "Real E opens P1 lore card",
+        "Real Game View focus permits Gameplay input",
+        "Existing InteractionScanner selects QuizPedestal_C5_P1 through authored collider",
+        "Real E opens P1-specific quiz",
+        "Rendered quiz button is visible against its card, not an empty modal frame",
+        "Existing correct-answer button grants and saves exactly two potions",
+        "Gameplay input resumes after quiz button",
+        "Native hurt recovery and grounding permit potion use",
+        "Native PotionUser Q consumes one quiz potion and heals35HP",
+        "Native potion consumption saves with P1 claim retained",
+        "Load after native Q retains one remaining potion without reward replay",
+        "Existing melee agent binds to original P1 NavMesh for obstacle route fixture",
+        "Native melee actor has a collider for penetration validation",
+        "Existing melee AI reaches An behind P1 quiz pedestal without getting stuck",
+        "Existing AI does not walk through new P1 pedestal collider",
+        "Personal save unchanged: save_v1.json",
+        "Personal save unchanged: save_v1.json.bak",
+        "Personal save unchanged: save_v1.json.tmp"
+    ],
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "notes": [
+        "Rendered quiz button green contrast against card=0.8078431",
+        "Existing AI route: position=(0.95, 0.05, 38.85), state=Chase, max pedestal penetration=0"
+    ],
+    "mode": "Editor native E/scanner/UI button and existing NavMeshAgent/EnemyBrain with isolated position/enemy fixtures; no combat controller replacement"
+}

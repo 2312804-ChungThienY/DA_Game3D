@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "message": "Retrieved 0 log entries.",
+  "data": {
+    "cursor": 0,
+    "pageSize": 100,
+    "nextCursor": null,
+    "truncated": false,
+    "total": 0,
+    "items": []
+  }
+}

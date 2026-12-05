@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_C5_P4
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c5_lore_p4
+  tag: 0
+  title: "Gi\u1ED7 T\u1ED5 v\xE0 h\xE0nh tr\xECnh v\u1EC1 c\u1ED9i ngu\u1ED3n"
+  body: "Gi\u1ED7 T\u1ED5 H\xF9ng V\u01B0\u01A1ng di\u1EC5n ra v\xE0o m\xF9ng 10
+    th\xE1ng 3 \xE2m l\u1ECBch. N\u0103m 2012, UNESCO ghi danh T\xEDn ng\u01B0\u1EE1ng
+    th\u1EDD c\xFAng H\xF9ng V\u01B0\u01A1ng \u1EDF Ph\xFA Th\u1ECD v\xE0o Danh s\xE1ch
+    Di s\u1EA3n v\u0103n h\xF3a phi v\u1EADt th\u1EC3 \u0111\u1EA1i di\u1EC7n c\u1EE7a
+    nh\xE2n lo\u1EA1i.\n\n\u1EDE bu\u1ED5i \u0111\u1EA7u d\u1EF1ng n\u01B0\u1EDBc,
+    V\u0103n Lang c\xF3 tr\u01B0\u1EDBc \xC2u L\u1EA1c. V\xEC v\u1EADy, th\u1EE9
+    t\u1EF1 c\u1EE7a ba m\u1ED1c l\xE0 V\u0103n Lang \u2192 \xC2u L\u1EA1c \u2192
+    UNESCO ghi danh t\xEDn ng\u01B0\u1EE1ng th\u1EDD c\xFAng H\xF9ng V\u01B0\u01A1ng
+    (2012)."
+  sourceRef: "https://vietnamtourism.vn/en/index.php/about/items/2847 | https://ich.unesco.org/en/decisions/7.COM/11.36
+    | https://baotanglichsu.vn/vi/Articles/4043/68967/nha-nuoc-van-lang-au-lac.html
+    | \u0111\u1ED1i chi\u1EBFu 11/11/2026"
+  verified: 1

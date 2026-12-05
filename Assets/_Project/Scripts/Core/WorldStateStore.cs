@@ -13,6 +13,8 @@ public class WorldStateStore : MonoBehaviour
 
     private readonly Dictionary<StateSet, HashSet<string>> sets = new Dictionary<StateSet, HashSet<string>>();
 
+    private readonly Dictionary<string, int> ints = new Dictionary<string, int>(StringComparer.Ordinal);
+
     public event Action Changed;
     // Replacing a snapshot differs from an unrelated addition during a puzzle attempt.
     public uint RestoreVersion { get; private set; }
@@ -48,6 +50,30 @@ public class WorldStateStore : MonoBehaviour
     }
     internal void PublishChange()=>Changed?.Invoke();
 
+    public int GetInt(string key, int fallback = 0) =>
+        key != null && ints.TryGetValue(key, out int value) ? value : fallback;
+
+    public void SetInt(string key, int value)
+    {
+        if (!TrySetInt(key, value, out bool changed))
+        {
+            Debug.LogError($"Invalid world integer: {key}={value}", this);
+            return;
+        }
+        if (changed) PublishChange();
+    }
+
+    // Like TryAddBatch, defer notification until a scene transaction saves successfully.
+    internal bool TrySetInt(string key, int value, out bool changed)
+    {
+        changed = false;
+        if (!WorldIds.IsValidIntValue(key, value)) return false;
+        if (ints.TryGetValue(key, out int current) && current == value) return true;
+        ints[key] = value;
+        changed = true;
+        return true;
+    }
+
     public WorldSnapshot Export()
     {
         WorldSnapshot snapshot = new WorldSnapshot();
@@ -58,6 +84,8 @@ public class WorldStateStore : MonoBehaviour
             ids.Sort(StringComparer.Ordinal);
             snapshot.sets.Add(new StringSetDto { set = pair.Key.ToString(), ids = ids });
         }
+        foreach (string key in new SortedSet<string>(ints.Keys, StringComparer.Ordinal))
+            snapshot.ints.Add(new IntEntryDto { key = key, value = ints[key] });
         return snapshot;
     }
 
@@ -66,6 +94,7 @@ public class WorldStateStore : MonoBehaviour
     {
         unchecked { RestoreVersion++; }
         foreach (HashSet<string> set in sets.Values) set.Clear();
+        ints.Clear();
 
         if (snapshot != null && snapshot.sets != null)
         {
@@ -76,6 +105,11 @@ public class WorldStateStore : MonoBehaviour
                     if (WorldIds.IsKnown(set, id)) GetSet(set).Add(id);
             }
         }
+
+        if (snapshot != null && snapshot.ints != null)
+            foreach (IntEntryDto entry in snapshot.ints)
+                if (entry != null && WorldIds.IsValidIntValue(entry.key, entry.value))
+                    ints[entry.key] = entry.value;
 
         Changed?.Invoke();
     }

@@ -1,0 +1,136 @@
+{
+  "lore": [
+    {
+      "asset": "LR_C5_P4",
+      "id": "c5_lore_p4",
+      "tag": "LichSu",
+      "title": "Giỗ Tổ và hành trình về cội nguồn",
+      "body": "Giỗ Tổ Hùng Vương diễn ra vào mùng 10 tháng 3 âm lịch. Năm 2012, UNESCO ghi danh Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ vào Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại.\n\nỞ buổi đầu dựng nước, Văn Lang có trước Âu Lạc. Vì vậy, thứ tự của ba mốc là Văn Lang → Âu Lạc → UNESCO ghi danh tín ngưỡng thờ cúng Hùng Vương (2012).",
+      "source": "https://vietnamtourism.vn/en/index.php/about/items/2847 | https://ich.unesco.org/en/decisions/7.COM/11.36 | https://baotanglichsu.vn/vi/Articles/4043/68967/nha-nuoc-van-lang-au-lac.html | đối chiếu 11/11/2026"
+    },
+    {
+      "asset": "LR_C5_P4_Review_C3",
+      "id": "c5_lore_p4_review_c3",
+      "tag": "LichSu",
+      "title": "Bản đối chiếu: Văn Lang và Âu Lạc",
+      "body": "Văn Lang có kinh đô Phong Châu, thuộc vùng Phú Thọ ngày nay. Sau Văn Lang là Âu Lạc của An Dương Vương, đóng đô ở Cổ Loa.",
+      "source": "https://baotanglichsu.vn/vi/Articles/4043/68967/nha-nuoc-van-lang-au-lac.html | đối chiếu 11/11/2026"
+    },
+    {
+      "asset": "LR_C5_P4_Review_C4",
+      "id": "c5_lore_p4_review_c4",
+      "tag": "TruyenThuyet",
+      "title": "Bản đối chiếu: núi, nước và Rùa Vàng",
+      "body": "Truyền thuyết Sơn Tinh – Thủy Tinh gắn với lũ lụt và ước vọng chế ngự thiên tai, bảo vệ mùa màng. Trong truyền thuyết Cổ Loa, Rùa Vàng trao móng làm lẫy nỏ cho An Dương Vương.\n\nCác chi tiết thần kỳ là truyền thuyết, không phải bằng chứng về phép thuật có thật.",
+      "source": "https://baotanglichsu.vn/vi/Articles/3091/72039/bao-tang-ha-noi-tao-hap-dan-tu-trung-bay.html | https://baotanglichsu.vn/vi/Articles/3096/17775/co-loa-huyen-thoai-va-su-tich.html | đối chiếu 11/11/2026"
+    }
+  ],
+  "quizzes": [
+    {
+      "asset": "QZ_C5_Dai_1",
+      "id": "c5_qz_dai_1",
+      "tag": "LichSu",
+      "question": "Theo bia về trống Ngọc Lũ ở chương Chim Lạc, họa tiết ở tâm mặt trống được giới thiệu như biểu tượng nào?",
+      "options": [
+        "Dãy núi",
+        "Mặt trời",
+        "Cửa hang",
+        "Dòng sông"
+      ],
+      "answer": 1,
+      "explanation": "Hình ngôi sao nhiều tia ở tâm mặt trống Ngọc Lũ được giới thiệu như biểu tượng mặt trời.",
+      "lorePath": "Assets/_Project/Data/Knowledge/LR_c2_lore_p2.asset",
+      "source": "Bia c2_lore_p2 đã đối chiếu 05/11/2026; Bảo tàng Lịch sử Quốc gia, bài nghiên cứu nhóm bảo vật Đông Sơn (sourceRef trên bia)."
+    },
+    {
+      "asset": "QZ_C5_Dai_2",
+      "id": "c5_qz_dai_2",
+      "tag": "LichSu",
+      "question": "Kinh đô của nhà nước Văn Lang được nhắc trong chủ đề Thành Đá là nơi nào?",
+      "options": [
+        "Phong Châu",
+        "Cổ Loa",
+        "Hoa Lư",
+        "Phú Xuân"
+      ],
+      "answer": 0,
+      "explanation": "Văn Lang có kinh đô Phong Châu; Cổ Loa là kinh đô của Âu Lạc.",
+      "loreAsset": "LR_C5_P4_Review_C3"
+    },
+    {
+      "asset": "QZ_C5_Dai_3",
+      "id": "c5_qz_dai_3",
+      "tag": "TruyenThuyet",
+      "question": "Truyền thuyết Sơn Tinh – Thủy Tinh gắn với ước vọng nào của cư dân?",
+      "options": [
+        "Tạo ra đồ sắt",
+        "Xác định một loài chim hiện đại",
+        "Chế ngự lũ lụt, bảo vệ mùa màng",
+        "Chứng minh phép thuật có thật"
+      ],
+      "answer": 2,
+      "explanation": "Câu chuyện phản ánh ước vọng chống thiên tai, lũ lụt; yếu tố thần kỳ thuộc truyền thuyết.",
+      "loreAsset": "LR_C5_P4_Review_C4"
+    },
+    {
+      "asset": "QZ_C5_Dai_4",
+      "id": "c5_qz_dai_4",
+      "tag": "LichSu",
+      "question": "Giỗ Tổ Hùng Vương được tổ chức vào ngày nào theo âm lịch?",
+      "options": [
+        "Mùng 1 tháng Giêng",
+        "Rằm tháng Tám",
+        "Mùng 5 tháng Năm",
+        "Mùng 10 tháng Ba"
+      ],
+      "answer": 3,
+      "explanation": "Ngày Giỗ Tổ Hùng Vương là mùng 10 tháng 3 âm lịch.",
+      "loreAsset": "LR_C5_P4"
+    },
+    {
+      "asset": "QZ_C5_Dai_5",
+      "id": "c5_qz_dai_5",
+      "tag": "LichSu",
+      "question": "Chọn thứ tự từ sớm đến muộn của ba mốc sau.",
+      "options": [
+        "Âu Lạc → Văn Lang → UNESCO ghi danh tín ngưỡng Hùng Vương (2012)",
+        "Văn Lang → Âu Lạc → UNESCO ghi danh tín ngưỡng Hùng Vương (2012)",
+        "UNESCO ghi danh (2012) → Văn Lang → Âu Lạc",
+        "Văn Lang → UNESCO ghi danh (2012) → Âu Lạc"
+      ],
+      "answer": 1,
+      "explanation": "Văn Lang có trước Âu Lạc; sự kiện ghi danh UNESCO năm 2012 thuộc thời hiện đại.",
+      "loreAsset": "LR_C5_P4"
+    },
+    {
+      "asset": "QZ_C5_CoiNguon_1",
+      "id": "c5_qz_coi_nguon_1",
+      "tag": "LichSu",
+      "question": "Hai nhà nước ở buổi đầu dựng nước được xếp theo thứ tự nào?",
+      "options": [
+        "Âu Lạc → Văn Lang",
+        "Văn Lang và Âu Lạc ra đời cùng lúc",
+        "Văn Lang → Âu Lạc",
+        "Cổ Loa → Phong Châu là tên hai nhà nước"
+      ],
+      "answer": 2,
+      "explanation": "Thứ tự là Văn Lang rồi đến Âu Lạc; Phong Châu và Cổ Loa là tên kinh đô.",
+      "loreAsset": "LR_C5_P4_Review_C3"
+    },
+    {
+      "asset": "QZ_C5_CoiNguon_2",
+      "id": "c5_qz_coi_nguon_2",
+      "tag": "TruyenThuyet",
+      "question": "Trong truyền thuyết Cổ Loa, Rùa Vàng trao móng làm lẫy nỏ cho ai?",
+      "options": [
+        "An Dương Vương",
+        "Sơn Tinh",
+        "Thủy Tinh",
+        "Thánh Gióng"
+      ],
+      "answer": 0,
+      "explanation": "Trong truyền thuyết, Rùa Vàng trao móng cho An Dương Vương để làm lẫy nỏ.",
+      "loreAsset": "LR_C5_P4_Review_C4"
+    }
+  ]
+}

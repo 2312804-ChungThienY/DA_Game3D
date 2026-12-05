@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/03_GiengTroiChimLac.unity
     guid: a5f4cede6d8864d488f0800cdb021cf3
+  - enabled: 1
+    path: Assets/_Project/Scenes/06_TrucLinhMach.unity
+    guid: cb0f2673ea0309d448bbcce55663667b
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 5e6a5a87de4955a4496d4037b67e7727, type: 3}

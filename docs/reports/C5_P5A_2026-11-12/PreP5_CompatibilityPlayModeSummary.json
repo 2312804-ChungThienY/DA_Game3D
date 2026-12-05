@@ -1,0 +1,18 @@
+[
+  {
+    "probe": "C1C2",
+    "checks": 26,
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "completed": "2026-11-12T15:14:34.543401"
+  },
+  {
+    "probe": "P4",
+    "checks": 92,
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "completed": "2026-11-12T15:15:02.019472"
+  }
+]

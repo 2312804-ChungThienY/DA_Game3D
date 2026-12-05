@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_C5_CoiNguon_2
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c5_qz_coi_nguon_2
+  tag: 1
+  question: "Trong truy\u1EC1n thuy\u1EBFt C\u1ED5 Loa, R\xF9a V\xE0ng trao m\xF3ng
+    l\xE0m l\u1EABy n\u1ECF cho ai?"
+  options:
+  - "An D\u01B0\u01A1ng V\u01B0\u01A1ng"
+  - "S\u01A1n Tinh"
+  - "Th\u1EE7y Tinh"
+  - "Th\xE1nh Gi\xF3ng"
+  correctIndex: 0
+  explanation: "Trong truy\u1EC1n thuy\u1EBFt, R\xF9a V\xE0ng trao m\xF3ng cho An
+    D\u01B0\u01A1ng V\u01B0\u01A1ng \u0111\u1EC3 l\xE0m l\u1EABy n\u1ECF."
+  relatedLore: {fileID: 11400000, guid: 201e05b301572fc4c9e8bc0914d852ee, type: 2}
+  sourceRef: "https://baotanglichsu.vn/vi/Articles/3091/72039/bao-tang-ha-noi-tao-hap-dan-tu-trung-bay.html
+    | https://baotanglichsu.vn/vi/Articles/3096/17775/co-loa-huyen-thoai-va-su-tich.html
+    | \u0111\u1ED1i chi\u1EBFu 11/11/2026"
+  verified: 1

@@ -1,0 +1,177 @@
+--- Assets/_Project/Scripts/Core/WorldIds.cs
++++ Assets/_Project/Scripts/Core/WorldIds.cs
+@@ -31,7 +31,9 @@
+         { StateSet.Fragments, Set(WorldStateStore.DrumA, WorldStateStore.DrumB, WorldStateStore.DrumC,
+                                   "c2_frag_1", "c2_frag_2", "c2_frag_3") },
+         { StateSet.Puzzles, Set(WorldStateStore.DrumPuzzleId, WorldStateStore.MirrorPuzzleId, RelicRestoredC1,
+-                                "c2_pz_chuong_gio", "c2_wind_p3_final", "c2_relic_restored", "c2_linhthan_done") },
++                                "c2_pz_chuong_gio", "c2_wind_p3_final", "c2_relic_restored", "c2_linhthan_done",
++                                "c3_relic_restored", "c4_relic_restored", "c5_relics_placed",
++                                "c5_dai_van_dap", "c5_pz_trong_bon_vanh", "c5_qz_coi_nguon") },
+         { StateSet.Pickups, Set(
+             "pickup_la_cam_01", "pickup_la_cam_02", "pickup_la_cam_03",
+             "pickup_linh_chi_01", "pickup_linh_chi_02", "pickup_linh_chi_03",
+@@ -44,10 +46,13 @@
+         { StateSet.BossTools, Set("c2_tool_long_gio_lon") },
+         { StateSet.Abilities, Set(MovementKit, AbilityWind, AbilityEarth, AbilityWater) },
+         { StateSet.Lore, Set("c1_lore_1", "c1_lore_2", "c1_lore_3",
+-                             "c2_lore_p1", "c2_lore_p2", "c2_lore_p3", "c2_lore_p4", "c2_lore_p5") },
+-        { StateSet.QuizAnswered, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3") },
+-        { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3") },
+-        { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2) }
++                             "c2_lore_p1", "c2_lore_p2", "c2_lore_p3", "c2_lore_p4", "c2_lore_p5", "c5_lore_p4",
++                             "c5_lore_p4_review_c3", "c5_lore_p4_review_c4") },
++        { StateSet.QuizAnswered, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
++            "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2") },
++        { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
++            "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2") },
++        { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2,"hidden_memory_ring") }
+     };
+ 
+     static WorldIds(){foreach(string id in Known[StateSet.QuizAnswered])Known[StateSet.Flags].Add("quiz_wrong_"+id);}
+@@ -59,7 +64,8 @@
+         { "cp_trai", "02_HangLinhMach" }, { "cp_dien_trong", "02_HangLinhMach" },
+         { "cp_truoc_dan", "02_HangLinhMach" }, { "cp_kim_quy", "02_HangLinhMach" },
+         { "c2_cp_start", "03_GiengTroiChimLac" }, { "c2_cp_mid", "03_GiengTroiChimLac" },
+-        { "c2_cp_arena", "03_GiengTroiChimLac" }
++        { "c2_cp_arena", "03_GiengTroiChimLac" },
++        { "c5_cp_altar", "06_TrucLinhMach" }
+     };
+ 
+     public static bool IsKnown(StateSet set, string id)
+--- Assets/_Project/Scripts/Save/SaveService.cs
++++ Assets/_Project/Scripts/Save/SaveService.cs
+@@ -44,6 +44,34 @@
+     private static string BackupPath => SavePath + ".bak";
+     private static string TemporaryPath => SavePath + ".tmp";
+ 
++#if UNITY_EDITOR
++    private string editorTestSavePath;
++
++    // Explicit test-only slot, confined to project C5 P4 fixtures.
++    // Static Main Menu/Continue and default C1/C2 paths remain unchanged.
++    public bool UseEditorTestSlot(string fileName)
++    {
++        if (ready || string.IsNullOrEmpty(fileName) || Path.GetFileName(fileName) != fileName ||
++            !fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) return false;
++        editorTestSavePath = Path.GetFullPath(Path.Combine(Application.dataPath,
++            "../SourceAssets/TestSaves/C5_P4/", fileName));
++        return true;
++    }
++#endif
++    private string SlotPath
++    {
++        get
++        {
++#if UNITY_EDITOR
++            if (!string.IsNullOrEmpty(editorTestSavePath)) return editorTestSavePath;
++#endif
++            return SavePath;
++        }
++    }
++    private string SlotBackupPath => SlotPath + ".bak";
++    private string SlotTemporaryPath => SlotPath + ".tmp";
++    private bool TryReadSlot(out SaveData data) => TryRead(SlotPath, out data) || TryRead(SlotBackupPath, out data);
++
+     public bool IsReady => ready;
+ 
+     public static bool IsKnownCheckpoint(string id) => WorldIds.IsKnownCheckpoint(id);
+@@ -132,7 +160,7 @@
+ 
+         // Tại mốc lưu hồi đầy máu, thể lực và năng lượng đèn.
+         RestorePlayerResources();
+-        Debug.Log($"Đã lưu tại {checkpointId}: {SavePath}", this);
++        Debug.Log($"Đã lưu tại {checkpointId}: {SlotPath}", this);
+         ShowToast("Đã lưu tiến trình");
+         return true;
+     }
+@@ -162,7 +190,7 @@
+     {
+         if (!ready) return;
+ 
+-        if (!TryReadSaved(out SaveData data))
++        if (!TryReadSlot(out SaveData data))
+         {
+             Debug.LogWarning("Không có bản lưu hợp lệ để tải.", this);
+             return;
+@@ -217,9 +245,9 @@
+     {
+         try
+         {
+-            Directory.CreateDirectory(Application.persistentDataPath);
+-
+-            using (FileStream stream = new FileStream(TemporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
++            Directory.CreateDirectory(Path.GetDirectoryName(SlotPath));
++
++            using (FileStream stream = new FileStream(SlotTemporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
+             using (StreamWriter writer = new StreamWriter(stream, new UTF8Encoding(false)))
+             {
+                 writer.Write(JsonUtility.ToJson(data, true));
+@@ -227,22 +255,22 @@
+                 stream.Flush(true);
+             }
+ 
+-            if (!TryRead(TemporaryPath, out _))
++            if (!TryRead(SlotTemporaryPath, out _))
+             {
+                 Debug.LogError("Bản lưu tạm không hợp lệ; giữ file cũ.", this);
+                 ShowToast("Chưa lưu được tiến trình");
+                 return false;
+             }
+ 
+-            if (File.Exists(SavePath))
++            if (File.Exists(SlotPath))
+             {
+                 // Giữ bản sao lưu hợp lệ nếu file chính đã hỏng.
+-                string backupForReplace = !TryRead(SavePath, out _) && TryRead(BackupPath, out _) ? null : BackupPath;
+-                File.Replace(TemporaryPath, SavePath, backupForReplace);
++                string backupForReplace = !TryRead(SlotPath, out _) && TryRead(SlotBackupPath, out _) ? null : SlotBackupPath;
++                File.Replace(SlotTemporaryPath, SlotPath, backupForReplace);
+             }
+             else
+             {
+-                File.Move(TemporaryPath, SavePath);
++                File.Move(SlotTemporaryPath, SlotPath);
+             }
+             return true;
+         }
+@@ -259,6 +287,7 @@
+         switch (sceneName)
+         {
+             case GameSession.SecondChapterScene: return "c2";
++            case "06_TrucLinhMach": return "c5";
+             default: return "c1";
+         }
+     }
+@@ -436,6 +465,20 @@
+         // Chương 2 chỉ mở sau khi hoàn thành chương 1.
+         if (inChapter2 && !restored) { reason = "chương 2 cần hoàn thành chương 1"; return false; }
+ 
++        if (data.sceneName == "06_TrucLinhMach")
++        {
++            bool placed = puzzles.Contains("c5_relics_placed");
++            bool grand = puzzles.Contains("c5_dai_van_dap");
++            bool rings = puzzles.Contains("c5_pz_trong_bon_vanh");
++            bool origin = puzzles.Contains("c5_qz_coi_nguon");
++            if (placed && !(puzzles.Contains(WorldIds.RelicRestoredC1) && puzzles.Contains("c2_relic_restored") &&
++                puzzles.Contains("c3_relic_restored") && puzzles.Contains("c4_relic_restored")))
++            { reason = "C5 altar requires all four restored relics"; return false; }
++            if ((grand && !placed) || (rings && !grand) || (origin && !rings) ||
++                (w.Get(StateSet.Flags).Contains("hidden_memory_ring") && !origin))
++            { reason = "C5 P4 progression prerequisites"; return false; }
++        }
++
+         // Điểm đúng lần đầu phải là câu đã trả lời.
+         List<string> answered = w.Get(StateSet.QuizAnswered);
+         foreach (string id in w.Get(StateSet.QuizFirstTry))
+--- Assets/_Project/Scripts/Knowledge/QuizSequence.cs
++++ Assets/_Project/Scripts/Knowledge/QuizSequence.cs
+@@ -113,7 +113,7 @@
+                 running = false;
+                 awaitingSave = true;
+                 restoreVersion = worldState.RestoreVersion;
+-                AppRoot.Instance?.UI?.ShowToast("Chưa lưu được lời Chim Lạc. Nhấn E để thử lưu lại; không cần trả lời lại trong phiên này.", 5);
++                AppRoot.Instance?.UI?.ShowToast($"Chưa lưu được lời {speakerName}. Nhấn E để thử lưu lại; không cần trả lời lại trong phiên này.", 5);
+                 return;
+             }
+             running = awaitingSave = false;

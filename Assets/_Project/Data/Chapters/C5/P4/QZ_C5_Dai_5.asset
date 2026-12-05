@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_C5_Dai_5
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c5_qz_dai_5
+  tag: 0
+  question: "Ch\u1ECDn th\u1EE9 t\u1EF1 t\u1EEB s\u1EDBm \u0111\u1EBFn mu\u1ED9n
+    c\u1EE7a ba m\u1ED1c sau."
+  options:
+  - "\xC2u L\u1EA1c \u2192 V\u0103n Lang \u2192 UNESCO ghi danh t\xEDn ng\u01B0\u1EE1ng
+    H\xF9ng V\u01B0\u01A1ng (2012)"
+  - "V\u0103n Lang \u2192 \xC2u L\u1EA1c \u2192 UNESCO ghi danh t\xEDn ng\u01B0\u1EE1ng
+    H\xF9ng V\u01B0\u01A1ng (2012)"
+  - "UNESCO ghi danh (2012) \u2192 V\u0103n Lang \u2192 \xC2u L\u1EA1c"
+  - "V\u0103n Lang \u2192 UNESCO ghi danh (2012) \u2192 \xC2u L\u1EA1c"
+  correctIndex: 1
+  explanation: "V\u0103n Lang c\xF3 tr\u01B0\u1EDBc \xC2u L\u1EA1c; s\u1EF1 ki\u1EC7n
+    ghi danh UNESCO n\u0103m 2012 thu\u1ED9c th\u1EDDi hi\u1EC7n \u0111\u1EA1i."
+  relatedLore: {fileID: 11400000, guid: 298570cf69f482341b035c3599414af1, type: 2}
+  sourceRef: "https://vietnamtourism.vn/en/index.php/about/items/2847 | https://ich.unesco.org/en/decisions/7.COM/11.36
+    | https://baotanglichsu.vn/vi/Articles/4043/68967/nha-nuoc-van-lang-au-lac.html
+    | \u0111\u1ED1i chi\u1EBFu 11/11/2026"
+  verified: 1

@@ -1,0 +1,97 @@
+{
+  "scene": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+  "dirty": false,
+  "protectedObjects": 417,
+  "componentsCompared": 1068,
+  "protectedDifferences": [],
+  "missingScripts": 0,
+  "crossSceneReferences": [],
+  "enemies": [
+    {
+      "name": "C5_P1_HacAnhNem_Ledge",
+      "pos": "(4.00, 2.00, 31.50)",
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Shared/PF_HacAnhNem.prefab",
+      "max": 50.0
+    },
+    {
+      "name": "C5_P1_B_HacAnh_2",
+      "pos": "(1.50, 0.00, 35.00)",
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Enemies/PF_HacAnh.prefab",
+      "max": 60.0
+    },
+    {
+      "name": "C5_P1_A_HacAnh_1",
+      "pos": "(-1.50, 0.00, 15.00)",
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Enemies/PF_HacAnh.prefab",
+      "max": 60.0
+    },
+    {
+      "name": "C5_P1_B_HacAnh_1",
+      "pos": "(-1.50, 0.00, 29.00)",
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Enemies/PF_HacAnh.prefab",
+      "max": 60.0
+    },
+    {
+      "name": "C5_P1_A_HacAnh_2",
+      "pos": "(1.50, 0.00, 18.00)",
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Enemies/PF_HacAnh.prefab",
+      "max": 60.0
+    }
+  ],
+  "armorColliders": 0,
+  "armorScripts": 0,
+  "pending": [
+    {
+      "name": "CP_C5_Start",
+      "mono": 0
+    },
+    {
+      "name": "Lore_C5_P1",
+      "mono": 0
+    },
+    {
+      "name": "QuizPedestal_C5_P1",
+      "mono": 0
+    }
+  ],
+  "navPaths": [
+    {
+      "name": "C5_P1_A_HacAnh_1",
+      "sampled": true,
+      "complete": true,
+      "stoppingDistance": 1.15
+    },
+    {
+      "name": "C5_P1_B_HacAnh_1",
+      "sampled": true,
+      "complete": true,
+      "stoppingDistance": 1.15
+    },
+    {
+      "name": "C5_P1_A_HacAnh_2",
+      "sampled": true,
+      "complete": true,
+      "stoppingDistance": 1.15
+    },
+    {
+      "name": "C5_P1_B_HacAnh_2",
+      "sampled": true,
+      "complete": true,
+      "stoppingDistance": 1.15
+    }
+  ],
+  "navGridSamples": 117,
+  "navGridFailures": [],
+  "navData": "Assets/_Project/Scenes/06_TrucLinhMach_P1_NavMesh.asset",
+  "killBounds": "Center: (0.00, -8.00, 85.00), Extents: (20.00, 2.00, 100.00)",
+  "killTrigger": true,
+  "playerMotorCount": 1,
+  "ccCount": 1,
+  "ambient": "RGBA(0.003, 0.003, 0.003, 1.000)",
+  "reflection": 0.05
+}

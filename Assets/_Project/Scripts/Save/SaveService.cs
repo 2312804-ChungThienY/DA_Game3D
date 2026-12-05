@@ -44,18 +44,107 @@ public class SaveService : MonoBehaviour
     private static string BackupPath => SavePath + ".bak";
     private static string TemporaryPath => SavePath + ".tmp";
 
+#if UNITY_EDITOR
+    private string editorTestSavePath;
+
+    // Explicit test-only slot, confined to project C5 P4 fixtures.
+    // Explicit fixtures select the same reader when the writer belongs to C5.
+    // C1/C2 test writers retain their existing independent test behavior.
+    public bool UseEditorTestSlot(string fileName)
+    {
+        if (ready || string.IsNullOrEmpty(fileName) || Path.GetFileName(fileName) != fileName ||
+            !fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) return false;
+        editorTestSavePath = Path.GetFullPath(Path.Combine(Application.dataPath,
+            "../SourceAssets/TestSaves/C5_P4/", fileName));
+        if (gameObject.scene.name == "06_TrucLinhMach") editorContinueTestPath = editorTestSavePath;
+        return true;
+    }
+
+    private const string EditorC5ContextKey = "SonDoong.C5.NormalSaveContext";
+    private static string EditorC5Path => Path.GetFullPath(Path.Combine(Application.dataPath,
+        "../SourceAssets/EditorSaves/C5/C5_Editor.json"));
+    public static bool EditorC5SlotSelected => !string.IsNullOrEmpty(editorContinueTestPath);
+
+    // Normal Editor play is separate from both personal saves and test fixtures.
+    public bool UseEditorC5Slot()
+    {
+        if (ready || gameObject.scene.name != "06_TrucLinhMach") return false;
+        if (!EditorC5SlotSelected)
+        {
+            editorContinueTestPath = EditorC5Path;
+            UnityEditor.SessionState.SetBool(EditorC5ContextKey, true);
+        }
+        editorTestSavePath = editorContinueTestPath;
+        return true;
+    }
+
+    public static void LeaveEditorC5Slot()
+    {
+        editorContinueTestPath = null;
+        UnityEditor.SessionState.SetBool(EditorC5ContextKey, false);
+    }
+#endif
+    private string SlotPath
+    {
+        get
+        {
+#if UNITY_EDITOR
+            if (!string.IsNullOrEmpty(editorTestSavePath)) return editorTestSavePath;
+#endif
+            return SavePath;
+        }
+    }
+    private string SlotBackupPath => SlotPath + ".bak";
+    private string SlotTemporaryPath => SlotPath + ".tmp";
+    private bool TryReadSlot(out SaveData data) => TryRead(SlotPath, out data) || TryRead(SlotBackupPath, out data);
+
     public bool IsReady => ready;
 
     public static bool IsKnownCheckpoint(string id) => WorldIds.IsKnownCheckpoint(id);
 
     public static bool HasValidSave() => TryReadSaved(out _);
 
-    public static bool TryReadSaved(out SaveData data) => TryRead(SavePath, out data) || TryRead(BackupPath, out data);
+#if UNITY_EDITOR
+    private static string editorContinueTestPath;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetEditorContinueTestSlot() => editorContinueTestPath =
+        UnityEditor.SessionState.GetBool(EditorC5ContextKey, false) ? EditorC5Path : null;
+    // Explicit Continue fixtures; a C5 writer activated after selection binds this same path.
+    public static bool UseEditorContinueTestSlot(string fileName)
+    {
+        if (string.IsNullOrEmpty(fileName) || Path.GetFileName(fileName) != fileName ||
+            !fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) return false;
+        string candidate = Path.GetFullPath(Path.Combine(Application.dataPath,
+            "../SourceAssets/TestSaves/C5_P4/", fileName));
+        if (!(TryRead(candidate, out SaveData data) || TryRead(candidate + ".bak", out data)) ||
+            data.chapterId != "c5" || data.sceneName != "06_TrucLinhMach") return false;
+        editorContinueTestPath = candidate;
+        return true;
+    }
+    public static void ClearEditorContinueTestSlot() => editorContinueTestPath = null;
+#endif
+    public static bool TryReadSaved(out SaveData data)
+    {
+#if UNITY_EDITOR
+        if (!string.IsNullOrEmpty(editorContinueTestPath))
+        {
+            bool read = TryRead(editorContinueTestPath, out data) || TryRead(editorContinueTestPath + ".bak", out data);
+            if (read && data.chapterId == "c5" && data.sceneName == "06_TrucLinhMach") return true;
+            data = null;
+            return false;
+        }
+#endif
+        return TryRead(SavePath, out data) || TryRead(BackupPath, out data);
+    }
 
     // Chơi mới: xóa ô lưu chính, bản sao lưu và file tạm.
     public static void DeleteSaveFiles()
     {
-        foreach (string path in new[] { SavePath, BackupPath, TemporaryPath })
+        string selectedPath = SavePath;
+#if UNITY_EDITOR
+        if (EditorC5SlotSelected) selectedPath = editorContinueTestPath;
+#endif
+        foreach (string path in new[] { selectedPath, selectedPath + ".bak", selectedPath + ".tmp" })
         {
             try
             {
@@ -70,6 +159,10 @@ public class SaveService : MonoBehaviour
 
     private void Awake()
     {
+#if UNITY_EDITOR
+        if (gameObject.scene.name == "06_TrucLinhMach" && string.IsNullOrEmpty(editorTestSavePath))
+            UseEditorC5Slot();
+#endif
         // Thu mọi mốc trong scene một lần (CheckpointAltar và CheckpointTrigger).
         if (checkpoints != null)
             foreach (CheckpointAltar altar in checkpoints)
@@ -132,7 +225,7 @@ public class SaveService : MonoBehaviour
 
         // Tại mốc lưu hồi đầy máu, thể lực và năng lượng đèn.
         RestorePlayerResources();
-        Debug.Log($"Đã lưu tại {checkpointId}: {SavePath}", this);
+        Debug.Log($"Đã lưu tại {checkpointId}: {SlotPath}", this);
         ShowToast("Đã lưu tiến trình");
         return true;
     }
@@ -162,7 +255,7 @@ public class SaveService : MonoBehaviour
     {
         if (!ready) return;
 
-        if (!TryReadSaved(out SaveData data))
+        if (!TryReadSlot(out SaveData data))
         {
             Debug.LogWarning("Không có bản lưu hợp lệ để tải.", this);
             return;
@@ -217,9 +310,9 @@ public class SaveService : MonoBehaviour
     {
         try
         {
-            Directory.CreateDirectory(Application.persistentDataPath);
+            Directory.CreateDirectory(Path.GetDirectoryName(SlotPath));
 
-            using (FileStream stream = new FileStream(TemporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
+            using (FileStream stream = new FileStream(SlotTemporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
             using (StreamWriter writer = new StreamWriter(stream, new UTF8Encoding(false)))
             {
                 writer.Write(JsonUtility.ToJson(data, true));
@@ -227,22 +320,22 @@ public class SaveService : MonoBehaviour
                 stream.Flush(true);
             }
 
-            if (!TryRead(TemporaryPath, out _))
+            if (!TryRead(SlotTemporaryPath, out _))
             {
                 Debug.LogError("Bản lưu tạm không hợp lệ; giữ file cũ.", this);
                 ShowToast("Chưa lưu được tiến trình");
                 return false;
             }
 
-            if (File.Exists(SavePath))
+            if (File.Exists(SlotPath))
             {
                 // Giữ bản sao lưu hợp lệ nếu file chính đã hỏng.
-                string backupForReplace = !TryRead(SavePath, out _) && TryRead(BackupPath, out _) ? null : BackupPath;
-                File.Replace(TemporaryPath, SavePath, backupForReplace);
+                string backupForReplace = !TryRead(SlotPath, out _) && TryRead(SlotBackupPath, out _) ? null : SlotBackupPath;
+                File.Replace(SlotTemporaryPath, SlotPath, backupForReplace);
             }
             else
             {
-                File.Move(TemporaryPath, SavePath);
+                File.Move(SlotTemporaryPath, SlotPath);
             }
             return true;
         }
@@ -259,6 +352,7 @@ public class SaveService : MonoBehaviour
         switch (sceneName)
         {
             case GameSession.SecondChapterScene: return "c2";
+            case "06_TrucLinhMach": return "c5";
             default: return "c1";
         }
     }
@@ -435,6 +529,42 @@ public class SaveService : MonoBehaviour
         if (data.checkpointId == KimQuyCheckpointId && !guardianDown) { reason = "mốc Kim Quy"; return false; }
         // Chương 2 chỉ mở sau khi hoàn thành chương 1.
         if (inChapter2 && !restored) { reason = "chương 2 cần hoàn thành chương 1"; return false; }
+
+        if (data.sceneName == "06_TrucLinhMach")
+        {
+            var integerKeys = new HashSet<string>(StringComparer.Ordinal);
+            int bossPhase = 0;
+            if (w.ints != null) foreach (IntEntryDto entry in w.ints)
+            {
+                if (entry == null || !WorldIds.IsValidIntValue(entry.key, entry.value) || !integerKeys.Add(entry.key))
+                { reason = "C5 integer state"; return false; }
+                if (entry.key == "c5_boss_phase") bossPhase = entry.value;
+            }
+            bool bossDefeated = w.Get(StateSet.Bosses).Contains("c5_boss_hac_suong");
+            if ((bossPhase != 0 && !puzzles.Contains("c5_pz_trong_bon_vanh")) ||
+                (bossDefeated && bossPhase != 4) ||
+                (data.checkpointId == "c5_cp_boss" && bossPhase == 0) ||
+                (data.checkpointId == "c5_cp_escape" && !bossDefeated))
+            { reason = "C5 boss phase/checkpoint prerequisites"; return false; }
+            bool ending1 = w.Get(StateSet.Flags).Contains("ending_1_seen");
+            bool ending2 = w.Get(StateSet.Flags).Contains("ending_2_seen");
+            if (((ending1 || ending2) && !bossDefeated) ||
+                (ending2 && !w.Get(StateSet.Flags).Contains("hidden_memory_ring")))
+            { reason = "C5 ending prerequisites"; return false; }
+            if (w.Get(StateSet.Pickups).Contains("c5_ped_p1") &&
+                !w.Get(StateSet.QuizAnswered).Contains("c5_qz_p1"))
+            { reason = "C5 P1 reward requires its answered quiz"; return false; }
+            bool placed = puzzles.Contains("c5_relics_placed");
+            bool grand = puzzles.Contains("c5_dai_van_dap");
+            bool rings = puzzles.Contains("c5_pz_trong_bon_vanh");
+            bool origin = puzzles.Contains("c5_qz_coi_nguon");
+            if (placed && !(puzzles.Contains(WorldIds.RelicRestoredC1) && puzzles.Contains("c2_relic_restored") &&
+                puzzles.Contains("c3_relic_restored") && puzzles.Contains("c4_relic_restored")))
+            { reason = "C5 altar requires all four restored relics"; return false; }
+            if ((grand && !placed) || (rings && !grand) || (origin && !rings) ||
+                (w.Get(StateSet.Flags).Contains("hidden_memory_ring") && !origin))
+            { reason = "C5 P4 progression prerequisites"; return false; }
+        }
 
         // Điểm đúng lần đầu phải là câu đã trả lời.
         List<string> answered = w.Get(StateSet.QuizAnswered);

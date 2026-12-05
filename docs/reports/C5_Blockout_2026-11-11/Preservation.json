@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-11",
+  "method": "SHA-256 of sorted absolute path=file hash lists, excluding only newly created C5 scene/meta and C5 material directory/meta",
+  "groups": [
+    {
+      "Group": "Assets/_Project/Scripts",
+      "Count": 250,
+      "SHA256": "60AE809FCAB03540504E52532FA7F7DF34FE07E4CA27AF8CECEB7957AD4A6F74",
+      "unchanged": true
+    },
+    {
+      "Group": "Assets/_Project/Scenes",
+      "Count": 24,
+      "SHA256": "3354733542DDB15B16ADDD43144D9E8FBA57175C4D119B0230C69AAC73F6CC63",
+      "unchanged": true
+    },
+    {
+      "Group": "Assets/_Project/Prefabs",
+      "Count": 75,
+      "SHA256": "727FFCC0CB7D0464D1DA7C7DB18E93064E0E5AF2D1353559A9CE1ADC00F1AD6E",
+      "unchanged": true
+    },
+    {
+      "Group": "Assets/_Project/Materials/Blockout",
+      "Count": 24,
+      "SHA256": "B5639E357C7246DA456B420731321F51CE7BA09E4AE4A9B25E484D40B22E252F",
+      "unchanged": true
+    },
+    {
+      "Group": "ProjectSettings",
+      "Count": 28,
+      "SHA256": "8FC2F29107AF53B4A03BAFBC617B11745424FAD7E58F33896703054BEF05B019",
+      "unchanged": true
+    }
+  ],
+  "before": [
+    {
+      "Group": "Assets/_Project/Scripts",
+      "Count": 250,
+      "SHA256": "60AE809FCAB03540504E52532FA7F7DF34FE07E4CA27AF8CECEB7957AD4A6F74"
+    },
+    {
+      "Group": "Assets/_Project/Scenes",
+      "Count": 24,
+      "SHA256": "3354733542DDB15B16ADDD43144D9E8FBA57175C4D119B0230C69AAC73F6CC63"
+    },
+    {
+      "Group": "Assets/_Project/Prefabs",
+      "Count": 75,
+      "SHA256": "727FFCC0CB7D0464D1DA7C7DB18E93064E0E5AF2D1353559A9CE1ADC00F1AD6E"
+    },
+    {
+      "Group": "Assets/_Project/Materials/Blockout",
+      "Count": 24,
+      "SHA256": "B5639E357C7246DA456B420731321F51CE7BA09E4AE4A9B25E484D40B22E252F"
+    },
+    {
+      "Group": "ProjectSettings",
+      "Count": 28,
+      "SHA256": "8FC2F29107AF53B4A03BAFBC617B11745424FAD7E58F33896703054BEF05B019"
+    }
+  ],
+  "originalEditorComponentsUnchanged": true,
+  "originalSceneBackup": "SourceAssets/SceneBackups/2026-11-11_C5_Blockout/Untitled_UserScene.unity",
+  "originalBackupSavedWithExplicitUserPermission": true,
+  "note": "Existing URPProjectSettings line endings were restored after Unity normalized them; final ProjectSettings hash matches the exact baseline bytes."
+}

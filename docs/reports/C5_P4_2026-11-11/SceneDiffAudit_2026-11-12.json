@@ -1,0 +1,93 @@
+{
+  "baselineDocuments": 2421,
+  "currentDocuments": 2772,
+  "changedExistingDocuments": [
+    {
+      "id": 108637503,
+      "type": 4,
+      "path": "Gameplay/P4/Ring_Mountain",
+      "removed": false
+    },
+    {
+      "id": 133511479,
+      "type": 4,
+      "path": "Gameplay/P4/Ring_Sun",
+      "removed": false
+    },
+    {
+      "id": 166072157,
+      "type": 4,
+      "path": "Gameplay/P4/Gate_P4_Boss",
+      "removed": false
+    },
+    {
+      "id": 936076871,
+      "type": 4,
+      "path": "Gameplay/P4/CP_C5_Altar",
+      "removed": false
+    },
+    {
+      "id": 1019480021,
+      "type": 1,
+      "path": "Gameplay/P4/Lore_C5_P4",
+      "removed": false
+    },
+    {
+      "id": 1019480022,
+      "type": 4,
+      "path": "Gameplay/P4/Lore_C5_P4",
+      "removed": false
+    },
+    {
+      "id": 1085467408,
+      "type": 4,
+      "path": "Gameplay/P4",
+      "removed": false
+    },
+    {
+      "id": 1149768290,
+      "type": 4,
+      "path": "Gameplay/P4/Ring_Turtle",
+      "removed": false
+    },
+    {
+      "id": 1667865152,
+      "type": 4,
+      "path": "Gameplay/P4/Ring_Wave",
+      "removed": false
+    },
+    {
+      "id": 1793306037,
+      "type": 1,
+      "path": "Gameplay/P4/RelicPlacementAltar",
+      "removed": false
+    },
+    {
+      "id": 1793306038,
+      "type": 4,
+      "path": "Gameplay/P4/RelicPlacementAltar",
+      "removed": false
+    },
+    {
+      "id": 1838411546,
+      "type": 1,
+      "path": "Gameplay/P4/MemoryStele",
+      "removed": false
+    },
+    {
+      "id": 1838411547,
+      "type": 4,
+      "path": "Gameplay/P4/MemoryStele",
+      "removed": false
+    },
+    {
+      "id": 2023001212,
+      "type": 4,
+      "path": "Gameplay/P4/DaiVanDap_C5",
+      "removed": false
+    }
+  ],
+  "outsideP4": [],
+  "newDocuments": 351,
+  "sceneGuidPreserved": true
+}

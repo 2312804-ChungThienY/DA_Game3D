@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-11",
+  "protectedExistingFileCount": 1139,
+  "existingFilesChanged": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity"
+  ],
+  "allowedChanges": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity"
+  ],
+  "unexpectedChanges": [],
+  "allOtherExistingFilesUnchanged": true,
+  "fonts": [
+    {
+      "path": "Assets/A31 - Noto Sans/NotoSans-Italic-VariableFont_wdth,wght SDF.asset",
+      "baselineSHA256": "977cd8b1739e5de372fd4fddfe150080447c704ac1c8948fa6d2f9227867e5f2",
+      "afterSHA256": "977cd8b1739e5de372fd4fddfe150080447c704ac1c8948fa6d2f9227867e5f2"
+    },
+    {
+      "path": "Assets/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset",
+      "baselineSHA256": "c41796f153505622749221641e21930e8031833736b1847ff903f90f7ebfe5cd",
+      "afterSHA256": "c41796f153505622749221641e21930e8031833736b1847ff903f90f7ebfe5cd"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+      "baselineSHA256": "9f07a75404c72ab68c5f3a302268e841153bc72ec629712ac6071b3acc0a0dfe",
+      "afterSHA256": "9f07a75404c72ab68c5f3a302268e841153bc72ec629712ac6071b3acc0a0dfe"
+    }
+  ],
+  "personalSavesUnchanged": true,
+  "personalSaveState": {
+    "save_v1.json": null,
+    "save_v1.json.bak": null,
+    "save_v1.json.tmp": null
+  },
+  "sceneBackup": "SourceAssets/SceneBackups/2026-11-11_C5_An/06_TrucLinhMach.unity",
+  "notes": "Preserves working-tree bytes, including existing user changes; no git reset or replacement from HEAD."
+}

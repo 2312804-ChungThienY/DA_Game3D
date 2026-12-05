@@ -1,0 +1,38 @@
+{
+    "mode": "Unity 6000.4.8f1 Editor; original C1/C2 scenes read-only; real SaveService SaveAt/LoadGame into isolated Editor slots; valid C1/C2 progress is RAM fixture only; no personal Continue/build/full-chapter claim",
+    "checks": [
+        "Existing AppRoot/input ready",
+        "02_HangLinhMach: Editor slot configured before Start; personal path untouched",
+        "02_HangLinhMach: original scene services reach Playing",
+        "02_HangLinhMach: original player motor/combat retained",
+        "Production focus/input guards remain active",
+        "02_HangLinhMach: real W still moves original actor",
+        "02_HangLinhMach: Pause still freezes motor",
+        "02_HangLinhMach: schema and chapter mapping unchanged",
+        "02_HangLinhMach: native SaveAt succeeds in isolated slot",
+        "02_HangLinhMach: native LoadGame restores world, full HP and original checkpoint spawn",
+        "02_HangLinhMach: no C3/C4 completion granted by compatibility changes",
+        "02_HangLinhMach: static personal Continue slot unaffected",
+        "03_GiengTroiChimLac: original scene services reach Playing",
+        "03_GiengTroiChimLac: Editor slot configured before Start; personal path untouched",
+        "03_GiengTroiChimLac: original player motor/combat retained",
+        "Production focus/input guards remain active",
+        "03_GiengTroiChimLac: real W still moves original actor",
+        "03_GiengTroiChimLac: Pause still freezes motor",
+        "03_GiengTroiChimLac: schema and chapter mapping unchanged",
+        "03_GiengTroiChimLac: native SaveAt succeeds in isolated slot",
+        "03_GiengTroiChimLac: native LoadGame restores world, full HP and original checkpoint spawn",
+        "03_GiengTroiChimLac: no C3/C4 completion granted by compatibility changes",
+        "03_GiengTroiChimLac: static personal Continue slot unaffected",
+        "Personal save unchanged: save_v1.json",
+        "Personal save unchanged: save_v1.json.bak",
+        "Personal save unchanged: save_v1.json.tmp"
+    ],
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "notes": [
+        "Native isolated slot: SourceAssets/TestSaves/C5_P4/02_HangLinhMach_7ee4b71c53cb40ac999abdcdb6fff4f3.json",
+        "Native isolated slot: SourceAssets/TestSaves/C5_P4/03_GiengTroiChimLac_7ee4b71c53cb40ac999abdcdb6fff4f3.json"
+    ]
+}

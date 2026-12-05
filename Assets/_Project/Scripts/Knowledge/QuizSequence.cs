@@ -113,7 +113,7 @@ public class QuizSequence : MonoBehaviour, IInteractable
                 running = false;
                 awaitingSave = true;
                 restoreVersion = worldState.RestoreVersion;
-                AppRoot.Instance?.UI?.ShowToast("Chưa lưu được lời Chim Lạc. Nhấn E để thử lưu lại; không cần trả lời lại trong phiên này.", 5);
+                AppRoot.Instance?.UI?.ShowToast($"Chưa lưu được lời {speakerName}. Nhấn E để thử lưu lại; không cần trả lời lại trong phiên này.", 5);
                 return;
             }
             running = awaitingSave = false;

@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-11",
+  "mode": "Unity 6000.4.8f1 Edit Mode, saved C5 reloaded; geometry/physics probes only, no Play Mode",
+  "scenePath": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+  "objects": 466,
+  "roots": [
+    "World_Geometry",
+    "Gameplay",
+    "Lighting",
+    "Cameras",
+    "UI",
+    "ChapterContext"
+  ],
+  "solidColliders": 181,
+  "triggerColliders": 12,
+  "colliderLayers": {
+    "Environment:solid": 181,
+    "Water:trigger": 3,
+    "Ignore Raycast:trigger": 8,
+    "Hazard:trigger": 1
+  },
+  "renderers": 242,
+  "primitiveMeshes": 241,
+  "proBuilderMeshes": 1,
+  "monoBehaviours": [
+    "UnityEngine.ProBuilder.ProBuilderMesh",
+    "KillZone",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+    "UnityEngine.Rendering.Universal.UniversalAdditionalLightData"
+  ],
+  "missingScripts": 0,
+  "anchors": [
+    {
+      "path": "Gameplay/P1/Spawn_C5",
+      "pass": true,
+      "position": [
+        0.0,
+        0.2,
+        2.0
+      ]
+    },
+    {
+      "path": "Gameplay/P1/CP_C5_Start",
+      "pass": true,
+      "position": [
+        -2.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "path": "Gameplay/P3/CP_C5_Bridge",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        68.0
+      ]
+    },
+    {
+      "path": "Gameplay/P4/CP_C5_Altar",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        89.0
+      ]
+    },
+    {
+      "path": "Gameplay/P5/CP_C5_Boss",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        105.0
+      ]
+    },
+    {
+      "path": "Gameplay/P6/CP_C5_Escape",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        131.0
+      ]
+    },
+    {
+      "path": "Gameplay/P4/RelicPlacementAltar",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        96.0
+      ]
+    },
+    {
+      "path": "Gameplay/P4/MemoryPoint",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        101.0
+      ]
+    },
+    {
+      "path": "Gameplay/P4/MemoryStele",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        103.5
+      ]
+    },
+    {
+      "path": "Gameplay/P5/Boss_HacSuongVuong",
+      "pass": true,
+      "position": [
+        0.0,
+        7.0,
+        118.0
+      ]
+    },
+    {
+      "path": "Gameplay/P6/EscapeExitTrigger",
+      "pass": true,
+      "position": [
+        0.0,
+        17.0,
+        170.0
+      ]
+    }
+  ],
+  "floorSamples": 282,
+  "floorPassed": 282,
+  "capsulePassed": 281,
+  "errors": [],
+  "expectedObstacleSamples": [
+    "E2 static level-1 EarthTile placeholder begins at Z150.25; capsule at Z150 touches it, as expected"
+  ],
+  "persistenceCheckedAfterReload": true,
+  "portalClearanceChecked": true
+}

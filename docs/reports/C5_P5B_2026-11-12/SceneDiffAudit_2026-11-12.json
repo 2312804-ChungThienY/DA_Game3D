@@ -1,0 +1,573 @@
+{
+  "baselineDocuments": 2844,
+  "currentDocuments": 2916,
+  "changedExistingDocuments": [
+    {
+      "id": 7470227,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_69",
+      "removed": false
+    },
+    {
+      "id": 92772319,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_82",
+      "removed": false
+    },
+    {
+      "id": 97984059,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_62",
+      "removed": false
+    },
+    {
+      "id": 105332423,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_90",
+      "removed": false
+    },
+    {
+      "id": 134889022,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_39",
+      "removed": false
+    },
+    {
+      "id": 135399103,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_40",
+      "removed": false
+    },
+    {
+      "id": 146506773,
+      "type": 4,
+      "path": "Gameplay/P5",
+      "removed": false
+    },
+    {
+      "id": 157182049,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_80",
+      "removed": false
+    },
+    {
+      "id": 161490865,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_07",
+      "removed": false
+    },
+    {
+      "id": 196874797,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_13",
+      "removed": false
+    },
+    {
+      "id": 212345400,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_60",
+      "removed": false
+    },
+    {
+      "id": 248256779,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_23",
+      "removed": false
+    },
+    {
+      "id": 354868954,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_86",
+      "removed": false
+    },
+    {
+      "id": 361789105,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_55",
+      "removed": false
+    },
+    {
+      "id": 367873610,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_24",
+      "removed": false
+    },
+    {
+      "id": 369760743,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_56",
+      "removed": false
+    },
+    {
+      "id": 374424970,
+      "type": 4,
+      "path": "Gameplay/P5/Gate_C5_North/Barrier_P5_North",
+      "removed": false
+    },
+    {
+      "id": 408077924,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_18",
+      "removed": false
+    },
+    {
+      "id": 426771041,
+      "type": 4,
+      "path": "Gameplay/P5/Gate_C5_Back/Barrier_P5_Back",
+      "removed": false
+    },
+    {
+      "id": 438430388,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_37",
+      "removed": false
+    },
+    {
+      "id": 462857010,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_12",
+      "removed": false
+    },
+    {
+      "id": 464011050,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_59",
+      "removed": false
+    },
+    {
+      "id": 465301362,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_67",
+      "removed": false
+    },
+    {
+      "id": 489253290,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_66",
+      "removed": false
+    },
+    {
+      "id": 496314853,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_32",
+      "removed": false
+    },
+    {
+      "id": 510058206,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_04",
+      "removed": false
+    },
+    {
+      "id": 510958445,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_16",
+      "removed": false
+    },
+    {
+      "id": 533129834,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_06",
+      "removed": false
+    },
+    {
+      "id": 539457556,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_64",
+      "removed": false
+    },
+    {
+      "id": 544563702,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_70",
+      "removed": false
+    },
+    {
+      "id": 548412238,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_26",
+      "removed": false
+    },
+    {
+      "id": 554392196,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_29",
+      "removed": false
+    },
+    {
+      "id": 564978747,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_27",
+      "removed": false
+    },
+    {
+      "id": 587223858,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_21",
+      "removed": false
+    },
+    {
+      "id": 600148992,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_52",
+      "removed": false
+    },
+    {
+      "id": 617764207,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_38",
+      "removed": false
+    },
+    {
+      "id": 628521033,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_88",
+      "removed": false
+    },
+    {
+      "id": 647482480,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_91",
+      "removed": false
+    },
+    {
+      "id": 655574388,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_77",
+      "removed": false
+    },
+    {
+      "id": 661670193,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_11",
+      "removed": false
+    },
+    {
+      "id": 730369230,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_44",
+      "removed": false
+    },
+    {
+      "id": 750431488,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_92",
+      "removed": false
+    },
+    {
+      "id": 813237156,
+      "type": 4,
+      "path": "Gameplay/P5/Boss_HacSuongVuong",
+      "removed": false
+    },
+    {
+      "id": 813237157,
+      "type": 114,
+      "path": "Gameplay/P5/Boss_HacSuongVuong",
+      "removed": false
+    },
+    {
+      "id": 829572341,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_14",
+      "removed": false
+    },
+    {
+      "id": 832626293,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_10",
+      "removed": false
+    },
+    {
+      "id": 837478090,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_05",
+      "removed": false
+    },
+    {
+      "id": 881356767,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_35",
+      "removed": false
+    },
+    {
+      "id": 904011679,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_54",
+      "removed": false
+    },
+    {
+      "id": 943401845,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_83",
+      "removed": false
+    },
+    {
+      "id": 1023217313,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_75",
+      "removed": false
+    },
+    {
+      "id": 1079038752,
+      "type": 23,
+      "path": "Gameplay/P5/WindColumn_C5_Boss/HoverVolume_NoMechanic",
+      "removed": false
+    },
+    {
+      "id": 1098610178,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_63",
+      "removed": false
+    },
+    {
+      "id": 1115918908,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_15",
+      "removed": false
+    },
+    {
+      "id": 1129246999,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_73",
+      "removed": false
+    },
+    {
+      "id": 1169162348,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_65",
+      "removed": false
+    },
+    {
+      "id": 1179937067,
+      "type": 23,
+      "path": "Gameplay/P5/WaterBody_C5_Boss/Surface_Static_Middle",
+      "removed": false
+    },
+    {
+      "id": 1270107307,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_08",
+      "removed": false
+    },
+    {
+      "id": 1327650868,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_42",
+      "removed": false
+    },
+    {
+      "id": 1363420490,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_43",
+      "removed": false
+    },
+    {
+      "id": 1366666535,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_74",
+      "removed": false
+    },
+    {
+      "id": 1371990652,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_81",
+      "removed": false
+    },
+    {
+      "id": 1490090774,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_20",
+      "removed": false
+    },
+    {
+      "id": 1492386768,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_71",
+      "removed": false
+    },
+    {
+      "id": 1493249716,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/Ceiling_Y19",
+      "removed": false
+    },
+    {
+      "id": 1554040726,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_78",
+      "removed": false
+    },
+    {
+      "id": 1594272587,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_87",
+      "removed": false
+    },
+    {
+      "id": 1638977643,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_31",
+      "removed": false
+    },
+    {
+      "id": 1675873686,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_28",
+      "removed": false
+    },
+    {
+      "id": 1688306167,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_19",
+      "removed": false
+    },
+    {
+      "id": 1699222546,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_33",
+      "removed": false
+    },
+    {
+      "id": 1705004093,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_85",
+      "removed": false
+    },
+    {
+      "id": 1723555520,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_76",
+      "removed": false
+    },
+    {
+      "id": 1742623325,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_79",
+      "removed": false
+    },
+    {
+      "id": 1742767751,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_84",
+      "removed": false
+    },
+    {
+      "id": 1753818925,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_09",
+      "removed": false
+    },
+    {
+      "id": 1757055457,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_72",
+      "removed": false
+    },
+    {
+      "id": 1869090396,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_30",
+      "removed": false
+    },
+    {
+      "id": 1870993313,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_41",
+      "removed": false
+    },
+    {
+      "id": 1933758515,
+      "type": 114,
+      "path": "Gameplay/P5/P5_Director",
+      "removed": false
+    },
+    {
+      "id": 1940413968,
+      "type": 1,
+      "path": "Gameplay/P5/LightDome_KimQuy",
+      "removed": false
+    },
+    {
+      "id": 1940413971,
+      "type": 23,
+      "path": "Gameplay/P5/LightDome_KimQuy",
+      "removed": false
+    },
+    {
+      "id": 1997456371,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_61",
+      "removed": false
+    },
+    {
+      "id": 2008078950,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_68",
+      "removed": false
+    },
+    {
+      "id": 2023951811,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_34",
+      "removed": false
+    },
+    {
+      "id": 2025708778,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_89",
+      "removed": false
+    },
+    {
+      "id": 2031526170,
+      "type": 1,
+      "path": "Gameplay/P5/WindColumn_C5_Boss",
+      "removed": false
+    },
+    {
+      "id": 2041002347,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_58",
+      "removed": false
+    },
+    {
+      "id": 2047535161,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_53",
+      "removed": false
+    },
+    {
+      "id": 2050739296,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_57",
+      "removed": false
+    },
+    {
+      "id": 2077999042,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_17",
+      "removed": false
+    },
+    {
+      "id": 2085492621,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_36",
+      "removed": false
+    },
+    {
+      "id": 2114642220,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_22",
+      "removed": false
+    },
+    {
+      "id": 2139037308,
+      "type": 4,
+      "path": "World_Geometry/P5_LoiHacSuong/RoundWall_25",
+      "removed": false
+    }
+  ],
+  "outsideP5": [],
+  "newDocuments": 72,
+  "sceneGuidPreserved": true
+}

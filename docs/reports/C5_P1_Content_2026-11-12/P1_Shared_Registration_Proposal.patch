@@ -1,0 +1,46 @@
+--- a/Assets/_Project/Scripts/Core/WorldIds.cs
++++ b/Assets/_Project/Scripts/Core/WorldIds.cs
+@@ -39,7 +39,7 @@
+             "pickup_linh_chi_01", "pickup_linh_chi_02", "pickup_linh_chi_03",
+             "pickup_thuoc_mau_01",
+             "c2_ped_p1", "c2_ped_p2", "c2_ped_p3", "c2_ped_p4",
+-            "c2_pickup_la_cam_01", "c2_pickup_linh_chi_01", "c2_pickup_linh_chi_02") },
++            "c2_pickup_la_cam_01", "c2_pickup_linh_chi_01", "c2_pickup_linh_chi_02", "c5_ped_p1") },
+         { StateSet.Seals, Set(SealGarden) },
+         { StateSet.Doors, Set(DoorKimQuy, "c2_door_arena") },
+         { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac", "c5_boss_hac_suong") },
+@@ -47,11 +47,11 @@
+         { StateSet.Abilities, Set(MovementKit, AbilityWind, AbilityEarth, AbilityWater) },
+         { StateSet.Lore, Set("c1_lore_1", "c1_lore_2", "c1_lore_3",
+                              "c2_lore_p1", "c2_lore_p2", "c2_lore_p3", "c2_lore_p4", "c2_lore_p5", "c5_lore_p4",
+-                             "c5_lore_p4_review_c3", "c5_lore_p4_review_c4") },
++                             "c5_lore_p4_review_c3", "c5_lore_p4_review_c4", "c5_lore_p1") },
+         { StateSet.QuizAnswered, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
+-            "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2") },
++            "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2", "c5_qz_p1") },
+         { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
+-            "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2") },
++            "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2", "c5_qz_p1") },
+         { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2,"hidden_memory_ring","ending_1_seen","ending_2_seen") }
+     };
+ 
+@@ -65,6 +65,7 @@
+         { "cp_truoc_dan", "02_HangLinhMach" }, { "cp_kim_quy", "02_HangLinhMach" },
+         { "c2_cp_start", "03_GiengTroiChimLac" }, { "c2_cp_mid", "03_GiengTroiChimLac" },
+         { "c2_cp_arena", "03_GiengTroiChimLac" },
++        { "c5_cp_start", "06_TrucLinhMach" },
+         { "c5_cp_altar", "06_TrucLinhMach" },
+         { "c5_cp_boss", "06_TrucLinhMach" }, { "c5_cp_escape", "06_TrucLinhMach" }
+     };
+--- a/Assets/_Project/Scripts/Save/SaveService.cs
++++ b/Assets/_Project/Scripts/Save/SaveService.cs
+@@ -516,6 +516,9 @@
+             if (((ending1 || ending2) && !bossDefeated) ||
+                 (ending2 && !w.Get(StateSet.Flags).Contains("hidden_memory_ring")))
+             { reason = "C5 ending prerequisites"; return false; }
++            if (w.Get(StateSet.Pickups).Contains("c5_ped_p1") &&
++                !w.Get(StateSet.QuizAnswered).Contains("c5_qz_p1"))
++            { reason = "C5 P1 reward requires its answered quiz"; return false; }
+             bool placed = puzzles.Contains("c5_relics_placed");
+             bool grand = puzzles.Contains("c5_dai_van_dap");
+             bool rings = puzzles.Contains("c5_pz_trong_bon_vanh");

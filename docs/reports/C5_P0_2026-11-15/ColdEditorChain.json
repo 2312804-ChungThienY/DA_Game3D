@@ -1,0 +1,47 @@
+{
+    "mode": "Normal C5 Editor slot, no prior completion fixture: Save -> GameSession.QuitGame/Stop Play -> new MainMenu Play -> Continue -> lethal PlayerVitals.Kill -> native Respawn; not Windows process exit",
+    "checks": [
+        "Session reaches Playing",
+        "Normal C5 startup creates/restores a valid checkpoint using existing SaveService",
+        "Normal startup grants no C3/C4/secret progress",
+        "One SaveService only",
+        "Native P1 camp SaveAt succeeds in normal Editor slot",
+        "Normal writer uses EditorSaves/C5, separate from fixtures/personal saves",
+        "Personal file unchanged before QuitGame: save_v1.json",
+        "Personal file unchanged before QuitGame: save_v1.json.bak",
+        "Personal file unchanged before QuitGame: save_v1.json.tmp",
+        "New Play session starts in MainMenu after QuitGame",
+        "Continue remembers normal C5 slot across Stop Play without fixture hook",
+        "Cold Editor Continue applies saved C5 snapshot",
+        "New C5 scene applies native checkpoint snapshot before Playing",
+        "Cold-chain P1 death: lethal health API -> native reload/restore/full health/input",
+        "Cold chain returns to P1 without synthetic prior completion",
+        "Game View has production input focus",
+        "New C5 scene applies native checkpoint snapshot before Playing",
+        "Actual F9 input uses the same C5 checkpoint slot",
+        "Protected save unchanged: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/Doan_Game3D\\save_v1.json",
+        "Protected save unchanged: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/Doan_Game3D\\save_v1.json.bak",
+        "Protected save unchanged: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/Doan_Game3D\\save_v1.json.tmp"
+    ],
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "expectedLogs": [],
+    "notes": [
+        "Stage1 calls real GameSession.QuitGame; stage2 must be launched as a new Play session in MainMenu."
+    ],
+    "protectedFiles": [
+        {
+            "path": "C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/Doan_Game3D\\save_v1.json",
+            "hash": ""
+        },
+        {
+            "path": "C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/Doan_Game3D\\save_v1.json.bak",
+            "hash": ""
+        },
+        {
+            "path": "C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/Doan_Game3D\\save_v1.json.tmp",
+            "hash": ""
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "mode": "Editor isolated native SaveAt/ReturnToMainMenu/GameSession.Continue; prior victory/ending1 is explicit test fixture, not P5 gameplay acceptance",
+    "checks": [
+        "Direct C5 enters Playing",
+        "Unique instance writer slot selected",
+        "Existing SaveService is ready",
+        "Native schema4 ending fixture saves at altar",
+        "Read hook accepts valid C5 slot only",
+        "Native ReturnToMainMenu completes",
+        "Menu unloads old world",
+        "Only appended C5 build entry is streamable",
+        "Static Continue reader resolves isolated schema4 altar save",
+        "Real GameSession.Continue returns to C5",
+        "Continue restores snapshot into a new C5 world",
+        "C5 bootstrap enables existing service before native restore",
+        "Continue positions An at Dan Dong Te altar checkpoint",
+        "Boss victory restored without granting hidden ring",
+        "Native Continue restores Gameplay map",
+        "Clearing test read hook restores default C1/C2 save routing",
+        "Personal save unchanged: save_v1.json",
+        "Personal save unchanged: save_v1.json.bak",
+        "Personal save unchanged: save_v1.json.tmp"
+    ],
+    "failures": [],
+    "errors": [],
+    "warnings": []
+}

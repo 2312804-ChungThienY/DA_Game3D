@@ -1,0 +1,34 @@
+{
+  "scene": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+  "guid": "cb0f2673ea0309d448bbcce55663667b",
+  "dirty": false,
+  "play": false,
+  "compiling": false,
+  "prefabStage": false,
+  "roots": 6,
+  "p5Objects": 55,
+  "missingScripts": 0,
+  "emptyMechanicSlots": 4,
+  "bossInactive": true,
+  "loadedScenes": [
+    {
+      "path": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+      "dirty": false
+    }
+  ],
+  "personalSaveFiles": [
+    {
+      "name": "save_v1.json",
+      "exists": false
+    },
+    {
+      "name": "save_v1.json.bak",
+      "exists": false
+    },
+    {
+      "name": "save_v1.json.tmp",
+      "exists": false
+    }
+  ],
+  "c5InBuild": false
+}

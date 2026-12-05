@@ -1,0 +1,18 @@
+[
+  {
+    "probe": "P1InteractionFinal",
+    "checks": 25,
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "completed": "2026-11-12T21:53:17.866245"
+  },
+  {
+    "probe": "P1ContentFinal",
+    "checks": 70,
+    "failures": [],
+    "errors": [],
+    "warnings": [],
+    "completed": "2026-11-12T21:53:45.418318"
+  }
+]

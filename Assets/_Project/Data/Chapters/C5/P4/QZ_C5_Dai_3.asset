@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_C5_Dai_3
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c5_qz_dai_3
+  tag: 1
+  question: "Truy\u1EC1n thuy\u1EBFt S\u01A1n Tinh \u2013 Th\u1EE7y Tinh g\u1EAFn
+    v\u1EDBi \u01B0\u1EDBc v\u1ECDng n\xE0o c\u1EE7a c\u01B0 d\xE2n?"
+  options:
+  - "T\u1EA1o ra \u0111\u1ED3 s\u1EAFt"
+  - "X\xE1c \u0111\u1ECBnh m\u1ED9t lo\xE0i chim hi\u1EC7n \u0111\u1EA1i"
+  - "Ch\u1EBF ng\u1EF1 l\u0169 l\u1EE5t, b\u1EA3o v\u1EC7 m\xF9a m\xE0ng"
+  - "Ch\u1EE9ng minh ph\xE9p thu\u1EADt c\xF3 th\u1EADt"
+  correctIndex: 2
+  explanation: "C\xE2u chuy\u1EC7n ph\u1EA3n \xE1nh \u01B0\u1EDBc v\u1ECDng ch\u1ED1ng
+    thi\xEAn tai, l\u0169 l\u1EE5t; y\u1EBFu t\u1ED1 th\u1EA7n k\u1EF3 thu\u1ED9c
+    truy\u1EC1n thuy\u1EBFt."
+  relatedLore: {fileID: 11400000, guid: 201e05b301572fc4c9e8bc0914d852ee, type: 2}
+  sourceRef: "https://baotanglichsu.vn/vi/Articles/3091/72039/bao-tang-ha-noi-tao-hap-dan-tu-trung-bay.html
+    | https://baotanglichsu.vn/vi/Articles/3096/17775/co-loa-huyen-thoai-va-su-tich.html
+    | \u0111\u1ED1i chi\u1EBFu 11/11/2026"
+  verified: 1

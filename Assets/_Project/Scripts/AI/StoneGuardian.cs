@@ -8,6 +8,7 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
 {
     public enum GuardianState { Dormant, Chase, Sweep, Slam, Dead, Stunned }
 
+    [SerializeField] private bool persistDefeat = true;
     [SerializeField] private WorldStateStore worldState;
     [SerializeField] private string bossId = WorldIds.GuardianBoss;
     [SerializeField] private Vector3 arenaMin = new Vector3(-8f, 0f, 91f);
@@ -64,7 +65,8 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
     {
         health = GetComponent<EnemyHealth>();
         lanternReceiver=GetComponent<EnemyLanternReceiver>();
-        if (worldState == null || sweepTelegraph == null || slamTelegraph == null || !WorldIds.IsKnown(StateSet.Bosses, bossId))
+        if (sweepTelegraph == null || slamTelegraph == null ||
+            (persistDefeat && (worldState == null || !WorldIds.IsKnown(StateSet.Bosses, bossId))))
         {
             Debug.LogError($"{name}: StoneGuardian thiếu WorldState, telegraph hoặc ID trùm sai.", this);
             enabled = false;
@@ -79,7 +81,7 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
         if (health == null) return;
         health.Died += OnDied;
         health.Changed += OnDamaged;
-        if (worldState != null) worldState.Changed += ApplyWorldState;
+        if (persistDefeat && worldState != null) worldState.Changed += ApplyWorldState;
     }
 
     private void OnDisable()
@@ -87,7 +89,7 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
         if (health == null) return;
         health.Died -= OnDied;
         health.Changed -= OnDamaged;
-        if (worldState != null) worldState.Changed -= ApplyWorldState;
+        if (persistDefeat && worldState != null) worldState.Changed -= ApplyWorldState;
         if (bossBar != null) bossBar.SetActive(false);
     }
 
@@ -100,7 +102,7 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
     // Trùm độc nhất: đã bị đánh bại thì không xuất hiện lại sau khi tải.
     private void ApplyWorldState()
     {
-        if (State != GuardianState.Dead && worldState.Has(StateSet.Bosses, bossId)) gameObject.SetActive(false);
+        if (persistDefeat && State != GuardianState.Dead && worldState.Has(StateSet.Bosses, bossId)) gameObject.SetActive(false);
     }
 
     public void Activate()
@@ -244,7 +246,7 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
             if (target == null || target != player || target.IsDead) continue;
             if (Physics.Linecast(origin, target.transform.position + Vector3.up * 1f, sightBlockers, QueryTriggerInteraction.Ignore)) return;
 
-            target.TryTakeDamage(new DamageInfo(gameObject, damage, DamageTeam.Enemy) { AttackId = $"{bossId}_{attackName}_{attackCount}" });
+            target.TryTakeDamage(new DamageInfo(gameObject, damage, DamageTeam.Enemy) { AttackId = $"{(persistDefeat ? bossId : name)}_{attackName}_{attackCount}" });
             return;
         }
     }
@@ -257,7 +259,7 @@ public class StoneGuardian : MonoBehaviour, IArenaBoss
         if (bossBar != null) bossBar.SetActive(false);
 
         // Ghi trạng thái trước: cổng mở và bệ trống sáng qua Changed.
-        worldState.TryAdd(StateSet.Bosses, bossId);
+        if (persistDefeat) worldState.TryAdd(StateSet.Bosses, bossId);
         if (AppRoot.Instance != null && AppRoot.Instance.UI != null)
             AppRoot.Instance.UI.ShowToast("Hộ vệ Đá đã bị đánh bại");
         Invoke(nameof(Hide), 1f);

@@ -1,0 +1,83 @@
+{
+  "result": {
+    "success": true,
+    "message": "Test job status retrieved.",
+    "error": null,
+    "data": {
+      "job_id": "3db5ca9543cd4325a6923a8f351e0615",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1794406057579,
+      "finished_unix_ms": 1794406061712,
+      "last_update_unix_ms": 1794406061712,
+      "progress": {
+        "completed": 4,
+        "total": 4,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "Chapter05P3ContractTests.SavedP3GatesTriggerAndNavigationAreConfinedToP3",
+        "last_finished_unix_ms": 1794406061674,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": true,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "EditMode",
+        "summary": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 1.4058645,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "C5GuardianHasNoPersistentBossReferences",
+            "fullName": "Chapter05P3ContractTests.C5GuardianHasNoPersistentBossReferences",
+            "state": "Passed",
+            "durationSeconds": 0.0255117,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ExistingC1GuardianRetainsDefaultPersistentConfiguration",
+            "fullName": "Chapter05P3ContractTests.ExistingC1GuardianRetainsDefaultPersistentConfiguration",
+            "state": "Passed",
+            "durationSeconds": 0.9417276,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "SavedP3CannotSilentlySkipRequiredArmoredEnemy",
+            "fullName": "Chapter05P3ContractTests.SavedP3CannotSilentlySkipRequiredArmoredEnemy",
+            "state": "Passed",
+            "durationSeconds": 0.1509803,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "SavedP3GatesTriggerAndNavigationAreConfinedToP3",
+            "fullName": "Chapter05P3ContractTests.SavedP3GatesTriggerAndNavigationAreConfinedToP3",
+            "state": "Passed",
+            "durationSeconds": 0.0642584,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          }
+        ]
+      }
+    },
+    "hint": null
+  }
+}

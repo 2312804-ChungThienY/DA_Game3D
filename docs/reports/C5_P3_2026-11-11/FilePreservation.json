@@ -1,0 +1,10 @@
+{
+  "baselineFileCount": 3070,
+  "changed": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+    "Assets/_Project/Scripts/AI/StoneGuardian.cs",
+    "Assets/_Project/Scripts/Chapters/C5/Chapter05EditorEntry.cs"
+  ],
+  "missing": [],
+  "unexpectedChanges": []
+}

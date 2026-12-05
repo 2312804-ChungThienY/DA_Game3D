@@ -1,0 +1,57 @@
+{
+  "baselineDocuments": 2916,
+  "currentDocuments": 2967,
+  "changedExistingDocuments": [
+    {
+      "id": 27235197,
+      "type": 65,
+      "path": "Gameplay/P6/EscapeTile_1/Static_Level1_NoEarthLogic",
+      "removed": false
+    },
+    {
+      "id": 640237818,
+      "type": 1,
+      "path": "Gameplay/P6/EscapeExitTrigger/Volume",
+      "removed": false
+    },
+    {
+      "id": 640237821,
+      "type": 23,
+      "path": "Gameplay/P6/EscapeExitTrigger/Volume",
+      "removed": false
+    },
+    {
+      "id": 755622154,
+      "type": 4,
+      "path": "Gameplay/P6",
+      "removed": false
+    },
+    {
+      "id": 1281349800,
+      "type": 1,
+      "path": "Gameplay/P6/EscapeStartTrigger/Volume",
+      "removed": false
+    },
+    {
+      "id": 1281349801,
+      "type": 4,
+      "path": "Gameplay/P6/EscapeStartTrigger/Volume",
+      "removed": false
+    },
+    {
+      "id": 1281349803,
+      "type": 23,
+      "path": "Gameplay/P6/EscapeStartTrigger/Volume",
+      "removed": false
+    },
+    {
+      "id": 1864021547,
+      "type": 1,
+      "path": "Gameplay/P6/WindColumn_C5_Escape",
+      "removed": false
+    }
+  ],
+  "outsideP6": [],
+  "newDocuments": 51,
+  "sceneGuidPreserved": true
+}

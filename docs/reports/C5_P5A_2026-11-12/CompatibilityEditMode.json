@@ -1,0 +1,313 @@
+{
+  "_meta": {
+    "fastmcp": {
+      "wrap_result": true
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"2ecea8bf429b499880b2eb4c67693e00\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1794471167143,\"finished_unix_ms\":1794471170648,\"last_update_unix_ms\":1794471170648,\"progress\":{\"completed\":28,\"total\":28,\"current_test_full_name\":null,\"current_test_started_unix_ms\":null,\"last_finished_test_full_name\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)\",\"last_finished_unix_ms\":1794471170497,\"stuck_suspected\":false,\"editor_is_focused\":false,\"run_in_background\":true,\"focus_nudge_attempts\":null,\"focus_nudge_limit\":null,\"focus_nudge_status\":null,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":28,\"passed\":28,\"failed\":0,\"skipped\":0,\"durationSeconds\":0.5238244,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"FailedPhaseSaveBlocksProgressAndRetriesWithoutSkipping\",\"fullName\":\"Chapter05P5PhaseFlowTests.FailedPhaseSaveBlocksProgressAndRetriesWithoutSkipping\",\"state\":\"Passed\",\"durationSeconds\":0.0152332,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"FourPhasesRequireThreeCommittedTransitionsAndOneVictory\",\"fullName\":\"Chapter05P5PhaseFlowTests.FourPhasesRequireThreeCommittedTransitionsAndOneVictory\",\"state\":\"Passed\",\"durationSeconds\":0.0041004,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"PausedOrInvalidTimeCannotAdvanceTransition\",\"fullName\":\"Chapter05P5PhaseFlowTests.PausedOrInvalidTimeCannotAdvanceTransition\",\"state\":\"Passed\",\"durationSeconds\":0.0019587,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RestorePhaseCancelsPendingTransitionAndWaitsForArena(1)\",\"fullName\":\"Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(1)\",\"state\":\"Passed\",\"durationSeconds\":0.001807,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RestorePhaseCancelsPendingTransitionAndWaitsForArena(2)\",\"fullName\":\"Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(2)\",\"state\":\"Passed\",\"durationSeconds\":0.000741,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RestorePhaseCancelsPendingTransitionAndWaitsForArena(3)\",\"fullName\":\"Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(3)\",\"state\":\"Passed\",\"durationSeconds\":0.0007624,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RestorePhaseCancelsPendingTransitionAndWaitsForArena(4)\",\"fullName\":\"Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(4)\",\"state\":\"Passed\",\"durationSeconds\":0.0007975,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"VictoryIsUnpublishedUntilPersistenceSucceeds\",\"fullName\":\"Chapter05P5PhaseFlowTests.VictoryIsUnpublishedUntilPersistenceSucceeds\",\"state\":\"Passed\",\"durationSeconds\":0.0012166,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"BossAndEscapeCannotSkipPhaseOrVictoryRequirements\",\"fullName\":\"Chapter05P5StateCompatibilityTests.BossAndEscapeCannotSkipPhaseOrVictoryRequirements\",\"state\":\"Passed\",\"durationSeconds\":0.0363344,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DuplicateAndUnknownIntegerKeysAreRejected\",\"fullName\":\"Chapter05P5StateCompatibilityTests.DuplicateAndUnknownIntegerKeysAreRejected\",\"state\":\"Passed\",\"durationSeconds\":0.0136827,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ExistingP4WithoutIntegersStillReads\",\"fullName\":\"Chapter05P5StateCompatibilityTests.ExistingP4WithoutIntegersStillReads\",\"state\":\"Passed\",\"durationSeconds\":0.0081376,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"IntegerExportRestoreReplacesStateAndNotifiesOnce\",\"fullName\":\"Chapter05P5StateCompatibilityTests.IntegerExportRestoreReplacesStateAndNotifiesOnce\",\"state\":\"Passed\",\"durationSeconds\":0.0087582,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5AcceptsExactlyValidPhaseRange(1)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(1)\",\"state\":\"Passed\",\"durationSeconds\":0.0075216,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5AcceptsExactlyValidPhaseRange(2)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(2)\",\"state\":\"Passed\",\"durationSeconds\":0.0072516,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5AcceptsExactlyValidPhaseRange(3)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(3)\",\"state\":\"Passed\",\"durationSeconds\":0.0081666,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5AcceptsExactlyValidPhaseRange(4)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(4)\",\"state\":\"Passed\",\"durationSeconds\":0.0072627,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5RejectsInvalidPhases(0)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5RejectsInvalidPhases(0)\",\"state\":\"Passed\",\"durationSeconds\":0.0083241,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5RejectsInvalidPhases(5)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5RejectsInvalidPhases(5)\",\"state\":\"Passed\",\"durationSeconds\":0.0077366,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeC5RejectsInvalidPhases(-1)\",\"fullName\":\"Chapter05P5StateCompatibilityTests.NativeC5RejectsInvalidPhases(-1)\",\"state\":\"Passed\",\"durationSeconds\":0.0072572,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"C5CaptureRecognizesChapterWithoutChangingExistingMappings\",\"fullName\":\"Chapter05SaveCompatibilityTests.C5CaptureRecognizesChapterWithoutChangingExistingMappings\",\"state\":\"Passed\",\"durationSeconds\":0.0013149,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites\",\"fullName\":\"Chapter05SaveCompatibilityTests.C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites\",\"state\":\"Passed\",\"durationSeconds\":0.0106428,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c1\\\",\\\"02_HangLinhMach\\\",\\\"cp_kim_quy\\\")\",\"fullName\":\"Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c1\\\",\\\"02_HangLinhMach\\\",\\\"cp_kim_quy\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0032745,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c2\\\",\\\"03_GiengTroiChimLac\\\",\\\"c2_cp_arena\\\")\",\"fullName\":\"Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c2\\\",\\\"03_GiengTroiChimLac\\\",\\\"c2_cp_arena\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0023749,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)\",\"state\":\"Passed\",\"durationSeconds\":0.003023,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)\",\"state\":\"Passed\",\"durationSeconds\":0.0012895,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)\",\"state\":\"Passed\",\"durationSeconds\":0.006251,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)\",\"state\":\"Passed\",\"durationSeconds\":0.0013019,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)\",\"state\":\"Passed\",\"durationSeconds\":0.0012659,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "success": true,
+      "message": "Test job status retrieved.",
+      "error": null,
+      "data": {
+        "job_id": "2ecea8bf429b499880b2eb4c67693e00",
+        "status": "succeeded",
+        "mode": "EditMode",
+        "started_unix_ms": 1794471167143,
+        "finished_unix_ms": 1794471170648,
+        "last_update_unix_ms": 1794471170648,
+        "progress": {
+          "completed": 28,
+          "total": 28,
+          "current_test_full_name": null,
+          "current_test_started_unix_ms": null,
+          "last_finished_test_full_name": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)",
+          "last_finished_unix_ms": 1794471170497,
+          "stuck_suspected": false,
+          "editor_is_focused": false,
+          "run_in_background": true,
+          "focus_nudge_attempts": null,
+          "focus_nudge_limit": null,
+          "focus_nudge_status": null,
+          "blocked_reason": null,
+          "failures_so_far": [],
+          "failures_capped": false
+        },
+        "error": null,
+        "result": {
+          "mode": "EditMode",
+          "summary": {
+            "total": 28,
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "durationSeconds": 0.5238244,
+            "resultState": "Passed"
+          },
+          "results": [
+            {
+              "name": "FailedPhaseSaveBlocksProgressAndRetriesWithoutSkipping",
+              "fullName": "Chapter05P5PhaseFlowTests.FailedPhaseSaveBlocksProgressAndRetriesWithoutSkipping",
+              "state": "Passed",
+              "durationSeconds": 0.0152332,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FourPhasesRequireThreeCommittedTransitionsAndOneVictory",
+              "fullName": "Chapter05P5PhaseFlowTests.FourPhasesRequireThreeCommittedTransitionsAndOneVictory",
+              "state": "Passed",
+              "durationSeconds": 0.0041004,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "PausedOrInvalidTimeCannotAdvanceTransition",
+              "fullName": "Chapter05P5PhaseFlowTests.PausedOrInvalidTimeCannotAdvanceTransition",
+              "state": "Passed",
+              "durationSeconds": 0.0019587,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RestorePhaseCancelsPendingTransitionAndWaitsForArena(1)",
+              "fullName": "Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(1)",
+              "state": "Passed",
+              "durationSeconds": 0.001807,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RestorePhaseCancelsPendingTransitionAndWaitsForArena(2)",
+              "fullName": "Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(2)",
+              "state": "Passed",
+              "durationSeconds": 0.000741,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RestorePhaseCancelsPendingTransitionAndWaitsForArena(3)",
+              "fullName": "Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(3)",
+              "state": "Passed",
+              "durationSeconds": 0.0007624,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RestorePhaseCancelsPendingTransitionAndWaitsForArena(4)",
+              "fullName": "Chapter05P5PhaseFlowTests.RestorePhaseCancelsPendingTransitionAndWaitsForArena(4)",
+              "state": "Passed",
+              "durationSeconds": 0.0007975,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "VictoryIsUnpublishedUntilPersistenceSucceeds",
+              "fullName": "Chapter05P5PhaseFlowTests.VictoryIsUnpublishedUntilPersistenceSucceeds",
+              "state": "Passed",
+              "durationSeconds": 0.0012166,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "BossAndEscapeCannotSkipPhaseOrVictoryRequirements",
+              "fullName": "Chapter05P5StateCompatibilityTests.BossAndEscapeCannotSkipPhaseOrVictoryRequirements",
+              "state": "Passed",
+              "durationSeconds": 0.0363344,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "DuplicateAndUnknownIntegerKeysAreRejected",
+              "fullName": "Chapter05P5StateCompatibilityTests.DuplicateAndUnknownIntegerKeysAreRejected",
+              "state": "Passed",
+              "durationSeconds": 0.0136827,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingP4WithoutIntegersStillReads",
+              "fullName": "Chapter05P5StateCompatibilityTests.ExistingP4WithoutIntegersStillReads",
+              "state": "Passed",
+              "durationSeconds": 0.0081376,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "IntegerExportRestoreReplacesStateAndNotifiesOnce",
+              "fullName": "Chapter05P5StateCompatibilityTests.IntegerExportRestoreReplacesStateAndNotifiesOnce",
+              "state": "Passed",
+              "durationSeconds": 0.0087582,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5AcceptsExactlyValidPhaseRange(1)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(1)",
+              "state": "Passed",
+              "durationSeconds": 0.0075216,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5AcceptsExactlyValidPhaseRange(2)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(2)",
+              "state": "Passed",
+              "durationSeconds": 0.0072516,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5AcceptsExactlyValidPhaseRange(3)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(3)",
+              "state": "Passed",
+              "durationSeconds": 0.0081666,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5AcceptsExactlyValidPhaseRange(4)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5AcceptsExactlyValidPhaseRange(4)",
+              "state": "Passed",
+              "durationSeconds": 0.0072627,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5RejectsInvalidPhases(0)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5RejectsInvalidPhases(0)",
+              "state": "Passed",
+              "durationSeconds": 0.0083241,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5RejectsInvalidPhases(5)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5RejectsInvalidPhases(5)",
+              "state": "Passed",
+              "durationSeconds": 0.0077366,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NativeC5RejectsInvalidPhases(-1)",
+              "fullName": "Chapter05P5StateCompatibilityTests.NativeC5RejectsInvalidPhases(-1)",
+              "state": "Passed",
+              "durationSeconds": 0.0072572,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "C5CaptureRecognizesChapterWithoutChangingExistingMappings",
+              "fullName": "Chapter05SaveCompatibilityTests.C5CaptureRecognizesChapterWithoutChangingExistingMappings",
+              "state": "Passed",
+              "durationSeconds": 0.0013149,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites",
+              "fullName": "Chapter05SaveCompatibilityTests.C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites",
+              "state": "Passed",
+              "durationSeconds": 0.0106428,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingNativeChapterSavesStillReadAndRoundTrip(\"c1\",\"02_HangLinhMach\",\"cp_kim_quy\")",
+              "fullName": "Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\"c1\",\"02_HangLinhMach\",\"cp_kim_quy\")",
+              "state": "Passed",
+              "durationSeconds": 0.0032745,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingNativeChapterSavesStillReadAndRoundTrip(\"c2\",\"03_GiengTroiChimLac\",\"c2_cp_arena\")",
+              "fullName": "Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\"c2\",\"03_GiengTroiChimLac\",\"c2_cp_arena\")",
+              "state": "Passed",
+              "durationSeconds": 0.0023749,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)",
+              "state": "Passed",
+              "durationSeconds": 0.003023,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)",
+              "state": "Passed",
+              "durationSeconds": 0.0012895,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)",
+              "state": "Passed",
+              "durationSeconds": 0.006251,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)",
+              "state": "Passed",
+              "durationSeconds": 0.0013019,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)",
+              "state": "Passed",
+              "durationSeconds": 0.0012659,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            }
+          ]
+        }
+      },
+      "hint": null
+    }
+  },
+  "isError": false
+}

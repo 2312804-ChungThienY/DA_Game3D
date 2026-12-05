@@ -1,0 +1,46 @@
+{
+  "baselineFiles": 3441,
+  "changedAfterRefresh": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+    "Assets/_Project/Scripts/Chapters/C5/BossHacSuongVuong.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P5SceneContractTests.cs",
+    "Assets/_Project/Tests/Chapter05P5Probe.cs"
+  ],
+  "sameExpectedChangesAfterRefresh": true,
+  "newAssets": [
+    "Assets/_Project/Tests/Chapter05P5BProbe.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P5BContractTests.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongAirPhase.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongAttackZone.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongCombatPhase.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongFocusTarget.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongFogOrb.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongLightDome.cs",
+    "Assets/_Project/Scripts/Chapters/C5/HacSuongShieldPhase.cs",
+    "Assets/_Project/Materials/Blockout/C5/M_BO_P5_Dome.mat",
+    "Assets/_Project/Materials/Blockout/C5/M_BO_P5_Orb.mat",
+    "Assets/_Project/Materials/Blockout/C5/M_BO_P5_Shield.mat",
+    "Assets/_Project/Materials/Blockout/C5/M_BO_P5_Telegraph.mat",
+    "Assets/_Project/Materials/Blockout/C5/M_BO_P5_Water_Static.mat",
+    "Assets/_Project/Materials/Blockout/C5/M_BO_P5_Weak.mat"
+  ],
+  "missingMeta": [],
+  "historicalReportsRestored": [
+    {
+      "group": "C5_P1_2026-11-11",
+      "exact": true
+    },
+    {
+      "group": "C5_P3_2026-11-11",
+      "exact": true
+    },
+    {
+      "group": "C5_P4_2026-11-11",
+      "exact": true
+    },
+    {
+      "group": "C5_P5A_2026-11-12",
+      "exact": true
+    }
+  ]
+}

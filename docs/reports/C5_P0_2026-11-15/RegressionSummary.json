@@ -1,0 +1,72 @@
+[
+  {
+    "probe": "C1C2",
+    "checks": 26,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "Continue",
+    "checks": 19,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P1Content",
+    "checks": 70,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P1Interaction",
+    "checks": 25,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P1Combat",
+    "checks": 92,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P3",
+    "checks": 146,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P4",
+    "checks": 92,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P5A",
+    "checks": 69,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P5B",
+    "checks": 113,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "probe": "P6",
+    "checks": 90,
+    "failures": [],
+    "errors": [],
+    "warnings": []
+  }
+]

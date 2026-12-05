@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_Ending2_03
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "L\u1EDDi ti\u1EC5n c\u1EE7a b\u1ED1n Linh Th\u1EA7n"
+  body: "Kim Quy, Chim L\u1EA1c, S\u01A1n Tinh v\xE0 Th\u1EE7y Tinh hi\u1EC7n ra
+    ti\u1EC5n An. \xC1nh s\xE1ng c\u1EE7a b\u1ED1n Linh Th\u1EA7n n\u1ED1i th\xE0nh
+    con \u0111\u01B0\u1EDDng tr\u1EDF v\u1EC1."
+  image: {fileID: 0}

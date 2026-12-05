@@ -1,0 +1,120 @@
+--- Assets/_Project/Scripts/Core/WorldIds.cs
++++ Assets/_Project/Scripts/Core/WorldIds.cs
+@@ -42,7 +42,7 @@
+             "c2_pickup_la_cam_01", "c2_pickup_linh_chi_01", "c2_pickup_linh_chi_02") },
+         { StateSet.Seals, Set(SealGarden) },
+         { StateSet.Doors, Set(DoorKimQuy, "c2_door_arena") },
+-        { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac") },
++        { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac", "c5_boss_hac_suong") },
+         { StateSet.BossTools, Set("c2_tool_long_gio_lon") },
+         { StateSet.Abilities, Set(MovementKit, AbilityWind, AbilityEarth, AbilityWater) },
+         { StateSet.Lore, Set("c1_lore_1", "c1_lore_2", "c1_lore_3",
+@@ -65,8 +65,13 @@
+         { "cp_truoc_dan", "02_HangLinhMach" }, { "cp_kim_quy", "02_HangLinhMach" },
+         { "c2_cp_start", "03_GiengTroiChimLac" }, { "c2_cp_mid", "03_GiengTroiChimLac" },
+         { "c2_cp_arena", "03_GiengTroiChimLac" },
+-        { "c5_cp_altar", "06_TrucLinhMach" }
++        { "c5_cp_altar", "06_TrucLinhMach" },
++        { "c5_cp_boss", "06_TrucLinhMach" }, { "c5_cp_escape", "06_TrucLinhMach" }
+     };
++
++    // Only the implemented C5 phase key is registered; no Earth/Water state is invented.
++    public static bool IsKnownIntKey(string key) => key == "c5_boss_phase";
++    public static bool IsValidIntValue(string key, int value) => IsKnownIntKey(key) && value >= 1 && value <= 4;
+ 
+     public static bool IsKnown(StateSet set, string id)
+     {
+--- Assets/_Project/Scripts/Core/WorldStateStore.cs
++++ Assets/_Project/Scripts/Core/WorldStateStore.cs
+@@ -12,6 +12,8 @@
+     public const string MirrorPuzzleId = "pz_guong_01";
+ 
+     private readonly Dictionary<StateSet, HashSet<string>> sets = new Dictionary<StateSet, HashSet<string>>();
++
++    private readonly Dictionary<string, int> ints = new Dictionary<string, int>(StringComparer.Ordinal);
+ 
+     public event Action Changed;
+     // Replacing a snapshot differs from an unrelated addition during a puzzle attempt.
+@@ -48,6 +50,30 @@
+     }
+     internal void PublishChange()=>Changed?.Invoke();
+ 
++    public int GetInt(string key, int fallback = 0) =>
++        key != null && ints.TryGetValue(key, out int value) ? value : fallback;
++
++    public void SetInt(string key, int value)
++    {
++        if (!TrySetInt(key, value, out bool changed))
++        {
++            Debug.LogError($"Invalid world integer: {key}={value}", this);
++            return;
++        }
++        if (changed) PublishChange();
++    }
++
++    // Like TryAddBatch, defer notification until a scene transaction saves successfully.
++    internal bool TrySetInt(string key, int value, out bool changed)
++    {
++        changed = false;
++        if (!WorldIds.IsValidIntValue(key, value)) return false;
++        if (ints.TryGetValue(key, out int current) && current == value) return true;
++        ints[key] = value;
++        changed = true;
++        return true;
++    }
++
+     public WorldSnapshot Export()
+     {
+         WorldSnapshot snapshot = new WorldSnapshot();
+@@ -58,6 +84,8 @@
+             ids.Sort(StringComparer.Ordinal);
+             snapshot.sets.Add(new StringSetDto { set = pair.Key.ToString(), ids = ids });
+         }
++        foreach (string key in new SortedSet<string>(ints.Keys, StringComparer.Ordinal))
++            snapshot.ints.Add(new IntEntryDto { key = key, value = ints[key] });
+         return snapshot;
+     }
+ 
+@@ -66,6 +94,7 @@
+     {
+         unchecked { RestoreVersion++; }
+         foreach (HashSet<string> set in sets.Values) set.Clear();
++        ints.Clear();
+ 
+         if (snapshot != null && snapshot.sets != null)
+         {
+@@ -76,6 +105,11 @@
+                     if (WorldIds.IsKnown(set, id)) GetSet(set).Add(id);
+             }
+         }
++
++        if (snapshot != null && snapshot.ints != null)
++            foreach (IntEntryDto entry in snapshot.ints)
++                if (entry != null && WorldIds.IsValidIntValue(entry.key, entry.value))
++                    ints[entry.key] = entry.value;
+ 
+         Changed?.Invoke();
+     }
+--- Assets/_Project/Scripts/Save/SaveService.cs
++++ Assets/_Project/Scripts/Save/SaveService.cs
+@@ -467,6 +467,20 @@
+ 
+         if (data.sceneName == "06_TrucLinhMach")
+         {
++            var integerKeys = new HashSet<string>(StringComparer.Ordinal);
++            int bossPhase = 0;
++            if (w.ints != null) foreach (IntEntryDto entry in w.ints)
++            {
++                if (entry == null || !WorldIds.IsValidIntValue(entry.key, entry.value) || !integerKeys.Add(entry.key))
++                { reason = "C5 integer state"; return false; }
++                if (entry.key == "c5_boss_phase") bossPhase = entry.value;
++            }
++            bool bossDefeated = w.Get(StateSet.Bosses).Contains("c5_boss_hac_suong");
++            if ((bossPhase != 0 && !puzzles.Contains("c5_pz_trong_bon_vanh")) ||
++                (bossDefeated && bossPhase != 4) ||
++                (data.checkpointId == "c5_cp_boss" && bossPhase == 0) ||
++                (data.checkpointId == "c5_cp_escape" && !bossDefeated))
++            { reason = "C5 boss phase/checkpoint prerequisites"; return false; }
+             bool placed = puzzles.Contains("c5_relics_placed");
+             bool grand = puzzles.Contains("c5_dai_van_dap");
+             bool rings = puzzles.Contains("c5_pz_trong_bon_vanh");

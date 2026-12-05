@@ -1,0 +1,46 @@
+{
+  "baselineFiles": 3518,
+  "changedBaselineFiles": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+    "Assets/_Project/Scripts/Core/WorldIds.cs",
+    "Assets/_Project/Scripts/Save/SaveService.cs",
+    "Assets/_Project/Tests/Chapter05P1CombatProbe.cs",
+    "Assets/_Project/Tests/Chapter05P6Probe.cs"
+  ],
+  "unexpectedChangedBaselineFiles": [],
+  "restoredAutomaticChangesToExactBaseline": [
+    "Assets/A31 - Noto Sans/NotoSans-Italic-VariableFont_wdth,wght SDF.asset",
+    "Assets/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset",
+    "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+  ],
+  "originalP1P3P4ReportsRestored": true,
+  "documentationComparedToOriginalBackups": [
+    "docs/PROJECT_STATUS.md",
+    "docs/CURRENT_ARCHITECTURE.md",
+    "docs/REQUIREMENTS_MATRIX.md",
+    "docs/PROJECT_MEMORY.md"
+  ],
+  "newAssetsAndMetas": [
+    "Assets/_Project/Tests/Chapter05P1ContentProbe.cs",
+    "Assets/_Project/Tests/Chapter05P1ContentProbe.cs.meta",
+    "Assets/_Project/Tests/Chapter05P1InteractionProbe.cs",
+    "Assets/_Project/Tests/Chapter05P1InteractionProbe.cs.meta",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P1ContentContractTests.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P1ContentContractTests.cs.meta",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P1SaveCompatibilityTests.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P1SaveCompatibilityTests.cs.meta",
+    "Assets/_Project/Scripts/Chapters/C5/Chapter05P1Interaction.cs",
+    "Assets/_Project/Scripts/Chapters/C5/Chapter05P1Interaction.cs.meta",
+    "Assets/_Project/Scripts/Chapters/C5/Chapter05P1Progress.cs",
+    "Assets/_Project/Scripts/Chapters/C5/Chapter05P1Progress.cs.meta",
+    "Assets/_Project/Data/Chapters/C5/P1.meta",
+    "Assets/_Project/Data/Chapters/C5/P1/LR_C5_P1.asset",
+    "Assets/_Project/Data/Chapters/C5/P1/LR_C5_P1.asset.meta",
+    "Assets/_Project/Data/Chapters/C5/P1/QZ_C5_P1.asset",
+    "Assets/_Project/Data/Chapters/C5/P1/QZ_C5_P1.asset.meta"
+  ],
+  "newAssetFileCount": 17,
+  "missingMeta": [],
+  "allPriorReportsExactlyPreserved": true,
+  "fontsMatchInitialBytesAfterAssetRefresh": true
+}

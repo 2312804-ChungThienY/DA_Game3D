@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "message": "Retrieved 1 log entries.",
+  "data": {
+    "cursor": 0,
+    "pageSize": 100,
+    "nextCursor": null,
+    "truncated": false,
+    "total": 1,
+    "items": [
+      {
+        "type": "Warning",
+        "message": "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Unexpected receive error: WebSocket is not initialised",
+        "file": "./Packages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs",
+        "line": 45,
+        "stackTrace": "UnityEngine.Debug:LogWarning (object)\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./Packages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<ReceiveLoopAsync>d__41:MoveNext () (at ./Packages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:404)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleMessageAsync>d__43:MoveNext () (at ./Packages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:485)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleExecuteAsync>d__48:MoveNext () (at ./Packages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:664)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n"
+      }
+    ]
+  }
+}

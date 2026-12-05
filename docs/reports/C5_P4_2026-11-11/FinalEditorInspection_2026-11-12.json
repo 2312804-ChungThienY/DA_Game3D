@@ -1,0 +1,27 @@
+{
+  "scene": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+  "guid": "cb0f2673ea0309d448bbcce55663667b",
+  "dirty": false,
+  "play": false,
+  "compiling": false,
+  "prefabStage": false,
+  "rootCount": 6,
+  "p4ObjectCount": 108,
+  "missingScripts": 0,
+  "personalSaveFiles": [
+    {
+      "name": "save_v1.json",
+      "exists": false
+    },
+    {
+      "name": "save_v1.json.bak",
+      "exists": false
+    },
+    {
+      "name": "save_v1.json.tmp",
+      "exists": false
+    }
+  ],
+  "defaultC5EditorSlot": "SourceAssets/TestSaves/C5_P4/C5_P4_Editor.json",
+  "c5InBuild": false
+}

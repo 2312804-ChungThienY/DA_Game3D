@@ -1,0 +1,11 @@
+{
+  "outsideP1OnlyLoreCatalogReferencesAndC5HelpText": true,
+  "unexpectedOutsideP1": [],
+  "geometryP2ThroughP6Unchanged": true,
+  "sceneGuidPreserved": true,
+  "existingP1CombatObjectsUnchanged": true,
+  "unexpectedExistingP1Changes": [],
+  "allNewSceneDocumentsUnderP1": true,
+  "newOutsideP1": [],
+  "sharedDeltaEqualsApprovedProposal": true
+}

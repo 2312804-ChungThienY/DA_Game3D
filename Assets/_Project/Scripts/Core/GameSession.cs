@@ -81,10 +81,27 @@ public class GameSession : MonoBehaviour
     public void Respawn()
     {
         // Tải lại toàn bộ scene của bản lưu rồi áp bản lưu: không trộn trạng thái phiên cũ.
-        if (SaveService.TryReadSaved(out SaveData data) && CanLoadScene(data.sceneName))
+        bool chapterFive = SceneManager.GetActiveScene().name == "06_TrucLinhMach";
+        if (SaveService.TryReadSaved(out SaveData data) && CanLoadScene(data.sceneName) &&
+            (!chapterFive || data.sceneName == "06_TrucLinhMach"))
             LoadScene(data.sceneName, true);
         else
+        {
+            if (chapterFive)
+            {
+                Debug.LogWarning("C5: không có snapshot checkpoint hợp lệ để hồi sinh.", this);
+                return;
+            }
+#if UNITY_EDITOR
+            // A missing/corrupt C5 slot must not restart with unsaved or personal state.
+            if (SaveService.EditorC5SlotSelected)
+            {
+                Debug.LogWarning("C5: không có snapshot checkpoint hợp lệ để hồi sinh.", this);
+                return;
+            }
+#endif
             LoadScene(SceneManager.GetActiveScene().name, false);
+        }
     }
 
     // Chuyển chương: mang toàn bộ trạng thái (năng lực, tri thức, túi) sang scene mới,
@@ -211,6 +228,11 @@ public class GameSession : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode != LoadSceneMode.Single) return;
+#if UNITY_EDITOR
+        // Explicit C1/C2 entry restores their original personal-save routing.
+        if (scene.name == FirstChapterScene || scene.name == SecondChapterScene)
+            SaveService.LeaveEditorC5Slot();
+#endif
 
         StopAllCoroutines();
         uiOwners.Clear();

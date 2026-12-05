@@ -1,0 +1,76 @@
+--- a/Assets/_Project/Scripts/Core/WorldIds.cs
++++ b/Assets/_Project/Scripts/Core/WorldIds.cs
+@@ -52,7 +52,7 @@
+             "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2") },
+         { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
+             "c5_qz_dai_1", "c5_qz_dai_2", "c5_qz_dai_3", "c5_qz_dai_4", "c5_qz_dai_5", "c5_qz_coi_nguon_1", "c5_qz_coi_nguon_2") },
+-        { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2,"hidden_memory_ring") }
++        { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2,"hidden_memory_ring","ending_1_seen","ending_2_seen") }
+     };
+ 
+     static WorldIds(){foreach(string id in Known[StateSet.QuizAnswered])Known[StateSet.Flags].Add("quiz_wrong_"+id);}
+--- a/Assets/_Project/Scripts/Save/SaveService.cs
++++ b/Assets/_Project/Scripts/Save/SaveService.cs
+@@ -78,7 +78,37 @@
+ 
+     public static bool HasValidSave() => TryReadSaved(out _);
+ 
+-    public static bool TryReadSaved(out SaveData data) => TryRead(SavePath, out data) || TryRead(BackupPath, out data);
++#if UNITY_EDITOR
++    private static string editorContinueTestPath;
++    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
++    private static void ResetEditorContinueTestSlot() => editorContinueTestPath = null;
++    // Read-only routing for explicit Editor Continue tests. Writers keep their own slot.
++    public static bool UseEditorContinueTestSlot(string fileName)
++    {
++        if (string.IsNullOrEmpty(fileName) || Path.GetFileName(fileName) != fileName ||
++            !fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) return false;
++        string candidate = Path.GetFullPath(Path.Combine(Application.dataPath,
++            "../SourceAssets/TestSaves/C5_P4/", fileName));
++        if (!(TryRead(candidate, out SaveData data) || TryRead(candidate + ".bak", out data)) ||
++            data.chapterId != "c5" || data.sceneName != "06_TrucLinhMach") return false;
++        editorContinueTestPath = candidate;
++        return true;
++    }
++    public static void ClearEditorContinueTestSlot() => editorContinueTestPath = null;
++#endif
++    public static bool TryReadSaved(out SaveData data)
++    {
++#if UNITY_EDITOR
++        if (!string.IsNullOrEmpty(editorContinueTestPath))
++        {
++            bool read = TryRead(editorContinueTestPath, out data) || TryRead(editorContinueTestPath + ".bak", out data);
++            if (read && data.chapterId == "c5" && data.sceneName == "06_TrucLinhMach") return true;
++            data = null;
++            return false;
++        }
++#endif
++        return TryRead(SavePath, out data) || TryRead(BackupPath, out data);
++    }
+ 
+     // Chơi mới: xóa ô lưu chính, bản sao lưu và file tạm.
+     public static void DeleteSaveFiles()
+@@ -481,6 +511,11 @@
+                 (data.checkpointId == "c5_cp_boss" && bossPhase == 0) ||
+                 (data.checkpointId == "c5_cp_escape" && !bossDefeated))
+             { reason = "C5 boss phase/checkpoint prerequisites"; return false; }
++            bool ending1 = w.Get(StateSet.Flags).Contains("ending_1_seen");
++            bool ending2 = w.Get(StateSet.Flags).Contains("ending_2_seen");
++            if (((ending1 || ending2) && !bossDefeated) ||
++                (ending2 && !w.Get(StateSet.Flags).Contains("hidden_memory_ring")))
++            { reason = "C5 ending prerequisites"; return false; }
+             bool placed = puzzles.Contains("c5_relics_placed");
+             bool grand = puzzles.Contains("c5_dai_van_dap");
+             bool rings = puzzles.Contains("c5_pz_trong_bon_vanh");
+--- a/ProjectSettings/EditorBuildSettings.asset
++++ b/ProjectSettings/EditorBuildSettings.asset
+@@ -17,6 +17,9 @@
+   - enabled: 1
+     path: Assets/_Project/Scenes/03_GiengTroiChimLac.unity
+     guid: a5f4cede6d8864d488f0800cdb021cf3
++  - enabled: 1
++    path: Assets/_Project/Scenes/06_TrucLinhMach.unity
++    guid: cb0f2673ea0309d448bbcce55663667b
+   m_configObjects:
+     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 5e6a5a87de4955a4496d4037b67e7727, type: 3}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_C5_Dai_4
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c5_qz_dai_4
+  tag: 0
+  question: "Gi\u1ED7 T\u1ED5 H\xF9ng V\u01B0\u01A1ng \u0111\u01B0\u1EE3c t\u1ED5
+    ch\u1EE9c v\xE0o ng\xE0y n\xE0o theo \xE2m l\u1ECBch?"
+  options:
+  - "M\xF9ng 1 th\xE1ng Gi\xEAng"
+  - "R\u1EB1m th\xE1ng T\xE1m"
+  - "M\xF9ng 5 th\xE1ng N\u0103m"
+  - "M\xF9ng 10 th\xE1ng Ba"
+  correctIndex: 3
+  explanation: "Ng\xE0y Gi\u1ED7 T\u1ED5 H\xF9ng V\u01B0\u01A1ng l\xE0 m\xF9ng 10
+    th\xE1ng 3 \xE2m l\u1ECBch."
+  relatedLore: {fileID: 11400000, guid: 298570cf69f482341b035c3599414af1, type: 2}
+  sourceRef: "https://vietnamtourism.vn/en/index.php/about/items/2847 | https://ich.unesco.org/en/decisions/7.COM/11.36
+    | https://baotanglichsu.vn/vi/Articles/4043/68967/nha-nuoc-van-lang-au-lac.html
+    | \u0111\u1ED1i chi\u1EBFu 11/11/2026"
+  verified: 1

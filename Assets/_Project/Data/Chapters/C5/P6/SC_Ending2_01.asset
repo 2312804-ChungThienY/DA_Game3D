@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_Ending2_01
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "K\xFD \u1EE8c Kh\xF4ng T\u1EAFt \u2014 V\xE0nh th\u1EE9 n\u0103m"
+  body: "V\xE0nh K\xFD \u1EE8c h\xF2a v\xE0o b\u1ED1n v\xE0nh Tr\u1ED1ng \u0110\u1ED3ng.
+    C\u1ED5 v\u1EADt \u0111\u01B0\u1EE3c ph\u1EE5c d\u1EF1ng \u0111\u1EE7 n\u0103m
+    v\xE0nh, ti\u1EBFng tr\u1ED1ng mang theo nh\u1EEFng \u0111i\u1EC1u An \u0111\xE3
+    t\xECm l\u1EA1i."
+  image: {fileID: 0}

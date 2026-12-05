@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_C5_Dai_1
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c5_qz_dai_1
+  tag: 0
+  question: "Theo bia v\u1EC1 tr\u1ED1ng Ng\u1ECDc L\u0169 \u1EDF ch\u01B0\u01A1ng
+    Chim L\u1EA1c, h\u1ECDa ti\u1EBFt \u1EDF t\xE2m m\u1EB7t tr\u1ED1ng \u0111\u01B0\u1EE3c
+    gi\u1EDBi thi\u1EC7u nh\u01B0 bi\u1EC3u t\u01B0\u1EE3ng n\xE0o?"
+  options:
+  - "D\xE3y n\xFAi"
+  - "M\u1EB7t tr\u1EDDi"
+  - "C\u1EEDa hang"
+  - "D\xF2ng s\xF4ng"
+  correctIndex: 1
+  explanation: "H\xECnh ng\xF4i sao nhi\u1EC1u tia \u1EDF t\xE2m m\u1EB7t tr\u1ED1ng
+    Ng\u1ECDc L\u0169 \u0111\u01B0\u1EE3c gi\u1EDBi thi\u1EC7u nh\u01B0 bi\u1EC3u
+    t\u01B0\u1EE3ng m\u1EB7t tr\u1EDDi."
+  relatedLore: {fileID: 11400000, guid: a83df9a73a6e9af43b9d6050b5a3a63f, type: 2}
+  sourceRef: "Bia c2_lore_p2 \u0111\xE3 \u0111\u1ED1i chi\u1EBFu 05/11/2026; B\u1EA3o
+    t\xE0ng L\u1ECBch s\u1EED Qu\u1ED1c gia, b\xE0i nghi\xEAn c\u1EE9u nh\xF3m b\u1EA3o
+    v\u1EADt \u0110\xF4ng S\u01A1n (sourceRef tr\xEAn bia)."
+  verified: 1

@@ -1,0 +1,105 @@
+{
+  "baselineDocuments": 2772,
+  "currentDocuments": 2844,
+  "changedExistingDocuments": [
+    {
+      "id": 146506773,
+      "type": 4,
+      "path": "Gameplay/P5",
+      "removed": false
+    },
+    {
+      "id": 620639882,
+      "type": 1,
+      "path": "Gameplay/P5/CP_C5_Boss/Volume",
+      "removed": false
+    },
+    {
+      "id": 726598712,
+      "type": 4,
+      "path": "Gameplay/P5/Shrine_C5_Boss",
+      "removed": false
+    },
+    {
+      "id": 813237155,
+      "type": 1,
+      "path": "Gameplay/P5/Boss_HacSuongVuong",
+      "removed": false
+    },
+    {
+      "id": 813237156,
+      "type": 4,
+      "path": "Gameplay/P5/Boss_HacSuongVuong",
+      "removed": false
+    },
+    {
+      "id": 1242455282,
+      "type": 1,
+      "path": "Gameplay/P5/ArenaGate_C5/Volume",
+      "removed": false
+    },
+    {
+      "id": 1242455283,
+      "type": 4,
+      "path": "Gameplay/P5/ArenaGate_C5/Volume",
+      "removed": false
+    },
+    {
+      "id": 1242455284,
+      "type": 65,
+      "path": "Gameplay/P5/ArenaGate_C5/Volume",
+      "removed": false
+    },
+    {
+      "id": 1249018272,
+      "type": 4,
+      "path": "Gameplay/P5/Gate_C5_North",
+      "removed": false
+    },
+    {
+      "id": 1671330356,
+      "type": 1,
+      "path": "Gameplay/P5/HacSuong_Core",
+      "removed": false
+    },
+    {
+      "id": 1827778483,
+      "type": 1,
+      "path": "Gameplay/P5/CP_C5_Boss",
+      "removed": false
+    },
+    {
+      "id": 1827778484,
+      "type": 4,
+      "path": "Gameplay/P5/CP_C5_Boss",
+      "removed": false
+    },
+    {
+      "id": 1940413969,
+      "type": 4,
+      "path": "Gameplay/P5/LightDome_KimQuy",
+      "removed": false
+    },
+    {
+      "id": 1998626996,
+      "type": 4,
+      "path": "Gameplay/P5/Gate_C5_Back",
+      "removed": false
+    },
+    {
+      "id": 2031526171,
+      "type": 4,
+      "path": "Gameplay/P5/WindColumn_C5_Boss",
+      "removed": false
+    },
+    {
+      "id": 2090036644,
+      "type": 4,
+      "path": "Gameplay/P5/BossTile_N",
+      "removed": false
+    }
+  ],
+  "outsideP5": [],
+  "newDocuments": 72,
+  "sceneGuidPreserved": true
+}

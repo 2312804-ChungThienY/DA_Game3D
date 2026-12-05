@@ -1,0 +1,242 @@
+{
+  "boundsChecks": [
+    {
+      "path": "World_Geometry/P1_CuaLinhMach/Floor",
+      "pass": true,
+      "min": [
+        -3.0,
+        -0.5,
+        0.0
+      ],
+      "max": [
+        3.0,
+        0.0,
+        40.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P1_CuaLinhMach/Ceiling",
+      "pass": true,
+      "min": [
+        -3.0,
+        5.0,
+        0.0
+      ],
+      "max": [
+        3.0,
+        5.5,
+        40.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P1_CuaLinhMach/Ledge_East_Y2",
+      "pass": true,
+      "min": [
+        3.0,
+        -0.5,
+        30.0
+      ],
+      "max": [
+        5.0,
+        2.0,
+        33.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P2_CauTuLinh/Floor_Entry",
+      "pass": true,
+      "min": [
+        -8.0,
+        -0.5,
+        42.0
+      ],
+      "max": [
+        8.0,
+        0.0,
+        46.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P2_CauTuLinh/PoolBed_YMinus3",
+      "pass": true,
+      "min": [
+        -8.0,
+        -3.5,
+        46.0
+      ],
+      "max": [
+        8.0,
+        -3.0,
+        60.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P2_CauTuLinh/Plat_C5_Mid",
+      "pass": true,
+      "min": [
+        -2.0,
+        -3.0,
+        58.0
+      ],
+      "max": [
+        2.0,
+        2.0,
+        62.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P2_CauTuLinh/Ledge_C5_Exit",
+      "pass": true,
+      "min": [
+        -3.0,
+        -3.5,
+        62.0
+      ],
+      "max": [
+        3.0,
+        7.0,
+        66.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P3_ChienLuy/Floor",
+      "pass": true,
+      "min": [
+        -9.000001,
+        6.5,
+        68.0
+      ],
+      "max": [
+        9.000001,
+        7.0,
+        86.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P3_ChienLuy/Thrower_Platform_Y9",
+      "pass": true,
+      "min": [
+        7.0,
+        6.5,
+        76.0
+      ],
+      "max": [
+        9.0,
+        9.0,
+        79.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P4_DanDongTe/Floor",
+      "pass": true,
+      "min": [
+        -8.0,
+        6.5,
+        88.0
+      ],
+      "max": [
+        8.0,
+        7.0,
+        104.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P5_LoiHacSuong/Floor_P5_Annulus_R12_PoolR4",
+      "pass": true,
+      "min": [
+        -12.0,
+        4.5,
+        106.0
+      ],
+      "max": [
+        12.0,
+        7.0,
+        130.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P5_LoiHacSuong/PoolBed_R4_Y5",
+      "pass": true,
+      "min": [
+        -4.0,
+        4.5,
+        114.0
+      ],
+      "max": [
+        4.000001,
+        5.0,
+        122.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P6_LoiLenMatDat/Floor_156_Y5",
+      "pass": true,
+      "min": [
+        -3.0,
+        4.5,
+        156.0
+      ],
+      "max": [
+        3.0,
+        5.0,
+        162.0
+      ]
+    },
+    {
+      "path": "World_Geometry/P6_LoiLenMatDat/E2_Wall_Height2_Z152",
+      "pass": true,
+      "min": [
+        -3.0,
+        7.0,
+        151.75
+      ],
+      "max": [
+        3.0,
+        9.0,
+        152.25
+      ]
+    },
+    {
+      "path": "World_Geometry/P6_LoiLenMatDat/ExitLedge_Y17",
+      "pass": true,
+      "min": [
+        -3.0,
+        16.5,
+        168.0
+      ],
+      "max": [
+        3.0,
+        17.0,
+        172.0
+      ]
+    },
+    {
+      "path": "Gameplay/KillZone_C5",
+      "pass": true,
+      "min": [
+        -20.0,
+        -10.0,
+        -15.0
+      ],
+      "max": [
+        20.0,
+        -6.0,
+        185.0
+      ]
+    }
+  ],
+  "ramps": [
+    {
+      "x": -6.0,
+      "pass": true,
+      "y": 6.333333
+    },
+    {
+      "x": 6.0,
+      "pass": true,
+      "y": 6.33333349
+    }
+  ],
+  "poolHole": true,
+  "errors": []
+}

@@ -1,0 +1,9 @@
+{
+  "baselineFileCount": 3066,
+  "changed": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+    "Assets/_Project/Tests/Chapter05TraversalProbe.cs"
+  ],
+  "missing": [],
+  "unexpectedChanges": []
+}

@@ -1,0 +1,5 @@
+{
+  "nativeColliderBlocksBefore": 190,
+  "changedColliderBlocks": [],
+  "note": "P3 trigger width changes via its Transform; original collider fields remain unchanged. Linked prefab colliders are covered by protected snapshot/prefab hashes."
+}

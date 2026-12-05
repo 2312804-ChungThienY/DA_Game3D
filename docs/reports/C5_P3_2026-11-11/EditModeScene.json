@@ -1,0 +1,51 @@
+{
+  "scene": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+  "dirty": false,
+  "protectedObjects": 850,
+  "componentsCompared": 1674,
+  "protectedDifferences": [],
+  "missingScripts": 0,
+  "crossSceneReferences": [],
+  "navFloorSamples": 74,
+  "navFloorFailures": [],
+  "spawnPaths": [
+    {
+      "name": "Wave1_HacAnh_A",
+      "complete": true
+    },
+    {
+      "name": "Wave1_HacAnh_B",
+      "complete": true
+    },
+    {
+      "name": "Wave2_HacAnh_A",
+      "complete": true
+    },
+    {
+      "name": "Wave2_HacAnh_B",
+      "complete": true
+    }
+  ],
+  "templates": [
+    {
+      "name": "PF_C5_P3_HacAnh",
+      "active": false,
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Chapters/C5/PF_C5_P3_HacAnh.prefab"
+    },
+    {
+      "name": "PF_C5_P3_HacAnhNem",
+      "active": false,
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Chapters/C5/PF_C5_P3_HacAnhNem.prefab"
+    },
+    {
+      "name": "PF_C5_P3_HoVeDa",
+      "active": false,
+      "linked": true,
+      "source": "Assets/_Project/Prefabs/Chapters/C5/PF_C5_P3_HoVeDa.prefab"
+    }
+  ],
+  "armoredSlotMissing": true,
+  "rootCount": 6
+}

@@ -1,0 +1,18 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":true,\"message\":\"Retrieved 3 log entries.\",\"data\":[\"Không lưu được game: Sharing violation on path D:\\\\Unity\\\\DA_Game3D\\\\SourceAssets\\\\TestSaves\\\\C5_P4\\\\P4_28e9393ec4c04da08c99208343f4b420.json.tmp\",\"Không lưu được game: Sharing violation on path D:\\\\Unity\\\\DA_Game3D\\\\SourceAssets\\\\TestSaves\\\\C5_P4\\\\P4_28e9393ec4c04da08c99208343f4b420.json.tmp\",\"Không lưu được game: Sharing violation on path D:\\\\Unity\\\\DA_Game3D\\\\SourceAssets\\\\TestSaves\\\\C5_P4\\\\P4_28e9393ec4c04da08c99208343f4b420.json.tmp\"]}"
+    }
+  ],
+  "structuredContent": {
+    "success": true,
+    "message": "Retrieved 3 log entries.",
+    "data": [
+      "Không lưu được game: Sharing violation on path D:\\Unity\\DA_Game3D\\SourceAssets\\TestSaves\\C5_P4\\P4_28e9393ec4c04da08c99208343f4b420.json.tmp",
+      "Không lưu được game: Sharing violation on path D:\\Unity\\DA_Game3D\\SourceAssets\\TestSaves\\C5_P4\\P4_28e9393ec4c04da08c99208343f4b420.json.tmp",
+      "Không lưu được game: Sharing violation on path D:\\Unity\\DA_Game3D\\SourceAssets\\TestSaves\\C5_P4\\P4_28e9393ec4c04da08c99208343f4b420.json.tmp"
+    ]
+  },
+  "isError": false
+}

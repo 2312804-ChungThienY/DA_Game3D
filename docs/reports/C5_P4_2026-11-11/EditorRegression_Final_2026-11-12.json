@@ -1,0 +1,286 @@
+{
+  "_meta": {
+    "fastmcp": {
+      "wrap_result": true
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"5961df20afdd4899aac6e6a6b6d2892d\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1794470086557,\"finished_unix_ms\":1794470090990,\"last_update_unix_ms\":1794470090990,\"progress\":{\"completed\":25,\"total\":25,\"current_test_full_name\":null,\"current_test_started_unix_ms\":null,\"last_finished_test_full_name\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)\",\"last_finished_unix_ms\":1794470090923,\"stuck_suspected\":false,\"editor_is_focused\":false,\"run_in_background\":true,\"focus_nudge_attempts\":null,\"focus_nudge_limit\":null,\"focus_nudge_status\":null,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":25,\"passed\":25,\"failed\":0,\"skipped\":0,\"durationSeconds\":1.7810243,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"C5GuardianHasNoPersistentBossReferences\",\"fullName\":\"Chapter05P3ContractTests.C5GuardianHasNoPersistentBossReferences\",\"state\":\"Passed\",\"durationSeconds\":0.0222711,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ExistingC1GuardianRetainsDefaultPersistentConfiguration\",\"fullName\":\"Chapter05P3ContractTests.ExistingC1GuardianRetainsDefaultPersistentConfiguration\",\"state\":\"Passed\",\"durationSeconds\":1.0475902,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SavedP3CannotSilentlySkipRequiredArmoredEnemy\",\"fullName\":\"Chapter05P3ContractTests.SavedP3CannotSilentlySkipRequiredArmoredEnemy\",\"state\":\"Passed\",\"durationSeconds\":0.0899209,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SavedP3GatesTriggerAndNavigationAreConfinedToP3\",\"fullName\":\"Chapter05P3ContractTests.SavedP3GatesTriggerAndNavigationAreConfinedToP3\",\"state\":\"Passed\",\"durationSeconds\":0.0773875,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(0,0)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(0,0)\",\"state\":\"Passed\",\"durationSeconds\":0.0015116,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(4,0)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(4,0)\",\"state\":\"Passed\",\"durationSeconds\":0.0002084,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(5,1)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(5,1)\",\"state\":\"Passed\",\"durationSeconds\":0.0001707,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(9,1)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(9,1)\",\"state\":\"Passed\",\"durationSeconds\":0.0001657,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(10,2)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(10,2)\",\"state\":\"Passed\",\"durationSeconds\":0.0002058,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(14,2)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(14,2)\",\"state\":\"Passed\",\"durationSeconds\":0.0001685,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(15,3)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(15,3)\",\"state\":\"Passed\",\"durationSeconds\":0.0001829,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(19,3)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(19,3)\",\"state\":\"Passed\",\"durationSeconds\":0.0002124,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(20,4)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(20,4)\",\"state\":\"Passed\",\"durationSeconds\":0.0001802,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"JournalCluesRespectExactThresholds(100,4)\",\"fullName\":\"Chapter05P4ContractTests.JournalCluesRespectExactThresholds(100,4)\",\"state\":\"Passed\",\"durationSeconds\":0.0001678,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RelicRequirementsAreExactlyFourRestoredChapters\",\"fullName\":\"Chapter05P4ContractTests.RelicRequirementsAreExactlyFourRestoredChapters\",\"state\":\"Passed\",\"durationSeconds\":0.0007652,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SceneHasAllP4ReferencesWithoutMissingScriptsOrProductionFixture\",\"fullName\":\"Chapter05P4ContractTests.SceneHasAllP4ReferencesWithoutMissingScriptsOrProductionFixture\",\"state\":\"Passed\",\"durationSeconds\":0.1991878,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"C5CaptureRecognizesChapterWithoutChangingExistingMappings\",\"fullName\":\"Chapter05SaveCompatibilityTests.C5CaptureRecognizesChapterWithoutChangingExistingMappings\",\"state\":\"Passed\",\"durationSeconds\":0.0012728,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites\",\"fullName\":\"Chapter05SaveCompatibilityTests.C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites\",\"state\":\"Passed\",\"durationSeconds\":0.024377,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c1\\\",\\\"02_HangLinhMach\\\",\\\"cp_kim_quy\\\")\",\"fullName\":\"Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c1\\\",\\\"02_HangLinhMach\\\",\\\"cp_kim_quy\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0150599,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c2\\\",\\\"03_GiengTroiChimLac\\\",\\\"c2_cp_arena\\\")\",\"fullName\":\"Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\\\"c2\\\",\\\"03_GiengTroiChimLac\\\",\\\"c2_cp_arena\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0089217,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)\",\"state\":\"Passed\",\"durationSeconds\":0.012189,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)\",\"state\":\"Passed\",\"durationSeconds\":0.0121148,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)\",\"state\":\"Passed\",\"durationSeconds\":0.0125974,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)\",\"state\":\"Passed\",\"durationSeconds\":0.0161164,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)\",\"fullName\":\"Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)\",\"state\":\"Passed\",\"durationSeconds\":0.0107946,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "success": true,
+      "message": "Test job status retrieved.",
+      "error": null,
+      "data": {
+        "job_id": "5961df20afdd4899aac6e6a6b6d2892d",
+        "status": "succeeded",
+        "mode": "EditMode",
+        "started_unix_ms": 1794470086557,
+        "finished_unix_ms": 1794470090990,
+        "last_update_unix_ms": 1794470090990,
+        "progress": {
+          "completed": 25,
+          "total": 25,
+          "current_test_full_name": null,
+          "current_test_started_unix_ms": null,
+          "last_finished_test_full_name": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)",
+          "last_finished_unix_ms": 1794470090923,
+          "stuck_suspected": false,
+          "editor_is_focused": false,
+          "run_in_background": true,
+          "focus_nudge_attempts": null,
+          "focus_nudge_limit": null,
+          "focus_nudge_status": null,
+          "blocked_reason": null,
+          "failures_so_far": [],
+          "failures_capped": false
+        },
+        "error": null,
+        "result": {
+          "mode": "EditMode",
+          "summary": {
+            "total": 25,
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0,
+            "durationSeconds": 1.7810243,
+            "resultState": "Passed"
+          },
+          "results": [
+            {
+              "name": "C5GuardianHasNoPersistentBossReferences",
+              "fullName": "Chapter05P3ContractTests.C5GuardianHasNoPersistentBossReferences",
+              "state": "Passed",
+              "durationSeconds": 0.0222711,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingC1GuardianRetainsDefaultPersistentConfiguration",
+              "fullName": "Chapter05P3ContractTests.ExistingC1GuardianRetainsDefaultPersistentConfiguration",
+              "state": "Passed",
+              "durationSeconds": 1.0475902,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "SavedP3CannotSilentlySkipRequiredArmoredEnemy",
+              "fullName": "Chapter05P3ContractTests.SavedP3CannotSilentlySkipRequiredArmoredEnemy",
+              "state": "Passed",
+              "durationSeconds": 0.0899209,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "SavedP3GatesTriggerAndNavigationAreConfinedToP3",
+              "fullName": "Chapter05P3ContractTests.SavedP3GatesTriggerAndNavigationAreConfinedToP3",
+              "state": "Passed",
+              "durationSeconds": 0.0773875,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(0,0)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(0,0)",
+              "state": "Passed",
+              "durationSeconds": 0.0015116,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(4,0)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(4,0)",
+              "state": "Passed",
+              "durationSeconds": 0.0002084,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(5,1)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(5,1)",
+              "state": "Passed",
+              "durationSeconds": 0.0001707,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(9,1)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(9,1)",
+              "state": "Passed",
+              "durationSeconds": 0.0001657,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(10,2)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(10,2)",
+              "state": "Passed",
+              "durationSeconds": 0.0002058,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(14,2)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(14,2)",
+              "state": "Passed",
+              "durationSeconds": 0.0001685,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(15,3)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(15,3)",
+              "state": "Passed",
+              "durationSeconds": 0.0001829,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(19,3)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(19,3)",
+              "state": "Passed",
+              "durationSeconds": 0.0002124,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(20,4)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(20,4)",
+              "state": "Passed",
+              "durationSeconds": 0.0001802,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "JournalCluesRespectExactThresholds(100,4)",
+              "fullName": "Chapter05P4ContractTests.JournalCluesRespectExactThresholds(100,4)",
+              "state": "Passed",
+              "durationSeconds": 0.0001678,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RelicRequirementsAreExactlyFourRestoredChapters",
+              "fullName": "Chapter05P4ContractTests.RelicRequirementsAreExactlyFourRestoredChapters",
+              "state": "Passed",
+              "durationSeconds": 0.0007652,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "SceneHasAllP4ReferencesWithoutMissingScriptsOrProductionFixture",
+              "fullName": "Chapter05P4ContractTests.SceneHasAllP4ReferencesWithoutMissingScriptsOrProductionFixture",
+              "state": "Passed",
+              "durationSeconds": 0.1991878,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "C5CaptureRecognizesChapterWithoutChangingExistingMappings",
+              "fullName": "Chapter05SaveCompatibilityTests.C5CaptureRecognizesChapterWithoutChangingExistingMappings",
+              "state": "Passed",
+              "durationSeconds": 0.0012728,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites",
+              "fullName": "Chapter05SaveCompatibilityTests.C5SaveValidationRejectsSkippedRelicAndPuzzlePrerequisites",
+              "state": "Passed",
+              "durationSeconds": 0.024377,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingNativeChapterSavesStillReadAndRoundTrip(\"c1\",\"02_HangLinhMach\",\"cp_kim_quy\")",
+              "fullName": "Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\"c1\",\"02_HangLinhMach\",\"cp_kim_quy\")",
+              "state": "Passed",
+              "durationSeconds": 0.0150599,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingNativeChapterSavesStillReadAndRoundTrip(\"c2\",\"03_GiengTroiChimLac\",\"c2_cp_arena\")",
+              "fullName": "Chapter05SaveCompatibilityTests.ExistingNativeChapterSavesStillReadAndRoundTrip(\"c2\",\"03_GiengTroiChimLac\",\"c2_cp_arena\")",
+              "state": "Passed",
+              "durationSeconds": 0.0089217,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(1)",
+              "state": "Passed",
+              "durationSeconds": 0.012189,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(2)",
+              "state": "Passed",
+              "durationSeconds": 0.0121148,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(3)",
+              "state": "Passed",
+              "durationSeconds": 0.0125974,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(4)",
+              "state": "Passed",
+              "durationSeconds": 0.0161164,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)",
+              "fullName": "Chapter05SaveCompatibilityTests.LegacyChapterOneStillMigratesWithoutChangingSchemaContract(5)",
+              "state": "Passed",
+              "durationSeconds": 0.0107946,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            }
+          ]
+        }
+      },
+      "hint": null
+    }
+  },
+  "isError": false
+}

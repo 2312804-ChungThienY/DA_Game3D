@@ -1,0 +1,17 @@
+{
+  "baselineFiles": 3441,
+  "changedBaselineFiles": [
+    "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+    "Assets/_Project/Scripts/Chapters/C5/BossHacSuongVuong.cs",
+    "Assets/_Project/Tests/C5/Editor/Chapter05P5SceneContractTests.cs",
+    "Assets/_Project/Tests/Chapter05P5Probe.cs"
+  ],
+  "unexpectedChangedBaselineFiles": [],
+  "restoredAutomaticChangesToExactBaseline": [
+    "Assets/A31 - Noto Sans/NotoSans-Italic-VariableFont_wdth,wght SDF.asset",
+    "Assets/A31 - Noto Sans/NotoSans-VariableFont_wdth,wght SDF.asset",
+    "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+    "ProjectSettings/URPProjectSettings.asset"
+  ],
+  "originalP1P3P4ReportsRestored": true
+}

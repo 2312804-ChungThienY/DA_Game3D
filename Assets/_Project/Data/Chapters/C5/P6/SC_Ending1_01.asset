@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_Ending1_01
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "\xC1nh S\xE1ng Tr\u1EDF L\u1EA1i \u2014 Phong \u1EA5n"
+  body: "Ti\u1EBFng Tr\u1ED1ng \u0110\u1ED3ng vang t\u1EDBi t\u1EADn l\xF5i S\u01A1n
+    \u0110o\xF2ng. H\u1EAFc S\u01B0\u01A1ng b\u1ECB \u0111\u1EA9y l\xF9i v\xE0 phong
+    \u1EA5n trong l\xF2ng hang."
+  image: {fileID: 0}

@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"success\":true,\"message\":\"Retrieved 1 log entries.\",\"data\":[\"Không lưu được game: Sharing violation on path D:\\\\Unity\\\\DA_Game3D\\\\SourceAssets\\\\TestSaves\\\\C5_P4\\\\P6A_e18cc9dab42549389c994a6a0c2c6ab6.json.tmp\"]}"
+    }
+  ],
+  "structuredContent": {
+    "success": true,
+    "message": "Retrieved 1 log entries.",
+    "data": [
+      "Không lưu được game: Sharing violation on path D:\\Unity\\DA_Game3D\\SourceAssets\\TestSaves\\C5_P4\\P6A_e18cc9dab42549389c994a6a0c2c6ab6.json.tmp"
+    ]
+  },
+  "isError": false
+}

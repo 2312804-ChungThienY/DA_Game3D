@@ -1,0 +1,70 @@
+{
+  "scene": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+  "guid": "cb0f2673ea0309d448bbcce55663667b",
+  "dirty": false,
+  "play": false,
+  "compile": false,
+  "prefabStage": false,
+  "loadedScenes": [
+    {
+      "path": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+      "dirty": false
+    }
+  ],
+  "roots": 6,
+  "p6Objects": 31,
+  "missingScripts": 0,
+  "earthMissing": true,
+  "waterMissing": true,
+  "earthPlaceholderCollider": false,
+  "windTypes": [
+    {
+      "type": "WindColumn",
+      "top": 18.0,
+      "active": false
+    }
+  ],
+  "startBounds": "Center: (0.00, 8.50, 131.00), Extents: (2.00, 1.50, 1.00)",
+  "escapeSpawnContained": true,
+  "storyCardCounts": [
+    4,
+    6
+  ],
+  "noSavedFixtures": true,
+  "build": [
+    {
+      "path": "Assets/_Project/Scenes/00_Boot.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/_Project/Scenes/01_MainMenu.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/_Project/Scenes/02_HangLinhMach.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/_Project/Scenes/03_GiengTroiChimLac.unity",
+      "enabled": true
+    },
+    {
+      "path": "Assets/_Project/Scenes/06_TrucLinhMach.unity",
+      "enabled": true
+    }
+  ],
+  "personalSaveFiles": [
+    {
+      "name": "save_v1.json",
+      "exists": false
+    },
+    {
+      "name": "save_v1.json.bak",
+      "exists": false
+    },
+    {
+      "name": "save_v1.json.tmp",
+      "exists": false
+    }
+  ]
+}
