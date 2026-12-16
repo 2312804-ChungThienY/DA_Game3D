@@ -7,11 +7,8 @@ using UnityEngine;
 public class PlayerAnimator : MonoBehaviour
 {
     [SerializeField] private float comboWindow = 0.9f;
-    [Tooltip("Transform cha của Hips; xoay để lộn tròn và ngã khi chết.")]
-    [SerializeField] private Transform skeleton;
-    [SerializeField] private Vector3 bodyPivot = new Vector3(0f, 0.55f, 0f);
-    [SerializeField] private float deathTiltAngle = -80f;
 
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private static readonly int AttackIndexHash = Animator.StringToHash("AttackIndex");
     private static readonly int HitHash = Animator.StringToHash("Hit");
@@ -25,13 +22,12 @@ public class PlayerAnimator : MonoBehaviour
     private float lastHealth;
     private float lastAttackTime = float.NegativeInfinity;
     private int attackIndex;
+    private bool recovering;
     private DodgeController dodge;
     private LanternController lantern;
     private int lanternLayer = -1;
     private int meleeLayer = -1;
-    private float deathTilt;
-    private Vector3 skeletonPosition;
-    private Quaternion skeletonRotation;
+    private int fullBodyLayer = -1;
     private readonly Dictionary<int, AnimatorControllerParameterType> parameters = new Dictionary<int, AnimatorControllerParameterType>();
 
     private void Awake()
@@ -43,43 +39,33 @@ public class PlayerAnimator : MonoBehaviour
         scanner = GetComponent<InteractionScanner>();
         dodge = GetComponent<DodgeController>();
         lantern = GetComponent<LanternController>();
-        if (skeleton == null) skeleton = transform.Find("Skeleton");
         lanternLayer = animator.GetLayerIndex("LanternArm");
         meleeLayer = animator.GetLayerIndex("Melee");
+        fullBodyLayer = animator.GetLayerIndex("FullBody");
         foreach (var parameter in animator.parameters) parameters[parameter.nameHash] = parameter.type;
-        if (skeleton != null) { skeletonPosition = skeleton.localPosition; skeletonRotation = skeleton.localRotation; }
     }
 
-    // Phần thân xoay bằng code (chỉ hình ảnh, không ảnh hưởng collider/motor).
+    // Chỉ pha trộn các layer; thân người hoàn toàn do clip quyết định, không xoay thêm bằng code.
     private void LateUpdate()
     {
         bool dead = vitals != null && vitals.IsDead;
+        bool rolling = dodge != null && dodge.IsDodging;
+        float dt = dead ? Time.unscaledDeltaTime : Time.deltaTime;
         animator.updateMode = dead ? AnimatorUpdateMode.UnscaledTime : AnimatorUpdateMode.Normal;
         if (meleeLayer >= 0)
-            animator.SetLayerWeight(meleeLayer, Mathf.MoveTowards(animator.GetLayerWeight(meleeLayer),
-                !dead && combat != null && combat.IsAttacking ? 1f : 0f,
-                (dead ? Time.unscaledDeltaTime : Time.deltaTime) * 12f));
+        {
+            bool attacking = !dead && !rolling && combat != null && combat.IsAttacking;
+            // Chém xong mà vẫn đứng yên thì để An thu người về tự nhiên; bước đi thì nhả layer ngay.
+            if (attacking) recovering = true;
+            else if (dead || rolling || animator.GetFloat(SpeedHash) > 0.5f) recovering = false;
+            Fade(meleeLayer, recovering ? 1f : 0f, dt * (attacking ? 14f : 7f));
+        }
         if (lantern != null && lanternLayer >= 0)
-        {
-            bool rolling = dodge != null && dodge.IsDodging;
-            animator.SetLayerWeight(lanternLayer, Mathf.MoveTowards(animator.GetLayerWeight(lanternLayer),
-                lantern.IsLanternOn && !dead && !rolling ? 1f : 0f,
-                (dead ? Time.unscaledDeltaTime : Time.deltaTime) * (rolling ? 28f : 6f)));
-        }
-
-        if (skeleton == null) return;
-        deathTilt = Mathf.MoveTowards(deathTilt, dead ? 1f : 0f, (dead ? Time.unscaledDeltaTime : Time.deltaTime) * (dead ? 1.5f : 10f));
-        float pitch = deathTilt * deathTiltAngle;
-        if (!dead && dodge != null && dodge.IsDodging)
-        {
-            // Let the feet push off and land while the faster rotation happens in the tuck.
-            float turn = Mathf.InverseLerp(0.10f, 0.87f, dodge.RollProgress);
-            pitch = Mathf.SmoothStep(0f, 360f, turn);
-        }
-        Quaternion r = Quaternion.Euler(pitch, 0f, 0f);
-        skeleton.localRotation = skeletonRotation * r;
-        skeleton.localPosition = skeletonPosition + bodyPivot - r * bodyPivot;
+            Fade(lanternLayer, lantern.IsLanternOn && !dead && !rolling ? 1f : 0f, dt * (rolling ? 16f : 5f));
     }
+
+    private void Fade(int layer, float target, float step) =>
+        animator.SetLayerWeight(layer, Mathf.MoveTowards(animator.GetLayerWeight(layer), target, step));
 
     private void OnEnable()
     {
@@ -97,11 +83,10 @@ public class PlayerAnimator : MonoBehaviour
 
     public void ResetPose()
     {
-        deathTilt = 0f; lastAttackTime = float.NegativeInfinity;
+        lastAttackTime = float.NegativeInfinity; recovering = false;
         animator.updateMode = AnimatorUpdateMode.Normal;
         foreach (var parameter in parameters)
             if (parameter.Value == AnimatorControllerParameterType.Trigger) animator.ResetTrigger(parameter.Key);
-        if (skeleton != null) { skeleton.localPosition = skeletonPosition; skeleton.localRotation = skeletonRotation; }
         if (animator.runtimeAnimatorController != null) { animator.Rebind(); animator.Update(0f); }
         GetComponent<PlayerMeleeVisual>()?.ResetTrail();
         SetBool(DeadHash, vitals != null && vitals.IsDead);
@@ -115,8 +100,13 @@ public class PlayerAnimator : MonoBehaviour
         if (meleeLayer >= 0)
         {
             int state = Animator.StringToHash(lunge ? "Melee.Lunge" : attackIndex == 0 ? "Melee.Slash1" : "Melee.Slash2");
-            animator.SetLayerWeight(meleeLayer, 1f);
-            animator.CrossFadeInFixedTime(state, .035f, meleeLayer, 0f);
+            // Layer đang rảnh thì bật thẳng (chưa có hình để giật), nếu đang thu nhát trước thì để Fade nâng dần.
+            if (!animator.IsInTransition(meleeLayer) && animator.GetCurrentAnimatorStateInfo(meleeLayer).IsName("Melee.Empty"))
+                animator.SetLayerWeight(meleeLayer, 1f);
+            animator.CrossFadeInFixedTime(state, .08f, meleeLayer, 0f);
+            // Đâm ngay sau khi lộn: nhường thân cho cú đâm, không chờ hết động tác đứng dậy.
+            if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("FullBody.Empty"))
+                animator.CrossFadeInFixedTime("FullBody.Empty", .10f, fullBodyLayer);
             return;
         }
         SetInt(AttackIndexHash, lunge ? 1 : attackIndex);

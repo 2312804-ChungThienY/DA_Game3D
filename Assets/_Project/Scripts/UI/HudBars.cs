@@ -23,6 +23,12 @@ public class HudBars : MonoBehaviour
     [SerializeField] private TMP_Text potionText;
     [SerializeField] private Image focusReticle;
 
+    [Header("Ô vật phẩm nhanh (HUD Việt Nam)")]
+    [SerializeField] private TMP_Text potionCount;
+    [SerializeField] private Image potionIcon;
+    [SerializeField] private Sprite potionSprite;
+    [SerializeField] private Sprite potionEmptySprite;
+
     private void Awake()
     {
         if (vitals == null || stamina == null || lantern == null || inventory == null ||
@@ -41,10 +47,23 @@ public class HudBars : MonoBehaviour
 
         bool hasLantern = lantern.HasLantern;
         if (lanternGroup.activeSelf != hasLantern) lanternGroup.SetActive(hasLantern);
-        if (hasLantern) SetBar(lanternFill, lanternLabel, "Đèn", lantern.Energy, lantern.MaxEnergy);
+        if (hasLantern) SetBar(lanternFill, lanternLabel, "Đèn Sen", lantern.Energy, lantern.MaxEnergy);
 
-        string potions = $"[Q] Túi sơ cứu: {inventory.Count(InventoryService.ThuocMau)}";
+        int potionsLeft = inventory.Count(InventoryService.ThuocMau);
+        string potions = potionCount != null ? "[Q] Túi sơ cứu" : $"[Q] Túi sơ cứu: {potionsLeft}";
         if (potionText.text != potions) potionText.text = potions;
+        if (potionCount != null)
+        {
+            string count = potionsLeft.ToString();
+            if (potionCount.text != count) potionCount.text = count;
+        }
+        if (potionIcon != null)
+        {
+            Sprite sprite = potionsLeft > 0 ? potionSprite : potionEmptySprite;
+            if (potionIcon.sprite != sprite) potionIcon.sprite = sprite;
+            Color tint = new Color(1f, 1f, 1f, potionsLeft > 0 ? 1f : 0.5f);
+            if (potionIcon.color != tint) potionIcon.color = tint;
+        }
 
         if (focusReticle != null)
         {

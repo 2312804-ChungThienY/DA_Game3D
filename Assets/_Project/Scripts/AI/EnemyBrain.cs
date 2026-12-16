@@ -11,12 +11,16 @@ public class EnemyBrain : MonoBehaviour
     [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private GameObject telegraph;
     [SerializeField] private Vector3 attackBoxSize = new Vector3(1.2f, 1.6f, 1.6f);
+    [Tooltip("> 0: đòn nện hình tròn quanh thân (Hộ Vệ Đá Nhỏ) thay cho hộp phía trước.")]
+    [SerializeField, Min(0f)] private float slamRadius = 0f;
+    [Tooltip("Có gán: sát thương chỉ tính khi Animation Event mở vùng này. Để trống: giữ cách cũ.")]
+    [SerializeField] private EnemyAttackHitbox animatedHitbox;
     [SerializeField] private LayerMask sightBlockers = 1 << 3;
     [SerializeField] private LayerMask playerMask = 1 << 6;
 
     private NavMeshAgent agent;
     private EnemyHealth health;
-    private EnemyLanternReceiver lanternReceiver;
+    private ILanternStunned lanternReceiver;
     private PlayerVitals player;
     private Vector3 spawnPosition;
     private Vector3 lastSeenPosition;
@@ -25,17 +29,19 @@ public class EnemyBrain : MonoBehaviour
     private float lastSeenTime;
     private float nextAttackTime;
     private bool attackHitDone;
+    private bool attackCuePlayed;
     private readonly Collider[] hits = new Collider[4];
 
     public EnemyState State { get; private set; } = EnemyState.Idle;
     public EnemyDefinition Definition=>definition;
     public float StateElapsed=>stateTime;
+    private bool Stunned=>lanternReceiver!=null&&lanternReceiver.IsStunned;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         health = GetComponent<EnemyHealth>();
-        lanternReceiver=GetComponent<EnemyLanternReceiver>();
+        lanternReceiver=GetComponent<ILanternStunned>();
         spawnPosition = transform.position;
         if (definition == null)
         {
@@ -63,7 +69,7 @@ public class EnemyBrain : MonoBehaviour
     // Bị đánh từ phía sau vẫn quay lại đuổi An.
     private void OnDamaged()
     {
-        if (State == EnemyState.Dead || health.IsDead || player == null || player.IsDead || (lanternReceiver&&lanternReceiver.IsStunned)) return;
+        if (State == EnemyState.Dead || health.IsDead || player == null || player.IsDead || Stunned) return;
         if (State == EnemyState.Chase || State == EnemyState.Attack) return;
 
         lastSeenPosition = player.transform.position;
@@ -77,7 +83,7 @@ public class EnemyBrain : MonoBehaviour
     private void Update()
     {
         if (State == EnemyState.Dead || !agent.isOnNavMesh) return;
-        if(lanternReceiver&&lanternReceiver.IsStunned)
+        if(Stunned)
         {if(State!=EnemyState.Stunned)Enter(EnemyState.Stunned);agent.isStopped=true;agent.velocity=Vector3.zero;return;}
         if(State==EnemyState.Stunned){nextAttackTime=Time.time+.35f;Enter(EnemyState.Chase);}
         stateTime += Time.deltaTime;
@@ -145,6 +151,7 @@ public class EnemyBrain : MonoBehaviour
         State = next;
         stateTime = 0f;
         if (telegraph != null) telegraph.SetActive(false);
+        if (animatedHitbox != null) animatedHitbox.Cancel();
 
         switch (next)
         {
@@ -165,7 +172,8 @@ public class EnemyBrain : MonoBehaviour
                 break;
             case EnemyState.Attack:
                 agent.ResetPath();
-                attackHitDone = false;
+                attackHitDone = attackCuePlayed = false;
+                if (animatedHitbox != null) animatedHitbox.Arm();
                 FacePlayer();
                 if (telegraph != null) telegraph.SetActive(true);
                 break;
@@ -186,10 +194,25 @@ public class EnemyBrain : MonoBehaviour
         float telegraphEnd = definition.attackTelegraph;
         float activeEnd = telegraphEnd + definition.attackActive;
 
+        // Event có thể tới sớm hơn mốc báo đòn một frame nên kiểm trước.
+        if (animatedHitbox != null && !attackHitDone && player != null && !player.IsDead && animatedHitbox.Touches(player, playerMask))
+        {
+            attackHitDone = true;
+            if (HasLineOfSight() && !Stunned) Damage(player);
+        }
+
         if (stateTime < telegraphEnd) return;
 
         if (telegraph != null) telegraph.SetActive(false);
-        if (!attackHitDone && stateTime <= activeEnd + Time.deltaTime)
+        if (animatedHitbox != null)
+        {
+            if (!attackCuePlayed)
+            {
+                attackCuePlayed = true;
+                GetComponent<AttackVisualEffects>()?.PlayPrimary(transform.position + transform.forward * 1.1f + Vector3.up, transform.rotation);
+            }
+        }
+        else if (!attackHitDone && stateTime <= activeEnd + Time.deltaTime)
         {
             attackHitDone = true;
             GetComponent<AttackVisualEffects>()?.PlayPrimary(transform.position + transform.forward * 1.1f + Vector3.up, transform.rotation);
@@ -205,19 +228,24 @@ public class EnemyBrain : MonoBehaviour
 
     private void TryHitPlayer()
     {
-        if(lanternReceiver&&lanternReceiver.IsStunned)return;
+        if(Stunned)return;
         if (player == null || player.IsDead) return;
 
         Vector3 center = transform.position + transform.forward * (attackBoxSize.z * 0.5f + 0.3f) + Vector3.up * 0.9f;
-        int count = Physics.OverlapBoxNonAlloc(center, attackBoxSize * 0.5f, hits, transform.rotation, playerMask, QueryTriggerInteraction.Ignore);
+        int count = slamRadius > 0f
+            ? Physics.OverlapSphereNonAlloc(transform.position + Vector3.up * 0.5f, slamRadius, hits, playerMask, QueryTriggerInteraction.Ignore)
+            : Physics.OverlapBoxNonAlloc(center, attackBoxSize * 0.5f, hits, transform.rotation, playerMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < count; i++)
         {
             PlayerVitals target = hits[i].GetComponentInParent<PlayerVitals>();
             if (target == null || target != player || !HasLineOfSight()) continue;
-            target.TryTakeDamage(new DamageInfo(gameObject, definition.damage, DamageTeam.Enemy) { AttackId = $"{name}_atk" });
+            Damage(target);
             return;
         }
     }
+
+    private void Damage(PlayerVitals target) =>
+        target.TryTakeDamage(new DamageInfo(gameObject, definition.damage, DamageTeam.Enemy) { AttackId = $"{name}_atk" });
 
     private bool CanSeePlayer()
     {
@@ -258,6 +286,7 @@ public class EnemyBrain : MonoBehaviour
     private void OnDied(EnemyHealth _)
     {
         State = EnemyState.Dead;
+        if (animatedHitbox != null) animatedHitbox.Cancel();
         if (telegraph != null) telegraph.SetActive(false);
         if (agent.isOnNavMesh) agent.isStopped = true;
         agent.enabled = false;

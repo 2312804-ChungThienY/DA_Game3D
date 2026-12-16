@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_c4_lore_p1
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c4_lore_p1
+  tag: 2
+  title: "S\xF4ng ng\u1EA7m trong S\u01A1n \u0110o\xF2ng"
+  body: "S\u01A1n \u0110o\xF2ng n\u1EB1m trong n\xFAi \u0111\xE1 v\xF4i v\xE0 c\xF3
+    m\u1ED9t con s\xF4ng ng\u1EA7m ch\u1EA3y b\xEAn trong. Ch\xEDnh d\xF2ng n\u01B0\u1EDBc
+    \u0111\xE3 b\xE0o m\xF2n \u0111\xE1, m\u1EDF ra l\xF2ng hang d\xE0i g\u1EA7n
+    9 km."
+  sourceRef: "https://oxalisadventure.com/cave/son-doong-cave/ | \u0111\u1ED1i chi\u1EBFu
+    15/12/2026"
+  verified: 1

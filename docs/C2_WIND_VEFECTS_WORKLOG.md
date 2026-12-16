@@ -1,5 +1,7 @@
 # C2 — cột gió Vefects trắng ngọc — 08/11/2026
 
+> **Đã thay ngày 15/12/2026** bằng hiệu ứng tự làm `PF_C2_JadeWind` (xem PROJECT_STATUS). Tài liệu này chỉ còn giá trị lịch sử; không cài lại Vefects.
+
 Người dùng duyệt **“Vefects, gió trắng ngọc xoắn nhẹ”** và yêu cầu tiếp tục thực hiện. Phạm vi là hình ảnh bảy cột gió C2; giữ cơ chế nâng, collider, ID, năng lực, điều kiện puzzle/công cụ trùm và save.
 
 ## Nguồn đã lấy

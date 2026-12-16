@@ -21,6 +21,8 @@ public partial class PlaytestBot : MonoBehaviour
     private readonly HashSet<Key> heldKeys = new HashSet<Key>();
     private bool leftMouse, rightMouse, middleMouse;
     private float startTime;
+    // Khi xuất video, mỗi khung hình là đúng 1/captureFramerate giây dù máy dựng chậm hơn.
+    private static float Clock => Time.captureFramerate > 0 ? Time.frameCount / (float)Time.captureFramerate : Time.realtimeSinceStartup;
 
     public static PlaytestBot Run(string scenario)
     {
@@ -37,19 +39,36 @@ public partial class PlaytestBot : MonoBehaviour
 
     private IEnumerator Main(string scenario)
     {
-        startTime = Time.realtimeSinceStartup;
+        startTime = Clock;
         IEnumerator routine = scenario switch
         {
             "c1" => Chapter1(),
             "c2" => Chapter2(),
             "c1c2" => Chapter1Then2(),
             "c2s" => ContinueThenChapter2(),
+            "c3" => ContinueThenChapter3(false),
+            "c3arena" => ContinueThenChapter3(true),
+            "c3link" => Chapter3Links(),
+            "c4" => ContinueThenChapter4(false),
+            "c4arena" => ContinueThenChapter4(true),
+            "c4link" => Chapter4Link(),
+            "voda" => ShellFight(),
+            "early" => EarlyEnemies(),
+            "c3brain" => BossBrain(false),
+            "c4brain" => BossBrain(true),
+            "flinch" => FlinchTest(),
+            "vodaweave" => ShellWeave(),
+            "vodapress" => ShellPressure(),
+            "c3show" => Showcase(3),
+            "c4show" => Showcase(4),
             _ => null
         };
         if (routine == null) { Fail($"Không có kịch bản {scenario}"); yield break; }
 
         yield return Guard(routine);
         ReleaseAll();
+        EndShowcase();
+        InputReader.AutoPlay = null;
         Log(Failed ? "KẾT THÚC: CÓ LỖI" : "KẾT THÚC: ĐẠT");
         Finished = true;
         System.IO.File.WriteAllText(ReportPath, Report);
@@ -76,7 +95,7 @@ public partial class PlaytestBot : MonoBehaviour
     // ---------- Ghi nhận ----------
     private void Log(string message)
     {
-        log.Append($"[{Time.realtimeSinceStartup - startTime,6:0.0}s] {message}\n");
+        log.Append($"[{Clock - startTime,6:0.0}s] {message}\n");
         try { System.IO.File.WriteAllText(ReportPath, Report); } catch (Exception) { }
     }
 
@@ -172,18 +191,18 @@ public partial class PlaytestBot : MonoBehaviour
 
     private IEnumerator WaitUntil(Func<bool> condition, float timeout, string what)
     {
-        float end = Time.realtimeSinceStartup + timeout;
+        float end = Clock + timeout;
         while (!condition())
         {
-            if (Time.realtimeSinceStartup > end) { Fail($"Hết giờ chờ: {what}"); yield break; }
+            if (Clock > end) { Fail($"Hết giờ chờ: {what}"); yield break; }
             yield return null;
         }
     }
 
     private IEnumerator WaitSeconds(float seconds)
     {
-        float end = Time.realtimeSinceStartup + seconds;
-        while (Time.realtimeSinceStartup < end) yield return null;
+        float end = Clock + seconds;
+        while (Clock < end) yield return null;
     }
 
     private IEnumerator WaitPlaying(float timeout = 15f)
@@ -205,7 +224,7 @@ public partial class PlaytestBot : MonoBehaviour
     // Đi thẳng tới điểm (chỉ xét XZ). Giữ W, lái camera theo hướng đích mỗi frame.
     private IEnumerator WalkTo(Vector3 target, float tolerance = 0.5f, float timeout = 20f, bool sprint = false)
     {
-        float end = Time.realtimeSinceStartup + timeout;
+        float end = Clock + timeout;
         if (sprint) Hold(Key.LeftShift);
         Hold(Key.W);
         Vector3 lastPos = Player.transform.position;
@@ -218,7 +237,7 @@ public partial class PlaytestBot : MonoBehaviour
             Vector3 d = target - p;
             d.y = 0f;
             if (d.magnitude <= tolerance) break;
-            if (Time.realtimeSinceStartup > end) { Release(Key.W); Release(Key.LeftShift); Fail($"Không tới được {target} (đang ở {p}; {Time.frameCount - startFrame} frame trong {timeout:0} s, timeScale {Time.timeScale}, bước ngang {sidesteps})"); yield break; }
+            if (Clock > end) { Release(Key.W); Release(Key.LeftShift); Fail($"Không tới được {target} (đang ở {p}; {Time.frameCount - startFrame} frame trong {timeout:0} s, timeScale {Time.timeScale}, bước ngang {sidesteps})"); yield break; }
             if (Session.State != GameSession.SessionState.Playing) { Release(Key.W); Release(Key.LeftShift); Fail($"Phiên chuyển {Session.State} khi đang đi tới {target}"); yield break; }
             FaceYaw(p, target);
             stuckTimer = (p - lastPos).sqrMagnitude < 0.0001f ? stuckTimer + Time.unscaledDeltaTime : 0f;
@@ -279,11 +298,11 @@ public partial class PlaytestBot : MonoBehaviour
     private IEnumerator FightBrain(EnemyBrain enemy, float timeout = 40f)
     {
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
-        float end = Time.realtimeSinceStartup + timeout;
+        float end = Clock + timeout;
         float hpStart = Vitals.CurrentHealth;
         while (enemy != null && !health.IsDead)
         {
-            if (Time.realtimeSinceStartup > end) { Fail($"Đánh {enemy.name} quá lâu"); yield break; }
+            if (Clock > end) { Fail($"Đánh {enemy.name} quá lâu"); yield break; }
             if (Vitals.IsDead) { Fail($"An chết khi đánh {enemy.name}"); yield break; }
             Vector3 p = Player.transform.position;
             Vector3 e = enemy.transform.position;

@@ -26,28 +26,78 @@ public static class WorldIds
     public const string AbilityEarth = "ability_earth";
     public const string AbilityWater = "ability_water";
 
+    // Chương 3
+    public const string BossRetDa = "c3_boss_ret_da";
+    public const string ToolAnNuiLon = "c3_tool_an_nui_lon";
+    public const string PuzzleDangNui = "c3_pz_dang_nui";
+    public const string RelicRestoredC3 = "c3_relic_restored";
+    public const string LinhThanDoneC3 = "c3_linhthan_done";
+    public const string DoorArenaC3 = "c3_door_arena";
+
+    // Chương 4
+    public const string BossThuongLuong = "c4_boss_thuong_luong";
+    public const string ToolNgocTrieu = "c4_tool_ngoc_trieu";
+    public const string PuzzleCuaVan = "c4_pz_cua_van";
+    public const string PuzzleDenNgap = "c4_pz_den_ngap";
+    public const string LeverA = "c4_lever_a";
+    public const string LeverB = "c4_lever_b";
+    public const string KeyDenNgap = "c4_key_den";
+    public const string RelicRestoredC4 = "c4_relic_restored";
+    public const string LinhThanDoneC4 = "c4_linhthan_done";
+    public const string DoorArenaC4 = "c4_door_arena";
+
+    // Khóa số nguyên lưu trong WorldSnapshot.ints: mức 0–2 của ô đất Ấn Núi và của mực nước.
+    // Ô đất và mực nước trong đấu trường không lưu.
+    public const string TilePrefix = "tile:";
+    public const string WaterPrefix = "water:";
+    public const int MaxTileLevel = 2;
+    private static readonly HashSet<string> KnownInts = Set(
+        "tile:c3_tile_p1_1", "tile:c3_tile_p1_2",
+        "tile:c3_tile_p2_1", "tile:c3_tile_p2_2", "tile:c3_tile_p2_3",
+        "tile:c3_tile_p3_s1", "tile:c3_tile_p3_s2", "tile:c3_tile_p3_s3", "tile:c3_tile_p3_s4",
+        "tile:c3_tile_p4_w1", "tile:c3_tile_p4_w2", "tile:c3_tile_p4_w3",
+        "tile:c3_tile_p4_l1", "tile:c3_tile_p4_l2", "tile:c3_tile_p4_l3",
+        "tile:c4_tile_p2_1", "tile:c4_tile_p3_1", "tile:c4_tile_p3_2",
+        "water:c4_water_p1", "water:c4_water_p2", "water:c4_water_p3");
+
     private static readonly Dictionary<StateSet, HashSet<string>> Known = new Dictionary<StateSet, HashSet<string>>
     {
         { StateSet.Fragments, Set(WorldStateStore.DrumA, WorldStateStore.DrumB, WorldStateStore.DrumC,
-                                  "c2_frag_1", "c2_frag_2", "c2_frag_3") },
+                                  "c2_frag_1", "c2_frag_2", "c2_frag_3",
+                                  "c3_frag_1", "c3_frag_2", "c3_frag_3",
+                                  "c4_frag_1", "c4_frag_2", "c4_frag_3") },
         { StateSet.Puzzles, Set(WorldStateStore.DrumPuzzleId, WorldStateStore.MirrorPuzzleId, RelicRestoredC1,
-                                "c2_pz_chuong_gio", "c2_wind_p3_final", "c2_relic_restored", "c2_linhthan_done") },
+                                "c2_pz_chuong_gio", "c2_wind_p3_final", "c2_relic_restored", "c2_linhthan_done",
+                                PuzzleDangNui, RelicRestoredC3, LinhThanDoneC3,
+                                LeverA, LeverB, PuzzleCuaVan, PuzzleDenNgap, RelicRestoredC4, LinhThanDoneC4) },
         { StateSet.Pickups, Set(
             "pickup_la_cam_01", "pickup_la_cam_02", "pickup_la_cam_03",
             "pickup_linh_chi_01", "pickup_linh_chi_02", "pickup_linh_chi_03",
             "pickup_thuoc_mau_01",
             "c2_ped_p1", "c2_ped_p2", "c2_ped_p3", "c2_ped_p4",
             "c2_pickup_la_cam_01", "c2_pickup_linh_chi_01", "c2_pickup_linh_chi_02",
-            "c2_pickup_la_cam_03", "c2_pickup_la_cam_04", "c2_pickup_la_cam_05", "c2_pickup_la_cam_06", "c2_pickup_la_cam_07", "c2_pickup_linh_chi_03", "c2_pickup_linh_chi_04", "c2_pickup_linh_chi_05", "c2_pickup_linh_chi_06") },
+            "c2_pickup_la_cam_03", "c2_pickup_la_cam_04", "c2_pickup_la_cam_05", "c2_pickup_la_cam_06", "c2_pickup_la_cam_07", "c2_pickup_linh_chi_03", "c2_pickup_linh_chi_04", "c2_pickup_linh_chi_05", "c2_pickup_linh_chi_06",
+            "c3_ped_p1", "c3_ped_p2", "c3_ped_p3", "c3_ped_p4",
+            "c3_pickup_la_cam_01", "c3_pickup_la_cam_02", "c3_pickup_la_cam_03",
+            "c3_pickup_linh_chi_01", "c3_pickup_linh_chi_02", "c3_pickup_linh_chi_03",
+            "c4_ped_p1", "c4_ped_p2", "c4_ped_p3", "c4_ped_p4", KeyDenNgap,
+            "c4_pickup_la_cam_01", "c4_pickup_la_cam_02", "c4_pickup_la_cam_03",
+            "c4_pickup_linh_chi_01", "c4_pickup_linh_chi_02", "c4_pickup_linh_chi_03") },
         { StateSet.Seals, Set(SealGarden) },
-        { StateSet.Doors, Set(DoorKimQuy, "c2_door_arena") },
-        { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac") },
-        { StateSet.BossTools, Set("c2_tool_long_gio_lon") },
+        { StateSet.Doors, Set(DoorKimQuy, "c2_door_arena", DoorArenaC3, DoorArenaC4) },
+        { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac", BossRetDa, BossThuongLuong) },
+        { StateSet.BossTools, Set("c2_tool_long_gio_lon", ToolAnNuiLon, ToolNgocTrieu) },
         { StateSet.Abilities, Set(MovementKit, AbilityWind, AbilityEarth, AbilityWater) },
         { StateSet.Lore, Set("c1_lore_1", "c1_lore_2", "c1_lore_3",
-                             "c2_lore_p1", "c2_lore_p2", "c2_lore_p3", "c2_lore_p4", "c2_lore_p5") },
-        { StateSet.QuizAnswered, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3") },
-        { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3") },
+                             "c2_lore_p1", "c2_lore_p2", "c2_lore_p3", "c2_lore_p4", "c2_lore_p5",
+                             "c3_lore_p1", "c3_lore_p2", "c3_lore_p3", "c3_lore_p4", "c3_lore_p5",
+                             "c4_lore_p1", "c4_lore_p2", "c4_lore_p3", "c4_lore_p4", "c4_lore_p5") },
+        { StateSet.QuizAnswered, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
+                                     "c3_qz_p1", "c3_qz_p2", "c3_qz_p3", "c3_qz_p4", "c3_qz_lt1", "c3_qz_lt2", "c3_qz_lt3",
+                                     "c4_qz_p1", "c4_qz_p2", "c4_qz_p3", "c4_qz_p4", "c4_qz_lt1", "c4_qz_lt2", "c4_qz_lt3") },
+        { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
+                                     "c3_qz_p1", "c3_qz_p2", "c3_qz_p3", "c3_qz_p4", "c3_qz_lt1", "c3_qz_lt2", "c3_qz_lt3",
+                                     "c4_qz_p1", "c4_qz_p2", "c4_qz_p3", "c4_qz_p4", "c4_qz_lt1", "c4_qz_lt2", "c4_qz_lt3") },
         { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2) }
     };
 
@@ -60,13 +110,21 @@ public static class WorldIds
         { "cp_trai", "02_HangLinhMach" }, { "cp_dien_trong", "02_HangLinhMach" },
         { "cp_truoc_dan", "02_HangLinhMach" }, { "cp_kim_quy", "02_HangLinhMach" },
         { "c2_cp_start", "03_GiengTroiChimLac" }, { "c2_cp_mid", "03_GiengTroiChimLac" },
-        { "c2_cp_arena", "03_GiengTroiChimLac" }
+        { "c2_cp_arena", "03_GiengTroiChimLac" },
+        { "c3_cp_start", "04_ThanhDaSonTinh" }, { "c3_cp_mid", "04_ThanhDaSonTinh" },
+        { "c3_cp_arena", "04_ThanhDaSonTinh" },
+        { "c4_cp_start", "05_SongNgamThuyTinh" }, { "c4_cp_mid", "05_SongNgamThuyTinh" },
+        { "c4_cp_arena", "05_SongNgamThuyTinh" }
     };
 
     public static bool IsKnown(StateSet set, string id)
     {
         return !string.IsNullOrEmpty(id) && Known.TryGetValue(set, out HashSet<string> ids) && ids.Contains(id);
     }
+
+    public static bool IsKnownInt(string key) => key != null && KnownInts.Contains(key);
+
+    public static bool IsValidInt(string key, int value) => IsKnownInt(key) && value >= 0 && value <= MaxTileLevel;
 
     public static bool IsKnownCheckpoint(string id) => id != null && CheckpointScene.ContainsKey(id);
 

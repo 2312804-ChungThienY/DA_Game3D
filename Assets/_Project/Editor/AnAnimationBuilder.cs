@@ -137,21 +137,6 @@ public static class AnAnimationBuilder
         MeleeVisualSetup.Rebuild();
     }
 
-    [MenuItem("Tools/Son Doong/Refresh An Roll Animation")]
-    public static void RebuildRoll()
-    {
-        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
-        var full = controller.layers.Single(layer => layer.name == "FullBody").stateMachine;
-        var state = full.states.Single(child => child.state.name == "Roll").state;
-        var clip = BuildRollClip();
-        state.motion = clip;
-        TuneRollTransitions(full, state);
-        EditorUtility.SetDirty(state);
-        EditorUtility.SetDirty(controller);
-        AssetDatabase.SaveAssetIfDirty(clip);
-        AssetDatabase.SaveAssetIfDirty(controller);
-    }
-
     private static void TuneRollTransitions(AnimatorStateMachine layer, AnimatorState state)
     {
         var enter = layer.anyStateTransitions.Single(transition => transition.destinationState == state);

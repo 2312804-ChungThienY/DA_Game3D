@@ -137,7 +137,7 @@ public static class Chapter01RevisionArt
             Hide(door.transform);Vector3 foot=new Vector3(old.center.x,0,old.center.z);float crown=height<=3.1f?3.35f:4.4f;
             var model=Model(Art+"/Models/Portal_A22.fbx","VIS_Portal_A22",door.transform,foot,crown+.16f,0,portalMat);Width(model,width,.38f);
             Box("Sealed_Stone_Leaf",door.transform,foot+Vector3.up*crown*.5f,new Vector3(width-.06f,crown,.20f),Mat("Door_Leaf",new Color(.18f,.27f,.24f),.28f,.28f));
-            float capBottom=crown-.05f;Box("Door_Crown_Closure_"+door.GetInstanceID(),p,foot+new Vector3(0,(capBottom+6.15f)*.5f,0),new Vector3(width+.35f,6.15f-capBottom,1.65f),stone,true);
+            float capBottom=crown-.05f;Box("Door_Crown_Closure_"+door.GetEntityId(),p,foot+new Vector3(0,(capBottom+6.15f)*.5f,0),new Vector3(width+.35f,6.15f-capBottom,1.65f),stone,true);
             if(height<=3.1f){var size=collider.size;size.y=crown/Mathf.Abs(collider.transform.lossyScale.y);collider.size=size;var center=collider.center;center.y=collider.transform.InverseTransformPoint(foot+Vector3.up*crown*.5f).y;collider.center=center;}
             check("Closed door crown at "+foot+": leaf="+crown.ToString("F2")+"m plus overlapping rock cap; A22 model attached below existing barrier.");
         }

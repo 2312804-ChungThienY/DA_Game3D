@@ -130,7 +130,10 @@ public sealed class SoundscapeRuntime : MonoBehaviour
     private int CompletedPuzzles() =>
         (world.HasSolvedPuzzle(WorldStateStore.DrumPuzzleId) ? 1 : 0) +
         (world.HasSolvedPuzzle(WorldStateStore.MirrorPuzzleId) ? 1 : 0) +
-        (world.HasSolvedPuzzle("c2_pz_chuong_gio") ? 1 : 0);
+        (world.HasSolvedPuzzle("c2_pz_chuong_gio") ? 1 : 0) +
+        (world.HasSolvedPuzzle(WorldIds.PuzzleDangNui) ? 1 : 0) +
+        (world.HasSolvedPuzzle(WorldIds.PuzzleCuaVan) ? 1 : 0) +
+        (world.HasSolvedPuzzle(WorldIds.PuzzleDenNgap) ? 1 : 0);
 
     private void ReadCounts()
     {
@@ -168,7 +171,9 @@ public sealed class SoundscapeRuntime : MonoBehaviour
     {
         bool ending = session.State == GameSession.SessionState.ChapterComplete ||
             (session.State != GameSession.SessionState.Dead && world &&
-             SceneManager.GetActiveScene().name == GameSession.SecondChapterScene && world.HasSolvedPuzzle("c2_linhthan_done"));
+             (SceneManager.GetActiveScene().name == GameSession.SecondChapterScene && world.HasSolvedPuzzle("c2_linhthan_done") ||
+              SceneManager.GetActiveScene().name == GameSession.ThirdChapterScene && world.HasSolvedPuzzle(WorldIds.LinhThanDoneC3) ||
+              SceneManager.GetActiveScene().name == GameSession.FourthChapterScene && world.HasSolvedPuzzle(WorldIds.LinhThanDoneC4)));
         var next = !player ? Palette.menuMusic :
             ending && Palette.endingMusic ? Palette.endingMusic :
             combat && session.State != GameSession.SessionState.Dead ? Palette.battleMusic : Palette.explorationMusic;
@@ -221,7 +226,7 @@ public sealed class SoundscapeRuntime : MonoBehaviour
         foreach (var enemy in EnemyHealth.Active)
         {
             if (!enemy || enemy.IsDead) continue;
-            if (enemy.TryGetComponent<BossChimLac>(out var bird) && bird.IsActive) return true;
+            if (enemy.TryGetComponent<BossBase>(out var boss) && boss.IsActive) return true;
             if ((enemy.transform.position - player.transform.position).sqrMagnitude > 196f) continue;
             if (enemy.TryGetComponent<StoneGuardian>(out var guardian) &&
                 guardian.State != StoneGuardian.GuardianState.Dormant) return true;

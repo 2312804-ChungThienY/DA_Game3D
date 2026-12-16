@@ -34,7 +34,7 @@ Các mã có gạch nối như SCOPE-01, KN-02, DATA-01 là mã tra cứu riêng
 
 | Mã | Yêu cầu / nguồn ưu tiên | Hiện trạng và việc còn lại |
 | --- | --- | --- |
-| SCOPE-01 | 5 chương Kim Quy, Chim Lạc, Sơn Tinh, Thủy Tinh, Trục Linh Mạch; §40, người dùng 04/11 | Có C1/C2, thiếu scene/runtime C3–C5; chưa phải game 5 chương hoàn chỉnh |
+| SCOPE-01 | 5 chương Kim Quy, Chim Lạc, Sơn Tinh, Thủy Tinh, Trục Linh Mạch; §40, người dùng 04/11 | Có C1–C4, thiếu C5; chưa phải game 5 chương hoàn chỉnh |
 | SCOPE-02 | Tổng mục tiêu 65–95 phút; C1 15–25, C2–C4 mỗi chương 10–15, C5 20–25; §40/42/45/49 | Mục tiêu thiết kế; chưa có đo playtest người mới. 25–35 phút C1 ở bản 29/10 không còn là mục tiêu hiện hành |
 | SCOPE-03 | Windows x64, chơi đơn offline, tiếng Việt, bàn phím/chuột; §1/40 | Có Windows/input/TMP. C1 mở rộng có 569 checks Editor Play Mode; bản Windows và kết quả build cuối ở PROJECT_STATUS. Chưa chơi tay toàn build hoặc thử máy thứ hai |
 | SCOPE-04 | Một độ khó; không nỏ/móc dây/đu dây/cưỡi chim/bơi; §40–43 | Giữ phạm vi; không khôi phục nhánh “mở rộng tuần 8” của bản cũ thành việc bắt buộc |
@@ -53,7 +53,7 @@ Các mã có gạch nối như SCOPE-01, KN-02, DATA-01 là mã tra cứu riêng
 | C1-F04 | HUD tiếng Việt, debug puzzle chỉ hiện gần, màn chết đúng vị trí; §45 | Có TMP, HudBars, ProximityVisibility/UI chung. Chưa nghiệm thu mọi panel/tỷ lệ sau merge |
 | C1-F05 | Ba dấu khác hình, đọc được và có gợi ý; §45 thay bởi phản hồi05/11; model rõ hoa văn theo ZIP06/11 | Ba trống ndnguyen3d/CC BY4.0 thay model A20 ở câu đố, texture2K/PBR; bảng Mặt Trời/Cánh Chim/Sóng Nước tách riêng, giấy gợi ý tùy chọn; không hiện A/B/C. Enum A–C–B/ID giữ nguyên. Xem DONGSON_DRUM_WORKLOG; chưa nghiệm thu người chơi mới |
 | C1-F06 | Không vật liệu hồng/tím lỗi trong Windows build; §45 | Shader hỗ trợ trong Editor và có Windows Release; ảnh Editor/build thành công chưa thay thế kiểm tra hiển thị Windows bằng tay |
-| C1-F07 | Build mở Boot, đúng các scene chương đã có, không scene thử; §45/50 | Hiện bật 00/01/02/03; C3–C5 chưa có. Windows profile dùng danh sách toàn cục |
+| C1-F07 | Build mở Boot, đúng các scene chương đã có, không scene thử; §45/50 | Hiện bật 00/01/02/03/04/05; C5 chưa có. Windows profile dùng danh sách toàn cục |
 | C1-F08 | WorldState đổi không reset lượt trống dở; §45 | Có code bảo vệ; bằng chứng tuyến trước merge lưu trong lịch sử, chưa chạy ca hồi quy này trong lượt tài liệu |
 | TECH-STATE | WorldState tổng quát, catalog ID, dữ liệu design/runtime/save tách nhau; §5–7, chapters/00 | Có StateSet/WorldStateStore/WorldIds tĩnh. Thiếu WorldIdCatalog SO, int-state API và validator ID/build theo thiết kế |
 | APP-STATE | Dịch vụ dùng chung và chuyển chương không trộn phiên; chapters/00 | AppRoot có Input/Settings/Session/UI; World/Inventory/Reward nằm theo scene và mang snapshot. Chưa khớp vị trí service trong spec, không tự gọi đã chuyển lên AppRoot |
@@ -90,12 +90,12 @@ Các mã có gạch nối như SCOPE-01, KN-02, DATA-01 là mã tra cứu riêng
 | C2-02 | Bệ P1–P3 nhận mảnh; P4 công cụ/thuốc; P5 phục dựng + 3 câu Linh Thần; §42/46 | Lượt3 kiểm4bệ/thưởng nguyên tử/Continue không nhân đồ. [Lượt6](C2_ENDING_WORKLOG.md)7Editor/71Play đạt: thiếu mảnh/trùm, phục dựng/3câu, Esc/restore/retry-save, điểm/cờ sai/không thưởng lặp, Journal lời “Vành của ta đứng thứ nhất”, native menu/Continue. E thật tại các điểm kết; progression/boss thắng là fixture, chưa toàn tuyến/người mới/Windows |
 | C2-03 | P4 quái ném, khe cầu, mốc an toàn/cửa3mảnh+công cụ; chapters/C2 | Lượt4 đạt phạm vi ở worklog: đạn quét/overlap/vách, hướng chốt/báo đòn/LOS/không melee qua tầng, model+stun không tint; input thật và checkpoint save, lỗi lưu giữ cửa/save chính. Ordinary enemies reload50HP; chưa cân nhịp giao chiến cùng lúc toàn P4 |
 | C2-04 | P5 Chim Lạc200HP, dùng cột gió/Focus1.5s, stun4s/cap60, quạt/lao/pha2, reset và lưu thắng; chapters/C2 | Lượt5 cơ chế87Play; lượt7 chạy lại87đạt sau thay cảnh/model cách điệu, cùng HUD/audio. Không đổi An/collision matrix. Còn duyệt tạo hình/rig và cân trận tay200HP; số liệu/giới hạn trong worklog |
-| C3-01 | Ấn Núi mức 0/1/2m, puzzle núi, Hộ vệ nhỏ/Rết Đá; §47/55, chapters/C3 | **Chưa triển khai** scene/code/data C3; thiếu int-state/collision-safe moving blocks nền tảng |
-| C4-01 | Ngọc Nước, van, đền hạ nước 6s, quái nước/vỏ đá, Thuồng Luồng; §48/55, chapters/C4 | **Chưa triển khai** scene/code/data C4; cần Water/int-state/save và cơ chế boss đúng đặc tả |
+| C3-01 | Ấn Núi mức 0/1/2m, puzzle núi, Hộ vệ nhỏ/Rết Đá; §47/55, chapters/C3 | Có scene/code/data từ 15/12; `PlaytestBot` trong Editor đạt 8 ca của spec; Rết Đá dùng ONNX, có FSM dự phòng. Chưa chơi tay, chưa build Windows |
+| C4-01 | Ngọc Nước, van, đền hạ nước 6s, quái nước/vỏ đá, Thuồng Luồng; §48/55, chapters/C4 | Đã triển khai trong scene 05, Thuồng Luồng dùng ONNX có FSM dự phòng; bot Editor `c4` 153 phép kiểm đạt. Chưa chơi tay, build hoặc đo FPS; nước đấu trường giữ 7s |
 | C5-01 | 6 phòng, ghép năng lực, Đại Vấn Đáp, bốn vành, Hắc Sương Vương 4 pha, chạy thoát; §49/55, chapters/C5 | **Chưa triển khai** scene/code/data C5, checkpoint theo pha và ending flow |
 | C5-02 / EN01–02 | Vành Ký Ức, Kết 1/Kết 2, manh mối theo điểm; §49/53 | **Chưa triển khai**; không dùng nhánh completed C1/C2 thay cho kết toàn game |
 | CH01 | Chuyển/Continue đúng chương/mốc, giữ năng lực/tri thức; §50/53 | Lượt1 kiểm C1→C2; lượt6 hồi quy hẹp nút cuối C1 vẫn chuyển C2. Cuối C2 lưu túi mới nhất, menu/Continue về c2_cp_arena giữ kết/điểm/Journal/trùm chết. C2→C3 là fallback nói rõ chưa có scene, không phải đạt cho5chương; chưa toàn tuyến/Windows mới |
-| AB01 | Đất/nước/gió đã giải lưu đúng, restore không trộn phiên; chapters/00, C2–C5 | C2 có state theo tập; C3–C5 int-state và restore level nước/đất chưa có |
+| AB01 | Đất/nước/gió đã giải lưu đúng, restore không trộn phiên; chapters/00, C2–C5 | C2 có state theo tập; mức ô đất C3 lưu/khôi phục qua `GetInt/SetInt`; mực nước C4 cũng vậy với khóa `water:*`, P3 không lưu mức Thấp |
 
 ## Save, nghiệm thu và hồ sơ
 

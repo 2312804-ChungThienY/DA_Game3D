@@ -1,0 +1,18 @@
+[HI] RetDa_Than 356934
+[UV] RetDa_Than 60 overlap 76
+[UV] RetDa_Than 45 overlap 2
+[LO] RetDa_Than 3299
+[HI] RetDa_Dau 397982
+[UV] RetDa_Dau 60 overlap 325
+[UV] RetDa_Dau 45 overlap 35
+[UV] RetDa_Dau 35 overlap 14
+[UV] RetDa_Dau 25 overlap 2
+[LO] RetDa_Dau 6000
+03:02.156  render           | Saved: 'D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\docs\qa\c34_boss\wip_retda_34.png'
+03:06.656  render           | Saved: 'D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\docs\qa\c34_boss\wip_retda_side.png'
+03:13.390  render           | Saved: 'D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\docs\qa\c34_boss\wip_retda_under.png'
+03:19.484  render           | Saved: 'D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\docs\qa\c34_boss\wip_retda_top.png'
+[TRIS] 16634 6000 L 8.8826 ['Seg1', 'Leg1U.L', 'Leg1U.R', 'Leg1L.L', 'Leg1L.R', 'Seg2', 'Leg2U.L', 'Leg2U.R']
+Info: Saved as "RetDa_model.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+Blender quit

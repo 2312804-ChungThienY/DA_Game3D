@@ -1,5 +1,9 @@
 # Ghi nhớ thiết kế hiện hành — Sơn Đoòng: Cõi Mộng Kỳ Thần
 
+**Gameplay C3 ngày 15/12:** người dùng giao “triển khai gameplay cho chương 3 trước”. Lệnh này thay giới hạn cũ đối với C3. Sau đó người dùng giao tiếp “triển khai tiếp gameplay cho chương 4”. C5 chưa được giao.
+
+**Bẫy C3/C4 ngày 15/12:** người dùng duyệt hai cơ chế: **Hành Lang Đá Lăn** ở P4 C3 và **Triều Ngầm** ở P3 C4. Mỗi bẫy là bài tập trước cho trận trùm của chương đó. Thất bại chỉ mất máu, không chết ngay. Không thêm năng lực hay phím mới. Chi tiết ở `spec/chapters/C3_Son_Tinh.md` mục 3b và `C4_Thuy_Tinh.md` mục 2b. Cả hai đã được giao triển khai cùng ngày.
+
 **Tượng kết chương 26/11:** người dùng giao thay tượng Kim Quy ở C1 và Chim Lạc Thần ở C2 theo hai bản vẽ, với phong thái cổ tích và uy nghiêm. Boss Chim Lạc lấy cùng dáng mỏ dài, cổ cong, đồng patina và hoa văn mặt trời làm nhận diện, cánh triển khai cho trận đấu. [Kim Quy](images/c1-kim-quy-statue-concept-2026-11-26.png) · [Chim Lạc Thần](images/c2-chim-lac-statue-concept-2026-11-26.png).
 
 **Menu chính 26/11:** người dùng duyệt bản vẽ giếng trời, cổng đá và Lồng Đèn Sen cùng bốn nút Tiếp tục, Chơi mới, Cài đặt, Thoát. Giữ phong cách ngọc xanh, viền đồng và chữ ngà. [Bản vẽ đã duyệt](images/main-menu-proposal-2026-11-26.png).

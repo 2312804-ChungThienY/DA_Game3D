@@ -1,0 +1,3 @@
+tran=20 khong_xong=0 thoi_gian_tb=127.3 min=114.6 max=142.4
+don=321 trung=204 ti_le_trung=63.6% chieu1=21.2% chieu2=40.2% chieu3=38.6%
+cua_so_ho=88/108 ngan_nhat=5.933 dai_nhat=6.067 an_het_mau=29 quyet_dinh_ml=611 quyet_dinh_fsm=0 quyet_dinh_cham_nhat_ms=0.65

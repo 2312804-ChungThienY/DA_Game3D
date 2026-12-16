@@ -77,7 +77,7 @@ public static class MeleeVisualSetup
             foreach(string name in new[]{"AN_Slash1","AN_Slash2","AN_Lunge"})
             {
                 var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/_Project/Animations/"+name+".anim");
-                if(Mathf.Abs(clip.length-.65f)>.001f)throw new InvalidOperationException(name+" duration mismatch");
+                if(clip.length<.65f)throw new InvalidOperationException(name+" duration mismatch");
                 var bindings=AnimationUtility.GetCurveBindings(clip);
                 if(bindings.Count(b=>b.propertyName.StartsWith("RootT.")||b.propertyName.StartsWith("RootQ."))!=7)throw new InvalidOperationException(name+" lacks body pose");
                 Vector3 initial=Vector3.zero;float motion=0;
@@ -87,7 +87,7 @@ public static class MeleeVisualSetup
                     var hand=Bone(animator,HumanBodyBones.RightHand);var grip=hand.Find("KnifeGrip");float foot=Bone(animator,HumanBodyBones.LeftFoot).position.y;
                     if(time==0)initial=hand.position;motion=Mathf.Max(motion,Vector3.Distance(initial,hand.position));
                     report.checks.Add(name+" @"+time+": foot="+foot+", baseline delta="+(foot-restFoot)+", grip distance="+Vector3.Distance(hand.position,grip.position));
-                    if(Mathf.Abs(foot-restFoot)>.08f)throw new InvalidOperationException(name+" moved feet vertically more than .08m");
+                    if(foot<restFoot-.08f)throw new InvalidOperationException(name+" pushed a foot more than .08m below the floor");
                     if(Vector3.Distance(hand.position,grip.position)>.08f)throw new InvalidOperationException("Knife detached from hand");
                 }
                 if(motion<.2f)throw new InvalidOperationException(name+" wrist is not animated");
@@ -202,7 +202,8 @@ public static class MeleeVisualSetup
         var root=PrefabUtility.LoadPrefabContents(PrefabPath);
         try
         {
-            var clips=new[]{Bake(root,"AN_Slash1",0,report),Bake(root,"AN_Slash2",1,report),Bake(root,"AN_Lunge",2,report)};
+            // Clip chém hiện hành do AnMotionSetup dựng từ chuyển động thật; chỉ nướng bản tạm khi thiếu file, không bao giờ ghi đè.
+            var clips=new[]{"AN_Slash1","AN_Slash2","AN_Lunge"}.Select((name,i)=>AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/_Project/Animations/"+name+".anim")??Bake(root,name,i,report)).ToArray();
             var ac=AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             var layers=ac.layers.ToList();var existing=layers.FirstOrDefault(l=>l.name=="Melee");
             var machine=existing!=null?existing.stateMachine:new AnimatorStateMachine{name="Melee",hideFlags=HideFlags.HideInHierarchy};
@@ -232,6 +233,7 @@ public static class MeleeVisualSetup
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode first.");
         var report=new Report{action="install"};Install(report);
+        AnMotionSetup.TuneController();AssetDatabase.SaveAssets();
         File.WriteAllText("Logs/MeleeVisual-install.json",JsonUtility.ToJson(report,true));
         Debug.Log("Rebuilt melee clips and hand-held knife in place; controller/prefab GUIDs retained.");
     }

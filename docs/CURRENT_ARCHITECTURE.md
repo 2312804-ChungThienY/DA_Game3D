@@ -89,7 +89,9 @@ Trạng thái phiên: `Boot`, `MainMenu`, `Loading`, `Playing`, `Paused`, `Dead`
 
 ## Input, actor và camera
 
-**Bản melee mới nhất:** [MeleeVisual](reports/MeleeVisual_2026-11-04.md), 106 checks Play Mode +23 pose Editor. PlayerAnimator CrossFade layer Melee, Slash1/Slash2/Lunge .65 s; native Idle body/feet giữ ổn định, KnifeGrip mask chỉ ngón phải. PlayerMeleeVisual quản lý dao/trail, không damage/movement; prefab dùng Knife A16 ở RightHand và không còn cube SlashFX. 9 clip/3 mask; AnAnimationBuilder giữ controller GUID khi rebuild.
+**Chuyển động hiện hành (15/12/2026):** 8 clip `AN_*` do `AnMotionSetup` dựng từ Universal Animation Library (CC0); avatar An dùng `Hips = pelvis`; layer Melee dài hơn đòn 0,65 giây để có đoạn thu người và bật IK chân; PlayerAnimator chỉ pha layer, không xoay thân bằng code; `LanternHandSocket` giữ đèn ở bàn tay trái. Đoạn dưới là lịch sử, phần "native Idle body/feet" không còn đúng.
+
+**Bản melee trước đó:** [MeleeVisual](reports/MeleeVisual_2026-11-04.md), 106 checks Play Mode +23 pose Editor. PlayerAnimator CrossFade layer Melee, Slash1/Slash2/Lunge .65 s; native Idle body/feet giữ ổn định, KnifeGrip mask chỉ ngón phải. PlayerMeleeVisual quản lý dao/trail, không damage/movement; prefab dùng Knife A16 ở RightHand và không còn cube SlashFX. 9 clip/3 mask; AnAnimationBuilder giữ controller GUID khi rebuild.
 
 **Bản sửa mới sau phản hồi người chơi:** [CharacterAim](reports/CharacterAim_2026-11-04.md), 91 checks. Look được đọc ở Update −80 trước Combat/Motor; LateUpdate chỉ áp pivot. Rê chuột lên nhìn lên. Di chuyển dùng yaw của frame hiện hành; đòn không lock-on theo camera XZ, có lock-on theo mục tiêu; dừng trượt và locomotion animation khi bắt đầu đánh.
 
@@ -137,7 +139,7 @@ Scanner Focus dùng buffer NonAlloc tự tăng khi đầy, dedup target; Focus n
 
 `WorldStateStore` dùng Dictionary<StateSet, HashSet<string>> khi chạy; `Export/Restore` chuyển DTO và thay toàn bộ tập, phát Changed sau restore. 12 tập: Fragments, Puzzles, Pickups, Seals, Doors, Bosses, BossTools, Abilities, Lore, QuizAnswered, QuizFirstTry, Flags.
 
-`WorldIds` là **catalog tĩnh**: ID nội dung/checkpoint hiện chỉ C1–C2, cùng bốn ID năng lực chung movement_kit/wind/earth/water. Chưa có SO `WorldIdCatalog`, `GetInt/SetInt` hay `ChapterContext`. `WorldSnapshot.ints` đã khai báo DTO nhưng store chưa export/restore int-state để dùng cho đất/nước C3–C5.
+`WorldIds` là **catalog tĩnh**: ID nội dung/checkpoint hiện có C1–C4, cùng bốn ID năng lực chung movement_kit/wind/earth/water. Chưa có SO `WorldIdCatalog` hay `ChapterContext`. `WorldStateStore.GetInt/SetInt` lưu mức 0–2 của ô đất C3 vào `WorldSnapshot.ints` với khóa `tile:*`; khóa phải có trong `WorldIds.KnownInts`, và SaveService từ chối khóa lạ, trùng hoặc sai giá trị. Ô đấu trường không lưu. Mực nước C4 (`WaterBody`) dùng cùng cơ chế với khóa `water:*`; nước P4 và đấu trường không lưu, P3 ghi mức Giữa khi đang rút (Triều Ngầm). `DeepWaterGuard` giữ vị trí khô gần nhất của An và không cứu khi nước đang hạ.
 
 | Dữ liệu | ID hiện có |
 | --- | --- |
@@ -145,7 +147,7 @@ Scanner Focus dùng buffer NonAlloc tự tăng khi đầy, dedup target; Focus n
 | Puzzle C1 | `pz_trong_01`, `pz_guong_01` |
 | Đèn / phong ấn / cổng | Flags `equipment_lantern`; Seals `seal_vuon_01`; Doors `door_dan_kim_quy` |
 | Hộ vệ / phục dựng C1 | Bosses `guardian_01`; Puzzles `c1_relic_restored` |
-| Năng lực | `movement_kit`, `ability_wind`, `ability_earth`, `ability_water`; có ID không chứng minh C3/C4 đã triển khai |
+| Năng lực | `movement_kit`, `ability_wind`, `ability_earth`, `ability_water`; `ability_earth` dùng ở C3; `ability_water` chưa có gameplay |
 | Checkpoint C1 | `cp_trai`, `cp_dien_trong`, `cp_truoc_dan`, `cp_kim_quy` |
 | Checkpoint C2 | `c2_cp_start`, `c2_cp_mid`, `c2_cp_arena` |
 
@@ -166,6 +168,8 @@ C1 dùng **QuestTracker**, mở đầu **Vườn Rêu**, hiện **3 mảnh/2 câ
 ## Combat, trùm và tri thức
 
 - `CombatController`: đòn .65 giây, active .15–.30, 20 damage, 10 stamina, OverlapCapsule/dedup và LOS chống chém xuyên Default/Environment; có lunge sau lộn ×1.25. Không có beam/ribbon từ LMB; Focus và attack tách theo hợp đồng InputReader/PlayerActionState.
+- Trùm C3, C4: `BossRetDa`/`BossThuongLuong` giữ máu, hitbox, trạng thái khóa và luật (`IBossRules`); `BossHybridBrain` hỏi PPO (ONNX, `BossPolicyAgent`) tại điểm mở và chuyển sang `BossRetDaFSM`/`BossThuongLuongFSM` ngay trong lần hỏi nếu mất model, lỗi suy luận, sai hai lần liền hoặc quá 10 giây không ra đòn. Không dùng ML cho quái khác.
+- `LanternFlinch` (khựng 0,35 giây, hồi 2,5 giây) nằm trong `EnemyLanternReceiver` và `ArmorShellReceiver`; nơi cần biết quái choáng thì hỏi `ILanternStunned`.
 - `EnemyBrain` dùng NavMeshAgent; `StoneGuardian` điều khiển Hộ vệ trong biên đấu trường; C2 có `ThrowerBrain`, `EnemyProjectile`, `BossChimLac`, `WindColumn`. Không nói Hộ vệ hiện dùng cùng NavMeshAgent như prototype cũ.
 - `RelicAltar` chỉ công bố hoàn thành sau SaveAt thành công; thất bại rollback snapshot world, không trao năng lực/mở màn kết.
 - Tri thức có LoreDefinition, QuizDefinition, LoreStele, QuizPanel/QuizSequence, RewardService/RewardEntry và Journal. Điểm suy từ QuizFirstTry; lỗi sai lưu trong Flags theo snapshot checkpoint, không dùng static. Kết C2/save lỗi có cập nhật lượt6, xem C2_ENDING_WORKLOG cho kiểm chứng và giới hạn.

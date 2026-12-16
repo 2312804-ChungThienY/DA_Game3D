@@ -1,5 +1,234 @@
 # Trạng thái thực tế — Sơn Đoòng
 
+## HUD Việt Nam dựng bằng Blender cho C1–C4 — 16/12/2026
+
+Người dùng giao thay HUD theo hồ sơ PDF "Blender → Unity 6" và ba ảnh mẫu.
+
+- **Nguồn:** `SourceAssets/VietnameseHUD/` (`VietnameseHUD.blend`, `hud_kit.py`, `build_hud.py`), render 36 PNG có alpha. Sprite và font (Noto Serif Bold, Be Vietnam Pro SemiBold, kèm giấy phép OFL) ở `Art/UI/VietnameseHUD/`.
+- **Unity:** prefab `Prefabs/UI/PF_HUD_VietNam`; mã `HudFillBar`, `HudLabelFormat`, `HudTextFrame`, `VietnameseHud`; công cụ `Editor/VietnameseHudSetup.cs`. Scene 02–05 đã bỏ HUD cũ và nối lại tham chiếu. `HudBars`, `Chapter03Hud`, `Chapter04Hud` chỉ đổi phần hiển thị. `PF_AppRootUI`: thông báo chuyển lên trên lời nhắc [E].
+- **Kích thước:** lúc thường theo tỉ lệ ảnh mẫu (gấp 1,5 số px trong PDF). Khi đấu trùm, hai cụm góc thu về đúng số px của PDF để thanh trùm không chồng.
+
+Đã kiểm trong Play Mode Editor ở 1920×1080 và 1920×1200: máu 51 và 17, vệt máu trễ, rọi đèn, hết túi sơ cứu, ba bậc Ấn Núi, mực nước, báo triều, thanh trùm cả bốn chương, túi 12 ô. Các trạng thái này do kịch bản tạm dựng, kịch bản đã xóa. Ảnh: `docs/qa/hud_vietnam/`. `PlaytestBot` `c4` đạt 160/160, `c3arena` 36/36; Console 0 lỗi. Trung vị khung hình trong Editor: 11,3 ms có HUD, 11,2 ms tắt HUD.
+
+Còn lại: chưa có lượt bot `c3` trọn chương nào đạt. Bốn lượt dừng ở ba chỗ khác nhau; lượt đối chứng trên scene HUD cũ cũng dừng ở ca `ArenaTile_W1`, vì bot ngắm 1,33 giây trong khi đất rung 1,2 giây. Chưa sửa bot. `Template_Chapter` và `92_EnvironmentPreview` còn HUD cũ. Chưa chơi tay, chưa build Windows. Bản trước khi sửa: `SourceAssets/SceneBackups/VietnameseHUD/Before_2026-12-16/`.
+
+## Trùm C3, C4 với Hybrid AI, giáp Ma Trảo Vỏ Đá và khựng đèn — 16/12/2026
+
+Người dùng giao triển khai hồ sơ PDF (hình, hoạt ảnh, ba chiêu mỗi trùm, PPO, FSM dự phòng), sửa hai quái cuối C4 không đánh được và thêm khựng ngắn khi rọi đèn. ML chỉ dùng cho Rết Đá và Thuồng Luồng.
+
+- **Trùm:** model, rig, clip, hiệu ứng mới ở `Art/Chapter03_04/Boss`, `Prefabs/Chapter03_04/Boss`; điều khiển ở `BossRetDa`, `BossThuongLuong`; phần chung ở `Scripts/AI/Boss`. Scene 04, 05 giữ object trùm, ID, cổng, save. Đền đấu trường C4 giữ nước cạn 6 giây (trước là 7), ba đền câu đố không đổi.
+- **ML-Agents:** PPO 500.000 bước mỗi trùm, ONNX ở `Data/Policies/`; cảnh huấn luyện `92_Train_BossRetDa`, `93_Train_BossThuongLuong` nằm ngoài tuyến build. Cách chạy lại: `SourceAssets/C3C4/Boss/ppo/README.md`.
+- **Gói:** `com.unity.ml-agents` 4.0.3; `com.unity.ai.inference` 2.6.1 nhúng ở `Packages/` và bỏ DLL Protobuf trùng, vì bản gốc làm hỏng mọi bản build.
+- **Hai quái cuối C4** (`HacAnhVoDa_C4_1`, `HacAnhVoDa_C4_2`): collider, layer, tầm dao đúng. Lỗi ở `ArmorShellReceiver`: tiến độ rọi về 0 sau 0,25 giây ngắt đèn, ngắn hơn một nhát dao (0,65 giây), và dao chạm giáp không có phản hồi. Nay khoảng ngắt là 1,2 giây, vẫn phải rọi đủ 1,5 giây; dao chạm giáp tóe mảnh đá, giáp rực dần khi bị rọi, lời nhắc lặp lại mỗi 7 giây.
+- **Khựng đèn:** `AI/LanternFlinch`, 0,35 giây (chỉnh 0,25–0,5), hồi 2,5 giây, gắn vào `EnemyLanternReceiver` và `ArmorShellReceiver`; bỏ qua mọi `IArenaBoss`. Choáng dài sẵn có sau 1 giây rọi ở quái C1–C3 giữ nguyên.
+- **Luật thêm sau huấn luyện:** chiêu bị bỏ quá 4 đòn phải được dùng; Thuồng Luồng không lặn tiếp khi gần hết 10 giây canh; hồi vồ mồi 8 giây.
+
+Đo 20 trận với bot né, cùng luật (`docs/qa/c34_boss/kpi_*.txt`):
+
+| | Trúng đòn | Tỉ lệ ba chiêu | Trận trung bình | Quyết định ML / FSM |
+|---|---|---|---|---|
+| Rết Đá ML | 40,1% | 45 / 18 / 38% | 90 giây | 479 / 0 |
+| Rết Đá FSM | 34,9% | 33 / 33 / 35% | 92 giây | 0 / 466 |
+| Thuồng Luồng ML | 63,6% | 21 / 40 / 39% | 127 giây | 611 / 0 |
+| Thuồng Luồng FSM | 35,6% | 57 / 26 / 17% | 126 giây | 0 / 518 |
+
+Kẹt 4,00–4,03 giây, mắc cạn 5,93–6,07 giây, không trận nào kẹt. Suy luận trong scene 0,3–0,5 ms.
+
+Đã kiểm trong Play Mode Editor: `PlaytestBot` `c3` và `c4` chạy hết chương bằng ONNX; `c3brain`, `c4brain` thử mất ONNX, lỗi suy luận, sai hai lần liền, quá 10 giây; `voda`, `vodaweave`, `flinch`, `early` đánh bằng đường dao và đèn thật ở C1, C2, C4. Console 0 lỗi.
+
+Còn lại: KPI Rết Đá chỉ hơn FSM 15% tương đối, trận bot ngắn hơn mốc 2 phút; Thuồng Luồng ML mạnh, cần người chơi thử để cân. Chưa có 5 lượt người thật, chưa build Windows bản game, chưa đo khung hình trên bản build. Kịch bản bot `c1`, `c2s` cũ không còn khớp map nên chưa chạy hết C1–C2. Bản scene trước khi sửa: `SourceAssets/SceneBackups/C34BossHybrid/`.
+
+## Phù điêu Sân Dáng Núi và chỗ nhặt Ấn Núi Lớn, Ngọc Triều — 16/12/2026
+
+Người dùng báo tranh ở C3 P3 không khớp đáp án và không nhặt được Ấn Núi Lớn.
+
+- **Phù điêu C3 P3:** tranh cũ bị lật gương khi đặt xoay 180° (người chơi thấy cao – vừa – thấp – cao) và vẽ mức 0 như một ngọn núi. Nay `C3_Relief_Mountain.fbx` vẽ bốn khối đá chồng đúng số tầng 2 – 0 – 1 – 2 từ trái sang, cùng tỉ lệ khối thật, có vạch mức 1, mức 2 và chấm đếm mức. Đáp án, ID, vị trí không đổi. Nguồn: hàm `C3_Relief_Mountain` trong `SourceAssets/C3C4/Tools/c34_kit.py`.
+- **Ấn Núi Lớn (C3 P4) và Ngọc Triều (C4 P4):** vật bày trên trụ cách bệ câu hỏi 2,9 m và 6,7 m, còn chỗ bấm E chỉ có ở bệ. Thêm `InteractionProxy` và hộp va chạm trên trụ, bấm E tại vật mở đúng câu hỏi của bệ. Phần thưởng, điều kiện và bản lưu không đổi; bệ cũ vẫn dùng được.
+- Bản trước khi sửa: `SourceAssets/SceneBackups/C34Relief/`.
+
+Đã kiểm: `PlaytestBot` `c3` 109 và `c4` 154 phép kiểm đều đạt, Console 0 lỗi. Bot giờ nhận cả hai vật bằng cách ngắm thẳng vào vật trên trụ. Hai lượt `c4` trước đó hỏng ở ca rọi giáp và ca bè P1; khi đo lại, Editor có đợt khựng khoảng 0,5 giây lúc cửa sổ đang được focus (RAM trống khoảng 1 GB), dài hơn khoảng ngắt 0,25 giây mà ca rọi giáp cho phép. Ảnh: `docs/qa/c34_arrow_passage/c3_phu_dieu_dang_nui.jpg`. Chưa chơi tay, chưa build.
+
+## Dấu hiệu ô đất nâng được dưới hồ C4 — 16/12/2026
+
+Người dùng yêu cầu một dấu nhỏ để biết đất nâng được. Nguyên nhân khó thấy: khi hồ ở mức Thấp, mặt nước vẫn cao hơn mặt ô 10 cm nên che kín ô ở mức 0.
+
+- **Thêm:** `DauHieu_NangDat` dưới `Tile_P2_1`, `Tile_P3_1`, `Tile_P3_2` (scene 05): chỏm núi đá có vạch hổ phách ở bốn góc, viền sáng dâng lên khi An có Ấn Núi và ở trong 7 m. Ẩn khi ô đang chạy, đã nâng hoặc đã khóa. Không có collider, không đổi `EarthTile`.
+- **Mã:** `Presentation/EarthTileHint`, `Editor/C34TileHint` (menu `Dau hieu o dat duoi nuoc (scene 05)`); nguồn `SourceAssets/C3C4/TileHint/`.
+- **Sửa kèm:** phiến mũi tên `P3_GianDuoi` cũng bị lớp nước này che, nay nâng 12 cm để nhô khỏi mặt nước.
+- **Đã kiểm:** `PlaytestBot` `c4` đạt 153 phép kiểm, Console 0 lỗi; trong lượt đó dấu ẩn khi từng ô được nâng. Ảnh trong Play Mode: `docs/qa/c34_arrow_passage/c4_dau_hieu_nang_dat.jpg`. Chưa chơi tay, chưa build.
+
+## Mở rộng lối đi và phiến mũi tên C3, C4 — 16/12/2026
+
+Người dùng giao mở rộng các lối đi giống ngách nhỏ và thêm mũi tên chỉ đường khắc đá theo bảng thiết kế 8 phiến.
+
+- **Lối C4 P1 → P2:** khe lọt 1,5 → 3,8 m; lối men vách 2,5 → 3,6 m; thêm `Ledge_West_Landing`, khung cổng đá (chỉ là hình) và `Light_Passage_P1P2`. Cụm pha lê tím từng chắn miệng lối dời từ (−6,6; 10,6) sang (4,4; 10,5).
+- **Cầu thang C3 P2 → P3:** 4,0 → 5,4 m; thêm `Light_Passage_P2P3`. Rễ cây không còn rủ xuống giữa lối ở cả hai chương.
+- **Giữ nguyên bề rộng** hành lang đá lăn C3 P4 và các cửa có cổng, vì bề rộng thuộc câu đố.
+- **Phiến mũi tên:** 14 phiến C3, 16 phiến C4 ở `World_Geometry/C34_ArrowSlabs`. Rãnh khắc thật, đáy rãnh là vật liệu riêng có Emission. Phiến không có collider riêng: mặt phiến cao hơn sàn 2,5 cm, An đi trên collider sàn cũ nên không vấp.
+- **Mã mới:** `Editor/C34PassageArrows`, `Presentation/LanternGlowSlab` (phiến LanternReveal sáng khi Đèn Sen bật trong 5 m, chỉ đổi hình). Nguồn: `SourceAssets/C3C4/Arrow/`, vị trí đặt ở `placement.json`.
+- Bản scene trước khi sửa: `SourceAssets/SceneBackups/C34PassageArrows/Before_2026-12-16/`.
+
+Đã kiểm trong Editor Unity 6000.4.8f1:
+- So collider và script trước/sau: C3 chỉ đổi 7 collider của cầu thang; C4 chỉ đổi 3 và thêm 1, thêm 2 `LanternGlowSlab`.
+- `PlaytestBot` đạt: `c3` 108 phép kiểm, `c4` 153 (hai lượt). Console 0 lỗi. Sau lượt `c3` chỉ sửa thêm hình rễ cây, không đổi collider.
+- Phiến LanternReveal: mức sáng 0 khi An ngoài 5 m, lên 1 khi vào trong, ở cả hai phiến.
+- NavMesh scene 04 và 05 đã bake lại vào asset cũ (giữ GUID): phủ phần lối mới, quái vẫn đứng trên NavMesh, đi thông P1 → P2 (C4) và P2 → P3 (C3). Sau khi bake, `c3` 108 và `c4` 153 phép kiểm đều đạt, Console 0 lỗi.
+- Ảnh: `docs/qa/c34_arrow_passage/`.
+
+Còn lại:
+- Chưa chơi tay, chưa build Windows, chưa đo FPS; chưa chạy lại `c3link`, `c4link`.
+- Phiến `P3_GianDuoi` nằm ở đáy hồ C4 P3, chỉ thấy khi nước ở mức Thấp.
+- Nếu sau `C34CaveRework.Apply` khung hình Editor đen và Console báo `ReflectionProbeManager` NullReference: mở scene trống rồi mở lại scene.
+
+## Khối đá nâng và quái nhỏ C3, C4 — 16/12/2026
+
+Người dùng giao thay khối đá nâng và ba loại quái nhỏ theo PDF "Kế Hoạch Thay Thế Khối Đá Nâng & Quái Vật Nhỏ Việt Nam".
+
+- **Hình mới:** Khối Đá Nâng Đông Sơn – Tản Viên cho 19 ô C3 và 3 ô C4; Nghê Đá Hộ Vệ thay `HoVeDaNho_C3_*`; Hổ Đá Sơn Thần thay `HacAnh_C3_*`; Ma Trảo Thủy Ngầm thay `HacAnhNuoc_C4_*` và `HacAnhVoDa_C4_*` (thêm 4 mảnh giáp). Tất cả tự dựng, không dùng asset ngoài.
+- **Cách gắn:** hình là con `Visual_KhoiDaNang` hoặc `VIS_Folk` của GameObject cũ. Tên, ID, vị trí, collider, máu, sát thương, NavMeshAgent không đổi.
+- **Mã:** `EnemyBrain` nhận thêm `animatedHitbox` tùy chọn do Animation Event mở và đóng; để trống thì chạy như cũ. Mới: `EnemyAttackHitbox`, `FolkEnemyVisual`, `EarthTileVisual`, `FolkDebris`, `Editor/C34FolkSetup`, `Editor/C34FolkEffects`, `DevTools/FolkVisualProbe`.
+- **Gameplay đổi theo PDF:** Nghê có thể choáng 4 giây; Hổ choáng 3 giây thay vì 4; vùng đánh của Hổ 1,8 × 1,2 m, của Ma Trảo dài 2,5 m. Bảng đầy đủ: [PLAN_STONE_TILE_AND_ENEMY_REWORK.md](../PLAN_STONE_TILE_AND_ENEMY_REWORK.md).
+- Bản scene trước khi sửa: `SourceAssets/SceneBackups/C34FolkRework/Before_2026-12-16/`.
+
+Đã kiểm trong Editor Unity 6000.4.8f1, Play Mode:
+- `PlaytestBot` đạt: `c3` 108 phép kiểm, `c4` 153, `c3link`, `c4link`. Console 0 lỗi. `c3` và `c4` đã chạy lại trên bản cuối. Một lượt `c4` giữa chừng báo lỗi ở ca 8: bot đòi An được đưa về y > −0,3, còn `DeepWaterGuard` lấy mẫu chỗ khô mỗi 0,25 giây nên có lúc trả về giữa dốc (y = −0,82). Ngưỡng của bot quá chặt, chưa sửa.
+- `FolkVisualProbe` đạt ở cả hai scene: mỗi loại quái ra 3 đòn, vùng đánh mở chậm hơn mốc báo đòn khoảng 0,02 giây, mỗi đòn trúng tối đa 1 lần, đóng khi choáng hoặc chết; vỏ giáp vỡ sau 1,5 giây Focus; khối lên đúng 1 m và 2 m; chỏm núi rút khi An đứng lên.
+- Quái C1, C2 (2 con mỗi chương): đòn vẫn gây 15 máu ở 0,40 giây như trước.
+- Ảnh so với PDF: `docs/qa/c34_enemy_tile/sosanh_*.jpg`.
+
+Còn lại:
+- Chưa chơi tay, chưa build Windows, chưa đo FPS.
+- Bot `c1c2` dừng ở bước nhặt Linh chi đầu tiên vì tọa độ trong bot cũ hơn scene C1 đã commit; chưa sửa.
+- `PlaytestBot.Showcase.cs` là tệp tạm để dự án biên dịch được: `PlaytestBot.cs` gọi `Showcase` và `EndShowcase` nhưng chưa có ai viết.
+
+## Sửa kẹt dưới hồ C4 P2 khi Play thẳng scene — 16/12/2026
+
+Người dùng báo không leo lại được từ đáy hồ P2 sau khi xả nước. Nguyên nhân: bấm Play thẳng ở scene 05 nên An không có Ấn Núi (để nâng `Tile_P2_1`) và Đèn Sen.
+
+- **Sửa:** `GameSession` trong Editor tự cấp tiến trình các chương trước khi Play thẳng scene 04 hoặc 05, chỉ áp vào phiên chơi, không ghi bản lưu. Dữ liệu lấy từ `PlaytestBot.Chapter3Data/Chapter4Data`. Bản build không đổi.
+- **Đã kiểm:** Play thẳng scene 05 có Ấn Núi và Đèn Sen, `Tile_P2_1` cho phép nâng, bản lưu không bị ghi. Đường leo lên đã đạt trong lượt bot `c4` cùng ngày, trước khi sửa mã này. Chưa thử lại bằng tay; chưa thử Play thẳng scene 04.
+
+## Cải tạo đồ họa hang động C3, C4 — 16/12/2026
+
+Người dùng giao thay toàn bộ hình môi trường 10 phòng của C3 và C4 theo PDF "Hướng Dẫn Cải Tạo Đồ Họa Hang Động Cổ Kính", giữ nguyên gameplay và bố cục.
+
+- **Hình mới:** vách và vòm karst liền khối, tường đá xếp cổ có phù điêu, sàn phiến nứt, rêu có độ dày, dương xỉ, rễ, nhũ đá, đá tảng, vũng nước. Khối rune đẽo thô, khắc lõm thật. Bệ lửa đá có muội khói trên vách. Ánh sáng teal từ khe vòm, cam từ lửa. C3 giữ tông ấm, C4 giữ tông lam ngọc.
+- **Cách gắn:** hình mới nằm ở `World_Geometry/C34_CaveRework` và `Lighting/C34_CaveRework_Light`, không có collider. Khối rune là con `Visual_RuneMonolith` của từng ô. Hình cũ chỉ bị tắt `MeshRenderer`, không xóa.
+- **Đèn cũ đã chỉnh:** giảm đèn nền phòng và đèn hướng, chỉnh màu và độ sáng đèn lửa, tắt chùm sáng vàng cũ, đổi màu ambient và fog của riêng scene 04, 05.
+- **Công cụ:** `Editor/C34CaveRework.cs`, `Editor/C34ReworkAudit.cs`, `SourceAssets/C3C4/Rework/`. Kế hoạch, bảng từng phòng và cách dựng lại: [PLAN_CAVE_GRAPHICS_REWORK.md](../PLAN_CAVE_GRAPHICS_REWORK.md).
+- **Lưu ý:** lệnh `Rebuild scene 04/05` xóa lớp hình này. Sau khi dùng phải chạy lại menu `Tools/Son Doong/C3-C4/Ap lop hinh hang dong co`.
+- Bản scene trước khi sửa: `SourceAssets/SceneBackups/C34CaveRework/Before_2026-12-16/`.
+
+Đã kiểm trong Editor Unity 6000.4.8f1:
+- So collider và script trước, sau: 176 collider ở C3 và 172 ở C4 không đổi. Khác biệt script duy nhất là màu chữ lưu đệm của `TXT_Chapter` (TextMeshPro).
+- Play Mode, `PlaytestBot`: `c3` 108 và `c4` 153 phép kiểm đạt, không lỗi console từ game. Một lượt `c3` trước đó dừng ở `Tile_P2_1` do hết giờ chờ, trùng lúc đang chụp ảnh trong Editor; chạy lại không chụp thì đạt.
+- Quét vùng đi được: đá hiển thị chỉ lấn khoảng 0,2 m trong góc tường.
+- Ảnh cùng góc nhìn: `docs/qa/c34_cave_rework/before/` và `after/`.
+- Một mẫu đo ở cổng C3 P1–P2, cửa sổ Game 1153 × 551, RTX 2050: khoảng 3,1 triệu tam giác, 207 draw call, 7 ms mỗi khung. Đây không phải benchmark.
+
+Chưa kiểm: chơi tay, build Windows, FPS theo tuyến ở 1080p. Bộ FBX mới nặng khoảng 130 MB, cần cân nhắc Git LFS trước khi đưa lên kho.
+
+## Chuyển động của An — 15/12/2026
+
+Người dùng báo An bị ngửa ra sau khi hành động và động tác vung dao quá thô.
+
+- **Nguyên nhân:** clip cũ viết tay bằng số và sai dấu trục gập lưng, nên động tác tương tác ngửa 18° ra sau. Đòn chém chỉ quay cánh tay, hông và chân đứng yên. Avatar của An còn khai `Hips` là xương `root` dưới sàn thay vì `pelvis`.
+- **Sửa:** avatar ánh xạ `Hips = pelvis` (không đổi mesh, xương hay tỷ lệ). Thay 8 clip `AN_*` (hai nhát chém, đâm, lộn, trúng đòn, tương tác, cầm đèn, chết) bằng chuyển động từ Universal Animation Library 1 và 2 của Quaternius (CC0), giãn thời gian cho khớp nhịp cũ. Ba đòn chém bật IK chân. GUID clip và controller giữ nguyên.
+- **PlayerAnimator:** bỏ đoạn code tự xoay cả người khi lộn và khi chết. Chém xong đứng yên thì An thu người về tự nhiên, bước đi thì ngắt ngay.
+- **Đèn:** `LanternHandSocket` giữ đèn trong bàn tay trái ở mọi chương. C3 và C4 dùng đèn sen của C2 thay khối trứng tạm. Túi hông trong prefab đã ép sát người. Nếu dựng lại scene 04 hoặc 05, mở scene đó và chạy `Tools/Son Doong/Attach Lotus Lantern To Open Scene` rồi lưu.
+- **Không đổi:** sát thương 0,15–0,30 giây, đòn 0,65 giây, lộn 0,45 giây, tốc độ đi, chạy và độ cao nhảy.
+- **Công cụ:** `Editor/AnMotionSetup.cs`, `Editor/AnMotionCapture.cs`, `Tests/AnMotionProbe.cs`. `MeleeVisualSetup` không còn ghi đè clip chém. Nguồn và cách dựng lại: [SourceAssets/AnMotion](../SourceAssets/AnMotion/README.md). Bản trước khi sửa: `SourceAssets/AnMotionBackups/2026-12-15/`.
+
+Đã kiểm trong Editor Unity 6000.4.8f1, Play Mode: [113 phép kiểm điều khiển và chiến đấu ở C1](reports/AnMotion_PlayMode_2026-12-15.json), bot chơi trọn C3 (108) và C4 (153) đều đạt. Trong các động tác đứng, thân ngửa nhiều nhất 6° (lúc kết thúc nhát chém thứ nhất). Ảnh: [dải động tác](images/an-motion-2026-12-15.png). `CharacterPolishSmokeProbe` được cập nhật ngưỡng tốc độ đi 5 m/s, quãng dừng, vị trí dao và bỏ qua bàn chế tác đã gỡ khỏi C1.
+
+Chưa kiểm: chơi tay, bản build Windows, lượt chơi riêng C2. Chạy, đi và nhảy vẫn là clip Starter Assets cũ.
+
+## Sửa lỗi thiếu prefab cột gió C2 — 15/12/2026
+
+Người dùng yêu cầu sửa dứt điểm lỗi `VIS_Vefects_JadeUpdraft (Missing Prefab)` ở scene 03.
+
+- **Nguyên nhân:** 7 cột gió dùng prefab Vefects nằm trong thư mục bị `.gitignore` loại. Kho GitHub công khai, còn giấy phép Vefects không cho đưa nguồn lên kho công khai, nên mọi máy clone từ Git đều thiếu prefab.
+- **Sửa:** thay bằng hiệu ứng tự làm `Art/Chapter02Approved/JadeWind/PF_C2_JadeWind.prefab` (4 lớp hạt, 3 texture sinh bằng code), cùng kiểu trắng ngọc xoắn nhẹ. Scene 03 không còn phụ thuộc file ngoài Git. Lực nâng, collider, ID và điều kiện mở không đổi.
+- **Công cụ:** `Editor/Chapter02JadeWindSetup.cs`, menu `Tools/Son Doong/Chapter 02 Approved/Rebuild Jade Wind`. Công cụ Vefects cũ chuyển vào `SourceAssets/Archive/C2WindVefects_2026-12-15/` để không cài lại lỗi. Bản scene trước khi sửa ở `SourceAssets/SceneBackups/C2JadeWind/2026-12-15/`.
+- Sửa 4 cảnh báo biên dịch ở `C34ArtLibrary`, `Chapter01RevisionArt`, `Chapter01EnvironmentSetup`. Gỡ ngoại lệ "lỗi đã biết" trong `PlaytestBot.Chapter3.cs`.
+
+Đã kiểm trong Editor Unity 6000.4.8f1: 6 scene và 136 prefab không thiếu prefab, script hay material của MeshRenderer; [Play Mode cột gió](reports/C2_JadeWind_PlayMode_2026-12-15.json) đạt 45 kiểm tra; `c3link` qua C1, C2, C3 với 0 lỗi console. Ảnh: [cột gió mới](images/c2-jade-wind-0-2026-12-15.png). Chưa build Windows, chưa đo FPS.
+
+## Gameplay Chương 4 — 15/12/2026
+
+Người dùng giao triển khai gameplay C4. Scene `05_SongNgamThuyTinh` chơi được từ cổng C3 tới thẻ kết Chương 4 theo `spec/chapters/C4_Thuy_Tinh.md`. C5 chưa có.
+
+- **Đã có:** Ngọc Nước và đền đổi ba mực nước, bè nổi, xử lý nước sâu (−10 máu, về chỗ khô), hai cần gạt và cửa van, Triều Ngầm, chìa và ổ chìa, 3 Hắc Ảnh Nước trồi lên, 2 Hắc Ảnh Vỏ Đá phải rọi đèn vỡ giáp, trùm Thuồng Luồng, 5 bia, 4 bệ câu hỏi, 3 mảnh Vành Sóng, phục dựng, lời và 3 câu hỏi của Thủy Tinh, thẻ hòa giải, nhiệm vụ, 3 mốc lưu, HUD chương.
+- **Mã mới:** `Scripts/Chapters/C4/`, `Editor/Chapter04Data.cs`, `Editor/Chapter04GameplaySetup.cs`, `Scripts/DevTools/PlaytestBot.Chapter4.cs` (chỉ chạy trong Editor). Dữ liệu ở `Data/Chapters/C4`, `Data/Knowledge/*c4*`, `Data/Enemies/ED_HacAnhNuoc`, `ED_HacAnhVoDa`, `ED_ThuongLuong`.
+- **Mã dùng chung đã sửa:** WorldIds, GameSession, SaveService, RewardService, ChapterMemoryNotes, JournalPanel, InventoryPanel, SoundscapeRuntime, EnemyHealth (thêm `Heal`). Save vẫn schema 4; mực nước nằm ở `WorldSnapshot.ints`.
+- Scene 05 đã vào Build Settings, có NavMesh riêng. Dựng lại bằng `Tools/Son Doong/C4 Gameplay/Rebuild scene 05 (art + gameplay)`; lệnh này ghi đè chỉnh tay trong scene 05. Bản trước gameplay ở `SourceAssets/SceneBackups/C4Gameplay/BeforeGameplay_2026-12-15/`.
+
+Đã kiểm trong Editor Unity 6000.4.8f1, Play Mode, bằng `PlaytestBot`:
+- `c4`: một lượt liền mạch từ P1 tới thẻ kết, 153 phép kiểm đạt, 0 lỗi console, phủ 8 ca nghiệm thu của spec (ca 7 dừng ở thẻ kết vì chưa có `06_TrucLinhMach`). Bot đẩy An bằng vận tốc và gọi thẳng tương tác, sát thương, đèn; không dùng bàn phím, chuột.
+- `c4link`: qua cổng C3 sang C4, giữ tiến trình; phím giả lập đi tới và đổi được mực nước ở P1.
+- Hồi quy: `c3` 108 phép kiểm đạt; `c3link` nạp C1, C2, C3 đạt. Cảnh báo thiếu prefab Vefects của scene 03 đã được sửa ở mục trên.
+
+Khác spec:
+- Mực nước và vài vị trí đã đổi để An (nhảy 1,2 m, không bơi) đi được. Số liệu ở mục "Khác biệt khi triển khai" của spec C4.
+- Đền đấu trường nằm ở đảo giữa vực, không ở rìa tây. Nước rút giữ 7 giây thay vì 6.
+- Cổng cuối hiện thẻ kết Chương 4 vì chưa có C5.
+- Nguồn kiến thức C4 gồm trang học liệu, Wikipedia, trang du lịch và một trang Bảo tàng Lịch sử quốc gia. Bài của VNU về thạch nhũ chỉ xem qua kết quả tìm kiếm. Nên đối chiếu lại trước khi công bố.
+
+Lưu ý: lần đầu nhìn vào một khu trong Editor, tường có thể hiện màu xanh lơ phẳng vài giây. Hiện tượng hết khi chạy lại và khớp với tùy chọn biên dịch shader bất đồng bộ đang bật của Editor; chưa đối chứng trên bản build.
+
+Chưa kiểm: chơi tay toàn chương, đánh trùm bằng input thật, độ khó, thời lượng 10–15 phút, build Windows, FPS.
+
+## Gameplay Chương 3 — 15/12/2026
+
+Người dùng giao triển khai gameplay C3 trước; C4 vẫn chỉ có đồ họa. Scene `04_ThanhDaSonTinh` chơi được từ cổng C2 tới thẻ kết Chương 3 theo `spec/chapters/C3_Son_Tinh.md`.
+
+- **Đã có:** Ấn Núi nâng ô đất mức 0/1/2, câu đố dáng núi, 5 bia và 4 bệ câu hỏi, 3 mảnh Vành Núi, 2 Hắc Ảnh và 2 Hộ Vệ Đá Nhỏ, Hành Lang Đá Lăn, trùm Rết Đá, phục dựng, lời và 3 câu hỏi của Sơn Tinh, nhiệm vụ 9 bước, 3 mốc lưu, HUD chương.
+- **Mã mới:** `Scripts/Chapters/C3/`, `Scripts/Presentation/StateVisual.cs`, `Editor/Chapter03Data.cs`, `Editor/Chapter03GameplaySetup.cs`, `Scripts/DevTools/PlaytestBot.Chapter3.cs` (chỉ chạy trong Editor). Dữ liệu ở `Data/Chapters/C3`, `Data/Knowledge/*c3*`, `Data/Enemies/ED_HoVeDaNho` và `ED_RetDa`.
+- **Mã dùng chung đã sửa:** WorldIds, WorldStateStore, SaveService, GameSession, ChapterExit, InteractionScanner, QuizSequence, RewardService, ChapterMemoryNotes, EnemyBrain, EnemyPresentation, SoundscapeRuntime, InventoryPanel, JournalPanel. Save vẫn schema 4; mức ô đất nằm ở `WorldSnapshot.ints`.
+- Scene 04 đã vào Build Settings. Dựng lại bằng `Tools/Son Doong/C3 Gameplay/Rebuild scene 04 (art + gameplay)`; lệnh này ghi đè chỉnh tay trong scene 04.
+
+Đã kiểm trong Editor Unity 6000.4.8f1, Play Mode, bằng `PlaytestBot`:
+- `c3`: 108 phép kiểm đạt, 0 lỗi, phủ 8 ca nghiệm thu của spec. Ca này đẩy An bằng vận tốc, gọi thẳng tương tác, sát thương và đèn; không dùng bàn phím, chuột.
+- `c3link`: nạp C1, C2 và đi qua cổng C2 sang C3, giữ tiến trình. Phím E giả lập nâng được ô đất, chuột trái giả lập hạ đủ 4 địch ở P4.
+- (Đã sửa, xem mục đầu.) Scene 03 báo thiếu prefab `VIS_Vefects_JadeUpdraft` (7 cột gió). Gói này bị `.gitignore` loại vì giấy phép nên máy này không có. Scene 03 không bị sửa trong lượt này.
+
+Khác spec hoặc cần quyết định:
+- Hang của Rết Đá là 2 lỗ phía đông và 2 lỗ phía tây, không phải bốn hướng.
+- Ô đấu trường vỡ khi Rết Đá đâm vào, để lộ đầu cho An đánh.
+- Vùng bẫy đá lăn bao cả hốc tránh.
+- Khi làm C3, cổng cuối hiện thẻ kết Chương 3; từ lượt C4 cổng này mở scene 05.
+- Nguồn kiến thức C3 là Wikipedia, trang học liệu và trang du lịch, yếu hơn nguồn bảo tàng của C1/C2. Nên đối chiếu lại trước khi công bố.
+
+Chưa kiểm: chơi tay toàn chương, đánh trùm bằng input thật, độ khó, thời lượng 10–15 phút, build Windows, FPS.
+
+## Đồ họa Chương 3 và Chương 4 — 15/12/2026
+
+Người dùng giao dựng toàn bộ đồ họa C3/C4 theo hồ sơ PDF 30 trang. Đã có hai scene dựng hình: `04_ThanhDaSonTinh` (P1–P5) và `05_SongNgamThuyTinh` (P1–P5). **Đây là lượt đồ họa, gameplay C3/C4 chưa có.**
+
+- Dựng mới 61 model, texture, material, hiệu ứng, HUD chương, hai trùm ở dạng trưng bày và hai tượng thần 3,8 m. Quái dùng Golem C1 tỷ lệ 0,6 và Ghost A08 với material riêng. Không sửa prefab An hay tài nguyên C1/C2.
+- Kế hoạch, số liệu và mục chưa kiểm: `docs/PLAN_GRAPHICS_CHAPTER_3_4.md`. Nguồn asset: `docs/CHAPTER03_04_ASSET_CREDITS.md`. Ảnh đối chiếu với PDF: `docs/qa/c3c4/sosanh_hinh*.jpg`.
+- Công cụ dựng ở menu `Tools/Son Doong/C3-C4 Graphics`. Chạy lại sẽ ghi đè hai scene.
+
+Đã kiểm trong Editor Unity 6000.4.8f1: Play Mode cả hai scene không có lỗi game; không thiếu material hoặc script; script di chuyển An theo từng đoạn không rơi xuyên sàn, và chỉ dừng ở các cửa đang đóng.
+
+Còn lại:
+- (Cả C3 và C4 đã có gameplay, Build Settings và NavMesh ở các mục trên; danh sách dưới là hiện trạng lúc xong lượt đồ họa.) Script cơ chế: ô đất, đền nước, bè, cần gạt, cửa van, hai bẫy, AI trùm và quái, quest C3/C4. Vì chưa có quest, ô mục tiêu đang hiện "Chương đã hoàn thành".
+- HUD chương mặc định tắt, chờ script bật.
+- Scene chưa vào Build Settings. Chưa build Windows, chưa đo FPS, chưa chơi tay, chưa bake NavMesh.
+- C4 có 92 đèn và khoảng 860 nghìn tam giác toàn cảnh, nên đo hiệu năng trước khi thêm nội dung.
+
+## Spec bẫy C3/C4 và hồ sơ thiết kế cho AI — 15/12/2026
+
+Người dùng duyệt hai cơ chế mới, đã ghi vào spec. Đây vẫn là thiết kế, chưa có code hay scene:
+- **C3 Hành Lang Đá Lăn** ở P4, mục 3b của `spec/chapters/C3_Son_Tinh.md`. P4 chia thành sảnh Hộ Vệ, hành lang rộng 3 m có 3 ô làn `Tile_P4_L1..L3` và hốc tránh, và sân cuối. Thêm `RollingBoulderTrap`, ID `tile:c3_tile_p4_l1..l3` và ca kiểm thử 8.
+- **C4 Triều Ngầm** ở P3, mục 2b của `spec/chapters/C4_Thuy_Tinh.md`. Mức nước Thấp tự dâng về Giữa sau 10 giây; mức Thấp không bao giờ được lưu. Thêm bậc Ấn Núi `Tile_P3_1/2`, ID `tile:c4_tile_p3_1/2` và ca kiểm thử 8.
+
+Đã tạo `docs/Bao_cao_thiet_ke_C3_C4_cho_AI.docx`, 32 trang, 42 hình. Hồ sơ gồm ngữ cảnh game, những gì C1/C2 đã làm, kịch bản và bố cục C3/C4, kho asset kèm giấy phép, ràng buộc và danh sách sản phẩm cần giao. File dùng để giao việc thiết kế hình ảnh C3/C4 cho AI.
+
+Có 23 ảnh mới chụp từ `02_HangLinhMach` và `03_GiengTroiChimLac`, lưu ở `Builds/C3C4DesignBrief/shots/`. Ảnh chụp trong Edit Mode bằng camera URP tạm có cờ HideAndDontSave và tắt occlusion culling; sau khi chụp, cả hai scene vẫn ở trạng thái không dirty. Script tạo file Word ở `Builds/C3C4DesignBrief/build_brief.js`.
+
+Chưa kiểm: ảnh Edit Mode không có hậu kỳ Play Mode. C3/C4 chưa triển khai, và thông số hai bẫy cần chơi thử để chỉnh.
+
 ## Chuyển động lướt né của An — 27/11/2026
 
 Đã chỉnh clip `AN_Roll` trên rig nhà khảo cổ của An. Cú lộn có nhịp hạ thân, đưa một vai và gối tới trước, thu người rồi duỗi chân đứng lại. Đường cong Humanoid gồm chuyển động thân và điểm đặt riêng của hai bàn chân. Xoay phần hình ảnh tăng tốc khi thu người rồi chậm lại trước khi đứng. Animator vào và ra trạng thái Roll nhanh hơn, còn lớp tay cầm đèn nhường chỗ cho cú lộn. Clip giữ GUID và thời lượng 0,45 giây. PlayerMotor và luật lướt như quãng đường, thể lực và cửa sổ né giữ nguyên.

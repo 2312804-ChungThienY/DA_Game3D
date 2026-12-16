@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_C4_Awaken
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "N\xFAi v\xE0 n\u01B0\u1EDBc h\xF2a gi\u1EA3i"
+  body: "S\u01A1n Tinh: \u201CTh\u1EE7y Tinh.\u201D\nTh\u1EE7y Tinh: \u201CS\u01A1n
+    Tinh. Ng\u01B0\u01A1i v\u1EABn c\xF2n d\u1EF1ng n\xFAi ch\u1EB7n ta?\u201D\nS\u01A1n
+    Tinh: \u201CTa d\u1EF1ng n\xFAi v\xEC s\u1EE3 n\u01B0\u1EDBc cu\u1ED1n m\u1EA5t
+    d\xE2n ta. Ch\u01B0a bao gi\u1EDD ta mu\u1ED1n ng\u01B0\u01A1i ch\xECm d\u01B0\u1EDBi
+    \u0111\xE1y v\u1EF1c.\u201D\nTh\u1EE7y Tinh: \u201CC\xF2n ta d\xE2ng n\u01B0\u1EDBc
+    v\xEC t\u01B0\u1EDFng n\xFAi khinh ta. N\u01B0\u1EDBc c\xF3 l\xFAc gi\u1EADn,
+    nh\u01B0ng c\u0169ng ch\xEDnh n\u01B0\u1EDBc l\xE0m l\xFAa ch\xEDn.\u201D\nS\u01A1n
+    Tinh: \u201CN\xFAi gi\u1EEF \u0111\u1EA5t, n\u01B0\u1EDBc nu\xF4i \u0111\u1EA5t.
+    H\u1EAFc S\u01B0\u01A1ng chia \u0111\xF4i ch\xFAng ta \u0111\u1EC3 m\u1EA1ch
+    \u0111\u1EA5t g\xE3y l\xE0m hai.\u201D\nTh\u1EE7y Tinh: \u201CTh\u1EBF th\xEC
+    l\u1EA7n n\xE0y, n\xFAi v\xE0 n\u01B0\u1EDBc c\xF9ng \u0111i v\u1EDBi ng\u01B0\u1EDDi
+    c\u1EA7m \u0111\xE8n.\u201D\nC\u1EA3 hai: \u201CXu\u1ED1ng Tr\u1EE5c Linh M\u1EA1ch
+    \u0111i. Khi ng\u01B0\u01A1i c\u1EA7n, n\xFAi s\u1EBD d\u1EF1ng ch\u1ED7 \u0111\u1EE9ng,
+    n\u01B0\u1EDBc s\u1EBD m\u1EDF l\u1ED1i.\u201D\n\nTh\u1EE7y Tinh: \u201CKhi tr\u1ED1ng
+    c\u1ED5 c\u1EA7n vang l\xEAn, h\xE3y nh\u1EDB: V\xE0nh c\u1EE7a ta \u0111\u1EE9ng
+    th\u1EE9 ba.\u201D\n\n\u0110\xE2y l\xE0 l\u1EDDi k\u1EC3 h\u01B0 c\u1EA5u c\u1EE7a
+    game, kh\xF4ng ph\u1EA3i l\u1EDDi tr\xEDch d\u1EABn l\u1ECBch s\u1EED."
+  image: {fileID: 0}

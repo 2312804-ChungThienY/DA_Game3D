@@ -22,7 +22,7 @@ public sealed class Chapter02WindVefectsProbe : MonoBehaviour
     static T[] All<T>()where T:Component=>FindObjectsByType<T>(FindObjectsInactive.Include);
     static T Field<T>(object o,string n)=>(T)o.GetType().GetField(n,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(o);
     static GameObject Visual(WindColumn w)=>Field<GameObject>(w,"visual");
-    static Transform Effect(WindColumn w)=>Visual(w).transform.Find("VIS_Vefects_JadeUpdraft");
+    static Transform Effect(WindColumn w)=>Visual(w).transform.Find("VIS_C2_JadeWind");
     static byte[] Bytes(string p)=>File.Exists(p)?File.ReadAllBytes(p):null;
     static bool Same(byte[] a,byte[] b)=>a==null?b==null:b!=null&&a.SequenceEqual(b);
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Init()
@@ -61,7 +61,7 @@ public sealed class Chapter02WindVefectsProbe : MonoBehaviour
         var winds=All<WindColumn>();Check(winds.Length==7,"Seven original wind roots present");
         foreach(var wind in winds)
         {
-            var effect=Effect(wind);Check(effect&&effect.GetComponentsInChildren<ParticleSystem>(true).Length==8,"Four Vefects layers with source emitters: "+wind.name);
+            var effect=Effect(wind);Check(effect&&effect.GetComponentsInChildren<ParticleSystem>(true).Length==4,"Four jade wind layers: "+wind.name);
             Check(!Visual(wind).GetComponent<Renderer>().enabled&&!Visual(wind).transform.Find("VIS_C2_WindParticles").gameObject.activeSelf,"Legacy cylinder and particles retired: "+wind.name);
             Check(effect.GetComponentsInChildren<Collider>(true).Length==0&&effect.GetComponentsInChildren<MonoBehaviour>(true).Length==0,"Presentation adds no colliders or scripts: "+wind.name);
             Check(effect.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m).All(m=>m.shader&&m.shader.isSupported),"Effect shaders supported: "+wind.name);
@@ -75,15 +75,15 @@ public sealed class Chapter02WindVefectsProbe : MonoBehaviour
         world.TryAdd(StateSet.Abilities,WorldIds.MovementKit);world.TryAdd(StateSet.Abilities,WorldIds.AbilityWind);world.TryAdd(StateSet.Flags,WorldIds.FlagLantern);Find<LanternController>().ApplySavedState(true);
         motor.Teleport(tutorial.transform.position+Vector3.up*.15f,Quaternion.Euler(0,90,0));Physics.SyncTransforms();
         yield return Wait(()=>motor.IsHovering&&motor.transform.position.y>tutorial.transform.position.y+2,6,"Original physical wind trigger lifts player with the new art");
-        var flow=Effect(tutorial).GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Wind Particles");
-        yield return Wait(()=>flow.particleCount>0,4,"Vefects mesh ribbons are emitting live particles");
+        var flow=Effect(tutorial).GetComponentsInChildren<ParticleSystem>(true).Single(p=>p.name=="Streaks");
+        yield return Wait(()=>flow.particleCount>0,4,"Jade wind streaks are emitting live particles");
         var particles=new ParticleSystem.Particle[flow.main.maxParticles];int count=flow.GetParticles(particles);var before=particles.Take(count).GroupBy(p=>p.randomSeed).ToDictionary(g=>g.Key,g=>g.First().position);
         int frame=Time.frameCount;float time=Time.time;yield return new WaitForSeconds(.45f);count=flow.GetParticles(particles);
         Check(Time.frameCount>frame&&Time.time>time+.2f,"Actual game frames and scaled simulation time advance");
-        Check(particles.Take(count).Any(p=>before.TryGetValue(p.randomSeed,out var old)&&p.position.y>old.y+.1f),"Surviving Vefects ribbon particles visibly rise over time");
-        Check(flow.velocityOverLifetime.orbitalY.constant>0&&flow.rotationOverLifetime.y.constant>0,"Gentle orbital drift and ribbon rotation stay enabled");
+        Check(particles.Take(count).Any(p=>before.TryGetValue(p.randomSeed,out var old)&&p.position.y>old.y+.1f),"Surviving streak particles visibly rise over time");
+        Check(flow.velocityOverLifetime.orbitalY.constant>0&&flow.trails.enabled,"Gentle orbital drift and trails stay enabled");
         foreach(var ps in Effect(tutorial).GetComponentsInChildren<ParticleSystem>(true))Check(ps.particleCount<=ps.main.maxParticles,"Live particle cap respected: "+ps.name);
-        ScreenCapture.CaptureScreenshot("docs/images/c2-wind-vefects-game-2026-11-08.png");yield return null;
+        ScreenCapture.CaptureScreenshot("docs/images/c2-jade-wind-game-2026-12-15.png");yield return null;
         world.Restore(new WorldSnapshot());Check(!puzzle.IsActive&&!arena.IsActive&&!Effect(puzzle).gameObject.activeInHierarchy&&!Effect(arena).gameObject.activeInHierarchy,"Restoring unsolved/no-tool state turns off both new effects");
         Check(paths.Select((p,i)=>Same(Bytes(p),originals[i])).All(x=>x),"Visual and lift regression did not write personal save files");
     }
@@ -92,7 +92,7 @@ public sealed class Chapter02WindVefectsProbe : MonoBehaviour
         if(finished)return;finished=true;Time.timeScale=1;
         try{for(int i=0;i<paths.Length;i++)if(!Same(Bytes(paths[i]),originals[i])){if(originals[i]!=null)File.WriteAllBytes(paths[i],originals[i]);else if(File.Exists(paths[i]))File.Delete(paths[i]);}}
         catch(Exception e){report.failures.Add("Save preservation: "+e);}
-        Application.runInBackground=oldBackground;Application.logMessageReceived-=Log;Directory.CreateDirectory("docs/reports");File.WriteAllText("docs/reports/C2_WindVefects_PlayMode_2026-11-08.json",JsonUtility.ToJson(report,true));EditorApplication.isPlaying=false;
+        Application.runInBackground=oldBackground;Application.logMessageReceived-=Log;Directory.CreateDirectory("docs/reports");File.WriteAllText("docs/reports/C2_JadeWind_PlayMode_2026-12-15.json",JsonUtility.ToJson(report,true));EditorApplication.isPlaying=false;
     }
     void OnDestroy(){if(!finished)Finish();}
 }

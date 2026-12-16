@@ -742,7 +742,7 @@ public static class Chapter01EnvironmentSetup
         foreach(var r in statue.GetComponentsInChildren<Renderer>(true))foreach(var m in r.sharedMaterials)if(!m||!m.shader.isSupported)throw new InvalidOperationException("Invalid statue material: "+r.name);
         var solid=root.GetComponentsInChildren<Collider>(true).Concat(statue.GetComponentsInChildren<Collider>(true)).Where(c=>c.enabled).ToArray();
         if(solid.Any(c=>!(c is BoxCollider)&&!(c is CapsuleCollider)&&!(c is SphereCollider)))throw new InvalidOperationException("Unexpected detailed collision in decoration.");
-        if(statue.GetComponentsInChildren<Collider>(true).Any(c=>c.GetComponentInParent<IInteractable>()!=altar))throw new InvalidOperationException("Statue collision masks the relic altar interaction.");
+        if(statue.GetComponentsInChildren<Collider>(true).Any(c=>!ReferenceEquals(c.GetComponentInParent<IInteractable>(),altar)))throw new InvalidOperationException("Statue collision masks the relic altar interaction.");
         foreach(var cp in All<CheckpointAltar>(s))
         {
             if(!cp.SpawnPoint)throw new InvalidOperationException("Missing spawn "+cp.name);

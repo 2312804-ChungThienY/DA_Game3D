@@ -1,0 +1,285 @@
+fileFormatVersion: 2
+guid: 11343960f2be7b1488cee1625536ebce
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Bronze
+    second: {fileID: 2100000, guid: ac00e22539b7aa844bdcefb7595ee83c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_BronzePatina
+    second: {fileID: 2100000, guid: b3f2fcbc30a680048bb66a7ee844ab55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_C3_Floor
+    second: {fileID: 2100000, guid: 984172db75318da48806dbdcbddee216, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_C4_Mud
+    second: {fileID: 2100000, guid: 5dae5cba207e1474b8443944ff138320, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_CaveDark
+    second: {fileID: 2100000, guid: 12418f18870a7874285dbb35bbd17119, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Crystal
+    second: {fileID: 2100000, guid: 3b2c73aa7a7260a45b0b654be3e52f90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_DarkLime
+    second: {fileID: 2100000, guid: 567587fea0dc5b14c864bf31afab799c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_DrumStone
+    second: {fileID: 2100000, guid: 06cde94d1e85b2742b481e8af2ed8eeb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_EarthOld
+    second: {fileID: 2100000, guid: 9624d8b4504249441bb01f9b8c6d74f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_EmberGlow
+    second: {fileID: 2100000, guid: d3b3ad51230dd3e4ca83ba8517ac74dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_GemAmber
+    second: {fileID: 2100000, guid: 306094d42fd1b364fafc9ae0fbf63bda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_GemCyan
+    second: {fileID: 2100000, guid: 9f000ef2a8a088a4db88d79eeb799d14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Iron
+    second: {fileID: 2100000, guid: e2cef600521edbc46b29c95884dcee74, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_JadeGlow
+    second: {fileID: 2100000, guid: 4f80baebd5c60594abd0ae94a15b7082, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Limestone
+    second: {fileID: 2100000, guid: dbf85558782c024419d990e6c64e3059, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_MossGlow
+    second: {fileID: 2100000, guid: c845d376012c55a44b7502e5fe224595, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_MossOld
+    second: {fileID: 2100000, guid: 45237c1dfaf9d9f4c810330b8efb15dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_PatinaCyan
+    second: {fileID: 2100000, guid: 6138ee9e03e012f40acaf09a82ef3d68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_RetDa_Glow
+    second: {fileID: 2100000, guid: 7c738cbf7d596634182d2dee0f4ef7c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_RetDa_Stone
+    second: {fileID: 2100000, guid: 9d8aa59fd4c1aa045a94db714dd2ba18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Rope
+    second: {fileID: 2100000, guid: d99603b0ad73e154d83f7df349af15d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_RuneGlow
+    second: {fileID: 2100000, guid: 915fba3e4d3cf3d4ca7cc23b2501da9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_StatueBronze
+    second: {fileID: 2100000, guid: 9f950eb04223b8840a8c16ca91fc45a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_StatueBronzeTeal
+    second: {fileID: 2100000, guid: c0693ed1c28346f46abcafd06020e434, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_StatueStone
+    second: {fileID: 2100000, guid: a1705dacefa569e45aa52cffcfcf1744, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_TL_Belly
+    second: {fileID: 2100000, guid: 584bac5b139c452428a7772456543c2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_TL_Eye
+    second: {fileID: 2100000, guid: 9d4b70ffc5e7ccf499d20cbafb6990ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_TL_Fin
+    second: {fileID: 2100000, guid: 1f19ec5da53b3c44f964b3dc2f92f140, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_TL_Scale
+    second: {fileID: 2100000, guid: 5ba9f17e6b3c7934893169d542eaa16f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Void
+    second: {fileID: 2100000, guid: bf7a1ad87d22d8740bef8045ba9cc9b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Warning
+    second: {fileID: 2100000, guid: 377839b0f3cbe24408995fd23b5ea2bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_WeatheredLime
+    second: {fileID: 2100000, guid: 0dc74023fc8d27446b163ac4e41e9067, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_WetStone
+    second: {fileID: 2100000, guid: bdb0604376d34504ebad3206b804e41d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_Wood
+    second: {fileID: 2100000, guid: e939a198fab16094782f7086a915e095, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M34_WoodWet
+    second: {fileID: 2100000, guid: 7baadd11e9c7aa347ac7036f2e7973b8, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 35
+    normalImportMode: 1
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

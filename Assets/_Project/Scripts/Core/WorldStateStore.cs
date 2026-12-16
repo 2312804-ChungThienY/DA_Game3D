@@ -12,6 +12,7 @@ public class WorldStateStore : MonoBehaviour
     public const string MirrorPuzzleId = "pz_guong_01";
 
     private readonly Dictionary<StateSet, HashSet<string>> sets = new Dictionary<StateSet, HashSet<string>>();
+    private readonly Dictionary<string, int> ints = new Dictionary<string, int>(StringComparer.Ordinal);
 
     public event Action Changed;
     // Replacing a snapshot differs from an unrelated addition during a puzzle attempt.
@@ -37,6 +38,22 @@ public class WorldStateStore : MonoBehaviour
         return true;
     }
 
+    public int GetInt(string key, int fallback = 0) => key != null && ints.TryGetValue(key, out int value) ? value : fallback;
+
+    // false nếu khóa/giá trị không hợp lệ hoặc không đổi.
+    public bool SetInt(string key, int value)
+    {
+        if (!WorldIds.IsValidInt(key, value))
+        {
+            Debug.LogError($"Khóa số không hợp lệ: {key} = {value}", this);
+            return false;
+        }
+        if (ints.TryGetValue(key, out int current) && current == value) return false;
+        ints[key] = value;
+        Changed?.Invoke();
+        return true;
+    }
+
     // Atomic rewards: validate the full batch before changing sets; notification is deferred
     // until inventory and the unique pickup claim have also been committed.
     internal bool TryAddBatch(IList<StateRequirement> additions,out bool changed)
@@ -58,6 +75,9 @@ public class WorldStateStore : MonoBehaviour
             ids.Sort(StringComparer.Ordinal);
             snapshot.sets.Add(new StringSetDto { set = pair.Key.ToString(), ids = ids });
         }
+        List<string> keys = new List<string>(ints.Keys);
+        keys.Sort(StringComparer.Ordinal);
+        foreach (string key in keys) snapshot.ints.Add(new IntEntryDto { key = key, value = ints[key] });
         return snapshot;
     }
 
@@ -66,6 +86,7 @@ public class WorldStateStore : MonoBehaviour
     {
         unchecked { RestoreVersion++; }
         foreach (HashSet<string> set in sets.Values) set.Clear();
+        ints.Clear();
 
         if (snapshot != null && snapshot.sets != null)
         {
@@ -76,6 +97,10 @@ public class WorldStateStore : MonoBehaviour
                     if (WorldIds.IsKnown(set, id)) GetSet(set).Add(id);
             }
         }
+
+        if (snapshot != null && snapshot.ints != null)
+            foreach (IntEntryDto entry in snapshot.ints)
+                if (entry != null && WorldIds.IsValidInt(entry.key, entry.value)) ints[entry.key] = entry.value;
 
         Changed?.Invoke();
     }

@@ -52,7 +52,7 @@ public class LanternFocusScanner : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!Application.isFocused ||
+        if (!InputReader.HasFocus ||
             Time.timeScale == 0f ||
             !lantern.isActiveAndEnabled ||
             !lantern.IsFocusing)
