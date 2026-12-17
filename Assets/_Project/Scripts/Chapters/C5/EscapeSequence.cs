@@ -24,7 +24,7 @@ public sealed class EscapeSequence : MonoBehaviour
     public EscapeRunState Flow => flow;
     public PlayerMotor Player => player;
     public bool BossDefeated => worldState && worldState.Has(StateSet.Bosses, Chapter05P5Progress.BossId) && worldState.GetInt(Chapter05P5Progress.PhaseKey) == 4;
-    public bool CanAdvance => enabled && flow.State == EscapeRunState.RunState.Running && CanAct;
+    public bool CanAdvance => isActiveAndEnabled && flow.State == EscapeRunState.RunState.Running && CanAct;
     public bool ExitValidated { get; private set; }
     private bool CanAct => Time.timeScale > 0 && session && session.State == GameSession.SessionState.Playing && vitals && !vitals.IsDead && !entry.ResumeInProgress;
     public bool DependenciesReady => earthProof && earthProof.IsReady && waterProof && waterProof.IsReady;
@@ -39,16 +39,19 @@ public sealed class EscapeSequence : MonoBehaviour
         restoreVersion = worldState.RestoreVersion; worldState.Changed += ApplyWorld;
         session = AppRoot.Instance ? AppRoot.Instance.Session : null;
         if (session) session.StateChanged += SessionChanged;
+        ResetAttempt();
     }
     private void OnDisable()
-    { if (worldState) worldState.Changed -= ApplyWorld; if (session) session.StateChanged -= SessionChanged; if (rockSpawner) rockSpawner.ResetAttempt(); }
+    { if (worldState) worldState.Changed -= ApplyWorld; if (session) session.StateChanged -= SessionChanged; ResetAttempt(); }
     private void Start() => ResetAttempt();
     public bool TryStart()
     {
-        if (!CanAct || !BossDefeated || flow.State == EscapeRunState.RunState.Running || flow.State == EscapeRunState.RunState.Exited || !startVolume.bounds.Contains(player.transform.position + Vector3.up * .9f) || Mathf.Abs(player.transform.position.y - 7) > .6f) return false;
+        // Do not save/start an escape attempt that cannot satisfy the real Earth/Water stages.
+        // The official C3/C4 proof components unlock this gate when they are integrated.
+        if (!DependenciesReady || !isActiveAndEnabled || !CanAct || !BossDefeated || flow.State == EscapeRunState.RunState.Running || flow.State == EscapeRunState.RunState.Exited || !startVolume.bounds.Contains(player.transform.position + Vector3.up * .9f) || Mathf.Abs(player.transform.position.y - 7) > .6f) return false;
         progress.EnsureServices();
         if (!progress.IsReady || !save.SaveAt(Chapter05P5Progress.EscapeCheckpoint)) return false;
-        ResetAttempt(); return flow.Start(BossDefeated);
+        ResetAttempt(); bool started = flow.Start(BossDefeated); ApplyPresentation(); return started;
     }
     public bool EnterE1()
     {
@@ -70,16 +73,20 @@ public sealed class EscapeSequence : MonoBehaviour
         if (!CanAdvance || !BossDefeated || flow.Completed != 4 || !exitVolume.bounds.Contains(player.transform.position + Vector3.up * .9f) || !player.IsGrounded || Mathf.Abs(player.transform.position.y - 17) > .4f) return false;
         ExitValidated = true;
         if (!ending.Play()) { ExitValidated = false; return false; }
-        flow.Exit(true); rockSpawner.ResetAttempt(); return true;
+        flow.Exit(true); rockSpawner.ResetAttempt(); ApplyPresentation(); return true;
     }
     private void Update()
     {
         if (flow.Tick(Time.deltaTime, CanAct)) { rockSpawner.ResetAttempt(); vitals.Kill(); }
-        bool show = flow.State == EscapeRunState.RunState.Running;
-        if (timerCanvas.activeSelf != show) timerCanvas.SetActive(show);
-        if (show) timerText.text = $"Thoát hang · {Mathf.CeilToInt(flow.Remaining):00} giây";
+        ApplyPresentation();
+    }
+    private void ApplyPresentation()
+    {
+        bool show = isActiveAndEnabled && flow.State == EscapeRunState.RunState.Running;
+        if (timerCanvas && timerCanvas.activeSelf != show) timerCanvas.SetActive(show);
+        if (show && timerText) timerText.text = $"Thoát hang · {Mathf.CeilToInt(flow.Remaining):00} giây";
         bool windEnabled = BossDefeated && show;
-        if (windRoot.activeSelf != windEnabled) windRoot.SetActive(windEnabled);
+        if (windRoot && windRoot.activeSelf != windEnabled) windRoot.SetActive(windEnabled);
     }
     private void ApplyWorld()
     {
@@ -92,6 +99,7 @@ public sealed class EscapeSequence : MonoBehaviour
         flow.Reset(BossDefeated); enteredE1 = ExitValidated = false;
         if (rockSpawner) rockSpawner.ResetAttempt();
         if (earthProof) earthProof.ResetAttempt(); if (waterProof) waterProof.ResetAttempt(); if (windProof) windProof.ResetAttempt();
+        ApplyPresentation();
     }
     private void SessionChanged(GameSession.SessionState state)
     {

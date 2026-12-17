@@ -57,6 +57,13 @@ public sealed class BossHacSuongVuong : BossBase, IArenaBoss
         if (worldState) worldState.Changed -= ApplySnapshot;
         LeaveMechanics();
         if (health) base.OnDisable();
+        // OnEnable restarts from the saved phase. Publish the stopped state now so
+        // the arena cannot retain a closed gate around an inactive encounter.
+        if (progress)
+        {
+            bool defeated = progress.IsDefeated;
+            flow.Restore(defeated ? 4 : Mathf.Clamp(progress.SavedPhase, 1, 4), defeated);
+        }
     }
     protected override void Start()
     {
@@ -72,7 +79,7 @@ public sealed class BossHacSuongVuong : BossBase, IArenaBoss
     }
     public new void Activate()
     {
-        if (!isActiveAndEnabled || !progress.IsReady || !progress.CanEnter || progress.SavedPhase < 1 || progress.IsDefeated || IsActive) return;
+        if (!isActiveAndEnabled || !CanAct || !progress.IsReady || !progress.CanEnter || progress.SavedPhase < 1 || progress.IsDefeated || IsActive) return;
         ResetFromWorld();
         if (flow.Activate()) base.Activate();
     }
@@ -120,6 +127,7 @@ public sealed class BossHacSuongVuong : BossBase, IArenaBoss
     private void LeaveMechanics()
     {
         if (phaseMechanics != null) foreach (var mechanic in phaseMechanics) if (mechanic) mechanic.LeavePhase();
+        foreach (var focus in GetComponentsInChildren<HacSuongFocusTarget>(true)) focus.ResetFocus();
         enteredPhase = 0;
     }
     private void ApplySnapshot()

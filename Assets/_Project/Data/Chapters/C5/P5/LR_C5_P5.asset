@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_C5_P5
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c5_lore_p5
+  tag: 1
+  title: "B\u1EA3n \u0111\u1ED1i chi\u1EBFu: n\xFAi, n\u01B0\u1EDBc v\xE0 R\xF9a
+    V\xE0ng"
+  body: "Truy\u1EC1n thuy\u1EBFt S\u01A1n Tinh \u2013 Th\u1EE7y Tinh g\u1EAFn v\u1EDBi
+    l\u0169 l\u1EE5t v\xE0 \u01B0\u1EDBc v\u1ECDng ch\u1EBF ng\u1EF1 thi\xEAn tai,
+    b\u1EA3o v\u1EC7 m\xF9a m\xE0ng. Trong truy\u1EC1n thuy\u1EBFt C\u1ED5 Loa, R\xF9a
+    V\xE0ng trao m\xF3ng l\xE0m l\u1EABy n\u1ECF cho An D\u01B0\u01A1ng V\u01B0\u01A1ng.\n\nC\xE1c
+    chi ti\u1EBFt th\u1EA7n k\u1EF3 l\xE0 truy\u1EC1n thuy\u1EBFt, kh\xF4ng ph\u1EA3i
+    b\u1EB1ng ch\u1EE9ng v\u1EC1 ph\xE9p thu\u1EADt c\xF3 th\u1EADt."
+  sourceRef: "https://baotanglichsu.vn/vi/Articles/3091/72039/bao-tang-ha-noi-tao-hap-dan-tu-trung-bay.html
+    | https://baotanglichsu.vn/vi/Articles/3096/17775/co-loa-huyen-thoai-va-su-tich.html
+    | \u0111\u1ED1i chi\u1EBFu 11/11/2026"
+  verified: 1

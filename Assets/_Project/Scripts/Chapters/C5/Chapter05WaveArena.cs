@@ -8,7 +8,8 @@ using UnityEngine.AI;
 [RequireComponent(typeof(BoxCollider))]
 public sealed class Chapter05WaveArena : MonoBehaviour
 {
-    public enum ArenaState { Ready, WaveOne, Intermission, WaveTwo, BlockedMissingEnemy, Completed, Resetting }
+    public enum ArenaState { Ready, WaveOne, Intermission, WaveTwo, BlockedMissingEnemy, Completed, Resetting, BlockedMissingProgress }
+    public const string ProgressId = "c5_pz_chien_luy";
 
     [Serializable]
     public sealed class SpawnSlot
@@ -75,6 +76,7 @@ public sealed class Chapter05WaveArena : MonoBehaviour
         if (session) session.StateChanged += OnSessionState;
         restoreVersion = worldState.RestoreVersion;
         worldState.Changed += OnWorldChanged;
+        RestoreProgress();
     }
 
     private void OnDisable()
@@ -173,13 +175,11 @@ public sealed class Chapter05WaveArena : MonoBehaviour
         }
         else
         {
-            // C5's catalog/save integration is still missing. Never write an unknown/shared ID.
-            const string puzzleId = "c5_pz_chien_luy";
-            ProgressRegistered = WorldIds.IsKnown(StateSet.Puzzles, puzzleId) &&
-                (worldState.Has(StateSet.Puzzles, puzzleId) || worldState.TryAdd(StateSet.Puzzles, puzzleId));
-            State = ArenaState.Completed;
-            gateBehind.SetActive(false);
-            gateExit.SetActive(false);
+            // Gate completion requires real registered progression, never a RAM-only victory.
+            ProgressRegistered = WorldIds.IsKnown(StateSet.Puzzles, ProgressId) &&
+                (worldState.Has(StateSet.Puzzles, ProgressId) || worldState.TryAdd(StateSet.Puzzles, ProgressId));
+            if (!ProgressRegistered) { State = ArenaState.BlockedMissingProgress; return; }
+            RestoreProgress();
         }
     }
 
@@ -196,10 +196,15 @@ public sealed class Chapter05WaveArena : MonoBehaviour
     {
         if (restoreVersion == worldState.RestoreVersion) return;
         restoreVersion = worldState.RestoreVersion;
+        RestoreProgress();
+    }
+
+    private void RestoreProgress()
+    {
         ReleaseParticipants();
         ActiveWave = MissingEnemies = 0;
-        ProgressRegistered = false;
-        State = ArenaState.Ready;
+        ProgressRegistered = worldState && WorldIds.IsKnown(StateSet.Puzzles, ProgressId) && worldState.Has(StateSet.Puzzles, ProgressId);
+        State = ProgressRegistered ? ArenaState.Completed : ArenaState.Ready;
         gateBehind.SetActive(false);
         gateExit.SetActive(false);
     }

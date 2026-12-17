@@ -39,7 +39,8 @@ public sealed class MemoryStele : MonoBehaviour, ILanternTarget
     }
     private void OnEnable()
     {
-        if (worldState) { restoreVersion = worldState.RestoreVersion; worldState.Changed += Apply; }
+        // A Restore may have happened while disabled. Project it before exposing interaction.
+        if (worldState) { worldState.Changed += Apply; Apply(); }
     }
     private void OnDisable()
     {
@@ -81,7 +82,9 @@ public sealed class MemoryStele : MonoBehaviour, ILanternTarget
         if (quiz) quiz.gameObject.SetActive(visible && !altarState.HasMemoryRing);
     }
     public bool CanRead => isActiveAndEnabled && revealed && altarState && altarState.RingsSolved &&
-        !altarState.HasMemoryRing && !committing && saveService && saveService.IsReady;
+        !altarState.HasMemoryRing && !committing && saveService && saveService.IsReady &&
+        Time.timeScale > 0 && AppRoot.Instance && AppRoot.Instance.Session.State == GameSession.SessionState.Playing &&
+        player && player.TryGetComponent<PlayerVitals>(out var vitals) && !vitals.IsDead;
     public void Read(GameObject interactor)
     {
         if (!CanRead) return;

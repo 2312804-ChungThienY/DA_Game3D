@@ -1,8 +1,10 @@
 # Ghi nhớ thiết kế hiện hành — Sơn Đoòng: Cõi Mộng Kỳ Thần
 
-**Đồng bộ04/11, cập nhật05/12/2026, Asia/Bangkok.** Tài liệu này giữ quyết định/yêu cầu, không tự chứng nhận chức năng hoàn thành. Trạng thái thật ở [PROJECT_STATUS](PROJECT_STATUS.md); component/API/ID ở [CURRENT_ARCHITECTURE](CURRENT_ARCHITECTURE.md); khoảng thiếu ở [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md); nguồn chi tiết ở [SPEC_INDEX](SPEC_INDEX.md).
+**Đồng bộ04/11, cập nhật06/12/2026, Asia/Bangkok.** Tài liệu này giữ quyết định/yêu cầu, không tự chứng nhận chức năng hoàn thành. Trạng thái thật ở [PROJECT_STATUS](PROJECT_STATUS.md); component/API/ID ở [CURRENT_ARCHITECTURE](CURRENT_ARCHITECTURE.md); khoảng thiếu ở [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md); nguồn chi tiết ở [SPEC_INDEX](SPEC_INDEX.md).
 
 ## 1. Quyết định mới nhất và nguồn ưu tiên
+
+**Art C5 — phê duyệt06/12/2026:** người dùng giao Art Lead + Technical Artist cho C5, dùng Blender MCP tạo/chỉnh model và Unity MCP import/gắn/kiểm tra. Hướng riêng C5: **stylized semi-realistic, fantasy-mythic**, hang Sơn Đoòng + thần thoại Việt, đá khối/nhũ đá/nền ẩm, teal/cyan và vàng ấm, modular low-to-mid poly. Bắt đầu audit rồi tự chuyển sang kit + art P1; P1/P4 được art pass mạnh, P2/P3/P5/P6 chỉ modular shell/staging, chưa khóa layout. Giữ gameplay/root/collider/trigger/NavMesh/path/combat/puzzle, ID/GUID/save/schema/API chung/C1–C4/An; ưu tiên VisualRoot/child. Không tạo Earth/Water/Vỏ Đá giả hoặc Git commit/push/merge/reset/clean/stash; không hỏi lại giữa batch trong phạm vi, trừ sửa gameplay root/API dùng chung. [Worklog/trạng thái](C5_ART_WORKLOG_2026-12-06.md).
 
 **Tượng kết chương 26/11:** người dùng giao thay tượng Kim Quy ở C1 và Chim Lạc Thần ở C2 theo hai bản vẽ, với phong thái cổ tích và uy nghiêm. Boss Chim Lạc lấy cùng dáng mỏ dài, cổ cong, đồng patina và hoa văn mặt trời làm nhận diện, cánh triển khai cho trận đấu. [Kim Quy](images/c1-kim-quy-statue-concept-2026-11-26.png) · [Chim Lạc Thần](images/c2-chim-lac-statue-concept-2026-11-26.png).
 

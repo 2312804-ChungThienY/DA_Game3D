@@ -33,5 +33,6 @@ public sealed class HacSuongFocusTarget : MonoBehaviour, IEnemyLanternTarget
         if (boss.Phase == 1) shield.BreakShield(); else air.RequestFocusStun();
         progress = 0;
     }
-    private void OnDisable() { progress = 0; lastFocus = float.NegativeInfinity; }
+    public void ResetFocus() { progress = 0; lastFocus = float.NegativeInfinity; }
+    private void OnDisable() => ResetFocus();
 }

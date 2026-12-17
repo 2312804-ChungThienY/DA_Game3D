@@ -16,7 +16,8 @@ public sealed class Chapter05P1Progress : MonoBehaviour
     private uint restoreVersion;
     private bool observedClaim, saving;
     public bool PendingSave { get; private set; }
-    public bool IsReady => enabled && saveService && saveService.IsReady;
+    public bool IsReady => isActiveAndEnabled && saveService && saveService.IsReady;
+    public uint RestoreVersion => worldState ? worldState.RestoreVersion : 0;
     public bool HasReward => worldState && worldState.Has(StateSet.Pickups, RewardId);
     public string Objective => GetComponent<ChapterQuestTracker>().CurrentObjective;
 
@@ -31,13 +32,17 @@ public sealed class Chapter05P1Progress : MonoBehaviour
         restoreVersion = worldState.RestoreVersion;
         observedClaim = HasReward;
     }
-    private void OnEnable() { if (worldState) worldState.Changed += OnWorldChanged; }
+    private void OnEnable()
+    { if (worldState) { worldState.Changed += OnWorldChanged; OnWorldChanged(); } }
     private void OnDisable()
     {
         if (worldState) worldState.Changed -= OnWorldChanged;
         CloseOwnQuiz();
+        if (objectiveRoot) objectiveRoot.SetActive(false);
     }
-    public void EnsureServices() { if (enabled) services.EnsureServices(); }
+    public void EnsureServices() { if (isActiveAndEnabled) services.EnsureServices(); }
+    private bool CanAct => AppRoot.Instance && AppRoot.Instance.Session.State == GameSession.SessionState.Playing &&
+        Time.timeScale > 0 && player && player.TryGetComponent<PlayerVitals>(out var vitals) && !vitals.IsDead;
     private bool InP1 => player && player.transform.position.z >= -1 && player.transform.position.z <= 41;
     private void LateUpdate()
     {
@@ -45,7 +50,7 @@ public sealed class Chapter05P1Progress : MonoBehaviour
         if (objectiveRoot && objectiveRoot.activeSelf != showObjective) objectiveRoot.SetActive(showObjective);
         // One attempt after native RewardService has committed both inventory and claim.
         // Failure keeps the complete transaction in RAM; E retries only persistence.
-        if (saveRequested && IsReady)
+        if (saveRequested && IsReady && CanAct)
         { saveRequested = false; TrySaveCamp(); }
     }
     private bool saveRequested;
@@ -64,7 +69,7 @@ public sealed class Chapter05P1Progress : MonoBehaviour
     }
     public bool TrySaveCamp()
     {
-        if (!IsReady || saving) return false;
+        if (!IsReady || !CanAct || saving) return false;
         saving = true;
         try
         {

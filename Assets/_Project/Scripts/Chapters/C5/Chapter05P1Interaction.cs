@@ -11,7 +11,7 @@ public sealed class Chapter05P1Interaction : MonoBehaviour, IInteractable
     private bool busy;
     public string Prompt => camp ? "Lưu tiến trình tại lửa trại Cửa Linh Mạch" : lore ? lore.Prompt :
         progress.PendingSave ? "Thử lưu lại phần thưởng P1" : pedestal.Prompt;
-    public bool CanInteract(GameObject actor) => isActiveAndEnabled && !busy && progress &&
+    public bool CanInteract(GameObject actor) => isActiveAndEnabled && !busy && progress && progress.isActiveAndEnabled &&
         (camp || lore || progress.PendingSave || (pedestal && pedestal.CanInteract(actor)));
     public void Interact(GameObject actor)
     {
@@ -19,18 +19,25 @@ public sealed class Chapter05P1Interaction : MonoBehaviour, IInteractable
     }
     private IEnumerator Delegate(GameObject actor)
     {
-        busy = true; progress.EnsureServices();
-        float deadline = Time.realtimeSinceStartup + 5;
-        while (!progress.IsReady && Time.realtimeSinceStartup < deadline) yield return null;
-        bool valid = actor && actor.activeInHierarchy &&
-            Vector3.Distance(actor.transform.position, transform.position) < 4f &&
-            AppRoot.Instance && AppRoot.Instance.Session.State == GameSession.SessionState.Playing;
-        if (valid && progress.IsReady)
+        busy = true;
+        uint ticket = progress.RestoreVersion;
+        try
         {
-            if (lore) lore.Interact(actor);
-            else if (camp || progress.PendingSave) progress.TrySaveCamp();
-            else pedestal.Interact(actor);
+            progress.EnsureServices();
+            float deadline = Time.realtimeSinceStartup + 5;
+            while (!progress.IsReady && ticket == progress.RestoreVersion && Time.realtimeSinceStartup < deadline) yield return null;
+            bool valid = isActiveAndEnabled && actor && actor.activeInHierarchy &&
+                actor.TryGetComponent<PlayerVitals>(out var vitals) && !vitals.IsDead &&
+                ticket == progress.RestoreVersion && Vector3.Distance(actor.transform.position, transform.position) < 4f &&
+                AppRoot.Instance && AppRoot.Instance.Session.State == GameSession.SessionState.Playing && Time.timeScale > 0;
+            if (valid && progress.IsReady)
+            {
+                if (lore) lore.Interact(actor);
+                else if (camp || progress.PendingSave) progress.TrySaveCamp();
+                else pedestal.Interact(actor);
+            }
         }
-        busy = false;
+        finally { busy = false; }
     }
+    private void OnDisable() { StopAllCoroutines(); busy = false; }
 }

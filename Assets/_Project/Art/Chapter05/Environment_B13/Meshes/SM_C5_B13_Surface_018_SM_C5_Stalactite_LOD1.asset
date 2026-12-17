@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!43 &4300000
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SM_C5_B13_Surface_018_SM_C5_Stalactite_LOD1
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 144
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 56
+    localAABB:
+      m_Center: {x: -0.000077607576, y: 0.00012949202, z: 0.0099907275}
+      m_Extent: {x: 0.0049385065, y: 0.004948751, z: 0.010009399}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200030004000500050004000600070005000600080005000700080007000900070006000a0006000b000a000c000d000e000c000f000d0010000f000c00100011000f001100100012000c00130010001200100014001400100013001400130015001600170018001700190018001a00180019001a0019001b0018001a001c0018001c001d001d001c001e001f0018001d00200018001f0021002200230021002400220025002400210022002400260027002200260028002700260028002600290025002a002400260024002a002a00290026002b002a0025002a002c0029002c002a002b002d002e002f002f0030002d002f0031003000310032003000320033003000320034003300320035003400350036003400360037003400
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 56
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 2688
+    _typelessdata: dcec54b8020ea7b88aa09cb75563c2bd6d82a23d88087ebfaa8258bf6df4043fa5bafa3d000080bf5a3f0a40356d76413de073bac7e0293a456c3d3bc9a548bf82a40e3f376c8cbe7f867cbeb719013e3afc753f000080bf8332764172a2354004d03e387b53e2389f1299b50bb5703e7a0b303f69d92fbf42b95ebea4db393fa502273f000080bffa5b0a4056a33040dcec54b8020ea7b88aa09cb75563c2bd6d82a23d88087ebf5259753f40bf8d3e53678ebd000080bf5a3f0a40356d76413c2b8b3add092dba90b5453b8c8f4a3ff01c0cbfed9e8bbe1d491a3f4c00463fc418493e000080bf079c764160da354085b613bac6b792bac931473b8b83a0be9ee067bf6ffb91be918a713fabc786be84014ebe000080bfe5a6094067e4354042bcda3a2ea798ba0ba5e43bccc34d3f298c0abffc067dbe91cb153f14514b3fc4cb273e0000803fbac476418cb23c40026260397d1f99bb0dd6a33cdd370a3e3b1749bf5c9c1a3f32bf773ff8f8703ef7deb73d0000803f148e0a40fe325340cd0905bb14eb6bbb997a753ccdebeabedef959bfd60182be3476633f5065e1bed27104be0000803fd1f20740c6874a40ef5836bbe0ea9dbb0ad7a33cb129c7bed6b844bfad13023fdcbb6b3f7baa9dbeadfa743e0000803f1613074034335340f7e7293b5bb586bbfdd4a33c4fd5ac3e8ad43cbf3fb4153f8066633ff90ce93e56697b3d0000803f5c510d40c43253402d489f3b873730bbe6c3a33c10ee473fc782c0be9955ff3eec730c3f36684b3f632f85be0000803fad3f7741292f53405309463a0019423a7b55293bc30c403fe277153faae59ebe59309e3e5befd73d65f9713f0000803f0f2b7641d81a3540dcec54b8020ea7b88aa09cb75563c2bd6d82a23d88087ebf5663f93ee47f5f3fd43dbe3c0000803f5a3f0a40356d764104d03e387b53e2389f1299b50bb5703e7a0b303f69d92fbf8795ca3e22eb133fefbe363f000080bffa5b0a4056a330403c2b8b3add092dba90b5453b8c8f4a3ff01c0cbfed9e8bbe50eaabbec6f742bfafe50d3f000080bf079c764160da35403ed33e3b6e579b3a33306b3c8df76b3f01faa33e2de95fbeecdbab3ef3f770bfb09c143d000080bf2f077641ed71494042bcda3a2ea798ba0ba5e43bccc34d3f298c0abffc067dbe9c7703bf5a4057bf443c2f3e000080bfbac476418cb23c402d489f3b873730bbe6c3a33c10ee473fc782c0be9955ff3e94528cbef27e6cbfc5dd88be000080bfad3f7741292f53400ed7f93a4cb75b3b6ee0783ce193193f597e433fc85d74bef5ab443fa71322bf53e2c1bd000080bf3f850c4083e34a400b84933b690abe3a4ed7a33c37054b3f7651823ee5ad0d3f4484be3ec3f66bbfffd6dfbd000080bfd4f17541423353405e252a3bca59933b0ad7a33c0e7cfc3eada1313fc755063ffa483b3fb93b28bfaccf393e000080bf73520d403433534004d03e387b53e2389f1299b50bb5703e7a0b303f69d92fbf69956abf1d8da1bd20fcc8be0000803ffa5b0a4056a330403de073bac7e0293a456c3d3bc9a548bf82a40e3f376c8cbe57091bbf949748bf5d200e3e0000803f8332764172a23540fd3d02b8a891a23a33ea613b722b9ebd3994773f562f78be46cd663fa6a713bdfcbcdcbe000080bf37450a40c49836405b9b03bb6ef7973abc74133ce9255dbf0947e63ed04b68be96cef3be024260bf77c29c3d0000803f4309764128314040d7f728bbc2108a3b6fd5a33c065ed5be325a333f0448143f5f8e52bfbddb0fbf111db43d0000803fcb4f0740dc325340bf2f96bbd84a223b74cba33cd9893ebf5f09cd3e35d3083f41e20ebf32fd4fbff58b2cbe0000803f079f7541c1305340d4d360b76467a63b11d4a33c5d6209bd701c543fd5130f3f2adf7e3f1d169d3d3f075dbd000080bf764a0a40933253400ed7f93a4cb75b3b6ee0783ce193193f597e433fc85d74be6ca44b3f6fe919bf3b539b3d000080bf3f850c4083e34a405e252a3bca59933b0ad7a33c0e7cfc3eada1313fc755063f428b5c3f8a5ff2beaf0c3cbe000080bf73520d40343353405309463a0019423a7b55293bc30c403fe277153faae59ebeabb1263f55e33bbf6ae0453e000080bf0f2b7641d81a354004d03e387b53e2389f1299b50bb5703e7a0b303f69d92fbf3d33743fc20499be1f1fdf3c000080bffa5b0a4056a33040ace291bb387428bb0ad7a33ce2c642bf70dcadbe00910d3f21dcebbeca00623f79cfbbbd000080bf1f36774134335340cd0905bb14eb6bbb997a753ccdebeabedef959bfd60182be129e5abf3c63003f4aee0dbe000080bfd1f20740c6874a40ef5836bbe0ea9dbb0ad7a33cb129c7bed6b844bfad13023fa4e94ebf67a10c3fc91d593e000080bf1613074034335340abf74cbb10adecba8fc2753c53b964bfd532bebe634481be2d16c9bed93a6b3fff141b3d000080bf6ff876415d8f4a40375ea4bb000000000ad7a33c3b0454bf13d5d2bcc6520f3f6714963c5ae97fbff8709abc0000803fc866764134335340c60384ba05b8ddb95264393bf2656dbf1d2480be67738ebe40265abea6db763fe82221be0000803fe58876413c87354085b613bac6b792bac931473b8b83a0be9ee067bf6ffb91bed50f4bbff668d43e3a3be4be0000803fe5a6094067e43540dcec54b8020ea7b88aa09cb75563c2bd6d82a23d88087ebf779a05bf674a583f5599f03d0000803f5a3f0a40356d76413de073bac7e0293a456c3d3bc9a548bf82a40e3f376c8cbe8cc103bfc57554bf4d705cbe0000803f8332764172a2354000d43abb0feeac3847624a3c93af79bfbb8914bd75f45ebeca68193df6d17fbf122cafba0000803f2160764135fc4540bf2f96bbd84a223b74cba33cd9893ebf5f09cd3e35d3083fec61c2be6e7f69bfc56c1e3e0000803f079f7541c13053405b9b03bb6ef7973abc74133ce9255dbf0947e63ed04b68be25bfe3bea07664bfd2939abd0000803f4309764128314040bf2f96bbd84a223b74cba33cd9893ebf5f09cd3e35d3083fab69d8bed3ed66bfccbcb23d0000803f079f7541c1305340375ea4bb000000000ad7a33c3b0454bf13d5d2bcc6520f3f73a6b63d46057ebf47c6b03d000080bfc866764134335340ace291bb387428bb0ad7a33ce2c642bf70dcadbe00910d3f121624bfab2c853e5edf38bf0000803f1f36774134335340d7f728bbc2108a3b6fd5a33c065ed5be325a333f0448143f348926bfcbc62cbf7a53b23e0000803fcb4f0740dc325340ef5836bbe0ea9dbb0ad7a33cb129c7bed6b844bfad13023fa6004fbf4c900c3fdb6f583e0000803f1613074034335340026260397d1f99bb0dd6a33cdd370a3e3b1749bf5c9c1a3f3fa87d3f3a26db3dcc7ea8bd0000803f148e0a40fe325340d4d360b76467a63b11d4a33c5d6209bd701c543fd5130f3f21db7f3f40cae33c4fa7993c000080bf764a0a40933253405e252a3bca59933b0ad7a33c0e7cfc3eada1313fc755063f554d403facd424bf98f4143e0000803f73520d4034335340f7e7293b5bb586bbfdd4a33c4fd5ac3e8ad43cbf3fb4153f01a5cf3e67b22c3fa7e61d3f0000803f5c510d40c43253402d489f3b873730bbe6c3a33c10ee473fc782c0be9955ff3e62241f3f16840b3f120810bf0000803fad3f7741292f53400b84933b690abe3a4ed7a33c37054b3f7651823ee5ad0d3fcd75bf3ef1ac6bbf0d4fe6bd0000803fd4f1754142335340
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -0.000077607576, y: 0.00012949202, z: 0.0099907275}
+    m_Extent: {x: 0.0049385065, y: 0.004948751, z: 0.010009399}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: -1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0

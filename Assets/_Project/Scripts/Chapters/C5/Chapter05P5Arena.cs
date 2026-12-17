@@ -26,9 +26,9 @@ public sealed class Chapter05P5Arena : MonoBehaviour
     private void OnEnable()
     {
         if (!enabled || !worldState || !boss) return;
-        restoreVersion = worldState.RestoreVersion;
         worldState.Changed += ApplyWorld;
         boss.Flow.Changed += Present;
+        ApplyWorld();
     }
     private void OnDisable()
     {
@@ -38,16 +38,18 @@ public sealed class Chapter05P5Arena : MonoBehaviour
     private void Start() => Present();
     public bool PrepareCheckpoint()
     {
-        if (!enabled || !progress.CanEnter || progress.IsDefeated) return false;
+        if (!isActiveAndEnabled || !AppRoot.Instance || AppRoot.Instance.Session.State != GameSession.SessionState.Playing ||
+            Time.timeScale <= 0 || !progress.CanEnter || progress.IsDefeated) return false;
         progress.EnsureServices();
         PreparePending = !progress.PrepareCheckpoint(); Present();
         return !PreparePending;
     }
     public bool TryEnter()
     {
-        if (IsEngaged || !PrepareCheckpoint()) return false;
-        IsEngaged = true; boss.Activate(); Present();
-        return boss.IsActive;
+        if (!boss || !boss.isActiveAndEnabled || IsEngaged || !PrepareCheckpoint()) return false;
+        boss.Activate();
+        IsEngaged = boss.IsActive; Present();
+        return IsEngaged;
     }
     public bool RetrySave()
     {
@@ -66,6 +68,7 @@ public sealed class Chapter05P5Arena : MonoBehaviour
         if (!enabled || !progress || !boss) return;
         bool defeated = progress.IsDefeated;
         if (defeated) { IsEngaged = false; boss.RestoreDefeatedState(); }
+        if (!boss.IsActive && boss.Flow.State == HacSuongPhaseFlow.PhaseState.Dormant) IsEngaged = false;
         bool showBoss = progress.CanEnter && !defeated;
         if (boss.gameObject.activeSelf != showBoss) boss.gameObject.SetActive(showBoss);
         gateBehind.SetActive(IsEngaged && !defeated);

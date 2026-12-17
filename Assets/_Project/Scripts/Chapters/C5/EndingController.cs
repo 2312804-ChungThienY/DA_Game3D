@@ -23,7 +23,7 @@ public sealed class EndingController : MonoBehaviour
     public int SelectedEnding { get; private set; }
     public int CardsClosed { get; private set; }
     public bool HasSeenEnding => worldState && (worldState.Has(StateSet.Flags, Ending1Flag) || worldState.Has(StateSet.Flags, Ending2Flag));
-    public bool CanReplay => enabled && !running && escape.BossDefeated && HasSeenEnding && CanAct && !panel.IsOpen;
+    public bool CanReplay => isActiveAndEnabled && !running && escape.BossDefeated && HasSeenEnding && CanAct && !panel.IsOpen;
     private bool CanAct => AppRoot.Instance && AppRoot.Instance.Session.State == GameSession.SessionState.Playing && Time.timeScale > 0;
     private void Awake()
     {
@@ -31,9 +31,9 @@ public sealed class EndingController : MonoBehaviour
             ending1 == null || ending1.Length != 4 || ending2 == null || ending2.Length != 6 || ending1.Any(c => !c) || ending2.Any(c => !c))
         { Debug.LogError($"{name}: thiếu dữ liệu hai kết C5.", this); enabled = false; }
     }
-    private void OnEnable() { if (worldState) { restoreVersion = worldState.RestoreVersion; worldState.Changed += ApplyWorld; } }
+    private void OnEnable() { if (worldState) { worldState.Changed += ApplyWorld; ApplyWorld(); } }
     private void OnDisable()
-    { if (worldState) worldState.Changed -= ApplyWorld; generation++; running = ownsPanel = false; }
+    { if (worldState) worldState.Changed -= ApplyWorld; CancelPresentation(); }
     private void Start() => ApplyWorld();
     public bool Play()
     {
@@ -44,7 +44,7 @@ public sealed class EndingController : MonoBehaviour
     { return CanReplay && Begin(); }
     private bool Begin()
     {
-        if (!enabled || running || !CanAct || panel.IsOpen || !progress.IsReady || !WorldIds.IsKnown(StateSet.Flags, Ending1Flag) || !WorldIds.IsKnown(StateSet.Flags, Ending2Flag)) return false;
+        if (!isActiveAndEnabled || running || !CanAct || panel.IsOpen || !progress.IsReady || !WorldIds.IsKnown(StateSet.Flags, Ending1Flag) || !WorldIds.IsKnown(StateSet.Flags, Ending2Flag)) return false;
         SelectedEnding = worldState.Has(StateSet.Flags, "hidden_memory_ring") ? 2 : 1;
         CardsClosed = 0; creditsShown = SavePending = false; running = true; generation++;
         ShowNext(generation); return panel.IsOpen;
@@ -103,10 +103,17 @@ public sealed class EndingController : MonoBehaviour
             restoreVersion = worldState.RestoreVersion;
             if (!IsCommitting)
             {
-                generation++; running = SavePending = false; CardsClosed = SelectedEnding = 0;
-                if (ownsPanel && panel && panel.IsOpen) panel.CloseFromBack(); ownsPanel = false;
+                CancelPresentation();
             }
         }
         if (shrineRoot && escape) shrineRoot.SetActive(escape.BossDefeated);
+    }
+    private void CancelPresentation()
+    {
+        // Invalidate callbacks before closing: CloseFromBack invokes onClosed synchronously.
+        generation++; running = SavePending = false; CardsClosed = SelectedEnding = 0;
+        bool closeOwnedPanel = ownsPanel && panel && panel.IsOpen;
+        ownsPanel = false;
+        if (closeOwnedPanel) panel.CloseFromBack();
     }
 }
