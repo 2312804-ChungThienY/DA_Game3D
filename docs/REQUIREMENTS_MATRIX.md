@@ -1,5 +1,7 @@
 # Yêu cầu hiện hành và phần còn thiếu — cập nhật 05/12/2026
 
+**C3/C4→C5 merge test:** nguồn C3/C4 commit `8240e91b565f7f84a6f14a903a6f4fd6771115df` đang được tích hợp trong worktree riêng từ C5 checkpoint `816950a108df6854d2d6ccc8c873f2ea9a83eb3e`; chưa được coi là đã đạt nghiệm thu cho đến khi conflict/core/save/docs/build và Unity validation hoàn tất.
+
 **C5 Save/Respawn P0 —15/11:** đã thống nhất slot normal C5 Editor và static Continue/F9/Respawn, fixture opt-in tách riêng; Windows giữ đường chính thức. Đủ5checkpoint gồm bridge mới, native snapshot restore toàn scene trước Playing; không reload trắng hoặc lấy snapshot C1 khi đang ở C5.82EditMode/21coldEditorChain/86checkpointFixture và hồi quy C1/C2/C5 đạt, xem [worklog](C5_P0_WORKLOG.md). Snapshot puzzle/item/door/phase/ending đã triển khai được kiểm riêng; không chứng nhận Earth/Water/P2/Vỏ Đá/cổ vậtC3C4 còn thiếu. Chưa Windows exe Save→exit→Continue→Respawn, chưa nghiệm thu toàn tuyến. Các hàng C5 ghi12/11 bên dưới là bằng chứng lịch sử trước P0.
 
 **An 13/11:** người dùng chọn A02+A03 Quaternius Standard, nam tóc đen ngắn. Prefab chung C1/C2 đã dùng model/Avatar người; C1 bỏ override dao cũ. Play Mode C1 xác nhận Animator và dao bám tay; còn duyệt art, chơi tay đủ clip và Windows build. [File và bằng chứng](AN_QUATERNIUS_IMPLEMENTATION_2026-11-13.md).

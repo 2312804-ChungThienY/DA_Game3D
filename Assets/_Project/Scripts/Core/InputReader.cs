@@ -36,7 +36,26 @@ public class InputReader : MonoBehaviour
     private int suppressLookThroughFrame;
     private bool pendingFocusReset;
     public int Revision { get; private set; }
+#if UNITY_EDITOR
+    // Bàn phím ảo của chế độ tự chơi (PlaytestBot.Showcase): chỉ có trong Editor. Khi bật, phím và chuột thật
+    // không lái An, và mất focus cửa sổ cũng không làm An đứng lại.
+    public sealed class VirtualPad
+    {
+        public Vector2 Move;
+        public readonly HashSet<string> Held = new HashSet<string>();
+        private readonly Dictionary<string, int> pressed = new Dictionary<string, int>();
+        public void Press(string action) => pressed[action] = Time.frameCount + 1;
+        public bool WasPressed(string action) => pressed.TryGetValue(action, out int frame) && frame == Time.frameCount;
+    }
+    public static VirtualPad AutoPlay;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetAutoPlay() => AutoPlay = null;
+    public static bool HasFocus => AutoPlay != null || Application.isFocused;
+    public bool GameplayActive => GameplayEnabled && HasFocus && (AutoPlay != null || !pendingFocusReset);
+#else
+    public static bool HasFocus => Application.isFocused;
     public bool GameplayActive => GameplayEnabled && Application.isFocused && !pendingFocusReset;
+#endif
     private bool Released(InputAction action)
     {
         foreach (var control in action.controls)
@@ -53,6 +72,9 @@ public class InputReader : MonoBehaviour
     public bool IsHeld(InputAction action)
     {
         if (!GameplayActive || action == null || !action.enabled) return false;
+#if UNITY_EDITOR
+        if (AutoPlay != null) return AutoPlay.Held.Contains(action.name);
+#endif
         if (blocked.Contains(action))
         {
             if (Released(action)) blocked.Remove(action);
@@ -60,8 +82,14 @@ public class InputReader : MonoBehaviour
         }
         return action.IsPressed();
     }
-    public bool WasPressed(InputAction action) => GameplayActive && action != null && action.enabled &&
-        !blocked.Contains(action) && action.WasPressedThisFrame();
+    public bool WasPressed(InputAction action)
+    {
+        if (!GameplayActive || action == null || !action.enabled) return false;
+#if UNITY_EDITOR
+        if (AutoPlay != null) return AutoPlay.WasPressed(action.name);
+#endif
+        return !blocked.Contains(action) && action.WasPressedThisFrame();
+    }
     private void Update()
     {
         if(pendingFocusReset){pendingFocusReset=false;BlockHeldButtons();}
@@ -75,10 +103,16 @@ public class InputReader : MonoBehaviour
         // disposing its state on Editor shutdown. Resolve controls in Update.
         pendingFocusReset=true;
     }
+#if UNITY_EDITOR
+    private static bool RealMouse => AutoPlay == null;
+    public Vector2 MoveValue => !GameplayActive ? Vector2.zero : AutoPlay != null ? AutoPlay.Move : Move.ReadValue<Vector2>();
+#else
+    private const bool RealMouse = true;
     public Vector2 MoveValue => GameplayActive ? Move.ReadValue<Vector2>() : Vector2.zero;
-    public Vector2 LookValue => GameplayActive && Time.frameCount > suppressLookThroughFrame
+#endif
+    public Vector2 LookValue => RealMouse && GameplayActive && Time.frameCount > suppressLookThroughFrame
         ? Look.ReadValue<Vector2>() : Vector2.zero;
-    public float CameraZoomValue => GameplayActive && Time.frameCount > suppressLookThroughFrame
+    public float CameraZoomValue => RealMouse && GameplayActive && Time.frameCount > suppressLookThroughFrame
         ? cameraZoom.ReadValue<float>() : 0f;
 
     private void Awake()

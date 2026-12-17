@@ -4,6 +4,8 @@ Thiết kế gốc: phần 47 của kế hoạch. Nền tảng kỹ thuật: `00
 
 **Điều chỉnh so với phần 47:** mức cao của khối đất đổi từ 0 / 1,5 / 3 m thành **0 / 1 / 2 m**, vì An chỉ nhảy cao 1,2 m. Hai mức liền nhau luôn nhảy lên được.
 
+**Bổ sung 15/12/2026 (người dùng duyệt):** thêm bẫy **Hành Lang Đá Lăn** ở P4 (mục 3b). Bẫy là bài tập trước cho trùm Rết Đá: nghe báo trước rồi nâng ô đất chặn đúng lúc.
+
 ---
 
 ## PHẦN 1 — TÓM TẮT TỔNG QUAN
@@ -14,6 +16,7 @@ Thiết kế gốc: phần 47 của kế hoạch. Nền tảng kỹ thuật: `00
 - Nhận **Ấn Núi**: đứng gần ô đất có dấu, bấm E để nâng hạ khối đất qua 3 mức, dùng làm bậc thang, làm cầu qua vực, làm tường chặn quái.
 - Rọi đèn xem "dáng núi" khắc trên tường rồi dựng 4 khối đất đúng dáng để mở cổng.
 - Đánh Hắc Ảnh và Hộ Vệ Đá Nhỏ trong hầm.
+- Vượt **Hành Lang Đá Lăn**: đá lăn tới theo nhịp, An nâng ô đất chặn cho đá vỡ rồi hạ ô để tiến lên, hoặc nấp vào hốc tránh để dụ quái đuổi theo bị đá đè.
 - Đánh trùm Rết Đá: nghe đất rung ở hang nào thì nâng khối đất bịt hang đó, rết đâm đầu vào đá, kẹt lại và lộ đầu để chém.
 
 **Điểm nhấn.** Truyền thuyết **Sơn Tinh – Thủy Tinh** được kể qua các bia đá. Kiến thức: nước Văn Lang, các vua Hùng, kinh đô Phong Châu, sính lễ "voi chín ngà, gà chín cựa, ngựa chín hồng mao", hang động đá vôi hình thành ra sao.
@@ -33,7 +36,7 @@ Map đi theo hướng +Z và thấp dần qua các dốc (độ dốc ≤ 30°).
 | P1 Cổng Thành Đá | X −8..8, Z −8..8, y = 0, tường cao 8 | `Spawn_C3` (0, 0.2, −6); `CP_C3_Start` lửa trại (−5, 0, −5); `Pickup_AnNui` (0, 1, −2); `Lore_C3_P1`; hai ô đất hướng dẫn `Tile_P1_1` (3, 0, 4) và `Tile_P1_2` (3, 0, 6), cùng đáy y = 0; gờ `Ledge_P1` X 1..5, Z 7..8 mặt trên y = 2; `QuizPedestal_C3_P1` trên gờ |
 | P2 Mỏ Cột Núi | X −6..6, Z 10..30, y = 0 | Vực rộng 6 m cắt ngang Z 17..23; 3 ô đất cầu `Tile_P2_1..3` 2 × 2 tại X = 0, Z = 18, 20, 22, **đáy y = −2**, nên mức 2 có mặt trên y = 0, bằng sàn; `Lore_C3_P2` bờ bắc; `QuizPedestal_C3_P2` bờ bắc; dốc xuống P3 ở Z 28..30 |
 | P3 Sân Dáng Núi | X −7..7, Z 32..46, y = −2 | `CP_C3_Mid` bàn thờ cửa vào; 4 ô `Tile_P3_S1..S4` 2 × 2 thẳng hàng tại X = −4.5, −1.5, 1.5, 4.5, Z = 40, đáy y = −2; `Relief_C3_Shape` trên tường bắc; `Gate_P3` cửa đá Z = 46; hốc sau cổng có `QuizPedestal_C3_P3`; `Lore_C3_P3` |
-| P4 Hầm Hộ Vệ | X −5..5, Z 48..72, y = −2 | 2 Hắc Ảnh, 2 Hộ Vệ Đá Nhỏ; 3 ô chặn `Tile_P4_W1..W3` sát tường, đáy y = −2; sân cuối Z 66..72: `Lore_C3_P4`, `QuizPedestal_C3_P4`, `CP_C3_Arena`, `Door_C3_Arena` |
+| P4 Hầm Hộ Vệ | X −5..5, Z 48..72, y = −2 | **Sảnh Hộ Vệ** Z 48..57: 2 Hắc Ảnh, 2 Hộ Vệ Đá Nhỏ; 3 ô chặn `Tile_P4_W1..W3` sát tường, đáy y = −2. **Hành Lang Đá Lăn** Z 57..66, rộng 3 m (X −1.5..1.5), tường cao 4: 3 ô làn `Tile_P4_L1..L3` 3 × 2 tại X = 0, Z = 58.5, 61.5, 64.5, đáy y = −2 (giữa các ô có khe trống 1 m để đứng); hốc tránh `Alcove_P4` ở tường tây X −3..−1.5, Z 60.5..62.5; máng đá `BoulderChute_P4` ở đầu bắc (0, −2, 66.5); vùng bẫy `Trap_P4_Zone` trigger Z 57..66; lối ra sân cuối là cửa ở tường tây Z 63.5..65.5 rẽ lên bắc. Sân cuối Z 66..72: `Lore_C3_P4`, `QuizPedestal_C3_P4`, `CP_C3_Arena`, `Door_C3_Arena` |
 | P5 Điện Sơn Tinh | X −9..9, Z 76..94, y = −4 (dốc từ P4) | 4 miệng hang rộng 3, cao 2 ở giữa mỗi tường (`Hole_N/E/S/W`), sau miệng là tường ranh giới cách 1 m; 4 ô `ArenaTile_N/E/S/W` 2,5 × 2,5 đặt cách miệng hang 1,5 m, đáy y = −4 (mức 2 cao 2 m che kín miệng); `ArenaGate_C3`; `Boss_RetDa`; `RelicAltar_C3`; `Lore_C3_P5`; `LinhThan_C3`; `ChapterExit_C3` |
 
 Miệng hang phía nam (`Hole_S`) nằm cạnh cửa vào; cửa vào đấu trường lệch về tây nam (X −6..−3, Z 76) để không trùng miệng hang.
@@ -48,6 +51,8 @@ Miệng hang phía nam (`Hole_S`) nằm cạnh cửa vào; cửa vào đấu tr�
 | Bia, bệ, bàn thờ, vật nhặt, cổng có yêu cầu | BoxCollider | Interactable |
 | Đầu rết `RetDa_Head` | SphereCollider bán kính 0,8 | Hurtbox |
 | Thân rết `RetDa_Segment_1..8` | BoxCollider | Enemy |
+| Đá lăn `Boulder_P4` | SphereCollider bán kính 1,2 (trigger) + `DamageVolume` | Hazard |
+| `Trap_P4_Zone` | BoxCollider trigger 3 × 4 × 9 | Default (trigger) |
 | KillZone | tâm (0, −14, 45), 40 × 4 × 120 | Hazard |
 
 **Ranh giới:** mọi phòng có tường kín. Vực P2 không có tường (là thử thách); KillZone bên dưới.
@@ -120,6 +125,48 @@ Do mỗi lần đổi mức của ô chỉ là bấm E từ xa, người chơi c
 
 **Cổng vào đấu trường:** `Door_C3_Arena` cần `c3_frag_1..3` và `c3_tool_an_nui_lon`.
 
+### 3b Bẫy Hành Lang Đá Lăn (P4)
+
+**Mục đích.** Tạo áp lực nhịp nhàng giữa ba câu đố và trận trùm, đồng thời dạy trước kỹ năng của trận Rết Đá: nghe/nhìn báo trước, nâng ô đất chặn đúng lúc. Thất bại nhẹ: mất máu, không chết ngay.
+
+**Nhịp chơi:** đứng ở khe trống → thấy báo trước → nâng ô làn phía trước lên mức 2 → đá đập vào và vỡ → hạ ô → chạy qua ô tới khe kế tiếp → lặp lại. Ô mức 2 cao 2 m nên chắn cả đá lẫn An (An nhảy 1,2 m): không thể dựng tường một lần rồi bỏ đó. Phương án thay thế: nấp vào `Alcove_P4` để đá lăn qua, dụ Hắc Ảnh/Hộ Vệ đuổi vào làn cho đá đè.
+
+**`Scripts/Chapters/C3/RollingBoulderTrap.cs : MonoBehaviour`**
+
+| Field | Kiểu | Mặc định |
+| --- | --- | --- |
+| `zone` | Collider (trigger) | `Trap_P4_Zone` |
+| `chute` | Transform | `BoulderChute_P4` |
+| `boulderPrefab` | GameObject | `PF_BoulderP4` (Sphere bán kính 1,2) |
+| `poolSize` | int | 2 |
+| `interval` | float | 4,5 (giây giữa hai lần thả) |
+| `telegraph` | float | 1,0 |
+| `speed` | float | 7 (m/s, theo −Z) |
+| `endZ` | float | 57 (đá vỡ ở miệng hành lang) |
+| `playerDamage` | int | 20 |
+| `enemyDamage` | int | 40 |
+| `knockback` | float | 6 (m/s ngang, theo −Z) |
+| `stopLevel` | int | 2 (mức ô làm đá vỡ) |
+| `laneTiles` | EarthTile[] | `Tile_P4_L1..L3` |
+
+| Hàm | Logic |
+| --- | --- |
+| `OnTriggerEnter/Exit(zone)` | Player vào thì `active = true`; ra thì `active = false` (đá đang lăn vẫn lăn hết) |
+| `Update` | `active` và hết `interval` → bắt đầu `Telegraph` |
+| `Telegraph` (coroutine) | Máng đá lóe đỏ, bụi rơi, tiếng đá rung, camera rung nhẹ; `TelegraphMarker` hộp rộng 3 dọc làn trong `telegraph` giây → `Spawn` |
+| `Spawn` | Lấy đá từ pool, đặt ở `chute`, `attackId = "boulder_p4_" + n` |
+| `BoulderMover.Update` | `MovePosition` theo −Z với `speed`; xoay hình cho giống lăn. Mỗi frame `Physics.OverlapBox` phía trước 0,3 m: gặp `Block` của ô làn có `Level >= stopLevel` → `Shatter()`; tới `endZ` → `Shatter()` |
+| `DamageVolume` của đá | Player: `TryTakeDamage(playerDamage)` + `motor.AddExternalVelocity(−Z * knockback)`. Enemy: `TryTakeDamage(enemyDamage)`. Mỗi `attackId` chỉ trúng mỗi mục tiêu một lần (dedup chung) |
+| `Shatter()` | Hiệu ứng vỡ đá + bụi, trả đá về pool |
+
+**Tương tác với `EarthTile`:**
+- Ô làn dùng `EarthTile` bình thường (`remote = false`, tầm 3 m).
+- `CanInteract` vẫn chặn khi An hoặc địch trong vùng khối. Nếu nâng ô trúng lúc đá đang đè lên ô thì đá vỡ ngay (không chặn thao tác).
+
+**Tắt bẫy:** khi `c3_boss_ret_da` đã có trong `Bosses` thì bẫy không chạy (đi ngược lại sau khi thắng không bị làm phiền). Bẫy không lưu trạng thái; tải lại thì pool trống.
+
+**Thông số cần chỉnh khi chơi thử:** `interval` 4–5 giây; nếu quá dễ thì thả hai đá cách nhau 1,2 giây ở mỗi lần thứ ba.
+
 ### 4 Lưu tải và trạng thái thế giới
 
 | ID | StateSet / key | Đặt bởi |
@@ -131,13 +178,13 @@ Do mỗi lần đổi mức của ô chỉ là bấm E từ xa, người chơi c
 | `c3_ped_p1..p4` | Pickups | `QuizPedestal` |
 | `c3_frag_1..3` | Fragments | Bệ P1, P2, P3 |
 | `c3_tool_an_nui_lon` | BossTools | Bệ P4 (kèm 2 `item_thuoc_mau`) |
-| `tile:c3_tile_p1_1`, `tile:c3_tile_p1_2`, `tile:c3_tile_p2_1..3`, `tile:c3_tile_p3_s1..s4`, `tile:c3_tile_p4_w1..w3` | intKeys (0–2) | `EarthTile.Interact` |
+| `tile:c3_tile_p1_1`, `tile:c3_tile_p1_2`, `tile:c3_tile_p2_1..3`, `tile:c3_tile_p3_s1..s4`, `tile:c3_tile_p4_w1..w3`, `tile:c3_tile_p4_l1..l3` | intKeys (0–2) | `EarthTile.Interact` |
 | `c3_pz_dang_nui` | Puzzles | `EarthShapePuzzle` |
 | `c3_door_arena` | Doors | `Door_C3_Arena` |
 | `c3_boss_ret_da` | Bosses | `BossRetDa` |
 | `c3_relic_restored`, `c3_linhthan_done` | Puzzles | `RelicAltar_C3`, `LinhThan_C3` |
 
-`ArenaTile_*` không lưu mức (luôn về 0 khi tải).
+`ArenaTile_*` không lưu mức (luôn về 0 khi tải). Bẫy Đá Lăn không có state lưu.
 
 **Restore:** `Changed` →
 - `EarthTile.ApplyFromState` đặt khối ngay đúng mức, không chạy hiệu ứng;
@@ -152,7 +199,7 @@ Sau khi đặt khối, gọi `Physics.SyncTransforms()` **trước** khi telepor
 3. Dựng cầu qua vực (`c3_frag_2`).
 4. Dựng đúng dáng núi (`c3_pz_dang_nui`).
 5. Lấy mảnh thứ ba (`c3_frag_3`).
-6. Qua hầm, nhận Ấn Núi Lớn.
+6. Qua hầm và Hành Lang Đá Lăn, nhận Ấn Núi Lớn.
 7. Đánh bại Rết Đá.
 8. Phục dựng Vành Núi.
 9. Trả lời Sơn Tinh.
@@ -170,5 +217,6 @@ Sau khi đặt khối, gọi `Physics.SyncTransforms()` **trước** khi telepor
 | 5 | Lưu ở `CP_C3_Mid`, đổi vài ô P3, bấm F9 | Ô về đúng mức lúc lưu, An không bị kẹt trong khối |
 | 6 | Đánh Rết Đá: để nó lao một lần, bịt hang đúng lúc một lần; chết một lần rồi thắng | Lao có báo trước; bịt đúng thì rết kẹt 4 giây; chết thì reset; thắng thì không sống lại sau F9 |
 | 7 | Phục dựng, trả lời Sơn Tinh, qua cổng | Sang `05_SongNgamThuyTinh`; Ấn Núi vẫn dùng được ở chương 4 |
+| 8 | Hành Lang Đá Lăn: đứng yên cho đá trúng một lần; nâng ô làn chặn một lần; nấp hốc tránh dụ Hắc Ảnh vào làn; ra khỏi vùng bẫy | Có báo trước 1 giây; trúng: −20 máu, bị đẩy lùi, không chết ngay; ô mức 2 làm đá vỡ; Hắc Ảnh trúng đá mất 40 máu; ra khỏi vùng thì không thả đá mới; sau khi thắng Rết Đá bẫy không chạy |
 
-Nghiệm thu: 7 bước đạt, Console không lỗi, chơi hết chương trong 10–15 phút.
+Nghiệm thu: 8 bước đạt, Console không lỗi, chơi hết chương trong 10–15 phút.

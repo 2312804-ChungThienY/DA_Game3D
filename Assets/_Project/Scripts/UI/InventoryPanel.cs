@@ -179,6 +179,29 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
             if(worldState.Has(StateSet.Puzzles,"c2_linhthan_done"))key.Append("Lời Chim Lạc: xem Nhật ký (J)\n");
             keyItemsText.text=key.ToString();RefreshCrafting();return;
         }
+        if(gameObject.scene.name==GameSession.ThirdChapterScene)
+        {
+            int rings=0;foreach(string id in new[]{"c3_frag_1","c3_frag_2","c3_frag_3"})if(worldState.Has(StateSet.Fragments,id))rings++;
+            key.Append("Phúc Kim Quy\nLông Chim Lạc\n");
+            key.Append(worldState.Has(StateSet.Abilities,WorldIds.AbilityEarth)?"Ấn Núi: đã nhận\n":"Ấn Núi: chưa nhận\n");
+            key.Append($"\n<b>Vành Núi</b> {rings}/3 mảnh\n");
+            key.Append(worldState.Has(StateSet.BossTools,WorldIds.ToolAnNuiLon)?"Ấn Núi Lớn: đã nhận\n":"Ấn Núi Lớn: chưa nhận\n");
+            if(worldState.Has(StateSet.Puzzles,WorldIds.RelicRestoredC3))key.Append("Cổ vật đã phục dựng\n");
+            if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC3))key.Append("Lời Sơn Tinh: xem Nhật ký (J)\n");
+            keyItemsText.text=key.ToString();RefreshCrafting();return;
+        }
+        if(gameObject.scene.name==GameSession.FourthChapterScene)
+        {
+            int rings=0;foreach(string id in new[]{"c4_frag_1","c4_frag_2","c4_frag_3"})if(worldState.Has(StateSet.Fragments,id))rings++;
+            key.Append("Phúc Kim Quy\nLông Chim Lạc\nẤn Núi\n");
+            key.Append(worldState.Has(StateSet.Abilities,WorldIds.AbilityWater)?"Ngọc Nước: đã nhận\n":"Ngọc Nước: chưa nhận\n");
+            if(worldState.Has(StateSet.Pickups,WorldIds.KeyDenNgap)&&!worldState.Has(StateSet.Puzzles,WorldIds.PuzzleDenNgap))key.Append("Chìa Đền Ngập\n");
+            key.Append($"\n<b>Vành Sóng</b> {rings}/3 mảnh\n");
+            key.Append(worldState.Has(StateSet.BossTools,WorldIds.ToolNgocTrieu)?"Ngọc Triều: đã nhận\n":"Ngọc Triều: chưa nhận\n");
+            if(worldState.Has(StateSet.Puzzles,WorldIds.RelicRestoredC4))key.Append("Cổ vật đã phục dựng\n");
+            if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC4))key.Append("Lời Thủy Tinh: xem Nhật ký (J)\n");
+            keyItemsText.text=key.ToString();RefreshCrafting();return;
+        }
         key.Append($"\n<b>Mảnh Trống Đồng</b> {worldState.RelicCount}/3\n");
         AppendFragment(key, WorldStateStore.DrumA, "Mặt Trống");
         AppendFragment(key, WorldStateStore.DrumB, "Thân Trống");

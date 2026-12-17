@@ -15,6 +15,9 @@ public class GameSession : MonoBehaviour
     public const string FirstChapterScene = "02_HangLinhMach";
     public const string SecondChapterScene = "03_GiengTroiChimLac";
 
+    public const string ThirdChapterScene = "04_ThanhDaSonTinh";
+    public const string FourthChapterScene = "05_SongNgamThuyTinh";
+
     private AppRoot root;
     private PlayerVitals vitals;
     private bool restoreSaveOnLoad;
@@ -284,6 +287,16 @@ public class GameSession : MonoBehaviour
             restoreSaveOnLoad = false;
             if (save != null) save.LoadGame();
         }
+#if UNITY_EDITOR
+        else if (save != null && save.IsReady)
+        {
+            // Bấm Play thẳng ở scene 04/05: cấp tiến trình các chương trước, nếu không An thiếu Ấn Núi và Đèn Sen nên bị kẹt.
+            // Chỉ áp vào phiên chơi, không ghi đè bản lưu. Bản build luôn vào từ menu nên không cần.
+            string scene = SceneManager.GetActiveScene().name;
+            if (scene == ThirdChapterScene) save.ApplySnapshot(PlaytestBot.Chapter3Data());
+            else if (scene == FourthChapterScene) save.ApplySnapshot(PlaytestBot.Chapter4Data());
+        }
+#endif
 
         if (root.UI != null) root.UI.HideAll();
         root.Input.SetGameplayEnabled(true);

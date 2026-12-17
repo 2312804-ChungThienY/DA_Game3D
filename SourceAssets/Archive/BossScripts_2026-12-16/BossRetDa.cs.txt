@@ -1,0 +1,346 @@
+using System.Collections;
+using UnityEngine;
+
+// Trùm Rết Đá (spec C3 mục 3): lặn → một miệng hang rung → ô đất trước hang đã nâng thì rết đâm đầu vào đá và kẹt,
+// chưa nâng thì rết lao thẳng sang hang đối diện. Chỉ đầu nhận sát thương, và chỉ khi đang kẹt.
+// Transform của trùm là đầu rết; các đốt là con, được đặt lại theo đường lao mỗi frame.
+public class BossRetDa : BossBase
+{
+    public enum RetState { Waiting, Burrowed, Rumble, ChargeTelegraph, Charge, Stuck, Dead }
+
+    [Header("Đấu trường (các mảng cùng thứ tự)")]
+    [Tooltip("Điểm giữa miệng hang, trục Z hướng vào sân.")]
+    [SerializeField] private Transform[] holes;
+    [SerializeField] private int[] oppositeHole;
+    [SerializeField] private EarthTile[] holeTiles;
+    [SerializeField] private Light[] holeLights;
+    [SerializeField] private ParticleSystem[] holeDust;
+    [Tooltip("Hai vạch nứt mảnh dọc làn lao của từng hang.")]
+    [SerializeField] private GameObject[] laneMarks;
+    [SerializeField] private float floorY = -4f;
+
+    [Header("Thân")]
+    [SerializeField] private Transform headVisual;
+    [SerializeField] private Transform[] segments;
+    [SerializeField] private float[] segmentSpacing;
+    [SerializeField] private float bodyHeight = 0.8f;
+    [SerializeField] private float holeDepth = 2.6f;
+    [SerializeField] private Collider[] headColliders;
+    [SerializeField] private RetDaFocusReceiver focus;
+    [SerializeField] private Light headGlow;
+
+    [Header("Nhịp")]
+    [SerializeField] private float burrowMin = 2f;
+    [SerializeField] private float burrowMax = 3f;
+    [SerializeField] private float rumbleTime = 1.2f;
+    [SerializeField] private float enragedRumbleTime = 0.9f;
+    [SerializeField] private float enrageHealth = 110f;
+    [SerializeField] private float chargeTelegraphTime = 0.6f;
+    [SerializeField] private float chargeSpeed = 14f;
+    [SerializeField] private float stuckTime = 4f;
+    [SerializeField] private float stuckDamageCap = 70f;
+
+    [Header("Đòn lao")]
+    [SerializeField] private float chargeDamage = 25f;
+    [SerializeField] private float chargeRadius = 1.2f;
+    [SerializeField] private LayerMask playerMask = 1 << 6;
+
+    private readonly Collider[] hits = new Collider[4];
+    private readonly RaycastHit[] groundHits = new RaycastHit[8];
+    private int current = -1, chargeCount;
+    private float bodyLength, stuckSince;
+    private float[] lightBase;
+    private bool ready;
+
+    public RetState State { get; private set; } = RetState.Waiting;
+    public bool Enraged => health != null && health.Current <= enrageHealth;
+    public int ActiveHole => current;
+    public float Health => health != null ? health.Current : 0f;
+    public float MaxHealth => health != null ? health.Max : 1f;
+    public bool IsWeakened { get; private set; }
+    public float StuckRemaining => State == RetState.Stuck ? Mathf.Max(0f, stuckTime - (Time.time - stuckSince)) : 0f;
+    public event System.Action<RetState> StateChanged;
+    public event System.Action HitPlayer;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        int n = holes != null ? holes.Length : 0;
+        ready = n >= 2 && oppositeHole?.Length == n && holeTiles?.Length == n && holeLights?.Length == n &&
+                holeDust?.Length == n && laneMarks?.Length == n && headVisual != null && focus != null &&
+                segments != null && segmentSpacing?.Length == segments.Length && headColliders?.Length > 0;
+        if (!ready)
+        {
+            Debug.LogError($"{name}: BossRetDa thiếu tham chiếu đấu trường hoặc thân rết.", this);
+            enabled = false;
+            return;
+        }
+        foreach (float s in segmentSpacing) bodyLength += s;
+        lightBase = System.Array.ConvertAll(holeLights, l => l.intensity);
+        foreach (GameObject mark in laneMarks) mark.SetActive(false);
+        Burrow();
+    }
+
+    protected override IEnumerator RunAI()
+    {
+        Invulnerable = true;
+        while (true)
+        {
+            Enter(RetState.Burrowed);
+            Burrow();
+            yield return Wait(Random.Range(burrowMin, burrowMax));
+
+            current = NextHole();
+            yield return Rumble(current);
+            if (holeTiles[current].Level == WorldIds.MaxTileLevel) yield return Stuck(current);
+            else yield return Charge(current);
+        }
+    }
+
+    // Không chọn lại hang vừa dùng.
+    private int NextHole()
+    {
+        if (current < 0) return Random.Range(0, holes.Length);
+        int next = Random.Range(0, holes.Length - 1);
+        return next >= current ? next + 1 : next;
+    }
+
+    private IEnumerator Rumble(int hole)
+    {
+        Enter(RetState.Rumble);
+        float time = Enraged ? enragedRumbleTime : rumbleTime;
+        holeDust[hole].Play();
+        SoundscapeRuntime.Play(SoundCue.Stone, holes[hole].position, 1f, 0.45f);
+        CameraRumble.Shake(0.7f, time);
+        float t = 0f;
+        while (t < time || !CanAct)
+        {
+            if (CanAct) t += Time.deltaTime;
+            holeLights[hole].intensity = lightBase[hole] + 16f * (0.6f + 0.4f * Mathf.Sin(Time.time * 22f));
+            yield return null;
+        }
+    }
+
+    private IEnumerator Charge(int hole)
+    {
+        int exit = oppositeHole[hole];
+        Vector3 start = InsideHole(hole), end = InsideHole(exit);
+        float length = Vector3.Distance(start, end);
+        Enter(RetState.ChargeTelegraph);
+        laneMarks[hole].SetActive(true);
+        SoundscapeRuntime.Play(SoundCue.Dive, holes[hole].position, 0.7f, 0.5f);
+        // Đầu nhô khỏi miệng hang trong lúc báo trước.
+        float peek = holeDepth + 0.3f;
+        float t = 0f;
+        while (t < chargeTelegraphTime || !CanAct)
+        {
+            if (CanAct) t += Time.deltaTime;
+            LayBody(start, end, length, peek * Mathf.Clamp01(t / chargeTelegraphTime), 0f);
+            yield return null;
+        }
+
+        Enter(RetState.Charge);
+        SoundscapeRuntime.Play(SoundCue.Dive, transform.position, 1f, 0.75f);
+        CameraRumble.Shake(0.8f, 1f);
+        string attackId = "retda_charge_" + ++chargeCount;
+        bool hit = false;
+        float travelled = peek;
+        Vector3 previous = transform.position;
+        // Lao tới khi đốt đuôi chui hết vào hang đối diện; chỉ đầu gây sát thương.
+        while (travelled < length + bodyLength)
+        {
+            if (CanAct)
+            {
+                travelled += chargeSpeed * Time.deltaTime;
+                LayBody(start, end, length, travelled, 0f);
+                if (!hit && travelled <= length) hit = TryHit(previous, transform.position, attackId);
+                previous = transform.position;
+                // Ô ở hang ra bị húc sụt: nâng nhầm hang không chặn được cú lao.
+                if (holeTiles[exit].Level > 0 && length - travelled < holeDepth + 4.5f) holeTiles[exit].Lower();
+            }
+            yield return null;
+        }
+        laneMarks[hole].SetActive(false);
+        Settle(hole);
+    }
+
+    private IEnumerator Stuck(int hole)
+    {
+        Vector3 start = InsideHole(hole), end = InsideHole(oppositeHole[hole]);
+        float length = Vector3.Distance(start, end);
+        EarthTile block = holeTiles[hole];
+        Vector3 blockCenter = block.transform.position;
+        blockCenter.y = start.y;
+        float toBlock = Vector3.Distance(start, blockCenter);
+
+        // Đâm vào khối đất ngay sát miệng hang.
+        float impact = toBlock - block.Footprint.y * 0.5f - 0.5f;
+        for (float t = 0f; t < 0.22f; t += Time.deltaTime)
+        {
+            LayBody(start, end, length, impact * (t / 0.22f), 0f);
+            yield return null;
+        }
+        LayBody(start, end, length, impact, 0f);
+        SoundscapeRuntime.Play(SoundCue.Slam, transform.position, 1f, 0.8f);
+        SoundscapeRuntime.Play(SoundCue.Stunned, transform.position, 0.9f);
+        CameraRumble.Shake(1f, 0.5f);
+
+        stuckSince = Time.time;
+        IsWeakened = false;
+        StunDamageMultiplier = 1f;
+        focus.ResetProgress();
+        BeginStunWindow(stuckTime, stuckDamageCap);
+        Enter(RetState.Stuck);
+        Invulnerable = false;
+        SetHeadColliders(true);
+        // Khối đất nứt và sụt, đầu rết đổ gục ra ngoài để An chém được từ mọi phía.
+        block.Lower();
+        float slump = toBlock + 0.4f;
+        while (Time.time - stuckSince < stuckTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, (Time.time - stuckSince - 0.4f) / 0.45f);
+            LayBody(start, end, length, Mathf.Lerp(impact, slump, k), 0.22f * k);
+            headVisual.localRotation = Quaternion.Euler(8f * k + Mathf.Sin(Time.time * 9f) * 2f, Mathf.Sin(Time.time * 7f) * 4f * k, 14f * k);
+            yield return null;
+        }
+        EndStuck();
+        for (float t = 0f; t < 0.5f; t += Time.deltaTime)
+        {
+            LayBody(start, end, length, Mathf.Lerp(slump, 0f, t / 0.5f), 0f);
+            yield return null;
+        }
+        Settle(hole);
+    }
+
+    private void EndStuck()
+    {
+        Invulnerable = true;
+        IsWeakened = false;
+        StunDamageMultiplier = 1f;
+        SetHeadColliders(false);
+        headVisual.localRotation = Quaternion.identity;
+    }
+
+    // Chiếu Focus đủ 1 giây khi rết đang kẹt: nhận ×1,5 tới hết lượt kẹt, vẫn chịu trần sát thương.
+    public void Weaken()
+    {
+        if (State != RetState.Stuck || IsWeakened) return;
+        IsWeakened = true;
+        StunDamageMultiplier = 1.5f;
+        SoundscapeRuntime.Play(SoundCue.Focus, transform.position);
+    }
+
+    private Vector3 InsideHole(int hole)
+    {
+        Vector3 p = holes[hole].position - holes[hole].forward * holeDepth;
+        p.y = floorY;
+        return p;
+    }
+
+    // Đặt đầu ở quãng distance trên đường start → end; phần nằm ngoài đường (còn trong lòng đất) thì ẩn.
+    private void LayBody(Vector3 start, Vector3 end, float length, float distance, float drop)
+    {
+        Vector3 direction = (end - start) / length;
+        float along = distance;
+        PlacePart(transform, headVisual.gameObject, start, direction, length, along, drop);
+        for (int i = 0; i < segments.Length; i++)
+        {
+            along -= segmentSpacing[i];
+            PlacePart(segments[i], segments[i].gameObject, start, direction, length, along, 0f);
+        }
+        if (headGlow != null) headGlow.enabled = headVisual.gameObject.activeSelf;
+    }
+
+    private void PlacePart(Transform part, GameObject shown, Vector3 start, Vector3 direction, float length, float along, float drop)
+    {
+        bool visible = along >= 0f && along <= length;
+        if (shown.activeSelf != visible) shown.SetActive(visible);
+        Vector3 p = start + direction * Mathf.Clamp(along, 0f, length);
+        float ahead = GroundAt(p + direction * 0.4f), back = GroundAt(p - direction * 0.4f);
+        p.y = (ahead + back) * 0.5f + bodyHeight - drop;
+        part.SetPositionAndRotation(p, Quaternion.LookRotation(direction * 0.8f + Vector3.up * (ahead - back)));
+    }
+
+    // Nền đá thật (bậc điện thờ cao hơn sân); bỏ qua ô đất đang nâng.
+    private float GroundAt(Vector3 p)
+    {
+        Vector3 origin = new Vector3(p.x, floorY + 1.9f, p.z);
+        int count = Physics.RaycastNonAlloc(origin, Vector3.down, groundHits, 2.2f, 1 << 3, QueryTriggerInteraction.Ignore);
+        float best = floorY;
+        for (int i = 0; i < count; i++)
+            if (groundHits[i].point.y > best && groundHits[i].collider.GetComponentInParent<EarthTile>() == null)
+                best = groundHits[i].point.y;
+        return best;
+    }
+
+    private bool TryHit(Vector3 from, Vector3 to, string attackId)
+    {
+        int count = Physics.OverlapCapsuleNonAlloc(from, to, chargeRadius, hits, playerMask, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+        {
+            PlayerVitals target = hits[i].GetComponentInParent<PlayerVitals>();
+            if (target == null || target != player) continue;
+            if (target.TryTakeDamage(new DamageInfo(gameObject, chargeDamage, DamageTeam.Enemy) { AttackId = attackId })) HitPlayer?.Invoke();
+            return true;
+        }
+        return false;
+    }
+
+    private void Enter(RetState next)
+    {
+        State = next;
+        StateChanged?.Invoke(next);
+    }
+
+    private void Settle(int hole)
+    {
+        holeLights[hole].intensity = lightBase[hole];
+        holeDust[hole].Stop();
+    }
+
+    private void SetHeadColliders(bool on)
+    {
+        foreach (Collider c in headColliders) c.enabled = on;
+    }
+
+    // Lặn: ẩn mọi phần và đưa gốc xuống dưới sàn để khóa mục tiêu không bám vào.
+    private void Burrow()
+    {
+        headVisual.gameObject.SetActive(false);
+        foreach (Transform s in segments) s.gameObject.SetActive(false);
+        SetHeadColliders(false);
+        if (headGlow != null) headGlow.enabled = false;
+        transform.position = InsideHole(Mathf.Max(0, current)) + Vector3.down * 3f;
+    }
+
+    protected override void OnDefeated()
+    {
+        if (current >= 0) { Settle(current); laneMarks[current].SetActive(false); }
+        SetHeadColliders(false);
+        IsWeakened = false;
+        Enter(RetState.Dead);
+        CameraRumble.Shake(1f, 0.8f);
+    }
+
+    protected override void OnReset()
+    {
+        EndStuck();
+        for (int i = 0; i < holes.Length; i++) { Settle(i); laneMarks[i].SetActive(false); }
+        current = -1;
+        chargeCount = 0;
+        focus.ResetProgress();
+        Burrow();
+        Enter(RetState.Waiting);
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        if (!ready) return;
+        for (int i = 0; i < holes.Length; i++)
+        {
+            if (holeLights[i] != null) holeLights[i].intensity = lightBase[i];
+            if (laneMarks[i] != null) laneMarks[i].SetActive(false);
+        }
+    }
+}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_C4_RelicRestored
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "Th\u1EE7y Tinh hi\u1EC7n th\xE2n"
+  body: "Ba m\u1EA3nh V\xE0nh S\xF3ng kh\u1EDBp l\u1EA1i. M\u1EB7t n\u01B0\u1EDBc
+    d\u01B0\u1EDBi ch\xE2n t\u01B0\u1EE3ng l\u1EB7ng \u0111i.\n\nTh\u1EE7y Tinh:
+    \u201CTa l\xE0 Th\u1EE7y Tinh, ch\xFAa v\xF9ng n\u01B0\u1EDBc. Ng\u01B0\u1EDDi
+    \u0111\u1EDDi k\u1EC3 ta l\xE0 k\u1EBB d\xE2ng l\u0169 v\xEC thua m\u1ED9t \u0111\xE1m
+    c\u01B0\u1EDBi.\u201D\n\u201CTa \u0111\u1EBFn mu\u1ED9n m\u1ED9t bu\u1ED5i s\xE1ng
+    m\xE0 mang ti\u1EBFng hung d\u1EEF c\u1EA3 ngh\xECn n\u0103m. Ta \u0111\xE3 gi\u1EADn
+    th\u1EADt. H\u1EAFc S\u01B0\u01A1ng nu\xF4i c\u01A1n gi\u1EADn \u1EA5y l\u1EDBn
+    l\xEAn, r\u1ED3i d\xF9ng n\xF3 x\xEDch ta d\u01B0\u1EDBi v\u1EF1c.\u201D\nAn:
+    \u201CS\u01A1n Tinh c\u0169ng b\u1ECB nh\u1ED1t b\u1EB1ng c\u01A1n gi\u1EADn
+    c\u1EE7a ch\xEDnh ng\xE0i \u1EA5y.\u201D\nTh\u1EE7y Tinh: \u201C...V\u1EADy l\xE0
+    c\u1EA3 hai ta c\xF9ng b\u1ECB l\u1EEBa.\u201D\n\u201CK\u1EC3 ta nghe \u0111i\u1EC1u
+    ng\u01B0\u01A1i \u0111\xE3 h\u1ECDc d\u01B0\u1EDBi s\xF4ng ng\u1EA7m. Ta mu\u1ED1n
+    bi\u1EBFt ng\u01B0\u1EDDi \u0111\u1EDDi c\xF2n nh\u1EDB v\u1EC1 n\u01B0\u1EDBc
+    ra sao.\u201D\n\nH\xE3y tr\xF2 chuy\u1EC7n v\u1EDBi Th\u1EE7y Tinh t\u1EA1i pho
+    t\u01B0\u1EE3ng."
+  image: {fileID: 0}

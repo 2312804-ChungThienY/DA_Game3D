@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_c3_qz_p2
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c3_qz_p2
+  tag: 2
+  question: "Hang \u0111\u1ED9ng \u0111\xE1 v\xF4i nh\u01B0 S\u01A1n \u0110o\xF2ng
+    ch\u1EE7 y\u1EBFu h\xECnh th\xE0nh do \u0111\xE2u?"
+  options:
+  - "N\u01B0\u1EDBc h\xF2a tan \u0111\xE1 v\xF4i trong th\u1EDDi gian r\u1EA5t d\xE0i"
+  - "N\xFAi l\u1EEDa phun tr\xE0o"
+  - "Con ng\u01B0\u1EDDi \u0111\u1EE5c \u0111\xE1"
+  - "Gi\xF3 th\u1ED5i c\xE1t m\xE0i \u0111\xE1"
+  correctIndex: 0
+  explanation: "N\u01B0\u1EDBc c\xF3 t\xEDnh axit nh\u1EB9 h\xF2a tan v\xE0 b\xE0o
+    m\xF2n \u0111\xE1 v\xF4i su\u1ED1t h\xE0ng tri\u1EC7u n\u0103m."
+  relatedLore: {fileID: 11400000, guid: e872fd1a1191486458336097abecf0e6, type: 2}
+  sourceRef: "https://oxalisadventure.com/cave/son-doong-cave/ | \u0111\u1ED1i chi\u1EBFu
+    15/12/2026"
+  verified: 1

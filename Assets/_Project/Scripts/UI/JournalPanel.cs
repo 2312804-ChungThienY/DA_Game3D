@@ -88,6 +88,10 @@ public class JournalPanel : MonoBehaviour, IUiPauseOwner
         if(clues==0)text.Append("Tìm lời nhắn ở Trại Giếng Trời và các bản chép dọc hành trình.");
         if(worldState.Has(StateSet.Puzzles,"c2_linhthan_done"))
             text.Append("\n\n<b>"+ChapterMemoryNotes.ChimLacTitle+"</b> <i>(Hư cấu)</i>\n"+ChapterMemoryNotes.ChimLacBody+"\n");
+        if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC3))
+            text.Append("\n\n<b>"+ChapterMemoryNotes.SonTinhTitle+"</b> <i>(Hư cấu)</i>\n"+ChapterMemoryNotes.SonTinhBody+"\n");
+        if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC4))
+            text.Append("\n\n<b>"+ChapterMemoryNotes.ThuyTinhTitle+"</b> <i>(Hư cấu)</i>\n"+ChapterMemoryNotes.ThuyTinhBody+"\n");
         knowledgeText.text = text.ToString();
         pointsText.text = $"Bia đã đọc: {read}/{allLore.Length}    Điểm Tri Thức: {worldState.Count(StateSet.QuizFirstTry)}";
     }

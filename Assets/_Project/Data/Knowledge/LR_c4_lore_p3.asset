@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_c4_lore_p3
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c4_lore_p3
+  tag: 1
+  title: "M\xF9a n\u01B0\u1EDBc d\xE2ng"
+  body: "Truy\u1EC7n k\u1EC3 r\u1EB1ng sau khi kh\xF4ng c\u01B0\u1EDBi \u0111\u01B0\u1EE3c
+    M\u1EF5 N\u01B0\u01A1ng, n\u0103m n\xE0o Th\u1EE7y Tinh c\u0169ng d\xE2ng n\u01B0\u1EDBc
+    \u0111\xE1nh S\u01A1n Tinh. Ng\u01B0\u1EDDi x\u01B0a d\xF9ng c\xE2u chuy\u1EC7n
+    \u1EA5y \u0111\u1EC3 gi\u1EA3i th\xEDch v\xEC sao l\u0169 l\u1EE5t x\u1EA3y ra
+    h\u1EB1ng n\u0103m."
+  sourceRef: "https://loigiaihay.com/son-tinh-thuy-tinh-truyen-co-tich-viet-nam-a185829.html
+    | \u0111\u1ED1i chi\u1EBFu 15/12/2026"
+  verified: 1

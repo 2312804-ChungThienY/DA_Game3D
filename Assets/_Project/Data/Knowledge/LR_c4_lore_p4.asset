@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_c4_lore_p4
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c4_lore_p4
+  tag: 0
+  title: "Ng\u01B0\u1EDDi V\u0103n Lang v\xE0 c\xE2y l\xFAa n\u01B0\u1EDBc"
+  body: "C\u01B0 d\xE2n V\u0103n Lang, \xC2u L\u1EA1c ch\u1EE7 y\u1EBFu s\u1ED1ng
+    b\u1EB1ng ngh\u1EC1 n\xF4ng tr\u1ED3ng l\xFAa n\u01B0\u1EDBc. H\u1ECD d\xF9ng
+    l\u01B0\u1EE1i c\xE0y, l\u01B0\u1EE1i h\xE1i, r\xECu, cu\u1ED1c b\u1EB1ng \u0111\u1ED3ng
+    l\xE0m c\xF4ng c\u1EE5 s\u1EA3n xu\u1EA5t."
+  sourceRef: "https://loigiaihay.com/ly-thuyet-doi-song-nguoi-viet-thoi-van-lang-au-lac-lich-su-6-chan-troi-sang-tao-a89930.html
+    | \u0111\u1ED1i chi\u1EBFu 15/12/2026"
+  verified: 1

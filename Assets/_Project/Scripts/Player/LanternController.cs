@@ -77,7 +77,7 @@ public class LanternController : MonoBehaviour
         IsFocusing = false;
 
         // Không tiêu hao hoặc hồi năng lượng khi gameplay bị khóa.
-        if (input == null || !input.GameplayActive || !Application.isFocused ||
+        if (input == null || !input.GameplayActive || !InputReader.HasFocus ||
             Time.timeScale == 0f ||
             toggleAction == null ||
             focusAction == null ||

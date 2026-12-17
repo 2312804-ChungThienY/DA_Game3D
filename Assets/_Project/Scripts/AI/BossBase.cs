@@ -14,6 +14,9 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
     [SerializeField] private SaveService saveOnDefeat;
     [SerializeField] private string defeatCheckpointId;
 
+    [Tooltip("Cảnh huấn luyện ML: không ghi Bosses, không lưu, được dựng lại sau khi chết.")]
+    [SerializeField] private bool training;
+
     [Header("Thanh máu trùm (tùy chọn)")]
     [SerializeField] private GameObject bossBar;
     [SerializeField] private RectTransform bossBarFill;
@@ -69,7 +72,7 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
 
     protected virtual void Start()
     {
-        player = FindAnyObjectByType<PlayerVitals>();
+        if (player == null) player = FindAnyObjectByType<PlayerVitals>();
         playerMotor = player != null ? player.GetComponent<PlayerMotor>() : null;
         ApplyWorldState();
     }
@@ -77,6 +80,15 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
     private void ApplyWorldState()
     {
         if (!dead && worldState.Has(StateSet.Bosses, bossId)) gameObject.SetActive(false);
+    }
+
+    // Cảnh huấn luyện có nhiều đấu trường: mỗi trùm nhắm đúng bot của sân mình.
+    public void BeginTraining(PlayerVitals target)
+    {
+        player = target;
+        dead = false;
+        ResetBoss();
+        Activate();
     }
 
     public void Activate()
@@ -155,16 +167,18 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
         if (ai != null) StopCoroutine(ai);
         ai = null;
         OnDefeated();
+        if (training) return;
         foreach (Collider c in GetComponentsInChildren<Collider>()) c.enabled = false;
         if (bossBar != null) bossBar.SetActive(false);
         worldState.TryAdd(StateSet.Bosses, bossId);
         TrySaveDefeat();
         if (AppRoot.Instance != null && AppRoot.Instance.UI != null)
             AppRoot.Instance.UI.ShowToast(DefeatSavePending?$"{displayName} đã được giải thoát, nhưng chưa lưu được chiến thắng":$"{displayName} đã được giải thoát");
-        Invoke(nameof(Hide), 1f);
+        Invoke(nameof(Hide), DeathTime);
     }
 
     protected virtual void OnDefeated() { }
+    protected virtual float DeathTime => 1f;
 
     public bool TrySaveDefeat()
     {

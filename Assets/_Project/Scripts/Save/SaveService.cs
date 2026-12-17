@@ -271,6 +271,8 @@ public class SaveService : MonoBehaviour
 
         worldState.Restore(data.world);
         inventory.Restore(data.inventory);
+        // Ô đất vừa được đặt lại mức đã lưu: đồng bộ collider trước khi đặt An.
+        Physics.SyncTransforms();
 
         bool hasLantern = worldState.Has(StateSet.Flags, WorldIds.FlagLantern);
         lantern.ApplySavedState(hasLantern);
@@ -353,6 +355,8 @@ public class SaveService : MonoBehaviour
         {
             case GameSession.SecondChapterScene: return "c2";
             case "06_TrucLinhMach": return "c5";
+            case GameSession.ThirdChapterScene: return "c3";
+            case GameSession.FourthChapterScene: return "c4";
             default: return "c1";
         }
     }
@@ -494,6 +498,14 @@ public class SaveService : MonoBehaviour
                 if (!WorldIds.IsKnown(set, id) || !unique.Add(id)) { reason = $"ID {id}"; return false; }
         }
 
+        if (data.world.ints != null)
+        {
+            HashSet<string> keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (IntEntryDto entry in data.world.ints)
+                if (entry == null || !WorldIds.IsValidInt(entry.key, entry.value) || !keys.Add(entry.key))
+                { reason = $"mức {entry?.key}"; return false; }
+        }
+
         HashSet<int> usedSlots = new HashSet<int>();
         foreach (InventorySlotDto slot in data.inventory)
         {
@@ -565,6 +577,31 @@ public class SaveService : MonoBehaviour
                 (w.Get(StateSet.Flags).Contains("hidden_memory_ring") && !origin))
             { reason = "C5 P4 progression prerequisites"; return false; }
         }
+        // Chương 3 chỉ mở sau khi hoàn thành chương 2; các bước sau cần bước trước.
+        if (data.sceneName == GameSession.ThirdChapterScene && (!restored || !puzzles.Contains("c2_linhthan_done")))
+        { reason = "chương 3 cần hoàn thành chương 2"; return false; }
+        bool c3Door = w.Get(StateSet.Doors).Contains(WorldIds.DoorArenaC3);
+        bool c3Boss = w.Get(StateSet.Bosses).Contains(WorldIds.BossRetDa);
+        bool c3Restored = puzzles.Contains(WorldIds.RelicRestoredC3);
+        if (c3Door && (!fragments.Contains("c3_frag_1") || !fragments.Contains("c3_frag_2") || !fragments.Contains("c3_frag_3") ||
+                       !w.Get(StateSet.BossTools).Contains(WorldIds.ToolAnNuiLon))) { reason = "cổng Điện Sơn Tinh"; return false; }
+        if (c3Boss && !c3Door) { reason = "Rết Đá"; return false; }
+        if (c3Restored && !c3Boss) { reason = "phục dựng Vành Núi"; return false; }
+        if (puzzles.Contains(WorldIds.LinhThanDoneC3) && !c3Restored) { reason = "lời Sơn Tinh"; return false; }
+
+        // Chương 4 chỉ mở sau khi hoàn thành chương 3.
+        if (data.sceneName == GameSession.FourthChapterScene && (!restored || !puzzles.Contains(WorldIds.LinhThanDoneC3)))
+        { reason = "chương 4 cần hoàn thành chương 3"; return false; }
+        if (puzzles.Contains(WorldIds.PuzzleCuaVan) && (!puzzles.Contains(WorldIds.LeverA) || !puzzles.Contains(WorldIds.LeverB))) { reason = "cửa van"; return false; }
+        if (puzzles.Contains(WorldIds.PuzzleDenNgap) && !w.Get(StateSet.Pickups).Contains(WorldIds.KeyDenNgap)) { reason = "chìa Đền Ngập"; return false; }
+        bool c4Door = w.Get(StateSet.Doors).Contains(WorldIds.DoorArenaC4);
+        bool c4Boss = w.Get(StateSet.Bosses).Contains(WorldIds.BossThuongLuong);
+        bool c4Restored = puzzles.Contains(WorldIds.RelicRestoredC4);
+        if (c4Door && (!fragments.Contains("c4_frag_1") || !fragments.Contains("c4_frag_2") || !fragments.Contains("c4_frag_3") ||
+                       !w.Get(StateSet.BossTools).Contains(WorldIds.ToolNgocTrieu))) { reason = "cổng Vực Thuồng Luồng"; return false; }
+        if (c4Boss && !c4Door) { reason = "Thuồng Luồng"; return false; }
+        if (c4Restored && !c4Boss) { reason = "phục dựng Vành Sóng"; return false; }
+        if (puzzles.Contains(WorldIds.LinhThanDoneC4) && !c4Restored) { reason = "lời Thủy Tinh"; return false; }
 
         // Điểm đúng lần đầu phải là câu đã trả lời.
         List<string> answered = w.Get(StateSet.QuizAnswered);

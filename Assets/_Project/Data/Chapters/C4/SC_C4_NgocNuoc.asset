@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_C4_NgocNuoc
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "Ng\u1ECDc N\u01B0\u1EDBc"
+  body: "Th\u1EE7y Tinh: \u201CNg\u01B0\u01A1i c\u1EA7m ng\u1ECDc c\u1EE7a ta, v\u1EADy
+    th\xEC nghe ta. N\u01B0\u1EDBc r\xFAt th\xEC l\u1ED9 \u0111\u01B0\u1EDDng, n\u01B0\u1EDBc
+    d\xE2ng th\xEC n\xE2ng b\u01B0\u1EDBc. N\xFAi ch\u1EC9 bi\u1EBFt \u0111\u1EE9ng
+    y\xEAn, c\xF2n n\u01B0\u1EDBc bi\u1EBFt ch\u1EA3y.\u201D\n\n\u2022 \u0110\u1EE9ng
+    c\u1EA1nh \u0111\u1EC1n n\u01B0\u1EDBc v\xE0 nh\u1EA5n E: m\u1EF1c n\u01B0\u1EDBc
+    \u0111\u1ED5i Th\u1EA5p \u2192 Gi\u1EEFa \u2192 Cao r\u1ED3i tr\u1EDF l\u1EA1i
+    Th\u1EA5p.\n\u2022 B\xE8 n\u1ED5i theo m\u1EB7t n\u01B0\u1EDBc. Ph\u1EA3i r\u1EDDi
+    b\xE8 r\u1ED3i m\u1EDBi \u0111\u1ED5i \u0111\u01B0\u1EE3c m\u1EF1c n\u01B0\u1EDBc.\n\u2022
+    An kh\xF4ng bi\u1EBFt b\u01A1i: r\u01A1i xu\u1ED1ng n\u01B0\u1EDBc s\xE2u th\xEC
+    m\u1EA5t 10 m\xE1u v\xE0 v\u1EC1 ch\u1ED7 kh\xF4 g\u1EA7n nh\u1EA5t."
+  image: {fileID: 0}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_c4_qz_lt1
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c4_qz_lt1
+  tag: 2
+  question: "Th\u1EA1ch nh\u0169 trong hang \u0111\u1ED9ng \u0111\xE1 v\xF4i h\xECnh
+    th\xE0nh nh\u01B0 th\u1EBF n\xE0o?"
+  options:
+  - "N\u01B0\u1EDBc nh\u1ECF gi\u1ECDt \u0111\u1EC3 l\u1EA1i \u0111\xE1 v\xF4i qua
+    th\u1EDDi gian r\u1EA5t d\xE0i"
+  - "Dung nham ngu\u1ED9i l\u1EA1i"
+  - "B\u0103ng tan ch\u1EA3y"
+  - "Gi\xF3 b\xE0o m\xF2n"
+  correctIndex: 0
+  explanation: "N\u01B0\u1EDBc nh\u1ECF gi\u1ECDt \u0111\u1EC3 l\u1EA1i ch\u1EA5t
+    \u0111\xE1 v\xF4i, b\u1ED3i d\u1EA7n qua th\u1EDDi gian r\u1EA5t d\xE0i."
+  relatedLore: {fileID: 11400000, guid: 7e9cab15208bed6478898cc036c86d2f, type: 2}
+  sourceRef: "https://en.wikipedia.org/wiki/Speleothem ; https://js.vnu.edu.vn/EES/article/view/4971/4150
+    | \u0111\u1ED1i chi\u1EBFu 15/12/2026"
+  verified: 1

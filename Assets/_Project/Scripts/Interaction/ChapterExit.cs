@@ -9,6 +9,7 @@ public class ChapterExit : MonoBehaviour, IInteractable
     [SerializeField] private string nextScene = GameSession.SecondChapterScene;
     [SerializeField] private string nextCheckpointId = "c2_cp_start";
     [SerializeField] private string label = "Đi theo luồng gió sang chương 2";
+    [SerializeField] private string guardianName = "Chim Lạc";
     [SerializeField] private GameObject portalVisual;
 
     [Header("Khi chương sau chưa có trong bản build")]
@@ -19,7 +20,7 @@ public class ChapterExit : MonoBehaviour, IInteractable
     [SerializeField] private string exitCheckpointId;
     private bool opening;
 
-    public string Prompt => Visible && !Open ? "Nghe lời Chim Lạc trước khi rời chương" : label;
+    public string Prompt => Visible && !Open ? $"Nghe lời {guardianName} trước khi rời chương" : label;
 
     private void Awake()
     {
@@ -54,7 +55,7 @@ public class ChapterExit : MonoBehaviour, IInteractable
     public void Interact(GameObject interactor)
     {
         if (!CanInteract(interactor)) return;
-        if (!Open) { AppRoot.Instance.UI?.ShowToast("Hãy hoàn thành lời đáp của Chim Lạc trước khi rời chương.", 4); return; }
+        if (!Open) { AppRoot.Instance.UI?.ShowToast($"Hãy hoàn thành lời đáp của {guardianName} trước khi rời chương.", 4); return; }
 
         opening=true;
         try

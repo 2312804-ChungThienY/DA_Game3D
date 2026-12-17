@@ -174,3 +174,7 @@ URP: vòm mesh ghép, không tạo cả hang bằng heightmap; baked light/probe
 - Sau thay đổi đáng kể cập nhật STATUS bằng file/bằng chứng/ngày/việc còn lại; quyết định user mới cập nhật MEMORY/MATRIX. Không biến nhận xét audit thành yêu cầu mới.
 
 Bản trước đồng bộ ở [history](history/PROJECT_MEMORY_before_sync_2026-11-04.md). Spec giữ nguồn theo ngày để truy nguyên, ưu tiên mới ghi tại đây và SPEC_INDEX.
+
+## 11. Ghi chú tích hợp C3/C4 vào worktree thử nghiệm
+
+Lần tích hợp C3/C4 được bắt đầu từ commit C5 `816950a108df6854d2d6ccc8c873f2ea9a83eb3e` và nguồn `8240e91b565f7f84a6f14a903a6f4fd6771115df`. Nội dung C3/C4 phải được tích hợp đầy đủ thay vì cherry-pick; các ID/world state/save C5 và C3/C4 cần được hợp nhất theo catalog runtime, không thay ID đã có bản lưu.
