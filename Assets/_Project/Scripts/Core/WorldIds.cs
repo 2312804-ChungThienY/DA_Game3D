@@ -58,7 +58,8 @@ public static class WorldIds
         "tile:c3_tile_p4_w1", "tile:c3_tile_p4_w2", "tile:c3_tile_p4_w3",
         "tile:c3_tile_p4_l1", "tile:c3_tile_p4_l2", "tile:c3_tile_p4_l3",
         "tile:c4_tile_p2_1", "tile:c4_tile_p3_1", "tile:c4_tile_p3_2",
-        "water:c4_water_p1", "water:c4_water_p2", "water:c4_water_p3");
+        "water:c4_water_p1", "water:c4_water_p2", "water:c4_water_p3",
+        "tile:c5_tile_p2", "water:c5_water_p2");
 
     private static readonly Dictionary<StateSet, HashSet<string>> Known = new Dictionary<StateSet, HashSet<string>>
     {
