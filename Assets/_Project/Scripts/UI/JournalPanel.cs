@@ -30,6 +30,18 @@ public class JournalPanel : MonoBehaviour, IUiPauseOwner
             return;
         }
         closeButton.onClick.AddListener(Close);
+        var card = DongSonUi.Card(panel.transform, 860, 620, 42);
+        DongSonUi.Heading(card, objectiveText, "NHẬT KÝ HÀNH TRÌNH", 250, 642);
+        DongSonUi.Place(objectiveText.rectTransform, card, -241, 72, 301, 303);
+        objectiveText.alignment = TextAlignmentOptions.TopLeft;
+        objectiveText.fontSize = 22;
+        DongSonUi.Place(pointsText.rectTransform, card, -241, -152, 301, 83);
+        pointsText.alignment = TextAlignmentOptions.MidlineLeft;
+        pointsText.fontSize = 20;
+        DongSonUi.ScrollBody(knowledgeText, card, 159, 9, 456, 388);
+        DongSonUi.Place((RectTransform)closeButton.transform, card, 0, -252, 200, 44);
+        DongSonUi.Skin(closeButton);
+        DongSonUi.HidePrevious(panel.transform, card);
         panel.SetActive(false);
     }
 
@@ -92,7 +104,15 @@ public class JournalPanel : MonoBehaviour, IUiPauseOwner
             text.Append("\n\n<b>"+ChapterMemoryNotes.SonTinhTitle+"</b> <i>(Hư cấu)</i>\n"+ChapterMemoryNotes.SonTinhBody+"\n");
         if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC4))
             text.Append("\n\n<b>"+ChapterMemoryNotes.ThuyTinhTitle+"</b> <i>(Hư cấu)</i>\n"+ChapterMemoryNotes.ThuyTinhBody+"\n");
+        if(worldState.Has(StateSet.Flags,WorldIds.Ending1)||worldState.Has(StateSet.Flags,WorldIds.Ending2))
+        {
+            text.Append("\n\n<b>Thành tựu</b>\n");
+            if(worldState.Has(StateSet.Flags,WorldIds.Ending1))text.Append("\n<b>"+EndingController.Title1+"</b>\n"+EndingController.Note1+"\n");
+            if(worldState.Has(StateSet.Flags,WorldIds.Ending2))text.Append("\n<b>"+EndingController.Title2+"</b>\n"+EndingController.Note2+"\n");
+        }
+        JourneyGuidance.AppendNotes(text, worldState, input);
+        JourneyFieldNotes.AppendRead(text, worldState);
         knowledgeText.text = text.ToString();
-        pointsText.text = $"Bia đã đọc: {read}/{allLore.Length}    Điểm Tri Thức: {worldState.Count(StateSet.QuizFirstTry)}";
+        pointsText.text = $"Bia đã đọc: {read}/{allLore.Length}\nĐiểm Tri Thức: {worldState.Count(StateSet.QuizFirstTry)}";
     }
 }

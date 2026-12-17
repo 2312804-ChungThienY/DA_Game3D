@@ -1,0 +1,15 @@
+NVIDIA GeForce RTX 2050 | 12th Gen Intel(R) Core(TM) i5-12450H | 1920x1080 | PC | Development Build
+02_HangLinhMach Khu1: trung vi 8.2 ms (122 FPS), P95 10.6 ms, 690 khung
+02_HangLinhMach Khu2: trung vi 7.9 ms (126 FPS), P95 10.1 ms, 715 khung
+02_HangLinhMach Khu3: trung vi 7.9 ms (127 FPS), P95 10.2 ms, 725 khung
+02_HangLinhMach Khu4: trung vi 8.3 ms (121 FPS), P95 9.6 ms, 699 khung
+02_HangLinhMach Khu5: trung vi 7.0 ms (142 FPS), P95 9.4 ms, 804 khung
+02_HangLinhMach Them tho: trung vi 8.9 ms (113 FPS), P95 11.0 ms, 646 khung
+02_HangLinhMach TONG: trung vi 8.1 ms (124 FPS), P95 10.3 ms, 4279 khung
+03_GiengTroiChimLac P1: trung vi 7.9 ms (127 FPS), P95 9.3 ms, 742 khung
+03_GiengTroiChimLac P2: trung vi 8.9 ms (112 FPS), P95 10.5 ms, 654 khung
+03_GiengTroiChimLac P3: trung vi 11.4 ms (88 FPS), P95 13.8 ms, 510 khung
+03_GiengTroiChimLac P4: trung vi 10.2 ms (98 FPS), P95 11.7 ms, 600 khung
+03_GiengTroiChimLac San: trung vi 9.3 ms (108 FPS), P95 11.1 ms, 634 khung
+03_GiengTroiChimLac P5: trung vi 9.2 ms (109 FPS), P95 10.8 ms, 640 khung
+03_GiengTroiChimLac TONG: trung vi 9.2 ms (109 FPS), P95 12.1 ms, 3780 khung

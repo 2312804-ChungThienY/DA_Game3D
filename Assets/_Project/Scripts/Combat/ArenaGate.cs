@@ -49,7 +49,15 @@ public class ArenaGate : MonoBehaviour
 
         gateBehind.SetActive(true);
         if (doorPresentation != null) doorPresentation.SetArenaLocked(true);
-        ((IArenaBoss)boss).Activate();
+        if (!JourneyGuidance.TryShowBoss(bossId, worldState, BeginFight))
+            BeginFight();
+    }
+
+    private void BeginFight()
+    {
+        if (isActiveAndEnabled && IsLocked && boss != null && boss.isActiveAndEnabled &&
+            !worldState.Has(StateSet.Bosses, bossId))
+            ((IArenaBoss)boss).Activate();
     }
 
     public void Unlock()

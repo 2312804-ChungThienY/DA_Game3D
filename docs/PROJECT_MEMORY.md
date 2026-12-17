@@ -1,5 +1,9 @@
 # Ghi nhớ thiết kế hiện hành — Sơn Đoòng: Cõi Mộng Kỳ Thần
 
+**Giao diện và hướng dẫn 17/12:** người dùng giao bộ UI đồng Đông Sơn và ngọc bích cho cả năm chương, thêm Giới thiệu, hướng dẫn mở đầu, trụ thư và báo trước trận trùm. Túi giữ 12 ô và có trang Nhiệm vụ. Chế Túi sơ cứu trong túi I ở mọi chương. Mỗi lửa trại chỉ lưu và hồi máu, thể lực một lần trên một mạng sống. Continue và qua chương giữ lượt đã dùng, Hồi sinh đặt lại.
+
+**Chương 5 ngày 17/12:** người dùng giao triển khai trọn C5 theo PDF “Hồ Sơ Kỹ Thuật 3D Blender”, thay giới hạn cũ đối với C5. Trùm cuối Hắc Sương Vương (320 máu, hai pha) là quái duy nhất của C5 dùng ML-Agents; hai kết là **Bình Minh Linh Mạch** và **Phong Ấn Vĩnh Hằng**. Không báo đòn bằng vòng tròn đỏ phẳng dưới đất. Tượng Kim Quy C1 theo cùng PDF: mặt trời 12 tia, 3,8 × 2,8 × 3,2 m.
+
 **Gameplay C3 ngày 15/12:** người dùng giao “triển khai gameplay cho chương 3 trước”. Lệnh này thay giới hạn cũ đối với C3. Sau đó người dùng giao tiếp “triển khai tiếp gameplay cho chương 4”. C5 chưa được giao.
 
 **Bẫy C3/C4 ngày 15/12:** người dùng duyệt hai cơ chế: **Hành Lang Đá Lăn** ở P4 C3 và **Triều Ngầm** ở P3 C4. Mỗi bẫy là bài tập trước cho trận trùm của chương đó. Thất bại chỉ mất máu, không chết ngay. Không thêm năng lực hay phím mới. Chi tiết ở `spec/chapters/C3_Son_Tinh.md` mục 3b và `C4_Thuy_Tinh.md` mục 2b. Cả hai đã được giao triển khai cùng ngày.

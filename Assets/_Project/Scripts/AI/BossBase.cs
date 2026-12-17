@@ -25,6 +25,7 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
     protected EnemyHealth health;
     protected PlayerVitals player;
     protected PlayerMotor playerMotor;
+    private IBossFoe foe;
     private Coroutine ai;
     private Vector3 startPosition;
     private Quaternion startRotation;
@@ -35,6 +36,12 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
     public bool IsActive { get; private set; }
     public bool DefeatSavePending { get; private set; }
     protected bool Invulnerable { get; set; }
+    // Những gì trùm được biết về An: chỉ trạng thái đang diễn ra, không đọc phím bấm.
+    public IBossFoe Foe => foe ??= player != null ? AnBossFoe.Of(player) : null;
+    protected bool TrainingScene => training;
+    // Trùm đứng im bị đánh thì tỉnh dậy luôn.
+    protected virtual bool WakesWhenHit => false;
+    protected virtual string DefeatText => $"{displayName} đã được giải thoát";
     protected bool InStunWindow => Time.time < stunUntil;
     protected float StunDamageMultiplier { get; set; } = 1f;
 
@@ -79,13 +86,14 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
 
     private void ApplyWorldState()
     {
-        if (!dead && worldState.Has(StateSet.Bosses, bossId)) gameObject.SetActive(false);
+        if (!training && !dead && worldState.Has(StateSet.Bosses, bossId)) gameObject.SetActive(false);
     }
 
     // Cảnh huấn luyện có nhiều đấu trường: mỗi trùm nhắm đúng bot của sân mình.
     public void BeginTraining(PlayerVitals target)
     {
         player = target;
+        foe = null;
         dead = false;
         ResetBoss();
         Activate();
@@ -128,6 +136,7 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
 
     private float FilterDamage(float amount)
     {
+        if (!IsActive && WakesWhenHit) Activate();
         if (!IsActive || dead || Invulnerable) return 0f;
         if (InStunWindow)
         {
@@ -173,7 +182,7 @@ public abstract class BossBase : MonoBehaviour, IArenaBoss
         worldState.TryAdd(StateSet.Bosses, bossId);
         TrySaveDefeat();
         if (AppRoot.Instance != null && AppRoot.Instance.UI != null)
-            AppRoot.Instance.UI.ShowToast(DefeatSavePending?$"{displayName} đã được giải thoát, nhưng chưa lưu được chiến thắng":$"{displayName} đã được giải thoát");
+            AppRoot.Instance.UI.ShowToast(DefeatSavePending?DefeatText+", nhưng chưa lưu được chiến thắng":DefeatText);
         Invoke(nameof(Hide), DeathTime);
     }
 

@@ -8,6 +8,9 @@ public class EnemyProjectile : MonoBehaviour
     [SerializeField] private float lifetime = 4f;
     [SerializeField] private LayerMask hitMask = (1 << 6) | (1 << 3);
 
+    [Tooltip("0 = bay thẳng. >0 = bay cầu vồng (m/s²) và vẫn rơi đúng điểm nhắm.")]
+    [SerializeField, Min(0f)] private float arcGravity;
+
     private Vector3 velocity;
     private float damage;
     private GameObject owner;
@@ -24,6 +27,7 @@ public class EnemyProjectile : MonoBehaviour
         {spent=true;Destroy(gameObject);return;}
         age=0;spent=false;
         velocity = direction.normalized * speed;
+        if (arcGravity > 0f) velocity += Vector3.up * (0.5f * arcGravity * direction.magnitude / speed);
         damage = amount;
         owner = source;
         attackId = id;
@@ -46,6 +50,7 @@ public class EnemyProjectile : MonoBehaviour
             Resolve(blocked?null:target);return;
         }
 
+        if (arcGravity > 0f) velocity += Vector3.down * (arcGravity * dt);
         Vector3 step = velocity * dt;
         if (Physics.SphereCast(transform.position, radius, step.normalized, out RaycastHit hit, step.magnitude, hitMask, QueryTriggerInteraction.Ignore))
         {

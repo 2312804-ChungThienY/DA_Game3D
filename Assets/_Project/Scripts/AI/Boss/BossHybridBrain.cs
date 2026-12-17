@@ -133,7 +133,7 @@ public class BossHybridBrain : MonoBehaviour
         }
         choice = agent.Choice;
         bool valid = agent.HasChoice && choice.Action >= 0 && choice.Action < rules.ActionCount && choice.Point >= 0 && choice.Point < rules.PointCount &&
-                     rules.CanAction(choice.Action) && rules.CanPoint(choice.Point);
+                     rules.CanAction(choice.Action) && rules.CanPoint(choice.Point) && !float.IsNaN(choice.Forward) && !float.IsNaN(choice.Yaw);
         if (valid) { invalidInRow = 0; MlDecisions++; return true; }
         if (++invalidInRow >= invalidLimit) Fall($"{invalidInRow} quyết định sai liên tiếp");
         return false;

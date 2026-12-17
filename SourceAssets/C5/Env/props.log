@@ -1,0 +1,40 @@
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_SingleArch.fbx'
+export finished in 0.0132 sec.
+EXPORT K_SingleArch [('SingleArch_LOD0', 2165), ('SingleArch_LOD1', 1082)]
+[  1.0s] SingleArch 2165 tris [4.98, 5.34, 2.31]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_FloatRock_A.fbx'
+export finished in 0.0094 sec.
+EXPORT K_FloatRock_A [('FloatRock_A_LOD0', 176), ('FloatRock_A_LOD1', 88)]
+[  1.1s] FloatRock_A 176 tris [1.26, 1.76, 0.91]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_FloatRock_B.fbx'
+export finished in 0.0106 sec.
+EXPORT K_FloatRock_B [('FloatRock_B_LOD0', 200), ('FloatRock_B_LOD1', 100)]
+[  1.1s] FloatRock_B 200 tris [0.81, 1.28, 0.84]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_FloatRock_C.fbx'
+export finished in 0.0100 sec.
+EXPORT K_FloatRock_C [('FloatRock_C_LOD0', 196), ('FloatRock_C_LOD1', 98)]
+[  1.1s] FloatRock_C 196 tris [0.63, 0.92, 0.66]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_RiftDisc.fbx'
+export finished in 0.0071 sec.
+EXPORT K_RiftDisc [('RiftDisc', 200)]
+[  1.1s] RiftDisc 200 tris [6.0, 6.0, 0.55]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_RiftTendrils.fbx'
+export finished in 0.0085 sec.
+EXPORT K_RiftTendrils [('RiftTendrils', 2268)]
+[  1.2s] RiftTendrils 2268 tris [10.47, 9.29, 1.1]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_SealRing.fbx'
+export finished in 0.0091 sec.
+EXPORT K_SealRing [('SealRing', 1584)]
+[  1.2s] SealRing 1584 tris [7.18, 7.18, 0.06]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_SealMedal.fbx'
+export finished in 0.0069 sec.
+EXPORT K_SealMedal [('SealMedal', 664)]
+[  1.2s] SealMedal 664 tris [1.91, 1.91, 0.14]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/K_SealChain.fbx'
+export finished in 0.0078 sec.
+EXPORT K_SealChain [('SealChain', 1440)]
+[  1.2s] SealChain 1440 tris [0.34, 5.02, 0.34]
+Info: Saved as "C5_Kit.blend"
+[TONG] 36613
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+Blender quit

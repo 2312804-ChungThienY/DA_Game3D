@@ -1,0 +1,14 @@
+OK  HacAnhNem_L ném 1: khối đá rời tay F18.0 (PDF F19)
+OK  HacAnhNem_L ném 1: trúng F33.0, mất 12 máu (12)
+OK  HacAnhNem_L ném 2: khối đá rời tay F18.0 (PDF F19)
+OK  HacAnhNem_L ném 2: trúng F33.0, mất 12 máu (12)
+OK  HacAnhNem_L có chỗ cho An áp sát
+OK  HacAnhNem_L cận chiến: trúng F10.0 (PDF F10–15), mất 10 (10)
+OK  HacAnhNem_L tan biến xong
+OK  Chim sà xuống: mất 22 máu (22)
+OK  thấy đòn chém cánh, trúng 0
+     bão gió cần An bay trong Cột Gió: PlaytestBot c2r và bảng KPI kiểm
+OK  thấy đòn sà xuống, trúng 1
+OK  hạ được Chim Lạc
+OK  cảnh thanh tẩy kết thúc
+KẾT THÚC: ĐẠT

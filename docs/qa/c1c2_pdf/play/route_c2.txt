@@ -1,0 +1,30 @@
+[   2.7s] E: Lông Chim Lạc
+[   3.5s] OK  P1: nhận Lông Chim Lạc
+[   9.0s] E: QuizPedestal_C2_P1
+[  10.1s] OK  QuizPedestal_C2_P1: trả lời đúng nhận c2_frag_1
+[  12.4s] OK  Đi bộ P1 → P2
+[  18.7s] E: QuizPedestal_C2_P2
+[  19.8s] OK  QuizPedestal_C2_P2: trả lời đúng nhận c2_frag_2
+[  30.2s] OK  Đi bộ P2 → P3
+[  31.3s] E: lưu giữa chương
+[  45.7s] E: chuông 2
+[  48.4s] E: chuông 3
+[  54.9s] E: chuông 1
+[  55.4s] OK  P3: chuông đúng, cột gió cuối bật
+[  61.3s] E: QuizPedestal_C2_P3
+[  62.3s] OK  QuizPedestal_C2_P3: trả lời đúng nhận c2_frag_3
+[  68.1s] OK  Nhảy qua khe cầu (z = 29.0)
+[  70.6s] OK  P4: lên gờ trái bằng cột gió
+[  75.6s] OK  P4: lên gờ phải bằng cột gió
+[  79.7s] OK  Nhảy qua khe cầu (z = 29.0)
+[  84.0s] E: QuizPedestal_C2_P4
+[  85.1s] OK  QuizPedestal_C2_P4: trả lời đúng nhận c2_tool_long_gio_lon
+[  86.6s] OK  Mở cổng Đỉnh Tổ Chim
+[  91.1s] OK  P5: đấu trường khóa cổng
+[ 127.8s] Hạ Chim Lạc sau 36.7 giây; máu An 100 → 100; choáng 3 lần; lộn 3 lần; né đúng lúc 0
+[ 127.9s] OK  Chim Lạc được giải thoát, cổng mở
+[ 136.6s] OK  Phục dựng Mặt Trời Lông Chim
+[ 138.0s] E: Linh Thần Chim Lạc
+[ 140.5s] OK  Linh Thần Vấn Đáp xong
+[ 145.3s] OK  Cổng chương sang C3 hiện lời nhắc: "[E] Rời đỉnh tổ — kết thúc Chương 2"
+[ 145.3s] KẾT THÚC: ĐẠT

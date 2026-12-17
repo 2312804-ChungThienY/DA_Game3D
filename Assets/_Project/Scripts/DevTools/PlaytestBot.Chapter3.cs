@@ -184,22 +184,33 @@ public partial class PlaytestBot
     }
 
     // Tia giữa màn hình từ camera thật có chọn đúng vật không (cùng luật với InteractionScanner).
-    private IEnumerator CanTarget(Vector3 point, MonoBehaviour expected, string what)
+    // Như người chơi: xoay camera tới khi tâm ngắm nằm trên vật hai khung liền, không chờ camera hết rung.
+    private IEnumerator CanTarget(Vector3 point, MonoBehaviour expected, string what, float timeout = 2f)
     {
-        yield return Aim(point);
-        Transform cam = Camera.main.transform;
-        bool ok = false;
+        int held = 0;
         string hitName = "không trúng";
-        if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, 32f, ScanMask, QueryTriggerInteraction.Ignore))
+        float end = Clock + timeout;
+        while (held < 2 && Clock < end)
         {
-            hitName = hit.collider.name;
-            var target = hit.collider.GetComponentInParent<IInteractable>();
-            float reach = target is IInteractRange r ? r.MaxInteractDistance : 3f;
-            float distance = Vector3.Distance(hit.point, Player.transform.position + Vector3.up * 1.2f);
-            hitName += $" cách {distance:0.0} m";
-            ok = ReferenceEquals(target, expected) && distance <= reach + 0.3f && target.CanInteract(Player);
+            Transform cam = Camera.main.transform;
+            Vector3 v = point - cam.position;
+            Cam.SetAngles(Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg, Mathf.Atan2(-v.y, new Vector2(v.x, v.z).magnitude) * Mathf.Rad2Deg);
+            yield return null;
+            held = Targets(expected, out hitName) ? held + 1 : 0;
         }
-        Check(ok, $"Ngắm được {what} ({hitName})");
+        Check(held >= 2, $"Ngắm được {what} ({hitName})");
+    }
+
+    private static bool Targets(MonoBehaviour expected, out string hitName)
+    {
+        Transform cam = Camera.main.transform;
+        hitName = "không trúng";
+        if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, 32f, ScanMask, QueryTriggerInteraction.Ignore)) return false;
+        var target = hit.collider.GetComponentInParent<IInteractable>();
+        float reach = target is IInteractRange r ? r.MaxInteractDistance : 3f;
+        float distance = Vector3.Distance(hit.point, Player.transform.position + Vector3.up * 1.2f);
+        hitName = $"{(target is MonoBehaviour m ? m.name + "/" : "")}{hit.collider.name} cách {distance:0.0} m";
+        return ReferenceEquals(target, expected) && distance <= reach + 0.3f && target.CanInteract(Player);
     }
 
     private IEnumerator Use(MonoBehaviour target, Vector3 aim, string what)
@@ -424,6 +435,9 @@ public partial class PlaytestBot
     {
         EnemyBrain guard = FindByName("HoVeDaNho_C3_2").GetComponent<EnemyBrain>();
         Check(guard.GetComponent<NavMeshAgent>().isOnNavMesh && FindByName("HacAnh_C3_1").GetComponent<NavMeshAgent>().isOnNavMesh, "Địch P4 đứng trên NavMesh");
+        // Hai hộ vệ đứng gần nhau, cùng nện thì An mất 40 máu. Tạm gỡ con kia để chỉ đo một đòn.
+        GameObject other = FindByName("HoVeDaNho_C3_1").gameObject;
+        other.SetActive(false);
         float hp = Vitals.CurrentHealth;
         bool warned = false, slammed = false;
         Transform light = FindDeepChild(guard.transform, "Telegraph_Light");
@@ -450,6 +464,7 @@ public partial class PlaytestBot
             yield return null;
         }
         Check(warned && slammed && Mathf.Approximately(hp - Vitals.CurrentHealth, 20f), $"Hộ Vệ Đá Nhỏ báo trước rồi nện −{hp - Vitals.CurrentHealth:0} máu");
+        other.SetActive(true);
         foreach (string n in new[] { "HoVeDaNho_C3_1", "HoVeDaNho_C3_2" })
         {
             EnemyHealth h = FindByName(n).GetComponent<EnemyHealth>();
@@ -484,8 +499,8 @@ public partial class PlaytestBot
         Check(Mathf.Approximately(hp - Vitals.CurrentHealth, 20f) && Player.transform.position.z < z - 1f,
             $"Ca 8: trúng đá −{hp - Vitals.CurrentHealth:0} máu, lùi {z - Player.transform.position.z:0.0} m");
 
-        // Nâng ô làn chắn đá
-        yield return Go(new Vector3(0, -2, 60f));
+        // Nâng ô làn chắn đá. Đứng ở mép bắc L1: quá z = 59,8 thì tia ngắm từ sau lưng trúng L1 trước.
+        yield return Go(new Vector3(0, -2, 59.6f), 0.1f);
         EarthTile l2 = TileOf("Tile_P4_L2");
         yield return CanTarget(new Vector3(0, -1.2f, 60.8f), l2, "ô làn L2 từ khe trống");
         yield return Raise("Tile_P4_L2", 2);
@@ -670,12 +685,17 @@ public partial class PlaytestBot
     private IEnumerator Trap(BossRetDa boss, bool detailed)
     {
         EnemyHealth health = boss.GetComponent<EnemyHealth>();
-        yield return WaitUntil(() => { Vitals.RestoreFull(); return boss.State == BossRetDa.RetState.Rumble; }, 25f, "đất rung lượt mới");
+        // Đang rung dở thì bỏ, chờ lượt rung kế tiếp để có đủ thời gian báo trước.
+        yield return WaitUntil(() => { Vitals.RestoreFull(); return boss.State != BossRetDa.RetState.Rumble; }, 5f, "hết lượt rung dở");
+        yield return WaitUntil(() => { Vitals.RestoreFull(); return boss.State == BossRetDa.RetState.Rumble; }, 60f, "đất rung lượt mới");
         if (Failed) yield break;
         string[] names = { "ArenaTile_W1", "ArenaTile_W2", "ArenaTile_E3", "ArenaTile_E4" };
         EarthTile tile = TileOf(names[boss.ActiveHole]);
+        float rumbleAt = Time.time;
         if (detailed) yield return CanTarget(tile.transform.position + Vector3.up, tile, tile.name + " từ giữa sân");
+        if (Failed) yield break;
         if (tile.Level == 0) tile.Interact(Player);
+        if (detailed) Log($"Nâng {tile.name} sau {Time.time - rumbleAt:0.00} giây kể từ lúc đất rung");
         yield return WaitUntil(() => boss.State == BossRetDa.RetState.Stuck, 3f, $"rết kẹt ở {tile.name}");
         if (Failed) yield break;
         float t0 = Time.time, before = health.Current;

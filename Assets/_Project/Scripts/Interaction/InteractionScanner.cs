@@ -72,16 +72,17 @@ public class InteractionScanner : MonoBehaviour
             return;
         }
 
-        // Tìm collider đầu tiên ở giữa màn hình.
+        // Tìm collider hợp lệ đầu tiên ở giữa màn hình.
         Ray cameraRay = viewCamera.ViewportPointToRay(
             new Vector3(0.5f, 0.5f, 0f));
+        Vector3 aimForward = cameraRay.direction;
+        aimForward.y = 0f;
 
-        if (!Physics.Raycast(
+        if (!RaycastIgnoringRearEarthTiles(
                 cameraRay,
-                out RaycastHit hit,
                 cameraRayDistance,
-                detectionMask,
-                QueryTriggerInteraction.Ignore))
+                aimForward,
+                out RaycastHit hit))
         {
             return;
         }
@@ -110,13 +111,11 @@ public class InteractionScanner : MonoBehaviour
 
         // Kiểm tra vật cản từ An đến điểm đang ngắm.
         if (distance > 0.01f &&
-            Physics.Raycast(
-                interactionOrigin.position,
-                toTarget.normalized,
-                out RaycastHit blocker,
+            RaycastIgnoringRearEarthTiles(
+                new Ray(interactionOrigin.position, toTarget.normalized),
                 distance,
-                detectionMask,
-                QueryTriggerInteraction.Ignore))
+                aimForward,
+                out RaycastHit blocker))
         {
             IInteractable visibleTarget =
                 blocker.collider.GetComponentInParent<IInteractable>();
@@ -135,6 +134,41 @@ public class InteractionScanner : MonoBehaviour
             Interacted?.Invoke();
             currentTarget = null;
         }
+    }
+
+    private bool RaycastIgnoringRearEarthTiles(Ray ray, float distance, Vector3 aimForward, out RaycastHit hit)
+    {
+        if (!Physics.Raycast(ray, out hit, distance, detectionMask, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        if (!IsRearEarthTile(hit.collider, aimForward))
+        {
+            return true;
+        }
+
+        // RaycastAll trả kết quả không theo thứ tự. Giữ vật cản gần nhất còn lại.
+        float nearestDistance = float.PositiveInfinity;
+        foreach (RaycastHit candidate in Physics.RaycastAll(ray, distance, detectionMask, QueryTriggerInteraction.Ignore))
+        {
+            if (candidate.distance >= nearestDistance || IsRearEarthTile(candidate.collider, aimForward))
+            {
+                continue;
+            }
+
+            hit = candidate;
+            nearestDistance = candidate.distance;
+        }
+
+        return nearestDistance < float.PositiveInfinity;
+    }
+
+    private bool IsRearEarthTile(Collider collider, Vector3 aimForward)
+    {
+        EarthTile tile = collider.GetComponentInParent<EarthTile>();
+        // So tâm ô với vị trí An theo hướng ngắm ngang, vì camera nằm sau An.
+        return tile != null && Vector3.Dot(tile.transform.position - transform.position, aimForward) < 0f;
     }
 
     private void OnDisable()

@@ -39,12 +39,18 @@ public class StoryCardPanel : MonoBehaviour, IUiPauseOwner
 
     public void Show(string title, string body, Action closed = null)
     {
+        TryShow(title, body, closed);
+    }
+
+    public bool TryShow(string title, string body, Action closed = null, bool campfire = false)
+    {
         GameSession session = AppRoot.Instance != null ? AppRoot.Instance.Session : null;
-        if (!enabled || IsOpen || session == null || !session.PushUiPause(this)) return;
+        if (!enabled || IsOpen || session == null || !session.PushUiPause(this)) return false;
 
         chapterEnd = false;
         onClosed = closed;
-        Open(title, body, "Tiếp tục");
+        Open(title, body, "Tiếp tục", campfire);
+        return true;
     }
 
     // Kết chương: dừng gameplay rồi hiện thẻ; nút chuyển sang scene chương sau nếu đã có.
@@ -60,8 +66,9 @@ public class StoryCardPanel : MonoBehaviour, IUiPauseOwner
         Open(title, body, hasNext ? "Sang chương tiếp theo" : "Về menu chính");
     }
 
-    private void Open(string title, string body, string buttonLabel)
+    private void Open(string title, string body, string buttonLabel, bool campfire = false)
     {
+        DongSonUi.StyleStory(panel, titleText, bodyText, continueButton, campfire);
         titleText.text = title;
         bodyText.text = body;
         TMP_Text label = continueButton.GetComponentInChildren<TMP_Text>();

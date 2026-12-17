@@ -1,5 +1,80 @@
 # Trạng thái thực tế — Sơn Đoòng
 
+## Menu và túi đồ tiếng Anh — 17/12/2026
+
+Đổi chữ hiển thị ở Menu chính, Giới thiệu, Cài đặt và Túi đồ sang tiếng Anh. Giữ tên riêng Sơn Đoòng và tên thành viên. Ô túi dùng sprite Blender `InventorySlot` và chỉ bật icon khi có vật phẩm. Play Mode Unity 6000.4.8f1 đạt 4 kiểm tra gồm năm nút Menu, 12 ô trống, thêm vật phẩm có tên tiếng Anh và trả ô về trống khi lấy vật phẩm ra. Console 0 lỗi. Ảnh Game View ở `Temp/EnglishMenuEvidence/`.
+
+## Giao diện, hướng dẫn và lửa trại C1–C5 — 17/12/2026
+
+- `render_dong_son_ui.py` dựng và render 16 sprite RGBA trong Blender 5.2. `DongSonUi` áp khung 9-slice và chữ TMP cho Menu, Giới thiệu, Cài đặt, Túi đồ, Nhật ký, Sự kiện, Lửa trại và Hồi sinh. Title và nền Main Menu giữ thiết kế đã duyệt. Các mặt hiển thị dùng font Việt sẵn có trong dự án.
+- `JourneyInventory` đọc vật phẩm nhiệm vụ theo cờ sở hữu và tiêu hao. Túi giữ 12 ô tài nguyên, trang Nhiệm vụ dùng phân trang. Chế 1 Lá cẩm + 1 Linh chi trong túi cả năm chương, Q dùng một Túi sơ cứu hồi 35 máu. Chìa Đền Ngập hiện sau nhặt và rời túi khi cắm vào ổ.
+- `SaveService` ghi tập `UsedCampfires` trong WorldSnapshot schema 4. Bản lưu cũ thiếu tập này đọc như chưa dùng lửa. Chỉ đánh dấu sau ghi thành công, Continue và chuyển chương giữ tập. Hồi sinh xóa tập trên bản lưu trước khi nạp.
+- `JourneyGuidance` đọc phím Input System, hiện hướng dẫn khi Chơi mới và dừng điều khiển trước khi đánh thức trùm. Bài mở đầu, ghi chú trùm và trụ đọc được lưu vào Nhật ký. Dùng lại 12 trụ C3–C4 và thêm 5 trụ C5. Chỉnh hai giá giấy C1, bỏ hai mảng vuông trang trí khỏi FBX lều và chỉnh mặt chữ, góc tiếp cận của 5 bia C4.
+
+Unity 6000.4.8f1, Play Mode với bản lưu cô lập trong workspace: 16/16 kiểm tra luồng chính đạt, chìa C4 hiện và tiêu hao đúng, hai lửa C4 dùng độc lập, 5/5 bia C4 rọi và mở bảng đọc được, bốn đấu trường C2–C5 giữ trùm chờ rồi kích hoạt đúng, 5/5 trụ C5 ghi Nhật ký. Chuyển C1 → C2 giữ hai Túi sơ cứu và cờ lửa đã dùng. Console 0 lỗi ở lượt xác minh cuối. Ảnh Game View 1920×1080 ở `Temp/JourneyUIEvidence/`. Các ca dùng thao tác API trong Editor, chưa chơi tay toàn tuyến hoặc build Windows. Kế hoạch ở [PLAN_UI_GUIDANCE](PLAN_UI_GUIDANCE_2026-12-17.md).
+
+## Chương 5 Trục Linh Mạch và tượng Kim Quy bản 2 — 17/12/2026
+
+Người dùng giao dựng trọn Chương 5 theo PDF "Hồ Sơ Kỹ Thuật 3D Blender – Tượng Kim Quy (C1) & Chương 5", rồi làm lại tượng Kim Quy ở C1. Kế hoạch và quyết định: `PLAN_CHAPTER_5.md`.
+
+- **Scene `06_TrucLinhMach`** (đã thêm vào Build Settings, cổng cuối C4 nối sang): hành lang, hang suối, đấu trường Ø36 m, ngã rẽ, Kết 1 (+4,5 m) và Kết 2 (−6 m). Dựng lại bằng `Tools/Son Doong/C5/1` rồi `2`. Nguồn Blender ở `SourceAssets/C5`.
+- **Trùm và quái:** Hắc Sương Vương 5 chiêu, hai pha, chạy `HacSuongVuongPolicy.onnx` (500.000 bước), FSM dự phòng; Hộ Trục, Tàn Ảnh, Vụ Ảnh là FSM. Huấn luyện: `SourceAssets/C5/ML/README.md`.
+- **Mã dùng chung có sửa:** `WorldIds`, `GameSession`, `SaveService`, `SoundscapeRuntime`, `EarthTile`, `JournalPanel`, `InventoryPanel`. Save vẫn schema 4.
+- **C1 Khu 5:** `PF_TuongKimQuy` 3,8 × 2,8 × 3,2 m, bốn khối mesh, mặt trời 12 tia, LOD0 9.163 và LOD1 4.202 tam giác, collider convex cho mai và thân; đình một tầng mái cao 6,8 m trên thềm; bỏ bệ cũ, bệ trống cao 1,1 m; NavMesh nướng lại. Mã: `kimquy2.py`, `c1_temple.py`, `C12BossArena.Statue()`. Scene trước khi sửa: `SourceAssets/SceneBackups/C1_KimQuy2/`.
+
+Đã kiểm trong Play Mode Editor bằng `PlaytestBot`: `c5` (từ cổng tới đấu trường), `c5arena` (đủ bốn năng lực khắc chế, trùm bị hạ, ONNX quyết định toàn bộ, FSM 0), `c5end1`, `c5end2`, `c1r5`: đều đạt, Console 0 lỗi ở lượt cuối. Scene 02 và 06 không có script, tham chiếu hay material bị mất.
+
+Còn lại: chưa có người chơi tay; chưa build Windows, chưa đo FPS; chưa so PPO với FSM; môi trường 167 nghìn tam giác (PDF ghi khoảng 120 nghìn). Ở lượt `c5arena`, bot đứng yên rọi đèn nên hay bị đòn của trùm ngắt; cần người chơi thử để chỉnh độ khó.
+
+## Căn dao và vá lưới cổ áo An — 17/12/2026
+
+`PF_An_Prototype.prefab` đặt tâm cán dao A16 vào lòng bàn tay phải và căn theo hàng ngón đang nắm. Scene `02_HangLinhMach.unity` bỏ ba giá trị vị trí ghi đè cũ của `KnifeGrip` để kế thừa bản sửa. `An_NecklineSkin.asset` có 278 tam giác lấy từ mẫu Base Male trong nguồn Blender Quaternius, thu vào dưới đường cổ áo và gắn vào tám xương sẵn có của An. Lưới vá dùng chung material da và giữ Avatar Humanoid của prefab.
+
+Đã kiểm bằng ảnh cận cảnh trong scene xem trước của Unity 6000.4.8f1 ở tư thế đứng, đi và vung dao. Khe cổ kín từ góc ngắm phía trước và góc chếch trong các tư thế đã lấy mẫu. Kiểm tra scene C1 ở chế độ xem trước xác nhận điểm gắn dao kế thừa đúng prefab, tám tham chiếu xương hợp lệ và `CharacterController` hiện diện. Chưa chơi tay hoặc kiểm bản build Windows.
+
+## Ngắm ô đất ở Hành Lang Đá Lăn C3, P4 — 17/12/2026
+
+`InteractionScanner.cs` bỏ qua ô đất có tâm nằm sau An theo hướng ngắm ngang. Tia từ camera tiếp tục tìm điểm trúng gần nhất hợp lệ để chọn mục tiêu cho lời nhắc và phím E. Tia từ An đến điểm ngắm dùng cùng quy tắc và vẫn kiểm tra vật cản.
+
+Kiểm tra trong Edit Mode trên Unity 6000.4.8f1 với collider mô phỏng L1/L2 theo kích thước và vị trí trong scene C3. Đạt 6/6 kiểm tra, gồm tia cũ chạm L1 trước, ngắm tới chọn L2, quay lại chọn L1, không có mục tiêu khi chỉ còn ô phía sau và hai kiểm tra giữ vật cản. Chưa chơi tay hoặc bấm E trong Play Mode ở P4.
+
+## Trùm C1, C2 với ML-Agents, đấu trường, phiến đá dẫn đường và bia gợi ý — 17/12/2026
+
+Người dùng giao huấn luyện Hộ Vệ Đá và Chim Lạc, sửa hai đấu trường, cùng sáu yêu cầu thêm về dẫn đường, gợi ý, vật phẩm, cửa và tượng Kim Quy.
+
+- **Trùm:** `StoneGuardianElite.onnx` (1.000.000 bước) và `ChimLacElite.onnx` (800.000 bước, bản v3) ở `Data/Policies`, chạy offline bằng Inference Only; `BossHybridBrain` chuyển sang FSM khi mô hình lỗi. Sửa `StoneGuardian`, `BossChimLac`, `BossBase`, `EnemyProjectile`, `EnemyLanternReceiver`, `ChimLacFocusReceiver`.
+- **Cảnh:** C1 có 28, C2 có 18 phiến đá mũi tên; 24 bia gợi ý ở C1–C4; vật cần nhặt phát sáng; bỏ cột che quái ném đá bên phải ở C2; cánh cửa vào sân Chim Lạc xoay mở; thay `PF_TuongKimQuy` ở C1. NavMesh 02–05 nướng lại.
+- **Quyết định, số liệu, cách chạy lại:** `docs/C1C2_BOSS_ML_WORKLOG.md`. Scene trước khi sửa: `SourceAssets/SceneBackups/C1C2_BossML_20261217/`.
+
+Đã kiểm trong Play Mode Editor bằng bot: C1–C4 chạy trọn chương, Console 0 lỗi; quái thường tắt ở lượt C1, C2 và được đo riêng. Windows Development Build 1920×1080 trên RTX 2050: trung vị C1 8,3 ms, C2 9,3 ms; hai trận trùm chạy ONNX, FSM 0. Qua 120 trận mỗi bản với bot, Hộ Vệ PPO ngang FSM; Chim PPO ra đòn nhiều hơn, tỷ lệ trúng tương đương.
+
+Còn lại: bản build dùng DirectX 12 bị sập lúc đóng game nếu đã nạp scene 02 (lỗi có từ đợt dựng lại môi trường C1, không ảnh hưởng lúc chơi); DirectX 11 không bị, chờ người dùng quyết định. Chưa có người chơi tay, chưa chơi trọn chương trong bản build, Hộ Vệ Đá chưa né rọi đèn.
+
+## Sửa bot kiểm thử C3, C4 — 17/12/2026
+
+Người dùng giao sửa `PlaytestBot` để hai chương chạy hết. Chỉ sửa `DevTools/PlaytestBot.Chapter3.cs` và `PlaytestBot.Chapter4.cs`; không đổi mã game, scene, trùm.
+
+- **Ngắm (`CanTarget`):** xoay camera tới khi tâm ngắm nằm trên vật hai khung liền, tối đa 2 giây. Trước đây bot chờ camera đứng yên, nhưng camera rung suốt lúc đất rung nên nâng ô `ArenaTile_W1` trễ 0,13 giây.
+- **Hộ Vệ Đá Nhỏ:** tạm gỡ con thứ hai khi đo một đòn nện; trước đây hai con cùng đánh thành −40.
+- **Ô làn L2:** đứng ở z = 59,6 thay vì sát ranh 59,8.
+- **Nước dâng ở C4:** so độ cao nơi An được đưa về theo đúng luật `DeepWaterGuard`, thay cho ngưỡng y > −0,3.
+
+Đã kiểm trong Play Mode Editor: `c3` ba lượt liền 115/115, `c4` hai lượt liền 160/160, Console 0 lỗi. Bot gọi thẳng `Interact` sau khi kiểm tia ngắm, không thay cho chơi tay.
+
+Còn lại: lỗi trong game, chưa sửa. Ở P4 C3, An đứng giữa L1 và L2 (z từ khoảng 59,9 tới 60,3), nhìn về phía bắc thì tia ngắm từ camera trúng vùng ngắm của L1 sau lưng, nên E nâng L1 thay vì L2.
+
+## Dựng lại môi trường, đạo cụ, sinh vật C1–C2 theo hồ sơ PDF — 17/12/2026
+
+Người dùng giao dựng Chương 1 (Kim Quy) và Chương 2 (Chim Lạc) theo hồ sơ 32 trang, bằng Blender rồi tích hợp Unity.
+
+- **Nguồn:** `SourceAssets/C1C2/` (mã dựng, `.blend`); art ở `Art/Chapter01_02`, prefab ở `Prefabs/Chapter01_02`, công cụ `Editor/C12*.cs`. Cách chạy lại, quyết định và bảng 15 điểm: `docs/C1C2_PDF_WORKLOG.md`.
+- **Scene 02, 03:** tắt hình cũ (không xóa), thay hang, đạo cụ, ánh sáng, sương; NavMesh nướng lại vào asset cũ. Giữ An, ID, câu đố, checkpoint, FSM. Thềm thờ Khu 5 cùng `CP_KimQuy` nâng lên 1,8 m.
+- **Mã dùng chung có sửa:** `EnemyProjectile.arcGravity`, `StoneGuardian.slamAtFists`, `BossChimLac` (chém cánh), `ChimLacArenaHUD`. Trường mới mặc định tắt.
+
+Đã kiểm trong Play Mode Editor: `PlaytestBot` `c1r` và `c2r` đi bằng phím giả lập từ đầu tới cuối chương, gồm câu đố, cổng, hai trận trùm, phục dựng; quái thường tắt trong lượt này. `C12CreatureProbe` đo riêng nhịp đòn và sát thương quái; ở C2 phép thử choáng của probe không áp dụng được vì An phải lơ lửng trong cột gió, bot `c2r` đã gây choáng 3 lần. Console 0 lỗi. Development Build Windows 1920×1080, RTX 2050: C1 trung vị 124 FPS (P95 10,3 ms), C2 109 FPS (P95 12,1 ms). Sau khi đo có thêm khối chặn camera ở bia đá, chưa build lại.
+
+Còn lại: chưa có người chơi tay; chưa chơi trọn trong bản build; chưa thử save cũ lưu tại `CP_KimQuy`; bot cũ `c1`, `c2`, `c2s` vẫn theo map trước. Bản scene trước khi sửa: `SourceAssets/SceneBackups/C1C2_PDF_20261217/`.
+
 ## HUD Việt Nam dựng bằng Blender cho C1–C4 — 16/12/2026
 
 Người dùng giao thay HUD theo hồ sơ PDF "Blender → Unity 6" và ba ảnh mẫu.
@@ -10,7 +85,7 @@ Người dùng giao thay HUD theo hồ sơ PDF "Blender → Unity 6" và ba ản
 
 Đã kiểm trong Play Mode Editor ở 1920×1080 và 1920×1200: máu 51 và 17, vệt máu trễ, rọi đèn, hết túi sơ cứu, ba bậc Ấn Núi, mực nước, báo triều, thanh trùm cả bốn chương, túi 12 ô. Các trạng thái này do kịch bản tạm dựng, kịch bản đã xóa. Ảnh: `docs/qa/hud_vietnam/`. `PlaytestBot` `c4` đạt 160/160, `c3arena` 36/36; Console 0 lỗi. Trung vị khung hình trong Editor: 11,3 ms có HUD, 11,2 ms tắt HUD.
 
-Còn lại: chưa có lượt bot `c3` trọn chương nào đạt. Bốn lượt dừng ở ba chỗ khác nhau; lượt đối chứng trên scene HUD cũ cũng dừng ở ca `ArenaTile_W1`, vì bot ngắm 1,33 giây trong khi đất rung 1,2 giây. Chưa sửa bot. `Template_Chapter` và `92_EnvironmentPreview` còn HUD cũ. Chưa chơi tay, chưa build Windows. Bản trước khi sửa: `SourceAssets/SceneBackups/VietnameseHUD/Before_2026-12-16/`.
+Còn lại: chưa có lượt bot `c3` trọn chương nào đạt. Bốn lượt dừng ở ba chỗ khác nhau; lượt đối chứng trên scene HUD cũ cũng dừng ở ca `ArenaTile_W1`, vì bot ngắm 1,33 giây trong khi đất rung 1,2 giây. Bot đã sửa ngày 17/12/2026 (mục trên). `Template_Chapter` và `92_EnvironmentPreview` còn HUD cũ. Chưa chơi tay, chưa build Windows. Bản trước khi sửa: `SourceAssets/SceneBackups/VietnameseHUD/Before_2026-12-16/`.
 
 ## Trùm C3, C4 với Hybrid AI, giáp Ma Trảo Vỏ Đá và khựng đèn — 16/12/2026
 

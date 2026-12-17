@@ -33,6 +33,17 @@ public class EnemyLanternReceiver : MonoBehaviour, IEnemyLanternTarget, ILantern
     public float StunImmunityRemaining=>Mathf.Max(0,nextStunAllowed-Time.time);
     public float DamageMultiplier => IsWeakened && definition != null ? definition.weakenMultiplier : 1f;
 
+    // 0..1 tới ngưỡng làm yếu; mất chiếu quá thời gian ân hạn thì về 0.
+    public float FocusProgress => definition == null || Time.time - lastFocusTime > graceTime ? 0f : Mathf.Clamp01(focusProgress / definition.weakenFocusTime);
+
+    // Sân huấn luyện dựng lại trận: xóa mọi hiệu ứng đèn.
+    public void ResetLight()
+    {
+        focusProgress = stunCharge = 0f;
+        lastFocusTime = weakenedUntil = stunnedUntil = nextStunAllowed = float.NegativeInfinity;
+        canStunOnThisHold = true;
+    }
+
     private void Awake()
     {
         health = GetComponent<EnemyHealth>();

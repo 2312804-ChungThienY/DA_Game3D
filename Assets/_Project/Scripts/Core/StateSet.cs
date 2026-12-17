@@ -12,5 +12,6 @@ public enum StateSet
     Lore,
     QuizAnswered,
     QuizFirstTry,
-    Flags
+    Flags,
+    UsedCampfires
 }

@@ -2,7 +2,9 @@
 public struct BossChoice
 {
     public int Action, Point;
-    public BossChoice(int action, int point) { Action = action; Point = point; }
+    // Chỉ Hộ Vệ Đá dùng: tiến–lùi và xoay–bước ngang, mỗi trục −1..1.
+    public float Forward, Yaw;
+    public BossChoice(int action, int point = 0, float forward = 0f, float yaw = 0f) { Action = action; Point = point; Forward = forward; Yaw = yaw; }
 }
 
 // Luật do lớp điều khiển giữ. Cả ML lẫn FSM chỉ được chọn trong phần luật cho phép.

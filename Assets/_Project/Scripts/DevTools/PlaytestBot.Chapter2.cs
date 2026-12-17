@@ -374,13 +374,13 @@ public partial class PlaytestBot
     }
 
     // Trận Chim Lạc: chờ chim đậu → lên cột gió giữa → rọi đèn cho choáng → xuống chém; né vệt lao bằng lộn.
-    private IEnumerator FightChimLac()
+    private IEnumerator FightChimLac(Vector3? middle = null)
     {
         BossChimLac chim = Find<BossChimLac>();
         EnemyHealth h = chim.GetComponent<EnemyHealth>();
         DodgeController dodge = Player.GetComponent<DodgeController>();
         PlayerMotor motor = Player.GetComponent<PlayerMotor>();
-        Vector3 center = new Vector3(5f, 18f, 82f);
+        Vector3 center = middle ?? new Vector3(5f, 18f, 82f);
         float start = Time.realtimeSinceStartup;
         int stuns = 0, rolls = 0;
         int perfectBefore = dodge.PerfectDodgeCount;
@@ -427,7 +427,8 @@ public partial class PlaytestBot
                 {
                     float d = Vector3.Distance(new Vector3(p.x, 0, p.z), new Vector3(center.x, 0, center.z));
                     if (d > 0.5f && !motor.IsHovering) { FaceYaw(p, center); Hold(Key.W); yield return null; Release(Key.W); break; }
-                    if (p.y < 23.5f) { yield return null; break; }
+                    if (!motor.IsHovering) { yield return null; break; }
+                    SetMouse(MouseButton.Right, true);
                     yield return Aim(chim.transform.position + Vector3.up * 0.7f);
                     SetMouse(MouseButton.Right, true);
                     yield return null;

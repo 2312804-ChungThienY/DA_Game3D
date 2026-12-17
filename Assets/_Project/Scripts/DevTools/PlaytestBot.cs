@@ -42,6 +42,16 @@ public partial class PlaytestBot : MonoBehaviour
         startTime = Clock;
         IEnumerator routine = scenario switch
         {
+            "c1r" => Route1(),
+            "c1r5" => Route1Tail(),
+            "c2r" => Route2(),
+            "c2r5" => Route2Tail(),
+            "c1fsm" => BossCase(false, true, false),
+            "c2fsm" => BossCase(true, true, false),
+            "c1idle" => BossCase(false, false, false, true),
+            "c2idle" => BossCase(true, false, false, true),
+            "c1die" => BossCase(false, false, true),
+            "c2die" => BossCase(true, false, true),
             "c1" => Chapter1(),
             "c2" => Chapter2(),
             "c1c2" => Chapter1Then2(),
@@ -52,6 +62,10 @@ public partial class PlaytestBot : MonoBehaviour
             "c4" => ContinueThenChapter4(false),
             "c4arena" => ContinueThenChapter4(true),
             "c4link" => Chapter4Link(),
+            "c5" => ContinueThenChapter5("c5_cp_start"),
+            "c5arena" => ContinueThenChapter5("c5_cp_arena"),
+            "c5end1" => ContinueThenChapter5("c5_cp_fork", 1),
+            "c5end2" => ContinueThenChapter5("c5_cp_fork", 2),
             "voda" => ShellFight(),
             "early" => EarlyEnemies(),
             "c3brain" => BossBrain(false),

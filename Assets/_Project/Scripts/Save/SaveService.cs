@@ -40,7 +40,14 @@ public class SaveService : MonoBehaviour
     private float elapsedStartTime;
     private bool ready;
 
-    private static string SavePath => Path.Combine(Application.persistentDataPath, "save_v1.json");
+#if UNITY_EDITOR
+    internal static string TestSaveDirectory { get; set; }
+#endif
+    private static string SavePath => Path.Combine(
+#if UNITY_EDITOR
+        TestSaveDirectory ??
+#endif
+        Application.persistentDataPath, "save_v1.json");
     private static string BackupPath => SavePath + ".bak";
     private static string TemporaryPath => SavePath + ".tmp";
 
@@ -111,16 +118,27 @@ public class SaveService : MonoBehaviour
         if (!ready || !Debug.isDebugBuild || input == null || !input.GameplayEnabled) return;
 
         if (input.DebugLoad.WasPressedThisFrame() && AppRoot.Instance != null && HasValidSave())
-            AppRoot.Instance.Session.Respawn();
+            AppRoot.Instance.Session.Continue();
     }
 
     public bool SaveAtCamp() => SaveAt(CampCheckpointId);
 
-    public bool SaveAt(string checkpointId)
+    public bool HasUsedCampfire(string checkpointId) => worldState.Has(StateSet.UsedCampfires, checkpointId);
+
+    public bool SaveAtCampfire(string checkpointId)
+    {
+        if (HasUsedCampfire(checkpointId)) return false;
+        return SaveAt(checkpointId, true);
+    }
+
+    public bool SaveAt(string checkpointId) => SaveAt(checkpointId, false);
+
+    private bool SaveAt(string checkpointId, bool campfire)
     {
         if (!ready || (vitals != null && vitals.IsDead)) return false;
 
         SaveData data = Capture(checkpointId, gameObject.scene.name);
+        if (campfire) AddTo(data.world, StateSet.UsedCampfires, checkpointId);
         if (!IsValid(data, out string reason))
         {
             Debug.LogError($"Trạng thái hiện tại không hợp lệ để lưu: {reason}", this);
@@ -130,11 +148,18 @@ public class SaveService : MonoBehaviour
 
         if (!WriteFile(data)) return false;
 
-        // Tại mốc lưu hồi đầy máu, thể lực và năng lượng đèn.
-        RestorePlayerResources();
+        RestorePlayerResources(refillLantern: !campfire);
         Debug.Log($"Đã lưu tại {checkpointId}: {SavePath}", this);
-        ShowToast("Đã lưu tiến trình");
+        if (campfire) worldState.TryAdd(StateSet.UsedCampfires, checkpointId);
+        else ShowToast("Đã lưu tiến trình");
         return true;
+    }
+
+    public bool ResetCampfiresForRespawn(SaveData data)
+    {
+        if (data.world.Get(StateSet.UsedCampfires).Count == 0) return true;
+        data.world.sets.RemoveAll(set => set.set == nameof(StateSet.UsedCampfires));
+        return WriteFile(data);
     }
 
     // Ảnh chụp trạng thái hiện tại; dùng để lưu và để mang sang chương sau.
@@ -208,9 +233,9 @@ public class SaveService : MonoBehaviour
         return campSpawn;
     }
 
-    private void RestorePlayerResources()
+    private void RestorePlayerResources(bool refillLantern = true)
     {
-        if (lantern.HasLantern) lantern.RefillEnergy();
+        if (refillLantern && lantern.HasLantern) lantern.RefillEnergy();
         if (vitals != null) vitals.RestoreFull();
         if (stamina != null) stamina.RestoreFull();
     }
@@ -219,7 +244,7 @@ public class SaveService : MonoBehaviour
     {
         try
         {
-            Directory.CreateDirectory(Application.persistentDataPath);
+            Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
 
             using (FileStream stream = new FileStream(TemporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
             using (StreamWriter writer = new StreamWriter(stream, new UTF8Encoding(false)))
@@ -263,6 +288,7 @@ public class SaveService : MonoBehaviour
             case GameSession.SecondChapterScene: return "c2";
             case GameSession.ThirdChapterScene: return "c3";
             case GameSession.FourthChapterScene: return "c4";
+            case GameSession.FifthChapterScene: return "c5";
             default: return "c1";
         }
     }
@@ -473,6 +499,14 @@ public class SaveService : MonoBehaviour
         if (c4Boss && !c4Door) { reason = "Thuồng Luồng"; return false; }
         if (c4Restored && !c4Boss) { reason = "phục dựng Vành Sóng"; return false; }
         if (puzzles.Contains(WorldIds.LinhThanDoneC4) && !c4Restored) { reason = "lời Thủy Tinh"; return false; }
+
+        // Chương 5 chỉ mở sau khi hoàn thành chương 4; mốc ngã rẽ và hai kết chỉ có sau khi hạ Hắc Sương Vương.
+        bool c5Boss = w.Get(StateSet.Bosses).Contains(WorldIds.BossHacSuong);
+        if ((data.sceneName == GameSession.FifthChapterScene || c5Boss) && (!restored || !puzzles.Contains(WorldIds.LinhThanDoneC4)))
+        { reason = "chương 5 cần hoàn thành chương 4"; return false; }
+        if (data.checkpointId == "c5_cp_fork" && !c5Boss) { reason = "mốc Ngã Rẽ"; return false; }
+        if (!c5Boss && (w.Get(StateSet.Flags).Contains(WorldIds.Ending1) || w.Get(StateSet.Flags).Contains(WorldIds.Ending2)))
+        { reason = "kết cục"; return false; }
 
         // Điểm đúng lần đầu phải là câu đã trả lời.
         List<string> answered = w.Get(StateSet.QuizAnswered);

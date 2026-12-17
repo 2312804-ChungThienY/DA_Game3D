@@ -1,0 +1,49 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ca; from ca import *
+sc, arm, S = load("HacAnhNem"); ONLY = sys.argv[sys.argv.index("--") + 1] if len(sys.argv) > sys.argv.index("--") + 1 else ""
+Z4 = (0, 0, 0, 0, 0); P0 = (.35, 1, -.1)
+def man(s, c):
+    g = lambda k, d=0.: c.get(k, d); s.loc["Pelvis"] = (g("x"), g("y"), g("z")); s.rot["Pelvis"] = Rz(g("yaw")) @ Ry(g("rol")) @ Rx(g("pit")); k = g("sc", 1.); s.scl["Pelvis"] = (k, k, k)
+    s.rot["Spine_01"] = Rz(g("tw") * .45) @ Ry(g("rl") * .5) @ Rx(g("b") * .45); s.rot["Spine_02"] = Rz(g("tw") * .55) @ Ry(g("rl") * .5) @ Rx(g("b") * .55); s.rot["Head"] = Rz(g("hdy")) @ Ry(g("hdr")) @ Rx(g("hd"))
+    for q, sg in (("L", 1), ("R", -1)):
+        v = np.array(c.get("F" + q, Z4), float); n = f"Foot_{q}"; s.ik(f"Thigh_{q}", f"Shin_{q}", n, s.H[n] + v[:3] + np.array([0, 0, g("hov")]), Rz(v[4]) @ Rx(v[3]), (sg * .22, -1, 0)); s.solve("Spine_02"); D, P = s.D["Spine_02"], s.P["Spine_02"]
+        w = np.array(c.get("W" + q, (0, 0, 0)), float); n = f"Hand_{q}"; a = P + D @ (np.array(c.get("H" + q, (.33, -.045, .755)), float) * [sg, 1, 1] - s.H["Spine_02"]); k = g("gw"); b = np.array(c.get("G" + q, (0, 0, 0)), float) * [sg, 1, 1]; Dk = np.array(Matrix(D.tolist()).to_quaternion().slerp(Quaternion(), float(np.clip(k, 0, 1))).to_matrix())
+        s.ik(f"UpperArm_{q}", f"ForeArm_{q}", n, a * (1 - k) + b * k, Dk @ Rz(sg * w[2]) @ Ry(sg * w[1]) @ Rx(w[0]), D @ (np.array(c.get("P" + q, P0), float) * [sg, 1, 1])); s.rot[f"ClothRibbon_{q}"] = Rz(sg * g("rs") + g("rz")) @ Rx(g("rx"))
+    n = "Hand_R"; s.solve(n); st = np.array(c.get("ST", (-.10, -.12, .55)), float); s.loc["StoneAttach_R"] = s.D[n].T @ (st - s.P[n]) - (s.H["StoneAttach_R"] - s.H[n]); s.rot["StoneAttach_R"] = s.D[n].T @ Rx(g("sx")) @ Rz(g("sz"))
+def rib(c, t, T, a=1., n=1): c["rx"] = c.get("rx", 0) + a * 12 * sin(t, T, 0, n); c["rz"] = c.get("rz", 0) + a * 9 * sin(t, T, .25, n); c["rs"] = c.get("rs", 0) + a * 7 * sin(t, T, .1, n); return c
+DN = (.0, .02, -.02, 42, 2); R = (.36, -.06, .80)
+N = dict(x=0, y=0, z=.10, hov=.10, yaw=0, rol=0, pit=0, b=2, tw=0, rl=0, hd=0, hdy=0, hdr=0, rx=0, rz=0, rs=0, HL=R, HR=R, WL=(0, 0, 0), WR=(0, 0, 0), PL=P0, PR=P0, FL=DN, FR=DN, gw=0, GL=(.2, -.4, .5), GR=(.2, -.4, .5), ST=(-.1, -.12, .55), sx=0, sz=0)
+def idle(s, t):
+    T = 36; w = sin(t, T); man(s, rib(dict(N, z=.10 + .022 * w, hov=.10 + .022 * sin(t, T, -.06), b=2 + 1.5 * w, hd=-1.5 * w, hdy=5 * sin(t, T, .2), HL=(.36 + .012 * w, -.06, .80 + .015 * sin(t, T, -.1)), HR=(.36 + .012 * w, -.06, .80 + .015 * sin(t, T, -.1)), WL=(7 * sin(t, T, -.15), 0, 0), WR=(7 * sin(t, T, .05), 0, 0), FL=(0, .02 + .015 * w, -.02, 42 + 5 * w, 2), FR=(0, .02 - .015 * w, -.02, 42 - 5 * w, 2)), t, T))
+clip("Nem_Idle", 36, idle, True)
+# dung canh mom da: ha thap, tay chong goi, quan sat
+def perch(s, t):
+    T = 30; w = sin(t, T); man(s, rib(dict(N, z=-.16 + .010 * w, hov=0, b=20 + 1.6 * w, pit=8, hd=-20 - 1.2 * w, hdy=16 * sin(t, T, .1), tw=5 * sin(t, T, .1), FL=(.06, -.14, 0, 0, 12), FR=(-.06, .12, .015, 12, -14), HL=(.24, -.30, .86), HR=(.40, .02, .86 + .01 * w), WL=(-30, 0, 10), WR=(-8, 0, 0), PL=(1, .6, 0), PR=(.8, 1, 0)), t, T, .8))
+clip("Nem_Perch", 30, perch, True)
+ex = lambda a, T: (lambda c, t: rib(c, t, T, a))
+SL, SR_ = (.05, -.20, 0, 0, 8), (-.05, .24, 0, 10, -16)
+keyed("Nem_Throw", 48, {0: dict(N, ST=(0, -.40, .23)), 4: dict(z=-.14, hov=.0, b=24, pit=14, hd=-8, gw=.5, GL=(.30, -.40, .50), GR=(.30, -.40, .50), HL=(.34, -.22, .80), HR=(.34, -.22, .80), FL=(.06, -.16, 0, 0, 10), FR=(-.06, .10, 0, 0, -10), WL=(-20, 0, 0), WR=(-20, 0, 0)),
+    8: dict(z=-.36, b=42, pit=28, hd=-16, gw=1, GL=(.262, -.395, .30), GR=(.262, -.395, .30), WL=(-18, 12, 0), WR=(-18, 12, 0), PL=(1, .6, .3), PR=(1, .6, .3), FL=SL, FR=(-.06, .16, 0, 6, -14), ST=(0, -.42, .23), rx=14), 10: dict(z=-.36, b=40, pit=28, hd=-18, GL=(.258, -.395, .32), GR=(.258, -.395, .32), WL=(-22, 12, 0), WR=(-22, 12, 0), ST=(0, -.42, .25)),
+    13: dict(z=-.14, b=12, pit=8, hd=-10, GL=(.255, -.40, 1.02), GR=(.255, -.40, 1.02), WL=(-90, 10, 0), WR=(-90, 10, 0), ST=(0, -.48, 1.08), sx=-30, rx=-16, PL=(1, .2, -.5), PR=(1, .2, -.5), FR=SR_),
+    16: dict(z=-.06, y=.06, b=-12, pit=-4, hd=2, GL=(.24, -.04, 1.66), GR=(.24, -.04, 1.66), WL=(-168, -8, 0), WR=(-168, -8, 0), ST=(0, -.02, 1.86), sx=-70, PL=(1, -.3, -.2), PR=(1, -.3, -.2), rx=-8), 18: dict(z=-.07, y=.09, b=-20, pit=-6, hd=8, GL=(.23, .06, 1.64), GR=(.23, .06, 1.64), WL=(-176, -8, 0), WR=(-176, -8, 0), ST=(0, .08, 1.83), sx=-84, rx=10),
+    19: dict(z=-.08, y=-.02, b=-2, pit=2, hd=-4, gw=1, GL=(.22, -.36, 1.58), GR=(.20, -.46, 1.60), WL=(-130, -4, 0), WR=(-120, -4, 0), ST=(0, -.50, 1.70), sx=-40, PL=(1, .2, -.4), PR=(1, .2, -.4)),
+    21: dict(z=-.13, y=-.12, b=24, pit=10, hd=-24, tw=20, hdy=-14, GL=(.34, -.22, 1.10), GR=(.04, -.74, 1.16), WL=(-60, 0, 0), WR=(-80, 0, 10), ST=(0, -.62, 1.55), rx=26), 24: dict(z=-.17, y=-.16, b=34, pit=14, hd=-34, tw=30, hdy=-22, GL=(.42, .10, .92), GR=(-.02, -.66, .78), WL=(-10, 0, 0), WR=(-40, 0, 20), rx=20, FR=(-.05, .24, 0, 24, -14)),
+    32: dict(z=-.14, y=-.10, b=22, pit=9, hd=-20, tw=14, hdy=-10, gw=.4, GL=(.38, -.06, .82), GR=(.22, -.44, .74), HL=(.36, -.06, .80), HR=(.34, -.12, .78), WR=(-20, 0, 6), PL=P0, PR=P0, rx=0), 40: dict(z=.02, y=0, hov=.02, b=6, pit=2, hd=-4, tw=2, hdy=0, gw=0, HL=R, HR=R, WL=(0, 0, 0), WR=(0, 0, 0), FL=(.02, -.04, .0, 20, 4), FR=(-.02, .06, .0, 34, -4)), 48: dict(N, ST=(0, -.40, .23))}, man, extra=ex(.5, 48))
+keyed("Nem_Melee", 28, {0: dict(N), 5: dict(z=-.02, hov=.02, y=.04, tw=-26, hdy=20, b=0, HR=(.48, .14, 1.20), WR=(-70, 0, -10), PR=(.8, 1, -.5), HL=(.32, -.26, 1.02), WL=(-70, 0, 20), FL=(.03, -.08, 0, 10, 6), FR=(-.04, .16, .02, 24, -12), rx=-8), 9: dict(z=-.07, hov=0, y=.06, tw=-42, hdy=34, b=-4, HR=(.50, .22, 1.42), WR=(-120, 0, -20), PR=(.8, .8, -.7), HL=(.30, -.30, 1.06), FL=(.04, -.14, 0, 0, 8), FR=(-.05, .22, 0, 14, -16), rx=-12),
+    11: dict(z=-.11, y=-.10, tw=2, hdy=0, b=14, hd=-10, HR=(.34, -.46, 1.30), WR=(-95, 0, 12), PR=(1, .3, -.3), HL=(.40, -.06, .98), rx=18), 13: dict(z=-.14, y=-.20, tw=36, hdy=-28, b=22, hd=-16, HR=(-.06, -.48, 1.08), WR=(-70, 0, 60), PR=(1, .1, 0), HL=(.42, .12, .98), WL=(-20, 0, 0), FL=(.04, -.26, 0, 0, 6)), 15: dict(z=-.14, y=-.22, tw=48, hdy=-38, b=24, hd=-18, HR=(-.22, -.34, .96), WR=(-50, 0, 84), rx=22), 20: dict(z=-.08, y=-.10, tw=22, hdy=-16, b=13, hd=-8, HR=(.10, -.26, .84), WR=(-20, 0, 30), PR=P0, HL=(.38, .02, .84), FL=(.03, -.12, 0, 6, 6), FR=(-.03, .14, .03, 26, -8), rx=6), 28: dict(N)}, man, extra=ex(.4, 28))
+KN = dict(N, z=-.12, hov=0, b=34, pit=6, hd=16, FL=(.05, -.10, 0, 0, 10), FR=(-.05, .10, 0, 0, -14), HL=(.30, -.16, .77), HR=(.30, -.10, .77), PL=(.6, 1, 0), PR=(.6, 1, 0), rx=-18)
+def kn(t, T=45.): w = sin(t, T); return dict(KN, x=.030 * w, z=-.12 + .012 * sin(t, T, .1, 2), rol=3 * w, rl=8 * sin(t, T, -.06), tw=10 * sin(t, T, .2), b=34 + 3 * sin(t, T, 0, 2), hd=16 + 5 * sin(t, T, .1, 2), hdr=12 * sin(t, T, -.12), HL=(.30 + .02 * w, -.16 + .05 * sin(t, T, -.2), .77), HR=(.30 + .02 * w, -.10 + .05 * sin(t, T, .1), .77))
+keyed("Nem_StunHit", 10, {0: dict(N), 3: dict(y=.10, z=.03, hov=.02, b=-18, pit=-6, hd=-14, hdr=12, HL=(.50, .0, 1.10), HR=(.48, .04, 1.04), WL=(-50, 0, -20), WR=(-50, 0, -20), PL=(.6, 1, -.5), PR=(.6, 1, -.5), FR=(-.04, .14, 0, 20, -10), rx=20), 7: dict(z=-.14, hov=0, b=26, pit=6, hd=12, HL=(.34, -.16, .82), HR=(.34, -.12, .82), WL=(0, 0, 0), WR=(0, 0, 0)), 10: kn(0)}, man)
+clip("Nem_StunLoop", 90, lambda s, t: man(s, rib(kn(t), t, 45, .4)), True)
+keyed("Nem_StunRecover", 18, {0: kn(0), 6: dict(b=38, hd=20, rl=0, tw=0, hdr=0, z=-.16), 11: dict(z=.0, hov=.0, b=-8, pit=-2, hd=-10, HL=(.44, -.10, .96), HR=(.44, -.10, .96), WL=(-30, 0, 0), WR=(-30, 0, 0), rx=12, FL=(.02, -.04, 0, 10, 4), FR=(-.02, .05, 0, 20, -4)), 18: dict(N)}, man)
+keyed("Nem_Hurt", 12, {0: dict(N), 3: dict(y=.12, z=.11, b=-16, pit=-6, hd=-12, hdr=10, tw=14, HL=(.46, -.16, .98), HR=(.44, .02, .92), WL=(-40, 0, 0), WR=(-30, 0, 0), rx=16), 7: dict(y=.05, z=.07, b=10, pit=2, hd=4, hdr=-3, tw=-3, HL=(.36, -.14, .84), HR=(.36, -.10, .84), WL=(-8, 0, 0), WR=(-8, 0, 0), rx=-8), 12: dict(N)}, man)
+keyed("Nem_Death", 42, {0: dict(N, sc=1), 5: dict(y=.12, z=.10, b=-26, pit=-8, hd=-24, hdr=10, tw=10, HL=(.50, -.02, 1.22), HR=(.48, .02, 1.16), WL=(-80, 0, -20), WR=(-80, 0, -20), PL=(.6, 1, -.5), PR=(.6, 1, -.5), rx=24), 12: dict(y=.06, z=-.02, b=20, pit=8, hd=14, hdr=-8, tw=-10, HL=(.28, -.30, .98), HR=(.28, -.28, .96), WL=(-60, 0, 10), WR=(-60, 0, 10), rx=-10, sc=1), 22: dict(y=.05, z=-.02, b=36, pit=14, hd=22, tw=6, HL=(.30, -.18, .80), HR=(.30, -.18, .80), WL=(0, 0, 0), WR=(0, 0, 0), PL=P0, PR=P0, sc=.97, FL=(.02, .10, .04, 56, 4), FR=(-.02, .14, .06, 60, -4)), 32: dict(z=.06, hov=.18, b=42, hd=26, tw=-8, sc=.90), 42: dict(y=.06, z=.16, hov=.28, b=46, pit=16, hd=28, tw=0, HL=(.26, -.14, .80), HR=(.26, -.14, .80), FL=(.02, .12, .06, 60, 4), FR=(-.02, .16, .08, 64, -4), sc=.78)}, man, extra=ex(.6, 42))
+OBS = [o for o in sc.objects if o.type == 'MESH' and o.parent == arm]; cube = bpy.data.objects["KhoiDongSon"]; cube.location = (0, 0, 0); cube.hide_render = True
+def stone(on):
+    cube.hide_render = not on
+    if on and not cube.constraints: c = cube.constraints.new('COPY_TRANSFORMS'); c.target = arm; c.subtarget = "StoneAttach_R"
+L3 = [("Idle", (0, 5, 9, 14, 18, 23, 27, 32)), ("Perch", (0, 4, 8, 12, 16, 20, 24, 28)), ("Throw", (0, 6, 10, 14, 18, 19, 22, 30)), ("Melee", (0, 5, 9, 11, 13, 15, 20, 25)), ("StunHit", (0, 2, 3, 5, 6, 8, 9, 10)), ("StunLoop", (0, 6, 12, 18, 24, 30, 36, 42)), ("Hurt", (0, 2, 3, 5, 7, 8, 10, 12)), ("Death", (0, 5, 9, 12, 18, 24, 32, 42))]
+if ONLY != "nostrip":
+    for n, f in L3: stone(n == "Throw"); strip("Nem_" + n, f, (0, -.1, 1.0), (.85, -1, .12), 2.75, size=(250, 260), only=ONLY)
+    stack(["Nem_" + n for n, f in L3], "hacanhnem_anim")
+stone(False); done("HacAnhNem", OBS)

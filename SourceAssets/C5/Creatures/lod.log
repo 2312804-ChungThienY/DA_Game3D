@@ -1,0 +1,40 @@
+(bpy.data.armatures['Rig_HoTruc'], 'POSE')
+(bpy.data.armatures['Rig_HoTruc'], 'POSE')
+(bpy.data.armatures['Rig_HoTruc'], 'POSE')
+export finished in 0.8256 sec.
+[EXPORT] HacAnhHoTruc [('HoTruc_Body', 2560), ('HoTruc_Mask', 1150), ('HoTruc_Riu', 560), ('HoTruc_Smoke', 1096), ('HoTruc_Body_LOD1', 1228), ('HoTruc_Mask_LOD1', 552), ('HoTruc_Riu_LOD1', 268), ('HoTruc_Smoke_LOD1', 525)]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Creatures/Models/HoTruc_ManhMatNa.fbx'
+export finished in 0.0254 sec.
+[MANH] HoTruc_ManhMatNa 9 manh 2606 tam giac, [2, 2, 2]
+00:07.813  blend            | Read blend: "D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\SourceAssets\C5\Creatures\TanAnhKhacCo_anim.blend"
+[LOD] TanAnhKhacCo 4222 2108 ['TanAnh_Aim', 'TanAnh_Death', 'TanAnh_Idle', 'TanAnh_Melee', 'TanAnh_PhongTia', 'TanAnh_Stun']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Creatures/Models/TanAnhKhacCo.fbx'
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+(bpy.data.armatures['Rig_TanAnh'], 'POSE')
+export finished in 0.4969 sec.
+[EXPORT] TanAnhKhacCo [('TanAnh_Body', 2000), ('TanAnh_Mask', 820), ('TanAnh_Manh', 330), ('TanAnh_Smoke', 1072), ('TanAnh_Body_LOD1', 960), ('TanAnh_Mask_LOD1', 476), ('TanAnh_Manh_LOD1', 158), ('TanAnh_Smoke_LOD1', 514)]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Creatures/Models/TanAnh_ManhMatNa.fbx'
+export finished in 0.0245 sec.
+[MANH] TanAnh_ManhMatNa 9 manh 1894 tam giac, [2, 2, 2]
+00:08.500  blend            | Read blend: "D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\SourceAssets\C5\Creatures\VuAnhLinhMach_anim.blend"
+[LOD] VuAnhLinhMach 2208 1103 ['VuAnh_Dash', 'VuAnh_Death', 'VuAnh_Dodge', 'VuAnh_Idle']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Creatures/Models/VuAnhLinhMach.fbx'
+(bpy.data.armatures['Rig_VuAnh'], 'POSE')
+(bpy.data.armatures['Rig_VuAnh'], 'POSE')
+(bpy.data.armatures['Rig_VuAnh'], 'POSE')
+(bpy.data.armatures['Rig_VuAnh'], 'POSE')
+(bpy.data.armatures['Rig_VuAnh'], 'POSE')
+(bpy.data.armatures['Rig_VuAnh'], 'POSE')
+export finished in 0.1618 sec.
+[EXPORT] VuAnhLinhMach [('VuAnh_Body', 900), ('VuAnh_Mask', 780), ('VuAnh_Smoke', 528), ('VuAnh_Body_LOD1', 450), ('VuAnh_Mask_LOD1', 390), ('VuAnh_Smoke_LOD1', 263)]
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Creatures/Models/VuAnh_ManhMatNa.fbx'
+export finished in 0.0262 sec.
+[MANH] VuAnh_ManhMatNa 10 manh 2226 tam giac, [2, 2, 2]
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+Blender quit

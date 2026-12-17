@@ -20,7 +20,7 @@
 
 ## Chưa triển khai hoặc chưa được giao
 
-- C3 và C4: chơi tay, cân bằng trùm, build Windows và đo FPS. C5: scene/runtime và ending toàn game; không khởi động từ backlog khi chưa có yêu cầu.
+- C3 và C4: chơi tay, cân bằng trùm, build Windows và đo FPS. C5 đã có scene, trùm và hai kết: còn chơi tay, cân bằng trùm, build Windows và đo FPS.
 - Hệ NPC gameplay/hội thoại; chưa có bằng chứng module NPC trong mã chính.
 - Bảng màu số, ngân sách polygon, khoảng chuyển LOD, cấu hình máy đích và chính sách Git LFS; chưa chốt. Chuẩn texture 1K/2K, URP Lit và yêu cầu LOD đã được người dùng quyết định.
 

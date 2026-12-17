@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ch\u01A1i m\u1EDBi"
+  m_text: New Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
   m_sharedMaterial: {fileID: 1978374387907407762, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
@@ -802,7 +802,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "C\xE0i \u0111\u1EB7t"
+  m_text: Settings
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
   m_sharedMaterial: {fileID: 1978374387907407762, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
@@ -1425,7 +1425,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Kh\xE1m ph\xE1 l\xF2ng hang. \u0110\xE1nh th\u1EE9c linh m\u1EA1ch."
+  m_text: Explore the cave. Awaken the ley lines.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
   m_sharedMaterial: {fileID: -530264499997995731, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
@@ -1562,7 +1562,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ti\u1EBFp t\u1EE5c"
+  m_text: Continue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
   m_sharedMaterial: {fileID: 1978374387907407762, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
@@ -1923,7 +1923,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Tho\xE1t"
+  m_text: Quit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}
   m_sharedMaterial: {fileID: 1978374387907407762, guid: 371dca9a70ca5fd45a1db7ef15eb9529, type: 2}

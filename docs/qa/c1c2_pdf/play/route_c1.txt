@@ -1,0 +1,38 @@
+[   2.4s] E: Lồng Đèn
+[   2.8s] OK  Nhận Lồng Đèn Sen
+[   7.1s] OK  Khu 1: Focus xóa phong ấn
+[  19.6s] E: mảnh A
+[  20.0s] OK  Khu 2: nhận mảnh A
+[  37.5s] OK  Đi bộ Khu 2 → Khu 3
+[  39.3s] E: trống A
+[  41.7s] E: trống C
+[  43.5s] E: trống B
+[  43.9s] OK  Khu 3: giải trống, cửa mở
+[  49.4s] E: mảnh B
+[  49.8s] OK  Khu 3: nhận mảnh B
+[  67.3s] OK  Đi bộ Khu 3 → Khu 4
+[  68.0s] E: gương 1
+[  69.8s] E: gương 2
+[  71.8s] E: gương 2
+[  73.7s] E: gương 2
+[  75.7s] E: gương 2
+[  78.8s] E: gương 1
+[  80.6s] E: gương 2
+[  82.5s] E: gương 2
+[  84.5s] E: gương 2
+[  86.4s] E: gương 2
+[  89.6s] E: gương 1
+[  91.4s] E: gương 2
+[  93.3s] E: gương 2
+[  94.6s] OK  Khu 4: xoay gương giải câu đố
+[  99.3s] E: mảnh C
+[  99.7s] OK  Đủ 3 mảnh
+[ 110.7s] E: bếp lửa trước đàn
+[ 113.3s] OK  Khu 5: mở cổng Đàn Kim Quy
+[ 117.7s] E: thuốc
+[ 119.1s] OK  Đấu trường khóa cổng
+[ 145.2s] Hạ Hộ vệ Đá sau 26.0 giây; máu An 100 → 52; né 10 lần; trúng đòn 3 lần
+[ 145.2s] OK  Hộ vệ chết: ghi guardian_01, mở cổng
+[ 149.5s] OK  Leo bậc lên thềm thờ
+[ 151.6s] OK  Phục dựng trống, nhận Quà Kim Quy
+[ 151.6s] KẾT THÚC: ĐẠT

@@ -1,0 +1,39 @@
+# Hộ Vệ Đá Kim Quy: thông số theo hồ sơ; lambd để mặc định của ml-agents 1.1.0.
+behaviors:
+  StoneGuardianElite:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 256
+      buffer_size: 4096
+      learning_rate: 3.0e-4
+      beta: 1.0e-2
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+    network_settings:
+      normalize: true
+      hidden_units: 128
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    max_steps: 1000000
+    time_horizon: 128
+    summary_freq: 20000
+    keep_checkpoints: 8
+    checkpoint_interval: 100000
+# 0–300.000 bước: bia tập chạy 5 m/s, không đèn. Từ 300.000: đèn 10 m/1 s, dao 20.
+environment_parameters:
+  stone_stage:
+    curriculum:
+      - name: BiaTap
+        completion_criteria:
+          measure: progress
+          behavior: StoneGuardianElite
+          min_lesson_length: 20
+          threshold: 0.3
+        value: 0.0
+      - name: DenVaDao
+        value: 1.0

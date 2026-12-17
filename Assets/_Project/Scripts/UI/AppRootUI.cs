@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -45,6 +46,7 @@ public class AppRootUI : MonoBehaviour
     private Coroutine toastRoutine;
     private CanvasGroup suspendedMenu;
     private GameObject menuSelection;
+    private readonly Dictionary<Slider, TMP_Text> reliefSliderValues = new Dictionary<Slider, TMP_Text>();
 
     private static GameSession Session => AppRoot.Instance != null ? AppRoot.Instance.Session : null;
     private static SettingsService Settings => AppRoot.Instance != null ? AppRoot.Instance.Settings : null;
@@ -82,7 +84,93 @@ public class AppRootUI : MonoBehaviour
         sensitivitySlider.onValueChanged.AddListener(v => Settings?.SetMouseSensitivity(v));
         fullscreenToggle.onValueChanged.AddListener(v => Settings?.SetFullscreen(v));
 
+        BuildReliefPanels();
         HideAll();
+    }
+
+    private void BuildReliefPanels()
+    {
+        TMP_Text font = settingsBackButton.GetComponentInChildren<TMP_Text>(true);
+        var settingsCard = DongSonUi.Card(settingsPanel.transform, 880, 720);
+        DongSonUi.Heading(settingsCard, font, "SETTINGS", 292, 480);
+        PlaceSlider(settingsCard, font, volumeSlider, "Master Volume", 184, true);
+        PlaceSlider(settingsCard, font, musicSlider, "Music", 106, true);
+        PlaceSlider(settingsCard, font, sfxSlider, "Sound Effects", 28, true);
+        PlaceSlider(settingsCard, font, sensitivitySlider, "Mouse Sensitivity", -50, false);
+        if (qualityDropdown != null)
+        {
+            DongSonUi.Label("Chất lượng", settingsCard, font, "Graphics Quality", -238, -131, 245, 50, 25, TextAlignmentOptions.MidlineLeft);
+            if (qualityDropdown.options.Count == 2)
+            {
+                qualityDropdown.options[0].text = "Low";
+                qualityDropdown.options[1].text = "Medium";
+                qualityDropdown.RefreshShownValue();
+            }
+            DongSonUi.Place((RectTransform)qualityDropdown.transform, settingsCard, 124, -131, 420, 53);
+            DongSonUi.Paint(qualityDropdown.targetGraphic as Image, "ButtonPressed");
+            if (qualityDropdown.captionText != null)
+                DongSonUi.Place(qualityDropdown.captionText.rectTransform, qualityDropdown.transform, 2, 0, 267, 40);
+        }
+        DongSonUi.Place((RectTransform)fullscreenToggle.transform, settingsCard, -235, -210, 250, 62);
+        DongSonUi.Paint(fullscreenToggle.targetGraphic as Image, "Slot");
+        DongSonUi.Paint(fullscreenToggle.graphic as Image, "Lotus");
+        if (fullscreenToggle.targetGraphic != null)
+            DongSonUi.Place(fullscreenToggle.targetGraphic.rectTransform, fullscreenToggle.transform, -104, 0, 37, 37);
+        var fullLabel = fullscreenToggle.GetComponentInChildren<TMP_Text>(true);
+        if (fullLabel != null)
+        {
+            fullLabel.text = "Fullscreen";
+            DongSonUi.Place(fullLabel.rectTransform, fullscreenToggle.transform, 27, 0, 199, 50);
+            fullLabel.alignment = TextAlignmentOptions.MidlineLeft;
+        }
+        DongSonUi.Place((RectTransform)settingsBackButton.transform, settingsCard, 0, -285, 240, 64);
+        if (font != null) font.text = "Back";
+        DongSonUi.Skin(settingsBackButton);
+        DongSonUi.HidePrevious(settingsPanel.transform, settingsCard);
+
+        var deathCard = DongSonUi.Card(deathPanel.transform, 820, 520);
+        DongSonUi.Heading(deathCard, font, "LINH MẠCH CHƯA TẮT", 195, 650);
+        DongSonUi.Label("Thông báo hồi sinh", deathCard, font, "Trở lại mốc đã lưu để tiếp tục hành trình.", 0, 20, 680, 100, 26);
+        DongSonUi.Place((RectTransform)respawnButton.transform, deathCard, -142, -157, 248, 62);
+        DongSonUi.Place((RectTransform)deathMenuButton.transform, deathCard, 142, -157, 248, 62);
+        DongSonUi.Skin(respawnButton);
+        DongSonUi.Skin(deathMenuButton);
+        DongSonUi.HidePrevious(deathPanel.transform, deathCard);
+    }
+
+    private void PlaceSlider(Transform card, TMP_Text font, Slider slider, string title, float y, bool percent)
+    {
+        if (slider == null) return;
+        DongSonUi.Label(title, card, font, title, -238, y, 245, 50, 25, TextAlignmentOptions.MidlineLeft);
+        DongSonUi.Place((RectTransform)slider.transform, card, 124, y, 420, 28);
+        if (slider.transform.Find("Background") is RectTransform background)
+        {
+            DongSonUi.Place(background, slider.transform, 0, 0, 420, 12);
+            DongSonUi.Paint(background.GetComponent<Image>(), "Track");
+        }
+        else
+        {
+            var track = DongSonUi.Image("Đường trượt", slider.transform, "Track", 0, 0, 420, 12);
+            track.transform.SetAsFirstSibling();
+        }
+        if (slider.fillRect != null && slider.fillRect.TryGetComponent<Image>(out var fill))
+        {
+            DongSonUi.Paint(fill, "Track");
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillAmount = slider.normalizedValue;
+            fill.color = new Color(1f, .88f, .60f);
+        }
+        if (slider.handleRect != null)
+        {
+            slider.handleRect.sizeDelta = new Vector2(32, 32);
+            DongSonUi.Paint(slider.handleRect.GetComponent<Image>(), "Lotus");
+        }
+        var value = DongSonUi.Label("Giá trị " + title, card, font, "", 304, y + 25, 67, 24, 18);
+        reliefSliderValues.Add(slider, value);
+        string Format(float number) => percent ? number.ToString("P0") : number.ToString("0.00");
+        value.text = Format(slider.value);
+        slider.onValueChanged.AddListener(number => value.text = Format(number));
     }
 
     public void HideAll()
@@ -128,6 +216,8 @@ public class AppRootUI : MonoBehaviour
             sensitivitySlider.SetValueWithoutNotify(settings.MouseSensitivity);
             fullscreenToggle.SetIsOnWithoutNotify(settings.Fullscreen);
         }
+        foreach (var row in reliefSliderValues)
+            row.Value.text = row.Key.value.ToString(row.Key == sensitivitySlider ? "0.00" : "P0");
         settingsPanel.SetActive(true);
         FocusMenuModal(settingsBackButton);
     }

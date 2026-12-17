@@ -1,0 +1,40 @@
+[   2.4s] OK  Tiếp tục mở 06_TrucLinhMach
+[   3.4s] OK  Đèn Sen đang bật
+[   7.2s] OK  Cổng sau lưng đã khóa
+[  14.3s] OK  Sóng Địa Chấn trúng −24 ở khung 34
+[  17.2s] OK  Tia Hủy Diệt trúng −26 ở khung 25
+[  22.2s] OK  Cột gió né Sóng Địa Chấn (−0, y = 7.7)
+[  25.2s] Vũng Tà Khí: 4 vũng, An mất 18 máu
+[  27.2s] OK  Ngọc Nước rửa sạch 4 vũng (còn 0)
+[  46.0s] Nâng ArenaTile_C5_SE, chạy 7.3 m vào sau khối
+[  48.2s] Chưa kịp nấp, −26
+[  61.5s] Nâng ArenaTile_C5_SE, chạy 6.3 m vào sau khối
+[  63.7s] Chưa kịp nấp, −26
+[  71.9s] Nâng ArenaTile_C5_SE, chạy 6.4 m vào sau khối
+[  74.1s] Chưa kịp nấp, −26
+[  87.4s] Nâng ArenaTile_C5_SE, chạy 7.3 m vào sau khối
+[  89.6s] Chưa kịp nấp, −26
+[ 108.0s] Nâng ArenaTile_C5_SE, chạy 5.9 m vào sau khối
+[ 110.2s] Chưa kịp nấp, −26
+[ 118.4s] Nâng ArenaTile_C5_SE, chạy 7.2 m vào sau khối
+[ 120.7s] Chưa kịp nấp, −26
+[ 202.3s] Nâng ArenaTile_C5_NE, chạy 9.7 m vào sau khối
+[ 204.5s] OK  Khối Ấn Núi chắn Tia Hủy Diệt (−0)
+[ 211.9s] Choáng sau 1.5 giây chiếu, 4.0 giây, 4 nhát dao, trùm mất 75 → còn 245
+[ 221.4s] Choáng sau 1.5 giây chiếu, 4.0 giây, 6 nhát dao, trùm mất 30 → còn 215
+[ 234.9s] Choáng sau 4.2 giây chiếu, 4.0 giây, 5 nhát dao, trùm mất 75 → còn 120
+[ 242.1s] OK  Đèn Sen làm tan 2/2 ảo ảnh
+[ 256.6s] Chưa rọi đủ 1,5 giây
+[ 270.7s] Chưa rọi đủ 1,5 giây
+[ 284.8s] Chưa rọi đủ 1,5 giây
+[ 298.9s] Chưa rọi đủ 1,5 giây
+[ 315.6s] Choáng sau 7.9 giây chiếu, 4.0 giây, 5 nhát dao, trùm mất 30 → còn 70
+[ 320.6s] OK  Đèn Sen làm tan 2/2 ảo ảnh
+[ 326.2s] Choáng sau 1.5 giây chiếu, 3.2 giây, 3 nhát dao, trùm mất 70 → còn 0
+[ 326.9s] Bộ não: MachineLearning, ML 111, FSM 0; 9 lượt choáng
+[ 326.9s] OK  Hạ Hắc Sương Vương
+[ 326.9s] OK  Đủ cơ chế: sóng True/True, tia True/True, vũng True, choáng True, phân thân True, bão vòng True
+[ 332.4s] OK  Cờ trùm đã lưu, hai cổng mở
+[ 332.4s] OK  Tự lưu ở ngã rẽ
+[ 341.0s] OK  Console có 0 lỗi
+[ 341.0s] KẾT THÚC: ĐẠT

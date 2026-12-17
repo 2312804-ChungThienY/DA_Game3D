@@ -119,6 +119,9 @@ public partial class PlaytestBot
     }
 
     // ---------------------------------------------------------------- tiện ích
+    // Đúng luật DeepWaterGuard: chỗ trả An về có thể ở giữa dốc, miễn là mực nước cao nhất cũng không ngập quá 1,1 m.
+    private static bool OnDryGround(WaterBody pool) => pool.HighestY - Player.transform.position.y < 1.15f;
+
     private IEnumerator SetWater(string shrineName, int level)
     {
         WaterShrine shrine = ShrineOf(shrineName);
@@ -309,7 +312,7 @@ public partial class PlaytestBot
         Check(Time.time - warnAt > 2.6f, $"Ca 8: cảnh báo {Time.time - warnAt:0.0} giây, nước giữ Thấp {Time.time - lowAt:0.0} giây");
         yield return WaitUntil(() => Vitals.CurrentHealth < hp, 4f, "nước đẩy An ra");
         yield return WaitSeconds(0.4f);
-        Check(Mathf.Approximately(hp - Vitals.CurrentHealth, 10f) && Player.transform.position.y > -0.3f && Player.transform.position.z < 36f && world.Has(StateSet.Pickups, WorldIds.KeyDenNgap),
+        Check(Mathf.Approximately(hp - Vitals.CurrentHealth, 10f) && OnDryGround(pool) && Player.transform.position.z < 36f && world.Has(StateSet.Pickups, WorldIds.KeyDenNgap),
             $"Ca 8: ở lại đáy −{hp - Vitals.CurrentHealth:0} máu, về {Player.transform.position}, vẫn giữ chìa");
         yield return WaitUntil(() => !pool.IsMoving && shrine.Phase == WaterShrine.ShrinePhase.Idle, 5f, "nước về Giữa");
         if (Failed) yield break;
@@ -583,7 +586,7 @@ public partial class PlaytestBot
             Log($"Nước cạn giữ {Time.time - t0:0.0} giây kể từ khi gọi");
             yield return WaitUntil(() => Vitals.CurrentHealth < hp, 4f, "nước đẩy An lên");
             yield return WaitSeconds(0.3f);
-            Check(Mathf.Approximately(hp - Vitals.CurrentHealth, 10f) && Player.transform.position.y > -0.3f, $"Ca 6: ở lại đáy thì −{hp - Vitals.CurrentHealth:0} máu, về {Player.transform.position}");
+            Check(Mathf.Approximately(hp - Vitals.CurrentHealth, 10f) && OnDryGround(shrine.Target), $"Ca 6: ở lại đáy thì −{hp - Vitals.CurrentHealth:0} máu, về {Player.transform.position}");
             Check(!boss.IsVulnerable && !health.TryTakeDamage(new DamageInfo(Player, 20, DamageTeam.Player)), "Nước dâng thì trùm hết mắc cạn");
         }
         else

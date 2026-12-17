@@ -155,8 +155,10 @@ public partial class PlaytestBot
         StoneGuardian guardian = Find<StoneGuardian>();
         EnemyHealth gh = guardian.GetComponent<EnemyHealth>();
         EnemyLanternReceiver weak = guardian.GetComponent<EnemyLanternReceiver>();
-        GameObject sweep = guardian.transform.Find("SweepTelegraph").gameObject;
-        GameObject slam = guardian.transform.Find("SlamTelegraph").gameObject;
+        // Hộ vệ báo đòn bằng tư thế (không còn vòng nền): đọc khoảng lấy đà của từng đòn.
+        bool Windup(StoneGuardian.GuardianState s) => guardian.State == s && guardian.StateElapsed < guardian.AttackWindup + 0.25f;
+        bool Sweeping() => Windup(StoneGuardian.GuardianState.Sweep);
+        bool Slamming() => Windup(StoneGuardian.GuardianState.Slam);
         float start = Time.realtimeSinceStartup;
         float hpStart = Vitals.CurrentHealth;
         int dodges = 0, hitsTaken = 0;
@@ -173,25 +175,25 @@ public partial class PlaytestBot
             Vector3 p = Player.transform.position;
             Vector3 g = guardian.transform.position;
 
-            if (slam.activeSelf)
+            if (Slamming())
             {
                 // Chạy ra khỏi vòng 3 m.
-                Vector3 center = slam.transform.position;
+                Vector3 center = guardian.SlamPoint;
                 Vector3 away = p - center; away.y = 0f;
                 if (away.sqrMagnitude < 0.01f) away = Vector3.Cross(Vector3.up, g - p);
                 Vector3 target = ClampArena(p + away.normalized * 4.5f, p, center);
                 dodges++;
-                yield return Escape(target, () => slam.activeSelf);
+                yield return Escape(target, Slamming);
                 continue;
             }
 
-            if (sweep.activeSelf)
+            if (Sweeping())
             {
                 // Bước ngang khỏi vùng quét trước mặt trùm.
                 Vector3 side = Vector3.Cross(Vector3.up, guardian.transform.forward).normalized;
                 Vector3 target = ClampArena(p + side * 3.5f - guardian.transform.forward * 1.5f, p, g);
                 dodges++;
-                yield return Escape(target, () => sweep.activeSelf);
+                yield return Escape(target, Sweeping);
                 continue;
             }
 
@@ -203,7 +205,7 @@ public partial class PlaytestBot
                 yield return Aim(guardian.transform.position + Vector3.up * 1.8f);
                 SetMouse(MouseButton.Right, true);
                 float until = Time.realtimeSinceStartup + 1.3f;
-                while (Time.realtimeSinceStartup < until && !sweep.activeSelf && !slam.activeSelf) yield return null;
+                while (Time.realtimeSinceStartup < until && !Sweeping() && !Slamming()) yield return null;
                 SetMouse(MouseButton.Right, false);
                 continue;
             }
@@ -220,7 +222,7 @@ public partial class PlaytestBot
             FaceYaw(p, g);
             yield return Click(MouseButton.Left);
             float wait = Time.realtimeSinceStartup + 0.6f;
-            while (Time.realtimeSinceStartup < wait && !sweep.activeSelf && !slam.activeSelf) yield return null;
+            while (Time.realtimeSinceStartup < wait && !Sweeping() && !Slamming()) yield return null;
         }
         ReleaseAll();
         Log($"Hạ Hộ vệ Đá sau {Time.realtimeSinceStartup - start:0.0} giây; máu An {hpStart:0} → {Vitals.CurrentHealth:0}; né {dodges} lần; trúng đòn {hitsTaken} lần");
@@ -230,14 +232,14 @@ public partial class PlaytestBot
 
     private static Vector3 ClampArena(Vector3 target, Vector3 from, Vector3 threat)
     {
-        Vector3 clamped = new Vector3(Mathf.Clamp(target.x, -7.5f, 7.5f), 0f, Mathf.Clamp(target.z, 92f, 106.5f));
+        Vector3 clamped = new Vector3(Mathf.Clamp(target.x, arenaMin.x, arenaMax.x), 0f, Mathf.Clamp(target.z, arenaMin.z, arenaMax.z));
         // Bị dồn vào góc: chạy vòng sang hướng vuông góc.
         if (Vector3.Distance(clamped, threat) < 3.6f)
         {
             Vector3 side = Vector3.Cross(Vector3.up, threat - from).normalized * 5f;
             Vector3 a = from + side, b = from - side;
-            a = new Vector3(Mathf.Clamp(a.x, -7.5f, 7.5f), 0f, Mathf.Clamp(a.z, 92f, 106.5f));
-            b = new Vector3(Mathf.Clamp(b.x, -7.5f, 7.5f), 0f, Mathf.Clamp(b.z, 92f, 106.5f));
+            a = new Vector3(Mathf.Clamp(a.x, arenaMin.x, arenaMax.x), 0f, Mathf.Clamp(a.z, arenaMin.z, arenaMax.z));
+            b = new Vector3(Mathf.Clamp(b.x, arenaMin.x, arenaMax.x), 0f, Mathf.Clamp(b.z, arenaMin.z, arenaMax.z));
             clamped = Vector3.Distance(a, threat) > Vector3.Distance(b, threat) ? a : b;
         }
         return clamped;

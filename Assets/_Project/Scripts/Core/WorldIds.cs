@@ -46,6 +46,12 @@ public static class WorldIds
     public const string LinhThanDoneC4 = "c4_linhthan_done";
     public const string DoorArenaC4 = "c4_door_arena";
 
+    // Chương 5
+    public const string BossHacSuong = "c5_boss_hac_suong";
+    public const string PuzzleThanhTay = "c5_pz_thanh_tay";
+    public const string Ending1 = "ending_1_seen";
+    public const string Ending2 = "ending_2_seen";
+
     // Khóa số nguyên lưu trong WorldSnapshot.ints: mức 0–2 của ô đất Ấn Núi và của mực nước.
     // Ô đất và mực nước trong đấu trường không lưu.
     public const string TilePrefix = "tile:";
@@ -58,6 +64,7 @@ public static class WorldIds
         "tile:c3_tile_p4_w1", "tile:c3_tile_p4_w2", "tile:c3_tile_p4_w3",
         "tile:c3_tile_p4_l1", "tile:c3_tile_p4_l2", "tile:c3_tile_p4_l3",
         "tile:c4_tile_p2_1", "tile:c4_tile_p3_1", "tile:c4_tile_p3_2",
+        "tile:c5_tile_p2_1", "tile:c5_tile_p2_2",
         "water:c4_water_p1", "water:c4_water_p2", "water:c4_water_p3");
 
     private static readonly Dictionary<StateSet, HashSet<string>> Known = new Dictionary<StateSet, HashSet<string>>
@@ -69,7 +76,7 @@ public static class WorldIds
         { StateSet.Puzzles, Set(WorldStateStore.DrumPuzzleId, WorldStateStore.MirrorPuzzleId, RelicRestoredC1,
                                 "c2_pz_chuong_gio", "c2_wind_p3_final", "c2_relic_restored", "c2_linhthan_done",
                                 PuzzleDangNui, RelicRestoredC3, LinhThanDoneC3,
-                                LeverA, LeverB, PuzzleCuaVan, PuzzleDenNgap, RelicRestoredC4, LinhThanDoneC4) },
+                                LeverA, LeverB, PuzzleCuaVan, PuzzleDenNgap, RelicRestoredC4, LinhThanDoneC4, PuzzleThanhTay) },
         { StateSet.Pickups, Set(
             "pickup_la_cam_01", "pickup_la_cam_02", "pickup_la_cam_03",
             "pickup_linh_chi_01", "pickup_linh_chi_02", "pickup_linh_chi_03",
@@ -82,10 +89,12 @@ public static class WorldIds
             "c3_pickup_linh_chi_01", "c3_pickup_linh_chi_02", "c3_pickup_linh_chi_03",
             "c4_ped_p1", "c4_ped_p2", "c4_ped_p3", "c4_ped_p4", KeyDenNgap,
             "c4_pickup_la_cam_01", "c4_pickup_la_cam_02", "c4_pickup_la_cam_03",
-            "c4_pickup_linh_chi_01", "c4_pickup_linh_chi_02", "c4_pickup_linh_chi_03") },
+            "c4_pickup_linh_chi_01", "c4_pickup_linh_chi_02", "c4_pickup_linh_chi_03",
+            "c5_pickup_la_cam_01", "c5_pickup_la_cam_02", "c5_pickup_la_cam_03",
+            "c5_pickup_linh_chi_01", "c5_pickup_linh_chi_02", "c5_pickup_linh_chi_03") },
         { StateSet.Seals, Set(SealGarden) },
         { StateSet.Doors, Set(DoorKimQuy, "c2_door_arena", DoorArenaC3, DoorArenaC4) },
-        { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac", BossRetDa, BossThuongLuong) },
+        { StateSet.Bosses, Set(GuardianBoss, "c2_boss_chim_lac", BossRetDa, BossThuongLuong, BossHacSuong) },
         { StateSet.BossTools, Set("c2_tool_long_gio_lon", ToolAnNuiLon, ToolNgocTrieu) },
         { StateSet.Abilities, Set(MovementKit, AbilityWind, AbilityEarth, AbilityWater) },
         { StateSet.Lore, Set("c1_lore_1", "c1_lore_2", "c1_lore_3",
@@ -98,10 +107,21 @@ public static class WorldIds
         { StateSet.QuizFirstTry, Set("c2_qz_p1", "c2_qz_p2", "c2_qz_p3", "c2_qz_p4", "c2_qz_lt1", "c2_qz_lt2", "c2_qz_lt3",
                                      "c3_qz_p1", "c3_qz_p2", "c3_qz_p3", "c3_qz_p4", "c3_qz_lt1", "c3_qz_lt2", "c3_qz_lt3",
                                      "c4_qz_p1", "c4_qz_p2", "c4_qz_p3", "c4_qz_p4", "c4_qz_lt1", "c4_qz_lt2", "c4_qz_lt3") },
-        { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2) }
+        { StateSet.Flags, Set(FlagLantern,ClueDrum,ClueMirror,GuideCampIntro,GuideCampControls,GuideKimQuy,GuideWindC2,ClueBellsC2,Ending1,Ending2) }
     };
 
-    static WorldIds(){foreach(string id in Known[StateSet.QuizAnswered])Known[StateSet.Flags].Add("quiz_wrong_"+id);}
+    public const string GuideNewGame = "guide_new_game";
+
+    static WorldIds()
+    {
+        foreach (string id in Known[StateSet.QuizAnswered]) Known[StateSet.Flags].Add("quiz_wrong_" + id);
+        foreach (string id in Known[StateSet.Bosses]) Known[StateSet.Flags].Add(BossGuideFlag(id));
+        Known[StateSet.Flags].Add(GuideNewGame);
+        foreach (var note in JourneyFieldNotes.All) Known[StateSet.Flags].Add(note.Id);
+        Known[StateSet.UsedCampfires] = new HashSet<string>(CheckpointScene.Keys, StringComparer.Ordinal);
+    }
+
+    public static string BossGuideFlag(string bossId) => "guide_boss_" + bossId;
     public static string QuizMistakeFlag(string quizId)=>IsKnown(StateSet.QuizAnswered,quizId)?"quiz_wrong_"+quizId:null;
 
     // Mốc lưu theo scene.
@@ -114,7 +134,9 @@ public static class WorldIds
         { "c3_cp_start", "04_ThanhDaSonTinh" }, { "c3_cp_mid", "04_ThanhDaSonTinh" },
         { "c3_cp_arena", "04_ThanhDaSonTinh" },
         { "c4_cp_start", "05_SongNgamThuyTinh" }, { "c4_cp_mid", "05_SongNgamThuyTinh" },
-        { "c4_cp_arena", "05_SongNgamThuyTinh" }
+        { "c4_cp_arena", "05_SongNgamThuyTinh" },
+        { "c5_cp_start", "06_TrucLinhMach" }, { "c5_cp_mid", "06_TrucLinhMach" },
+        { "c5_cp_arena", "06_TrucLinhMach" }, { "c5_cp_fork", "06_TrucLinhMach" }
     };
 
     public static bool IsKnown(StateSet set, string id)

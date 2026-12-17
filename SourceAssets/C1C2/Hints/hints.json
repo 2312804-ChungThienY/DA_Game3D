@@ -1,0 +1,250 @@
+{
+"c1": [
+{
+"n": "PhongAn",
+"x": 3.6,
+"y": 0,
+"z": 13.4,
+"lx": 1.2,
+"lz": 8,
+"title": "Dấu ấn cửa trại",
+"verse": "Sen tụ ánh vào\ntim phong ấn,\nsương đen tan,\nlối cũ mở ra."
+},
+{
+"n": "ManhTrong",
+"x": 21.2,
+"y": 0,
+"z": 66.4,
+"lx": 16,
+"lz": 63.5,
+"title": "Vườn Rêu",
+"verse": "Nơi nắng rơi\ngiữa rêu xanh,\nmột phần tiếng\ntrống còn nằm ngủ."
+},
+{
+"n": "BaTrong",
+"x": -20,
+"y": 0,
+"z": 142.4,
+"lx": -14,
+"lz": 137,
+"title": "Ba mặt trống",
+"verse": "Ngày lên gọi cánh\nchim thức giấc,\nchim lướt qua mới\nđộng sóng xa."
+},
+{
+"n": "GuongSang",
+"x": 21.2,
+"y": 0,
+"z": 210.6,
+"lx": 25,
+"lz": 204,
+"title": "Hành Lang Quang",
+"verse": "Ánh sáng chỉ\nbiết đi thẳng,\nlòng gương mới\nbiết rẽ đường.\nTrao tay hai lượt,\nđá sẽ nghe."
+},
+{
+"n": "HoVeDa",
+"x": 5.5,
+"y": 0,
+"z": 266.6,
+"lx": 4.2,
+"lz": 261,
+"title": "Kẻ gác đàn",
+"verse": "Đá gầm, chớ đứng\ntrước mặt đá.\nÁnh sen chạm\nngực đủ lâu,\nkẻ gác đàn sẽ\nkhom lưng."
+},
+{
+"n": "DanThoKimQuy",
+"x": -4.6,
+"y": 1.8,
+"z": 304.4,
+"lx": -1.5,
+"lz": 301,
+"title": "Đàn Kim Quy",
+"verse": "Ba mảnh đồng về\nchung một mặt,\nnhịp xưa vang,\nRùa Vàng mở mắt."
+}
+],
+"c2": [
+{
+"n": "P1_LongChim",
+"x": 1.6,
+"y": 0,
+"z": -6.9,
+"lx": 0.6,
+"lz": -2,
+"title": "Đáy Giếng Gió",
+"verse": "Lông vàng trong tay,\ngió hóa bậc thang.\nĐứng yên giữa lốc,\ntrời kéo lên."
+},
+{
+"n": "P2_VachGio",
+"x": 17.0,
+"y": 5,
+"z": -8.9,
+"lx": 17,
+"lz": -4,
+"title": "Vách Gió",
+"verse": "Gió chỉ nâng,\nkhông đưa qua vực.\nLên tới ngọn rồi,\nchân hãy tự bước."
+},
+{
+"n": "P3_ChuongGio",
+"x": 36.2,
+"y": 13,
+"z": 14.2,
+"lx": 39.5,
+"lz": 10.5,
+"title": "Ba chuông gió",
+"verse": "Đá giữ thứ tự\ncủa đàn chim.\nSoi đèn mà đếm lông,\nrồi hãy đánh\nthức chuông."
+},
+{
+"n": "P4_CauMay",
+"x": 38.9,
+"y": 18,
+"z": 28.5,
+"lx": 38.2,
+"lz": 25,
+"title": "Cầu Mây Gãy",
+"verse": "Cầu đứt còn lối\ncho chân chạy đà.\nĐá bay từ hai gờ cao,\ngió bên cầu biết\nđường lên đó."
+},
+{
+"n": "P5_ChimLac",
+"x": 5.6,
+"y": 18,
+"z": 32.2,
+"lx": 9,
+"lz": 28.6,
+"title": "Đỉnh Tổ Chim",
+"verse": "Chim đậu,\nlên gió mà soi sáng.\nChim lao, lách\nmình cho khéo,\nđất sẽ giữ cánh chim."
+},
+{
+"n": "P5_MatTroi",
+"x": -10.4,
+"y": 18,
+"z": 21.7,
+"lx": -7.5,
+"lz": 26,
+"title": "Mặt Trời Lông Chim",
+"verse": "Ba vầng lông về\nquanh mặt trời.\nĐáp đủ ba lời của chim,\ncửa núi xa sẽ mở."
+}
+],
+"c3": [
+{
+"n": "P1_AnNui",
+"x": 5.9,
+"y": 0,
+"z": 1.4,
+"lx": 1,
+"lz": -2,
+"title": "Cổng Thành Đá",
+"verse": "Trao ấn cho đất,\nđất hóa bậc thang.\nThấp trước, cao sau,\nnúi dìu chân lên."
+},
+{
+"n": "P2_CauDat",
+"x": -3.0,
+"y": 0,
+"z": 14.8,
+"lx": 0,
+"lz": 11,
+"title": "Mỏ Cột Núi",
+"verse": "Vực sâu chẳng\nđợi cầu gỗ.\nGọi ba lần, gọi cho\ntới ngang chân,\nđá sẽ dâng thành lối."
+},
+{
+"n": "P3_DangNui",
+"x": 5.4,
+"y": -2,
+"z": 37.4,
+"lx": 0.5,
+"lz": 34,
+"title": "Sân Dáng Núi",
+"verse": "Vách bắc giấu\nmột dáng núi.\nSoi cho thấy đỉnh,\nrồi nâng đất theo hình."
+},
+{
+"n": "P4_DaLan",
+"x": 3.5,
+"y": -2,
+"z": 56.0,
+"lx": 0,
+"lz": 52,
+"title": "Hành Lang Đá Lăn",
+"verse": "Nghe lòng núi ầm,\ngọi đất làm khiên.\nĐá vỡ rồi\nhãy hạ khiên mà bước."
+},
+{
+"n": "P5_RetDa",
+"x": -4.3,
+"y": -2,
+"z": 69.3,
+"lx": -1,
+"lz": 68.9,
+"title": "Điện Sơn Tinh",
+"verse": "Trăm chân chui\nra từ miệng đá.\nBịt lối nó lao tới,\nđầu cứng cũng hóa mềm."
+},
+{
+"n": "P5_VanhNui",
+"x": 4.9,
+"y": -2.8,
+"z": 91.2,
+"lx": 2,
+"lz": 88,
+"title": "Vành Núi",
+"verse": "Ba mảnh đá khép\nmột vành núi.\nĐáp lời thần Tản Viên,\nđường nước sẽ mở."
+}
+],
+"c4": [
+{
+"n": "P1_MucNuoc",
+"x": 2.8,
+"y": 0,
+"z": -5.6,
+"lx": -1.2,
+"lz": -4.4,
+"title": "Bến Ngầm",
+"verse": "Nước đầy thì bè nâng,\nnước cạn thì đáy lộ.\nNgọc trong tay,\nsông nghe lời."
+},
+{
+"n": "P2_CuaVan",
+"x": -6,
+"y": 0,
+"z": 13.2,
+"lx": -4.6,
+"lz": 10,
+"title": "Hồ Cửa Van",
+"verse": "Khi nước chạm đáy,\nbí mật sẽ lộ ra.\nKhi nước trở về,\nbè đưa tới tay\ngạt còn lại."
+},
+{
+"n": "P3_DenNgap",
+"x": -3.2,
+"y": 0,
+"z": 32.35,
+"lx": -3,
+"lz": 34.5,
+"title": "Đền Ngập",
+"verse": "Chìa nằm dưới đáy đền,\nnước chỉ nhường\nmột hơi thở.\nĐắp bậc trước,\nrồi hãy rút nước."
+},
+{
+"n": "P4_VoDa",
+"x": -5,
+"y": 0,
+"z": 54.6,
+"lx": -3,
+"lz": 53.9,
+"title": "Thác Ngược",
+"verse": "Áo đá che bóng đen.\nÁnh sen soi\ncho giáp nứt,\nrồi hãy vung dao."
+},
+{
+"n": "P5_ThuongLuong",
+"x": 3.4,
+"y": 0,
+"z": 68.2,
+"lx": 0,
+"lz": 66,
+"title": "Vực Thuồng Luồng",
+"verse": "Nước đầy, nó là vua.\nRút nước khỏi vực,\nthân dài sẽ mắc cạn."
+},
+{
+"n": "P5_VanhSong",
+"x": -4.7,
+"y": 0.6,
+"z": 99,
+"lx": -1,
+"lz": 98.2,
+"title": "Vành Sóng",
+"verse": "Ba giọt sóng về\nchung một vành.\nĐáp lời Thủy Tinh,\nhận xưa theo nước trôi."
+}
+]
+}

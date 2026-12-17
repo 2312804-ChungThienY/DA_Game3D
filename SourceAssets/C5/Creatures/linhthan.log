@@ -1,0 +1,30 @@
+[HI] SonTinh 198744
+[LO] SonTinh 3600
+[HI] ThuyTinh 239894
+[LO] ThuyTinh 3600
+[HI] TuongDa 177172
+[LO] TuongDa 1900
+01:07.671  render           | Saved: 'D:\Phat_trien_game_nang_cao\DA_Game3D_New\DA_Game3D\docs\qa\c5\blender\linhthan_sheet.png'
+[LAY] KimQuy.blend [('KimQuy_LOD1', 'MESH'), ('KimQuy_LOD0', 'MESH')]
+[JOIN] KimQuy 6500
+[DE] 148 2996
+[LAY] ChimLac_anim.blend [('Rim', 'LIGHT'), ('Rig_ChimLac', 'ARMATURE'), ('Key', 'LIGHT'), ('ChimLac_Feathers', 'MESH'), ('ChimLac_Body', 'MESH'), ('cam', 'CAMERA')]
+[JOIN] ChimLac 8690
+[LINH] SonTinh 3600 [-0.68 -0.33  0.03] [0.68 0.27 2.08] ['M_SonTinh']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/L_SonTinh.fbx'
+export finished in 0.0135 sec.
+[LINH] ThuyTinh 3600 [-0.6  -0.42 -0.  ] [0.59 0.41 2.06] ['M_ThuyTinh']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/L_ThuyTinh.fbx'
+export finished in 0.0133 sec.
+[LINH] TuongDa 1900 [-0.55 -0.5  -0.  ] [0.56 0.42 1.5 ] ['M_TuongDa']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/L_TuongDa.fbx'
+export finished in 0.0066 sec.
+[LINH] KimQuy 4200 [-1.17 -1.88 -0.  ] [1.17 1.51 1.61] ['M_KimQuy']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/L_KimQuy.fbx'
+export finished in 0.0207 sec.
+[LINH] ChimLac 4199 [-2.81 -1.69  0.68] [2.81 2.12 3.27] ['M_LongVu', 'M_ChimLac']
+FBX export starting... 'D:/Phat_trien_game_nang_cao/DA_Game3D_New/DA_Game3D/Assets/_Project/Art/Chapter05/Env/Models/L_ChimLac.fbx'
+export finished in 0.0195 sec.
+Info: Saved as "LinhThan.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+Blender quit

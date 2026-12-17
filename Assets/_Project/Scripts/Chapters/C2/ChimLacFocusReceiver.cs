@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Nhận chiếu đèn cho trùm Chim Lạc: chỉ khi đang đậu; đủ 1,5 s (mất chiếu quá 0,25 s thì về 0) thì báo choáng.
+// Nhận chiếu đèn cho trùm Chim Lạc: chỉ khi đang đậu hoặc còn lấy đà quạt gió; đủ 1,5 s (mất chiếu quá 0,25 s thì về 0) thì báo choáng.
 public class ChimLacFocusReceiver : MonoBehaviour, IEnemyLanternTarget
 {
     [SerializeField] private BossChimLac boss;
@@ -16,10 +16,13 @@ public class ChimLacFocusReceiver : MonoBehaviour, IEnemyLanternTarget
 
     public Transform AimPoint => aimPoint;
     public bool CanReceiveFocus => isActiveAndEnabled && aimPoint != null && boss != null && boss.IsActive &&
-        boss.State == BossChimLac.ChimState.Perched && playerMotor != null && playerMotor.IsHovering &&
-        WindColumn.PlayerInActiveColumn;
+        (boss.State == BossChimLac.ChimState.Perched || boss.State == BossChimLac.ChimState.Gust && !boss.GustIsActive) &&
+        boss.Foe != null && boss.Foe.Hovering && boss.Foe.OnWindColumn;
     public bool StunTriggered { get; private set; }
     public float Progress => progress;
+    // Số giây đang soi liền mạch, và tỉ lệ 0..1 tới ngưỡng rơi.
+    public float Seconds => Time.time - lastFocusTime > graceTime ? 0f : progress;
+    public float Ratio => Mathf.Clamp01(Seconds / requiredTime);
 
     private void Awake()
     {

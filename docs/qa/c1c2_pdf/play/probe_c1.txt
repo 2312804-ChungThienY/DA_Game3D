@@ -1,0 +1,12 @@
+OK  HacAnh_02 vồ 1: trúng ở F14.0 (PDF F13–18), mất 10 máu (10)
+OK  HacAnh_02 vồ 2: trúng ở F14.0 (PDF F13–18), mất 10 máu (10)
+OK  HacAnh_02 choáng, clip StunLoop
+OK  HacAnh_02 tan biến xong, không còn vật thừa
+OK  HoVe_dap: trúng ở F24.5 (PDF F25–32, 20), mất 20
+OK  HoVe_dap: không vẽ vòng/vệt báo trên nền
+OK  HoVe_dam: trúng ở F18.0 (PDF F19–24, 16), mất 16
+OK  HoVe_dam: không vẽ vòng/vệt báo trên nền
+OK  Hộ Vệ choáng, clip SG_Stunned
+OK  Hộ Vệ mất tối đa 60 máu mỗi lượt choáng (còn 120/180)
+OK  Hộ Vệ đổ và vỡ xong
+KẾT THÚC: ĐẠT

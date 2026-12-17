@@ -1,4 +1,3 @@
-using System.Text;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -26,7 +25,13 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
     [SerializeField] private Color selectedColor = new Color(0.55f, 0.42f, 0.12f, 0.95f);
 
     private InputReader input;
-    private int selected;
+    private int selected = -1;
+    private bool showQuest;
+    private int questPage;
+    private Button bagTab, questTab, prevPage, nextPage;
+    private TMP_Text pageLabel;
+    private Image potionIcon;
+    private readonly List<JourneyInventory.Entry> questItems = new List<JourneyInventory.Entry>();
     private float nextCraft,nextCraftRefresh,noticeUntil;
     private static readonly List<KeyValuePair<string,int>> PotionRecipe=new List<KeyValuePair<string,int>>{new KeyValuePair<string,int>(InventoryService.LaCam,1),new KeyValuePair<string,int>(InventoryService.LinhChi,1)};
 
@@ -54,27 +59,26 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
             slotButtons[i].onClick.AddListener(() => Select(index));
         }
         closeButton.onClick.AddListener(Close);
-        if(craftPotionButton)
-        {
-            craftPotionButton.onClick.AddListener(()=>TryCraftPotion());
-            var label=craftPotionButton.GetComponentInChildren<TMP_Text>();
-            if(label)label.text="Chế Túi sơ cứu";
-            var title=craftPotionButton.transform.parent.Find("Recipe_Title");
-            if(title&&title.TryGetComponent<TMP_Text>(out var titleText))titleText.text="CHẾ TÚI SƠ CỨU";
-        }
+        BuildReliefInventory();
         panel.SetActive(false);
     }
 
-    private void Start() => input = AppRoot.Instance != null ? AppRoot.Instance.Input : null;
+    private void Start()
+    {
+        input = AppRoot.Instance != null ? AppRoot.Instance.Input : null;
+        potionIcon.sprite = inventory.GetDefinition(InventoryService.ThuocMau)?.icon ?? craftResultIcon;
+    }
 
     private void OnEnable()
     {
         if (inventory != null) inventory.Changed += Refresh;
+        if (worldState != null) worldState.Changed += Refresh;
     }
 
     private void OnDisable()
     {
         if (inventory != null) inventory.Changed -= Refresh;
+        if (worldState != null) worldState.Changed -= Refresh;
     }
 
     private void Update()
@@ -114,20 +118,25 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
         var session=AppRoot.Instance?AppRoot.Instance.Session:null;
         var vitals=lantern?lantern.GetComponent<PlayerVitals>():null;
         if(!IsOpen||session==null||session.State!=GameSession.SessionState.InMenu||!vitals||vitals.IsDead||Time.unscaledTime<nextCraft)return false;
-        if(!inventory.TryCraft(PotionRecipe,InventoryService.ThuocMau,1,out string reason))
-        {if(craftingStatusText)craftingStatusText.text=reason;RefreshCrafting();return false;}
+        if(!inventory.TryCraft(PotionRecipe,InventoryService.ThuocMau,1,out _))
+        {RefreshCrafting();return false;}
         nextCraft=Time.unscaledTime+.25f;
         noticeUntil=Time.unscaledTime+2.5f;
-        if(craftingStatusText)craftingStatusText.text="Đã chế 1 Túi sơ cứu. Lưu tại điểm lửa để giữ tiến trình.";
+        if(craftingStatusText)craftingStatusText.text="Crafted 1 First Aid Kit.";
         SoundscapeRuntime.Play(SoundCue.Craft);RefreshCrafting();return true;
     }
     private void RefreshCrafting()
     {
         if(!craftPotionButton)return;
-        bool ready=inventory.CanCraft(PotionRecipe,InventoryService.ThuocMau,1,out string reason);
+        bool ready=inventory.CanCraft(PotionRecipe,InventoryService.ThuocMau,1,out _);
         craftPotionButton.interactable=IsOpen&&ready&&Time.unscaledTime>=nextCraft;
-        if(recipeText)recipeText.text=$"<b>1 Lá cẩm</b>  ({inventory.Count(InventoryService.LaCam)}/1)\n+ <b>1 Linh chi</b>  ({inventory.Count(InventoryService.LinhChi)}/1)\n\nTạo 1 Túi sơ cứu · hồi 35 máu bằng Q";
-        if(craftingStatusText&&!ready&&Time.unscaledTime>=noticeUntil)craftingStatusText.text=reason;
+        int perilla = inventory.Count(InventoryService.LaCam);
+        int lingzhi = inventory.Count(InventoryService.LinhChi);
+        if(recipeText)recipeText.text=$"<b>1 Purple Perilla</b> ({perilla}/1)\n+ <b>1 Lingzhi Mushroom</b> ({lingzhi}/1)\n\nPress Q to restore 35 HP.";
+        if (craftingStatusText && Time.unscaledTime >= noticeUntil)
+            craftingStatusText.text = ready ? "" :
+                perilla < 1 ? "Missing Purple Perilla." :
+                lingzhi < 1 ? "Missing Lingzhi Mushroom." : "No room for a First Aid Kit.";
     }
 
     private void Select(int index)
@@ -136,83 +145,122 @@ public class InventoryPanel : MonoBehaviour, IUiPauseOwner
         Refresh();
     }
 
+    private void BuildReliefInventory()
+    {
+        TMP_Text font = detailText;
+        var card = DongSonUi.Card(panel.transform, 860, 620, 42);
+        DongSonUi.Heading(card, font, "INVENTORY / CRAFTING", 252, 610);
+        slotIcons = new Image[InventoryService.SlotCount];
+        for (int i = 0; i < InventoryService.SlotCount; i++)
+        {
+            Button slot = slotButtons[i];
+            DongSonUi.Place((RectTransform)slot.transform, card, -349 + (i % 4) * 91, 139 - (i / 4) * 99, 84, 84);
+            DongSonUi.Paint(slot.image, "InventorySlot");
+            slot.transition = Selectable.Transition.None;
+            slotIcons[i] = DongSonUi.Image("Biểu tượng", slot.transform, "", 0, 9, 50, 50);
+            slotIcons[i].enabled = false;
+            slotIcons[i].preserveAspect = true;
+            DongSonUi.Place(slotTexts[i].rectTransform, slot.transform, 0, -27, 82, 28);
+            slotTexts[i].fontSize = 12;
+            slotTexts[i].fontSizeMin = 9;
+            slotTexts[i].fontSizeMax = 12;
+            slotTexts[i].enableAutoSizing = true;
+            slotTexts[i].overflowMode = TextOverflowModes.Ellipsis;
+            slotTexts[i].alignment = TextAlignmentOptions.Center;
+            slotTexts[i].color = DongSonUi.Ivory;
+        }
+        bagTab = DongSonUi.Button("Túi", card, font, "Items", -278, -167, 175, 42);
+        questTab = DongSonUi.Button("Nhiệm vụ", card, font, "Quest Items", -95, -167, 175, 42);
+        pageLabel = DongSonUi.Label("Trang", card, font, "", -186, -217, 214, 35, 19);
+        prevPage = DongSonUi.Button("Trang trước", card, font, "‹", -347, -217, 56, 39);
+        nextPage = DongSonUi.Button("Trang sau", card, font, "›", -30, -217, 56, 39);
+        bagTab.onClick.AddListener(() => SetPage(false, 0));
+        questTab.onClick.AddListener(() => SetPage(true, 0));
+        prevPage.onClick.AddListener(() => SetPage(true, questPage - 1));
+        nextPage.onClick.AddListener(() => SetPage(true, questPage + 1));
+        DongSonUi.Image("Khung chế tạo", card, "Frame", 190, 86, 378, 242);
+        DongSonUi.Label("Tiêu đề chế tạo", card, font, "CRAFT A FIRST AID KIT", 190, 172, 360, 34, 22);
+        recipeText = DongSonUi.Label("Công thức", card, font, "", 164, 107, 286, 92, 18, TextAlignmentOptions.TopLeft);
+        craftingStatusText = DongSonUi.Label("Trạng thái", card, font, "", 190, 30, 340, 47, 16);
+        craftPotionButton = DongSonUi.Button("Chế Túi sơ cứu", card, font, "Craft First Aid Kit", 190, -12, 273, 46);
+        craftPotionButton.onClick.AddListener(() => TryCraftPotion());
+        potionIcon = DongSonUi.Image("Túi sơ cứu", card, "Lotus", 315, 106, 59, 59);
+        potionIcon.preserveAspect = true;
+        selectedItemIcon = DongSonUi.Image("Vật phẩm đang chọn", card, "Lotus", 43, -105, 56, 56);
+        selectedItemIcon.preserveAspect = true;
+        DongSonUi.Place(detailText.rectTransform, card, 216, -124, 283, 138);
+        detailText.fontSize = 18;
+        detailText.enableAutoSizing = false;
+        detailText.alignment = TextAlignmentOptions.TopLeft;
+        detailText.color = DongSonUi.Ivory;
+        DongSonUi.Place((RectTransform)closeButton.transform, card, 0, -265, 200, 44);
+        var closeLabel = closeButton.GetComponentInChildren<TMP_Text>(true);
+        if (closeLabel != null) closeLabel.text = "Close";
+        DongSonUi.Skin(closeButton);
+        DongSonUi.HidePrevious(panel.transform, card);
+    }
+
+    private void SetPage(bool quest, int page)
+    {
+        showQuest = quest;
+        questPage = Mathf.Max(0, page);
+        selected = -1;
+        Refresh();
+    }
+
     private void Refresh()
     {
         if (!IsOpen) return;
-
+        questItems.Clear();
+        JourneyInventory.Fill(questItems, worldState, lantern.HasLantern);
+        int pages = Mathf.Max(1, Mathf.CeilToInt(questItems.Count / (float)InventoryService.SlotCount));
+        questPage = Mathf.Min(questPage, pages - 1);
+        int occupied = 0;
         for (int i = 0; i < InventoryService.SlotCount; i++)
         {
-            InventoryService.Slot slot = inventory.GetSlot(i);
-            ItemDefinition def = slot.IsEmpty ? null : inventory.GetDefinition(slot.itemId);
-            slotTexts[i].text = def == null ? "—" : $"{def.displayName}\nx{slot.quantity}";
-            if(slotIcons!=null&&i<slotIcons.Length&&slotIcons[i]){slotIcons[i].sprite=def?def.icon:null;slotIcons[i].enabled=def&&def.icon;}
-            slotButtons[i].image.color = i == selected ? selectedColor : normalColor;
+            var entry = EntryAt(i);
+            if (!entry.IsEmpty) occupied++;
+            slotTexts[i].text = entry.IsEmpty ? "" : $"{entry.Name} · {entry.Count}";
+            slotIcons[i].sprite = entry.Icon;
+            slotIcons[i].enabled = slotIcons[i].sprite != null;
+            slotButtons[i].image.color = i == selected && !entry.IsEmpty ? new Color(1f, .86f, .63f) : Color.white;
         }
-
-        InventoryService.Slot current = inventory.GetSlot(selected);
-        ItemDefinition currentDef = current.IsEmpty ? null : inventory.GetDefinition(current.itemId);
-        if (selectedItemIcon != null)
-        {
-            selectedItemIcon.sprite = currentDef != null && currentDef.icon != null ? currentDef.icon : craftResultIcon;
-            selectedItemIcon.enabled = selectedItemIcon.sprite != null;
-        }
-        detailText.text = currentDef == null
-            ? "Ô trống"
-            : $"<b>{currentDef.displayName}</b> x{current.quantity} (tối đa {currentDef.maxStack})\n{currentDef.description}";
-
-        bool chapter2=gameObject.scene.name==GameSession.SecondChapterScene;
-        if(chapter2&&currentDef!=null&&current.itemId==InventoryService.ThuocMau&&!craftPotionButton)
-            detailText.text=$"<b>{currentDef.displayName}</b> x{current.quantity} (tối đa {currentDef.maxStack})\nDùng Q khi đang chơi để hồi 35 máu. Chế từ 1 Lá cẩm và 1 Linh chi tại lửa trại đáy giếng.";
-
-        // Dùng "\n" thay AppendLine để TMP không nhận "\r" trên Windows.
-        StringBuilder key = new StringBuilder("<b>Trang bị</b>\n");
-        key.Append("Dao găm\n");
-        if (lantern.HasLantern) key.Append("Lồng Đèn Sen\n");
-        if(chapter2)
-        {
-            int fragments=0;foreach(string id in new[]{"c2_frag_1","c2_frag_2","c2_frag_3"})if(worldState.Has(StateSet.Fragments,id))fragments++;
-            key.Append("Phúc Kim Quy\n");
-            key.Append(worldState.Has(StateSet.Abilities,WorldIds.AbilityWind)?"Lông Chim Lạc: đã nhận\n":"Lông Chim Lạc: chưa nhận\n");
-            key.Append($"\n<b>Mặt Trời Lông Chim</b> {fragments}/3 mảnh\n");
-            key.Append(worldState.Has(StateSet.BossTools,"c2_tool_long_gio_lon")?"Lông Gió Lớn: đã nhận\n":"Lông Gió Lớn: chưa nhận\n");
-            if(worldState.Has(StateSet.Puzzles,"c2_relic_restored"))key.Append("Cổ vật đã phục dựng\n");
-            if(worldState.Has(StateSet.Puzzles,"c2_linhthan_done"))key.Append("Lời Chim Lạc: xem Nhật ký (J)\n");
-            keyItemsText.text=key.ToString();RefreshCrafting();return;
-        }
-        if(gameObject.scene.name==GameSession.ThirdChapterScene)
-        {
-            int rings=0;foreach(string id in new[]{"c3_frag_1","c3_frag_2","c3_frag_3"})if(worldState.Has(StateSet.Fragments,id))rings++;
-            key.Append("Phúc Kim Quy\nLông Chim Lạc\n");
-            key.Append(worldState.Has(StateSet.Abilities,WorldIds.AbilityEarth)?"Ấn Núi: đã nhận\n":"Ấn Núi: chưa nhận\n");
-            key.Append($"\n<b>Vành Núi</b> {rings}/3 mảnh\n");
-            key.Append(worldState.Has(StateSet.BossTools,WorldIds.ToolAnNuiLon)?"Ấn Núi Lớn: đã nhận\n":"Ấn Núi Lớn: chưa nhận\n");
-            if(worldState.Has(StateSet.Puzzles,WorldIds.RelicRestoredC3))key.Append("Cổ vật đã phục dựng\n");
-            if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC3))key.Append("Lời Sơn Tinh: xem Nhật ký (J)\n");
-            keyItemsText.text=key.ToString();RefreshCrafting();return;
-        }
-        if(gameObject.scene.name==GameSession.FourthChapterScene)
-        {
-            int rings=0;foreach(string id in new[]{"c4_frag_1","c4_frag_2","c4_frag_3"})if(worldState.Has(StateSet.Fragments,id))rings++;
-            key.Append("Phúc Kim Quy\nLông Chim Lạc\nẤn Núi\n");
-            key.Append(worldState.Has(StateSet.Abilities,WorldIds.AbilityWater)?"Ngọc Nước: đã nhận\n":"Ngọc Nước: chưa nhận\n");
-            if(worldState.Has(StateSet.Pickups,WorldIds.KeyDenNgap)&&!worldState.Has(StateSet.Puzzles,WorldIds.PuzzleDenNgap))key.Append("Chìa Đền Ngập\n");
-            key.Append($"\n<b>Vành Sóng</b> {rings}/3 mảnh\n");
-            key.Append(worldState.Has(StateSet.BossTools,WorldIds.ToolNgocTrieu)?"Ngọc Triều: đã nhận\n":"Ngọc Triều: chưa nhận\n");
-            if(worldState.Has(StateSet.Puzzles,WorldIds.RelicRestoredC4))key.Append("Cổ vật đã phục dựng\n");
-            if(worldState.Has(StateSet.Puzzles,WorldIds.LinhThanDoneC4))key.Append("Lời Thủy Tinh: xem Nhật ký (J)\n");
-            keyItemsText.text=key.ToString();RefreshCrafting();return;
-        }
-        key.Append($"\n<b>Mảnh Trống Đồng</b> {worldState.RelicCount}/3\n");
-        AppendFragment(key, WorldStateStore.DrumA, "Mặt Trống");
-        AppendFragment(key, WorldStateStore.DrumB, "Thân Trống");
-        AppendFragment(key, WorldStateStore.DrumC, "Chân Trống");
-        if (worldState.Has(StateSet.Puzzles, WorldIds.RelicRestoredC1)) key.Append("\n<b>Trống Đồng Kim Quy</b> (đã phục dựng)\n");
-        keyItemsText.text = key.ToString();
+        var current = EntryAt(selected);
+        selectedItemIcon.sprite = current.Icon;
+        selectedItemIcon.enabled = !current.IsEmpty && current.Icon != null;
+        detailText.text = current.IsEmpty ? "" :
+            $"<b>{current.Name}</b> ×{current.Count}\n{current.Description}";
+        pageLabel.text = showQuest ? $"Page {questPage + 1}/{pages}" : $"{InventoryService.SlotCount - occupied}/12 empty slots";
+        prevPage.gameObject.SetActive(showQuest && pages > 1);
+        nextPage.gameObject.SetActive(showQuest && pages > 1);
+        prevPage.interactable = questPage > 0;
+        nextPage.interactable = questPage + 1 < pages;
+        bagTab.interactable = showQuest;
+        questTab.interactable = !showQuest;
         RefreshCrafting();
     }
 
-    private void AppendFragment(StringBuilder text, string id, string label)
+    private JourneyInventory.Entry EntryAt(int index)
     {
-        text.Append(worldState.HasRelic(id) ? $"{label}: đã có\n" : $"{label}: chưa có\n");
+        if (index < 0) return default;
+        if (showQuest)
+        {
+            int slot = questPage * InventoryService.SlotCount + index;
+            return slot < questItems.Count ? questItems[slot] : default;
+        }
+        var item = inventory.GetSlot(index);
+        ItemDefinition definition = item.IsEmpty ? null : inventory.GetDefinition(item.itemId);
+        if (definition == null) return default;
+        switch (item.itemId)
+        {
+            case InventoryService.LaCam:
+                return new JourneyInventory.Entry("Purple Perilla", "Combine with a Lingzhi Mushroom to craft a First Aid Kit.", item.quantity, definition.icon);
+            case InventoryService.LinhChi:
+                return new JourneyInventory.Entry("Lingzhi Mushroom", "Combine with Purple Perilla to craft a First Aid Kit.", item.quantity, definition.icon);
+            case InventoryService.ThuocMau:
+                return new JourneyInventory.Entry("First Aid Kit", "Press Q to use one kit and restore 35 HP.", item.quantity, definition.icon);
+            default:
+                return new JourneyInventory.Entry(definition.displayName, definition.description, item.quantity, definition.icon);
+        }
     }
 }

@@ -27,6 +27,8 @@ public class EarthTile : MonoBehaviour, IInteractable, IInteractRange
     [SerializeField] private string requiredAbility = WorldIds.AbilityEarth;
     [SerializeField] private string requiredBossToolForRemote = WorldIds.ToolAnNuiLon;
     [SerializeField] private string lockedByPuzzleId;
+    [Tooltip("Ô đấu trường: trùm này đã chết thì ô từ xa nghỉ.")]
+    [SerializeField] private string arenaBossId = WorldIds.BossRetDa;
 
     [Header("Tùy chọn")]
     [SerializeField] private NavMeshObstacle navObstacle;
@@ -186,7 +188,7 @@ public class EarthTile : MonoBehaviour, IInteractable, IInteractRange
         if (aimProxy == null) return;
         float room = levelHeights[WorldIds.MaxTileLevel] - levelHeights[Level];
         bool show = motion == null && room > 0.1f && !IsLocked && HasAbility &&
-                    (!remote || HasRemoteTool && !worldState.Has(StateSet.Bosses, WorldIds.BossRetDa));
+                    (!remote || HasRemoteTool && !worldState.Has(StateSet.Bosses, arenaBossId));
         proxyWanted = show;
         aimProxy.enabled = show && !PlayerInFootprint();
         if (!show) return;

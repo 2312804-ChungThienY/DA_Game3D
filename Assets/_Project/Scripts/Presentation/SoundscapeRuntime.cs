@@ -173,7 +173,8 @@ public sealed class SoundscapeRuntime : MonoBehaviour
             (session.State != GameSession.SessionState.Dead && world &&
              (SceneManager.GetActiveScene().name == GameSession.SecondChapterScene && world.HasSolvedPuzzle("c2_linhthan_done") ||
               SceneManager.GetActiveScene().name == GameSession.ThirdChapterScene && world.HasSolvedPuzzle(WorldIds.LinhThanDoneC3) ||
-              SceneManager.GetActiveScene().name == GameSession.FourthChapterScene && world.HasSolvedPuzzle(WorldIds.LinhThanDoneC4)));
+              SceneManager.GetActiveScene().name == GameSession.FourthChapterScene && world.HasSolvedPuzzle(WorldIds.LinhThanDoneC4) ||
+              SceneManager.GetActiveScene().name == GameSession.FifthChapterScene && world.Has(StateSet.Bosses, WorldIds.BossHacSuong)));
         var next = !player ? Palette.menuMusic :
             ending && Palette.endingMusic ? Palette.endingMusic :
             combat && session.State != GameSession.SessionState.Dead ? Palette.battleMusic : Palette.explorationMusic;

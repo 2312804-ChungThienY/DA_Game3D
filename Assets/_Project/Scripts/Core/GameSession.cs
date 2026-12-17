@@ -17,10 +17,12 @@ public class GameSession : MonoBehaviour
 
     public const string ThirdChapterScene = "04_ThanhDaSonTinh";
     public const string FourthChapterScene = "05_SongNgamThuyTinh";
+    public const string FifthChapterScene = "06_TrucLinhMach";
 
     private AppRoot root;
     private PlayerVitals vitals;
     private bool restoreSaveOnLoad;
+    private bool showNewGameGuide;
     private SaveData pendingTransfer;
     private Coroutine slowMotion;
     private readonly List<IUiPauseOwner> uiOwners = new List<IUiPauseOwner>();
@@ -71,6 +73,7 @@ public class GameSession : MonoBehaviour
     public void NewGame()
     {
         SaveService.DeleteSaveFiles();
+        showNewGameGuide = true;
         LoadScene(FirstChapterScene, false);
     }
 
@@ -85,7 +88,14 @@ public class GameSession : MonoBehaviour
     {
         // Tải lại toàn bộ scene của bản lưu rồi áp bản lưu: không trộn trạng thái phiên cũ.
         if (SaveService.TryReadSaved(out SaveData data) && CanLoadScene(data.sceneName))
+        {
+            if (State == SessionState.Dead)
+            {
+                SaveService save = FindAnyObjectByType<SaveService>();
+                if (save == null || !save.ResetCampfiresForRespawn(data)) return;
+            }
             LoadScene(data.sceneName, true);
+        }
         else
             LoadScene(SceneManager.GetActiveScene().name, false);
     }
@@ -273,6 +283,7 @@ public class GameSession : MonoBehaviour
             string scene = SceneManager.GetActiveScene().name;
             if (scene == ThirdChapterScene) save.ApplySnapshot(PlaytestBot.Chapter3Data());
             else if (scene == FourthChapterScene) save.ApplySnapshot(PlaytestBot.Chapter4Data());
+            else if (scene == FifthChapterScene) save.ApplySnapshot(PlaytestBot.Chapter5Data());
         }
 #endif
 
@@ -280,6 +291,12 @@ public class GameSession : MonoBehaviour
         root.Input.SetGameplayEnabled(true);
         SetCursorLocked(true);
         SetState(SessionState.Playing);
+        if (showNewGameGuide)
+        {
+            showNewGameGuide = false;
+            if (SceneManager.GetActiveScene().name == FirstChapterScene)
+                JourneyGuidance.ShowNewGame(root.Input);
+        }
     }
 
     private void OnPlayerDied()

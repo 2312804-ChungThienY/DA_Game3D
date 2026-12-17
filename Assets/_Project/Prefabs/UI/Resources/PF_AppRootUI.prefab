@@ -3401,7 +3401,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "X\xC1C NH\u1EACN"
+  m_text: CONFIRM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
   m_sharedMaterial: {fileID: -530264499997995731, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
@@ -5376,7 +5376,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Quay l\u1EA1i"
+  m_text: Cancel
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
   m_sharedMaterial: {fileID: -530264499997995731, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
@@ -8969,7 +8969,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0110\u1ED3ng \xFD"
+  m_text: Confirm
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}
   m_sharedMaterial: {fileID: -530264499997995731, guid: bb1992e1a266a22428a8e66c3b0b6613, type: 2}

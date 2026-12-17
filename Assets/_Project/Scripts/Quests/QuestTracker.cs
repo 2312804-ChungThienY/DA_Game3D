@@ -49,7 +49,7 @@ public class QuestTracker : MonoBehaviour
         }
         else if (!worldState.Has(StateSet.Bosses, WorldIds.GuardianBoss))
         {
-            objective = "Đánh bại Hộ vệ Đá.\nTránh vùng đỏ, chiếu đèn để làm yếu.";
+            objective = "Đánh bại Hộ vệ Đá.\nNé khi nó vung tay, chiếu đèn để làm yếu.";
         }
         else if (!worldState.Has(StateSet.Puzzles, WorldIds.RelicRestoredC1))
         {

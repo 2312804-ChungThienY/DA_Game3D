@@ -12,13 +12,13 @@ public class CheckpointAltar : MonoBehaviour, IInteractable, ICheckpoint
     [SerializeField] private WorldStateStore worldState;
     [Tooltip("Chỉ dùng được khi trùm này đã bị đánh bại (để trống nếu không cần).")]
     [SerializeField] private string requiredBossId;
-    [SerializeField] private CraftingPanel craftingPanel;
+    [SerializeField, HideInInspector] private CraftingPanel craftingPanel;
 
     public string CheckpointId => checkpointId;
     public Transform SpawnPoint => spawnPoint;
-    public string Prompt => craftingPanel != null
-        ? $"Lưu tiến trình và chế thuốc tại {displayName}"
-        : $"Lưu tiến trình tại {displayName}";
+    private bool IsCampfire => displayName.StartsWith("lửa trại", System.StringComparison.OrdinalIgnoreCase);
+    public string Prompt => IsCampfire && saveService.HasUsedCampfire(checkpointId)
+        ? "Bạn đã sử dụng lửa trại này" : $"Lưu tiến trình tại {displayName}";
 
     private void Awake()
     {
@@ -40,11 +40,17 @@ public class CheckpointAltar : MonoBehaviour, IInteractable, ICheckpoint
     {
         if (!CanInteract(interactor)) return;
 
-        bool saved = saveService.SaveAt(checkpointId);
-        if (saved) SoundscapeRuntime.Play(SoundCue.Checkpoint);
-        if (saved && craftingPanel != null) craftingPanel.Open(this);
+        if (IsCampfire && saveService.HasUsedCampfire(checkpointId))
+        {
+            AppRoot.Instance?.UI?.ShowToast("Bạn đã sử dụng lửa trại này");
+            return;
+        }
+
+        if (!(IsCampfire ? saveService.SaveAtCampfire(checkpointId) : saveService.SaveAt(checkpointId))) return;
+        SoundscapeRuntime.Play(SoundCue.Checkpoint);
+        if (IsCampfire) JourneyGuidance.ShowCampfire(interactor);
     }
 
-    // Mỗi lần chế thành công tại trại thì lưu lại trạng thái an toàn.
+    // Dành cho các bảng chế tạo thử nghiệm ngoài tuyến chơi chính.
     public bool SaveAfterCraft() => saveService.SaveAt(checkpointId);
 }
