@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Chiếu Focus liên tục đủ thời gian thì địch bị làm yếu (nhận thêm sát thương). Hiệu ứng tạm, không lưu.
-public class EnemyLanternReceiver : MonoBehaviour, IEnemyLanternTarget
+public class EnemyLanternReceiver : MonoBehaviour, IEnemyLanternTarget, ILanternStunned
 {
     [SerializeField] private EnemyDefinition definition;
     [SerializeField] private Transform aimPoint;
@@ -13,6 +13,9 @@ public class EnemyLanternReceiver : MonoBehaviour, IEnemyLanternTarget
     [SerializeField,Min(.1f)] private float stunDuration=4f;
     [SerializeField,Min(.1f)] private float stunRecoveryImmunity=3f;
 
+    [Header("Choáng ngắn khi đèn vừa chạm")]
+    [SerializeField] private LanternFlinch flinch = new LanternFlinch();
+
     private EnemyHealth health;
     private float focusProgress;
     private float lastFocusTime = float.NegativeInfinity;
@@ -23,8 +26,10 @@ public class EnemyLanternReceiver : MonoBehaviour, IEnemyLanternTarget
     public Transform AimPoint => aimPoint;
     public bool CanReceiveFocus => isActiveAndEnabled && aimPoint != null && (health == null || !health.IsDead);
     public bool IsWeakened => Time.time < weakenedUntil;
-    public bool IsStunned=>enableStun&&(health==null||!health.IsDead)&&Time.time<stunnedUntil;
-    public float StunRemaining=>IsStunned?stunnedUntil-Time.time:0;
+    private bool LongStunned=>enableStun&&Time.time<stunnedUntil;
+    public bool IsStunned=>(health==null||!health.IsDead)&&(LongStunned||flinch.Active);
+    public float StunRemaining=>IsStunned?Mathf.Max(stunnedUntil-Time.time,flinch.Remaining):0;
+    public LanternFlinch Flinch=>flinch;
     public float StunImmunityRemaining=>Mathf.Max(0,nextStunAllowed-Time.time);
     public float DamageMultiplier => IsWeakened && definition != null ? definition.weakenMultiplier : 1f;
 
@@ -45,16 +50,17 @@ public class EnemyLanternReceiver : MonoBehaviour, IEnemyLanternTarget
         if (Time.time - lastFocusTime > graceTime){focusProgress=0;stunCharge=0;canStunOnThisHold=true;}
         lastFocusTime = Time.time;
         focusProgress += deltaTime;
+        if(!LongStunned)flinch.Touch(this);
 
         // Chiếu tiếp chỉ làm mới thời hạn, không cộng dồn.
         if (focusProgress >= definition.weakenFocusTime)
             weakenedUntil = Time.time + definition.weakenDuration;
         if(enableStun)
         {
-            if(IsStunned||Time.time<nextStunAllowed)stunCharge=0;
+            if(LongStunned||Time.time<nextStunAllowed)stunCharge=0;
             else stunCharge+=deltaTime;
             if(canStunOnThisHold&&stunCharge>=definition.weakenFocusTime&&Time.time>=nextStunAllowed)
-            {stunnedUntil=Time.time+stunDuration;nextStunAllowed=stunnedUntil+stunRecoveryImmunity;canStunOnThisHold=false;stunCharge=0;}
+            {stunnedUntil=Time.time+stunDuration;nextStunAllowed=stunnedUntil+stunRecoveryImmunity;canStunOnThisHold=false;stunCharge=0;flinch.HoldOff(stunnedUntil);}
         }
     }
 

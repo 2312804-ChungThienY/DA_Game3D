@@ -1,5 +1,9 @@
 # Trạng thái thực tế — Sơn Đoòng
 
+## C3/C4 → C5 merge test
+
+Bản thử nghiệm được tạo từ C5 checkpoint `816950a108df6854d2d6ccc8c873f2ea9a83eb3e` và đang tích hợp source C3/C4 `8240e91b565f7f84a6f14a903a6f4fd6771115df`. Trạng thái này chưa phải kết quả nghiệm thu C5; compile/test Unity chỉ được công nhận sau khi merge-test hoàn tất và chạy trên worktree thử nghiệm.
+
 ## C5 Art Batch 15 — P2 Architectural Finishing, 09/12/2026
 
 **PARTIAL — asset P2 đã tích hợp, nhưng chất lượng runtime còn lộ blockout.** Platform FBX có 2 LOD; bell arch dùng 2 mesh dẫn xuất; hai material dùng lại texture 1K B13; staging Mountain/Turtle visual-only. 13 cặp Editor và Windows cho thấy bề mặt rõ hơn nhưng trung tâm còn bị che. Unity MCP đã hồi phục; ba QA helper đã xóa qua AssetDatabase. Compile sau cleanup có 0 Console error, Editor scan có 0 missing script/reference. [Worklog](C5_ART_B15_P2_ARCHITECTURE_WORKLOG_2026-12-09.md), [gallery](reports/C5_Art_2026-12-09_B15/P2_B15_ReviewGallery.md).

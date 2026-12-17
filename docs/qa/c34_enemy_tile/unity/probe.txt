@@ -1,0 +1,44 @@
+LỖI Tile_P1_1 mức 1: cao 0.00 m, khối che hết chân
+LỖI Tile_P1_1 mức 2: cao 0.00 m, khối che hết chân
+OK  Tile_P1_1 về mức 0
+LỖI Tile_P4_W1 mức 1: cao 0.00 m, khối che hết chân
+LỖI Tile_P4_W1 mức 2: cao 0.00 m, khối che hết chân
+OK  Tile_P4_W1 về mức 0
+LỖI Tile_P4_L1 mức 1: cao 0.00 m, khối che hết chân
+LỖI Tile_P4_L1 mức 2: cao 0.00 m, khối che hết chân
+OK  Tile_P4_L1 về mức 0
+OK  HoVeDaNho_C3_1 chạy clip Move khi agent di chuyển
+OK  HoVeDaNho_C3_1 đòn 1: vùng đánh mở 1.01s (báo đòn 1.00s), đóng 1.10s
+OK  HoVeDaNho_C3_1 đòn 1: trúng 1 lần
+OK  HoVeDaNho_C3_1 hết đòn thì vùng đánh đóng
+OK  HoVeDaNho_C3_1 đòn 2: vùng đánh mở 1.01s (báo đòn 1.00s), đóng 1.09s
+OK  HoVeDaNho_C3_1 đòn 2: trúng 1 lần
+OK  HoVeDaNho_C3_1 hết đòn thì vùng đánh đóng
+OK  HoVeDaNho_C3_1 đòn 3: vùng đánh mở 1.00s (báo đòn 1.00s), đóng 1.09s
+OK  HoVeDaNho_C3_1 đòn 3: trúng 1 lần
+OK  HoVeDaNho_C3_1 hết đòn thì vùng đánh đóng
+OK  HoVeDaNho_C3_1 choáng thì ngắt đòn, vùng đánh đóng
+OK  HoVeDaNho_C3_1 nhận ×1,5 khi bị soi
+OK  HoVeDaNho_C3_1 choáng 4.0s
+OK  HoVeDaNho_C3_1 chết sau 4 nhát 20
+OK  HoVeDaNho_C3_1 chết thì vùng đánh đóng
+OK  HoVeDaNho_C3_1 được dọn sau khi chết
+OK  HoVeDaNho_C3_1 mảnh vỡ tự dọn
+OK  HacAnh_C3_1 chạy clip Move khi agent di chuyển
+OK  HacAnh_C3_1 đòn 1: vùng đánh mở 0.40s (báo đòn 0.40s), đóng 0.49s
+OK  HacAnh_C3_1 đòn 1: trúng 1 lần
+OK  HacAnh_C3_1 hết đòn thì vùng đánh đóng
+OK  HacAnh_C3_1 đòn 2: vùng đánh mở 0.40s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnh_C3_1 đòn 2: trúng 1 lần
+OK  HacAnh_C3_1 hết đòn thì vùng đánh đóng
+OK  HacAnh_C3_1 đòn 3: vùng đánh mở 0.41s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnh_C3_1 đòn 3: trúng 1 lần
+OK  HacAnh_C3_1 hết đòn thì vùng đánh đóng
+OK  HacAnh_C3_1 choáng thì ngắt đòn, vùng đánh đóng
+OK  HacAnh_C3_1 nhận ×1,5 khi bị soi
+OK  HacAnh_C3_1 choáng 3.0s
+OK  HacAnh_C3_1 chết sau 2 nhát 20
+OK  HacAnh_C3_1 chết thì vùng đánh đóng
+OK  HacAnh_C3_1 được dọn sau khi chết
+OK  HacAnh_C3_1 mảnh vỡ tự dọn
+KẾT THÚC: 6 LỖI

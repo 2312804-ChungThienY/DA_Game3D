@@ -1,0 +1,449 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+// Trùm Thuồng Luồng (spec C4 mục 3): lặn → trồi ở một trong ba điểm → quất đuôi theo làn đã chốt.
+// Đền giữa vực rút nước thì thuồng luồng mắc cạn trên đáy: chỉ khi đó đầu mới nhận sát thương, tới khi nước dâng lại.
+// Thân uốn theo cung tròn quanh đảo đền, đặt lại mỗi frame; gốc của trùm luôn nằm ở đầu.
+public class BossThuongLuong : BossBase
+{
+    public enum LuongState { Waiting, Submerged, SurfaceTelegraph, TailSlam, Stranded, Dead }
+
+    [Header("Đấu trường")]
+    [SerializeField] private WaterShrine shrine;
+    [SerializeField] private Transform arenaCenter;
+    [Tooltip("Vòng sóng báo điểm trồi, cùng thứ tự với các góc.")]
+    [SerializeField] private ParticleSystem[] ripples;
+    [SerializeField] private float[] headAngles = { 55f, 215f, -42f };
+    [SerializeField] private float[] arcRadii = { 4.5f, 4.95f, 4.5f };
+    [Tooltip("+1: thân kéo dài theo chiều góc tăng; -1: góc giảm.")]
+    [SerializeField] private float[] arcDirections = { -1f, -1f, 1f };
+    [SerializeField] private float bedY = -3f;
+    [SerializeField] private float wallRadius = 10.1f;
+
+    [Header("Thân")]
+    [SerializeField] private Transform head;
+    [SerializeField] private Transform[] segments;
+    [SerializeField] private float[] segmentLengths;
+    [SerializeField] private Transform tailFin;
+    [SerializeField] private Collider[] headColliders;
+    [SerializeField] private ThuongLuongFocusReceiver focus;
+
+    [Header("Đuôi quất")]
+    [SerializeField] private Transform[] whip;
+    [SerializeField] private float whipLink = 0.66f;
+    [SerializeField] private Transform whipFin;
+    [Tooltip("Hai vạch gãy khúc dọc làn quất, dài 10 m theo trục Z.")]
+    [SerializeField] private Transform laneMarks;
+    [SerializeField] private ParticleSystem slamSplash;
+
+    [Header("Nhịp")]
+    [SerializeField] private float submergedTime = 1.5f;
+    [SerializeField] private float telegraphTime = 1f;
+    [SerializeField] private float enragedTelegraphTime = 0.8f;
+    [SerializeField] private float secondTelegraphTime = 0.65f;
+    [SerializeField] private float lockTime = 0.35f;
+    [SerializeField] private float enrageHealth = 120f;
+    [SerializeField] private float strandedDamageCap = 80f;
+    [SerializeField] private float healDelay = 8f;
+    [SerializeField] private float healPerSecond = 2f;
+
+    [Header("Đòn quất")]
+    [SerializeField] private float slamDamage = 22f;
+    [SerializeField] private float slamLength = 10f;
+    [SerializeField] private float slamWidth = 1.5f;
+    [SerializeField] private float slamActive = 0.3f;
+    [SerializeField] private LayerMask playerMask = 1 << 6;
+
+    private readonly Collider[] hits = new Collider[4];
+    private int point = -1, slamCount;
+    private bool drained, ready, healing;
+    private float emerge, strand, whipRaise, whipSlam, laneLength, lastHitTime, lastHealth;
+    private Vector3 laneOrigin, laneDirection = Vector3.forward;
+
+    public LuongState State { get; private set; } = LuongState.Waiting;
+    public bool Enraged => health != null && health.Current <= enrageHealth;
+    public float Health => health != null ? health.Current : 0f;
+    public float MaxHealth => health != null ? health.Max : 1f;
+    public bool IsWeakened { get; private set; }
+    public bool IsVulnerable => State == LuongState.Stranded && !Invulnerable;
+    public Vector3 HeadPosition => head.position;
+    public Vector3 LaneOrigin => laneOrigin;
+    public Vector3 LaneDirection => laneDirection;
+    public bool IsHealing => healing;
+    public int SlamCount => slamCount;
+    public event Action<LuongState> StateChanged;
+    public event Action HealingStarted;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        int n = headAngles.Length;
+        ready = shrine != null && arenaCenter != null && n >= 2 && arcRadii.Length == n && arcDirections.Length == n && ripples?.Length == n &&
+                head != null && segments != null && segmentLengths?.Length == segments.Length && tailFin != null && headColliders?.Length > 0 &&
+                focus != null && whip?.Length > 0 && whipFin != null && laneMarks != null && slamSplash != null;
+        if (!ready)
+        {
+            Debug.LogError($"{name}: BossThuongLuong thiếu tham chiếu đấu trường hoặc thân.", this);
+            enabled = false;
+            return;
+        }
+        HideBody();
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (!ready) return;
+        shrine.Drained += OnDrained;
+        shrine.Refilling += OnRefilling;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        if (!ready) return;
+        shrine.Drained -= OnDrained;
+        shrine.Refilling -= OnRefilling;
+        if (laneMarks != null) laneMarks.gameObject.SetActive(false);
+    }
+
+    private void OnDrained() { if (IsActive) drained = true; }
+    private void OnRefilling() => drained = false;
+
+    private void Update()
+    {
+        if (!IsActive || !CanAct) return;
+        if (health.Current < lastHealth) { lastHitTime = Time.time; healing = false; }
+        lastHealth = health.Current;
+        if (State == LuongState.Stranded || Time.time - lastHitTime < healDelay || health.Current >= health.Max) { healing = false; return; }
+        if (!healing) { healing = true; HealingStarted?.Invoke(); }
+        health.Heal(healPerSecond * Time.deltaTime);
+        lastHealth = health.Current;
+    }
+
+    protected override IEnumerator RunAI()
+    {
+        Invulnerable = true;
+        lastHitTime = Time.time;
+        lastHealth = health.Current;
+        while (true)
+        {
+            if (drained) yield return Stranded();
+            yield return Submerge();
+            if (drained) continue;
+            yield return Slam(Enraged ? enragedTelegraphTime : telegraphTime, true);
+            if (!drained && Enraged) yield return Slam(secondTelegraphTime, false);
+            if (!drained) yield return RetractWhip();
+        }
+    }
+
+    // Chạy theo thời gian game; dừng giữa chừng nếu nước rút.
+    private IEnumerator Over(float seconds, Action<float> step)
+    {
+        for (float t = 0f; t < seconds && !drained;)
+        {
+            if (CanAct) t += Time.deltaTime;
+            step(Mathf.Clamp01(t / seconds));
+            yield return null;
+        }
+    }
+
+    private IEnumerator Submerge()
+    {
+        Enter(LuongState.Submerged);
+        float from = emerge;
+        yield return Over(0.5f, k => { emerge = Mathf.Lerp(from, 0f, k); LayBody(); });
+        if (drained) yield break;
+        point = NextPoint();
+        LayBody();
+        yield return Over(submergedTime - 0.5f, k => { });
+    }
+
+    // Không trồi lại ở điểm vừa dùng; ưu tiên điểm mà đuôi với tới An, để đứng xa không phải là chỗ an toàn.
+    private int NextPoint()
+    {
+        int best = -1, count = 0;
+        for (int pass = 0; pass < 2 && best < 0; pass++)
+            for (int i = 0; i < headAngles.Length; i++)
+            {
+                if (i == point) continue;
+                float a = headAngles[i] * Mathf.Deg2Rad;
+                Vector3 d = arenaCenter.position + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * arcRadii[i] - PlayerPosition;
+                d.y = 0f;
+                if (pass == 0 && d.magnitude > slamLength - 0.5f) continue;
+                if (UnityEngine.Random.Range(0, ++count) == 0) best = i;
+            }
+        return best;
+    }
+
+    private IEnumerator Slam(float telegraph, bool rising)
+    {
+        Enter(LuongState.SurfaceTelegraph);
+        if (rising)
+        {
+            ripples[point].Play();
+            SoundscapeRuntime.Play(SoundCue.Dive, PointOnArc(0f), 0.9f, 0.55f);
+            CameraRumble.Shake(0.4f, telegraph);
+        }
+        laneMarks.gameObject.SetActive(true);
+        float raiseFrom = whipRaise, slamFrom = whipSlam, elapsed = 0f;
+        AimLane();
+        yield return Over(telegraph, k =>
+        {
+            elapsed = k * telegraph;
+            if (telegraph - elapsed > lockTime) AimLane();
+            if (rising) emerge = Mathf.SmoothStep(0f, 1f, k * 1.6f);
+            whipRaise = Mathf.Lerp(raiseFrom, 1f, Mathf.SmoothStep(0f, 1f, k * 1.3f));
+            whipSlam = Mathf.Lerp(slamFrom, 0f, Mathf.SmoothStep(0f, 1f, k * 1.6f));
+            LayBody();
+            LayWhip();
+        });
+        if (drained) yield break;
+
+        Enter(LuongState.TailSlam);
+        yield return Over(0.12f, k => { whipSlam = k * k; LayWhip(); });
+        if (drained) yield break;
+        SoundscapeRuntime.Play(SoundCue.Slam, laneOrigin + laneDirection * (laneLength * 0.5f), 1f, 0.75f);
+        CameraRumble.Shake(0.9f, 0.35f);
+        slamSplash.transform.SetPositionAndRotation(laneOrigin + laneDirection * (laneLength * 0.5f), Quaternion.LookRotation(laneDirection));
+        slamSplash.Play();
+        string attackId = "tl_slam_" + ++slamCount;
+        bool hit = false;
+        yield return Over(slamActive, k => { if (!hit) hit = TryHit(attackId); });
+        laneMarks.gameObject.SetActive(false);
+    }
+
+    private IEnumerator RetractWhip()
+    {
+        ripples[point].Stop();
+        yield return Over(0.6f, k =>
+        {
+            whipSlam = Mathf.Lerp(1f, 0f, k * 1.5f);
+            whipRaise = 1f - Mathf.SmoothStep(0f, 1f, k);
+            LayWhip();
+        });
+    }
+
+    private IEnumerator Stranded()
+    {
+        if (point < 0) point = 0;
+        Enter(LuongState.Stranded);
+        laneMarks.gameObject.SetActive(false);
+        ripples[point].Stop();
+        float emergeFrom = emerge, raiseFrom = whipRaise;
+        SoundscapeRuntime.Play(SoundCue.Stunned, PointOnArc(0f), 0.9f, 0.8f);
+        // Nước rút trong khoảng 1 giây: thân rơi nằm dài trên đáy hồ rồi đầu mới đánh được.
+        for (float t = 0f; t < 1f && drained; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t);
+            emerge = Mathf.Lerp(emergeFrom, 1f, k);
+            strand = k;
+            whipRaise = Mathf.Lerp(raiseFrom, 0f, k * 1.5f);
+            LayBody();
+            LayWhip();
+            yield return null;
+        }
+        emerge = strand = 1f;
+        whipRaise = whipSlam = 0f;
+        LayWhip();
+        IsWeakened = false;
+        StunDamageMultiplier = 1f;
+        focus.ResetProgress();
+        // Cửa sổ kết thúc bằng sự kiện nước dâng; 60 giây chỉ là chặn trên cho trần sát thương.
+        BeginStunWindow(60f, strandedDamageCap);
+        Invulnerable = false;
+        SetHeadColliders(true);
+        while (drained) { LayBody(); yield return null; }
+        EndStranded();
+        for (float t = 0f; t < 0.8f; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / 0.8f);
+            strand = 1f - k;
+            emerge = 1f - k;
+            LayBody();
+            yield return null;
+        }
+        strand = emerge = 0f;
+        LayBody();
+    }
+
+    private void EndStranded()
+    {
+        Invulnerable = true;
+        IsWeakened = false;
+        StunDamageMultiplier = 1f;
+        BeginStunWindow(0f, 0f);
+        SetHeadColliders(false);
+    }
+
+    // Chiếu Focus vào đầu đủ 1 giây khi mắc cạn: ×1,5 tới hết lượt, vẫn chịu trần sát thương.
+    public void Weaken()
+    {
+        if (!IsVulnerable || IsWeakened) return;
+        IsWeakened = true;
+        StunDamageMultiplier = 1.5f;
+        SoundscapeRuntime.Play(SoundCue.Focus, head.position);
+    }
+
+    // ------------------------------------------------------------ làn quất
+    private void AimLane()
+    {
+        Vector3 water = PointOnArc(0f);
+        water.y = arenaCenter.position.y;
+        Vector3 an = PlayerPosition;
+        an.y = water.y;
+        // Đuôi trồi cạnh đầu, lệch về phía An để làn quất không xuyên qua cổ.
+        Vector3 toAn = an - water;
+        Vector3 side = Vector3.Cross(Vector3.up, toAn.sqrMagnitude > 0.01f ? toAn.normalized : Vector3.forward);
+        Vector3 inward = arenaCenter.position - water;
+        inward.y = 0f;
+        if (Vector3.Dot(side, inward) < 0f) side = -side;
+        laneOrigin = water + side * 1.6f;
+        Vector3 d = an - laneOrigin;
+        if (d.sqrMagnitude > 0.04f) laneDirection = d.normalized;
+        laneLength = Mathf.Min(slamLength, DistanceToWall(laneOrigin, laneDirection));
+        laneMarks.SetPositionAndRotation(laneOrigin, Quaternion.LookRotation(laneDirection));
+        laneMarks.localScale = new Vector3(1f, 1f, laneLength / 10f);
+    }
+
+    private float DistanceToWall(Vector3 from, Vector3 direction)
+    {
+        Vector3 o = from - arenaCenter.position;
+        o.y = 0f;
+        float b = Vector3.Dot(o, direction), c = o.sqrMagnitude - wallRadius * wallRadius;
+        return Mathf.Max(1f, -b + Mathf.Sqrt(Mathf.Max(0f, b * b - c)));
+    }
+
+    private bool TryHit(string attackId)
+    {
+        Vector3 center = laneOrigin + laneDirection * (laneLength * 0.5f) + Vector3.down * 0.4f;
+        int count = Physics.OverlapBoxNonAlloc(center, new Vector3(slamWidth * 0.5f, 1.3f, laneLength * 0.5f), hits,
+            Quaternion.LookRotation(laneDirection), playerMask, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+        {
+            PlayerVitals target = hits[i].GetComponentInParent<PlayerVitals>();
+            if (target == null || target != player) continue;
+            target.TryTakeDamage(new DamageInfo(gameObject, slamDamage, DamageTeam.Enemy) { AttackId = attackId });
+            return true;
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------ đặt thân và đuôi
+    // s: quãng dọc cung tính từ đầu về đuôi. Nổi: đầu ngẩng cao, lưng gợn một nhịp. Mắc cạn: nằm sát đáy.
+    private Vector3 PointOnArc(float s)
+    {
+        int p = Mathf.Max(0, point);
+        float r = arcRadii[p], a = headAngles[p] * Mathf.Deg2Rad + arcDirections[p] * s / r;
+        float afloat = -0.95f + 3.3f * Mathf.Exp(-(s * s) / 5.5f) + 1.75f * Mathf.Exp(-(s - 5.4f) * (s - 5.4f) / 1.7f);
+        float y = Mathf.Lerp(Mathf.Lerp(bedY - 4f, afloat, emerge), Mathf.Lerp(bedY - 4f, bedY + 0.5f, emerge), strand);
+        return arenaCenter.position + new Vector3(Mathf.Cos(a) * r, y, Mathf.Sin(a) * r);
+    }
+
+    private void LayBody()
+    {
+        float at = 0f;
+        Vector3 here = PointOnArc(0f);
+        transform.position = here;
+        head.position = here;
+        Vector3 along = here - PointOnArc(0.4f);
+        along.y = 0f;
+        Vector3 look = along;
+        if (strand < 0.5f && player != null)
+        {
+            look = PlayerPosition - here;
+            look.y = 0f;
+            look = look.normalized + Vector3.down * 0.15f;
+        }
+        Quaternion lying = Quaternion.LookRotation(along) * Quaternion.Euler(6f + Mathf.Sin(Time.time * 6f) * 3f, Mathf.Sin(Time.time * 5f) * 5f, 12f);
+        head.rotation = strand >= 0.5f ? lying : Quaternion.Slerp(head.rotation, Quaternion.LookRotation(look), Time.deltaTime * 6f);
+        for (int i = 0; i < segments.Length; i++)
+        {
+            float next = Step(at, here, segmentLengths[i], out Vector3 there);
+            segments[i].SetPositionAndRotation(here, Quaternion.LookRotation(here - there));
+            at = next;
+            here = there;
+        }
+        tailFin.SetPositionAndRotation(here, Quaternion.LookRotation(here - PointOnArc(at + 0.4f)));
+        bool visible = emerge > 0.01f;
+        if (head.gameObject.activeSelf == visible) return;
+        head.gameObject.SetActive(visible);
+        foreach (Transform s in segments) s.gameObject.SetActive(visible);
+        tailFin.gameObject.SetActive(visible);
+    }
+
+    private float Step(float s, Vector3 from, float length, out Vector3 to)
+    {
+        float e = s;
+        do { e += 0.03f; to = PointOnArc(e); } while (Vector3.Distance(from, to) < length && e < s + 4f);
+        return e;
+    }
+
+    // whipRaise: đuôi nhô lên khỏi nước; whipSlam: 0 dựng đứng hơi ngả sau, 1 nằm dọc làn, ngọn tới sau gốc.
+    private void LayWhip()
+    {
+        bool visible = whipRaise > 0.01f;
+        float total = whip.Length * whipLink, reach = laneLength > 0f ? Mathf.Min(1f, (laneLength - 0.4f) / total) : 1f;
+        Vector3 p = laneOrigin + Vector3.up * (Mathf.Lerp(-0.7f, 0.34f, whipSlam) - (1f - whipRaise) * (total + 3f));
+        for (int i = 0; i < whip.Length; i++)
+        {
+            if (whip[i].gameObject.activeSelf != visible) whip[i].gameObject.SetActive(visible);
+            float share = (i + 1f) / whip.Length;
+            float bend = Mathf.Clamp01(whipSlam * 1.5f - share * 0.5f);
+            float raised = 88f + 34f * share + Mathf.Sin(Time.time * 3f - share * 4f) * 7f;
+            float lift = Mathf.Lerp(raised, 0f, bend) * Mathf.Deg2Rad;
+            Vector3 d = laneDirection * Mathf.Cos(lift) + Vector3.up * Mathf.Sin(lift);
+            whip[i].SetPositionAndRotation(p, Quaternion.LookRotation(-d, Mathf.Abs(d.y) > 0.9f ? laneDirection : Vector3.up));
+            p += d * (whipLink * reach);
+            if (i == whip.Length - 1) whipFin.SetPositionAndRotation(p, whip[i].rotation);
+        }
+        if (whipFin.gameObject.activeSelf != visible) whipFin.gameObject.SetActive(visible);
+    }
+
+    private void HideBody()
+    {
+        emerge = strand = whipRaise = whipSlam = 0f;
+        SetHeadColliders(false);
+        head.gameObject.SetActive(true);   // để LayBody đồng bộ lại trạng thái ẩn của cả thân
+        LayBody();
+        whip[0].gameObject.SetActive(true);
+        LayWhip();
+        laneMarks.gameObject.SetActive(false);
+        foreach (ParticleSystem r in ripples) r.Stop();
+    }
+
+    private void SetHeadColliders(bool on)
+    {
+        foreach (Collider c in headColliders) c.enabled = on;
+    }
+
+    private void Enter(LuongState next)
+    {
+        State = next;
+        StateChanged?.Invoke(next);
+    }
+
+    protected override void OnDefeated()
+    {
+        drained = false;
+        healing = false;
+        IsWeakened = false;
+        whipRaise = 0f;
+        LayWhip();
+        laneMarks.gameObject.SetActive(false);
+        Enter(LuongState.Dead);
+        CameraRumble.Shake(1f, 0.8f);
+    }
+
+    protected override void OnReset()
+    {
+        EndStranded();
+        drained = healing = false;
+        point = -1;
+        slamCount = 0;
+        focus.ResetProgress();
+        HideBody();
+        Enter(LuongState.Waiting);
+    }
+}

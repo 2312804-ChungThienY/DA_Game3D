@@ -18,6 +18,12 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/03_GiengTroiChimLac.unity
     guid: a5f4cede6d8864d488f0800cdb021cf3
   - enabled: 1
+    path: Assets/_Project/Scenes/04_ThanhDaSonTinh.unity
+    guid: a50a217ddc52d504db95f7fae37c9ac4
+  - enabled: 1
+    path: Assets/_Project/Scenes/05_SongNgamThuyTinh.unity
+    guid: fe42fc938f6a04c42a7cf39e2aa854d5
+  - enabled: 1
     path: Assets/_Project/Scenes/06_TrucLinhMach.unity
     guid: cb0f2673ea0309d448bbcce55663667b
   m_configObjects:

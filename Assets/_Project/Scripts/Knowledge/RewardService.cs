@@ -102,6 +102,16 @@ public static class RewardNames
             case "c2_frag_2": return "Mảnh Mặt Trời Lông Chim 2";
             case "c2_frag_3": return "Mảnh Mặt Trời Lông Chim 3";
             case "c2_tool_long_gio_lon": return "Lông Gió Lớn";
+            case "c3_frag_1": return "Mảnh Vành Núi 1";
+            case "c3_frag_2": return "Mảnh Vành Núi 2";
+            case "c3_frag_3": return "Mảnh Vành Núi 3";
+            case WorldIds.ToolAnNuiLon: return "Ấn Núi Lớn";
+            case "c4_frag_1": return "Mảnh Vành Sóng 1";
+            case "c4_frag_2": return "Mảnh Vành Sóng 2";
+            case "c4_frag_3": return "Mảnh Vành Sóng 3";
+            case WorldIds.ToolNgocTrieu: return "Ngọc Triều";
+            case WorldIds.AbilityWater: return "Ngọc Nước";
+            case WorldIds.AbilityEarth: return "Ấn Núi";
             case WorldIds.AbilityWind: return "Lông Chim Lạc";
             default: return id;
         }

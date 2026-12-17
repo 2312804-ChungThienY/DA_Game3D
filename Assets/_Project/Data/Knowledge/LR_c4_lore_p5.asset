@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0b32727d4eb734ca0ffefdec8c184e, type: 3}
+  m_Name: LR_c4_lore_p5
+  m_EditorClassIdentifier: Assembly-CSharp::LoreDefinition
+  loreId: c4_lore_p5
+  tag: 0
+  title: "Thuy\u1EC1n tr\xEAn m\u1EB7t tr\u1ED1ng \u0111\u1ED3ng"
+  body: "Tang tr\u1ED1ng \u0111\u1ED3ng Ng\u1ECDc L\u0169 ch\u1EA1m h\xECnh thuy\u1EC1n
+    ch\u1EDF ng\u01B0\u1EDDi. Nh\u1EEFng h\xECnh kh\u1EAFc \u1EA5y cho th\u1EA5y
+    s\xF4ng n\u01B0\u1EDBc g\u1EAFn b\xF3 v\u1EDBi \u0111\u1EDDi s\u1ED1ng c\u1EE7a
+    c\u01B0 d\xE2n \u0110\xF4ng S\u01A1n."
+  sourceRef: "https://baotanglichsu.vn/VI/Articles/1001/19707/bao-vat-quoc-gia-viet-nam-trong-djong-ngoc-lu.html
+    | \u0111\u1ED1i chi\u1EBFu 15/12/2026"
+  verified: 1

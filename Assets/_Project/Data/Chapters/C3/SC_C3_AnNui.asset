@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967e567dd881df54ea2610520bf952fc, type: 3}
+  m_Name: SC_C3_AnNui
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCard
+  title: "\u1EA4n N\xFAi"
+  body: "S\u01A1n Tinh: \u201C\u1EA4n n\xE0y t\u1EEBng d\u1EDDi n\xFAi ch\u1EB7n
+    n\u01B0\u1EDBc cho mu\xF4n d\xE2n. \u0110\u1EB7t tay l\xEAn \xF4 \u0111\u1EA5t
+    c\xF3 d\u1EA5u, \u0111\u1EA5t s\u1EBD nghe ng\u01B0\u01A1i.\u201D\n\n\u2022 Nh\xECn
+    v\xE0o \xF4 \u0111\u1EA5t c\xF3 d\u1EA5u n\xFAi v\xE0 nh\u1EA5n E: kh\u1ED1i
+    \u0111\u1EA5t l\xEAn m\u1EE9c 1, m\u1EE9c 2 r\u1ED3i h\u1EA1 v\u1EC1 0.\n\u2022
+    M\u1ED7i m\u1EE9c cao 1 m, v\u1EEBa m\u1ED9t l\u1EA7n nh\u1EA3y.\n\u2022 Kh\xF4ng
+    n\xE2ng \u0111\u01B0\u1EE3c \xF4 m\xE0 An \u0111ang \u0111\u1EE9ng.\n\nD\xF9ng
+    kh\u1ED1i \u0111\u1EA5t l\xE0m b\u1EADc, l\xE0m c\u1EA7u, l\xE0m t\u01B0\u1EDDng
+    ch\u1EAFn."
+  image: {fileID: 0}

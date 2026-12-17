@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510e4a8b7ca60a54cae728c052083110, type: 3}
+  m_Name: QZ_c4_qz_lt3
+  m_EditorClassIdentifier: Assembly-CSharp::QuizDefinition
+  quizId: c4_qz_lt3
+  tag: 0
+  question: "C\u01B0 d\xE2n V\u0103n Lang s\u1ED1ng ch\u1EE7 y\u1EBFu b\u1EB1ng ngh\u1EC1
+    g\xEC?"
+  options:
+  - "Ch\u0103n nu\xF4i du m\u1EE5c"
+  - "Tr\u1ED3ng l\xFAa n\u01B0\u1EDBc"
+  - "Khai m\u1ECF"
+  - "Bu\xF4n b\xE1n \u0111\u01B0\u1EDDng bi\u1EC3n"
+  correctIndex: 1
+  explanation: "C\u01B0 d\xE2n V\u0103n Lang s\u1ED1ng ch\u1EE7 y\u1EBFu b\u1EB1ng
+    ngh\u1EC1 tr\u1ED3ng l\xFAa n\u01B0\u1EDBc."
+  relatedLore: {fileID: 11400000, guid: f1497e983be503141ba1289f206cbc0c, type: 2}
+  sourceRef: "https://loigiaihay.com/ly-thuyet-doi-song-nguoi-viet-thoi-van-lang-au-lac-lich-su-6-chan-troi-sang-tao-a89930.html
+    | \u0111\u1ED1i chi\u1EBFu 15/12/2026"
+  verified: 1

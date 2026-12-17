@@ -14,7 +14,7 @@ public class DamageZone : MonoBehaviour
 
     private void TryDamage(Collider other)
     {
-        if (!isActiveAndEnabled || !Application.isFocused || Time.timeScale == 0f)
+        if (!isActiveAndEnabled || !InputReader.HasFocus || Time.timeScale == 0f)
             return;
 
         PlayerVitals target = other.GetComponentInParent<PlayerVitals>();

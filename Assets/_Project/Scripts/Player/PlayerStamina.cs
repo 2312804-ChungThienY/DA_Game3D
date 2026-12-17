@@ -28,7 +28,7 @@ public class PlayerStamina : MonoBehaviour, IDodgeStamina
 
     private void Update()
     {
-        if (!Application.isFocused || Time.timeScale == 0f || vitals.IsDead ||
+        if (!InputReader.HasFocus || Time.timeScale == 0f || vitals.IsDead ||
             currentStamina >= maxStamina || Time.time <= recoveryStartsAt)
             return;
 

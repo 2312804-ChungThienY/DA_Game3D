@@ -57,6 +57,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         return true;
     }
 
+    // Trùm tự hồi máu (Thuồng Luồng khi lặn lâu).
+    public void Heal(float amount)
+    {
+        if (IsDead || !(amount > 0f) || Current >= Max) return;
+        Current = Mathf.Min(Max, Current + amount);
+        Changed?.Invoke();
+    }
+
     public void ResetToFull()
     {
         Current = Max;

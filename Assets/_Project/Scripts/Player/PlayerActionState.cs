@@ -11,7 +11,7 @@ public sealed class PlayerActionState : MonoBehaviour
     private float lastHealth;
     private float hurtUntil;
     public bool IsHurt => Time.time < hurtUntil;
-    public bool Active => isActiveAndEnabled && Application.isFocused && Time.timeScale > 0f &&
+    public bool Active => isActiveAndEnabled && InputReader.HasFocus && Time.timeScale > 0f &&
         AppRoot.Instance != null && AppRoot.Instance.Input != null && AppRoot.Instance.Input.GameplayEnabled && !vitals.IsDead;
     public bool CanMove => Active && !IsHurt && (combat == null || !combat.IsAttacking) && (dodge == null || !dodge.IsDodging);
     public bool CanJump => CanMove && !motor.IsLow;

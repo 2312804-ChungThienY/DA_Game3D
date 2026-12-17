@@ -12,7 +12,6 @@ public class WorldStateStore : MonoBehaviour
     public const string MirrorPuzzleId = "pz_guong_01";
 
     private readonly Dictionary<StateSet, HashSet<string>> sets = new Dictionary<StateSet, HashSet<string>>();
-
     private readonly Dictionary<string, int> ints = new Dictionary<string, int>(StringComparer.Ordinal);
 
     public event Action Changed;
@@ -39,6 +38,22 @@ public class WorldStateStore : MonoBehaviour
         return true;
     }
 
+    public int GetInt(string key, int fallback = 0) => key != null && ints.TryGetValue(key, out int value) ? value : fallback;
+
+    // false nếu khóa/giá trị không hợp lệ hoặc không đổi.
+    public bool SetInt(string key, int value)
+    {
+        if (!WorldIds.IsValidInt(key, value))
+        {
+            Debug.LogError($"Khóa số không hợp lệ: {key} = {value}", this);
+            return false;
+        }
+        if (ints.TryGetValue(key, out int current) && current == value) return false;
+        ints[key] = value;
+        Changed?.Invoke();
+        return true;
+    }
+
     // Atomic rewards: validate the full batch before changing sets; notification is deferred
     // until inventory and the unique pickup claim have also been committed.
     internal bool TryAddBatch(IList<StateRequirement> additions,out bool changed)
@@ -49,19 +64,6 @@ public class WorldStateStore : MonoBehaviour
         return true;
     }
     internal void PublishChange()=>Changed?.Invoke();
-
-    public int GetInt(string key, int fallback = 0) =>
-        key != null && ints.TryGetValue(key, out int value) ? value : fallback;
-
-    public void SetInt(string key, int value)
-    {
-        if (!TrySetInt(key, value, out bool changed))
-        {
-            Debug.LogError($"Invalid world integer: {key}={value}", this);
-            return;
-        }
-        if (changed) PublishChange();
-    }
 
     // Like TryAddBatch, defer notification until a scene transaction saves successfully.
     internal bool TrySetInt(string key, int value, out bool changed)
@@ -110,7 +112,6 @@ public class WorldStateStore : MonoBehaviour
             foreach (IntEntryDto entry in snapshot.ints)
                 if (entry != null && WorldIds.IsValidIntValue(entry.key, entry.value))
                     ints[entry.key] = entry.value;
-
         Changed?.Invoke();
     }
 

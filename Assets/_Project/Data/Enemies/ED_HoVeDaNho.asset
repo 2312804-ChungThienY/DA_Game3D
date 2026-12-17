@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87072192262bf414da9c741e554524b5, type: 3}
+  m_Name: ED_HoVeDaNho
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
+  enemyName: "H\u1ED9 V\u1EC7 \u0110\xE1 Nh\u1ECF"
+  maxHealth: 80
+  damage: 20
+  walkSpeed: 1.8
+  chaseSpeed: 2.2
+  detectionRadius: 8
+  viewAngle: 120
+  attackRange: 2
+  attackCooldown: 2.2
+  attackTelegraph: 1
+  attackActive: 0.25
+  leashDistance: 12
+  loseSightTime: 3
+  searchTime: 2
+  weakenFocusTime: 1
+  weakenDuration: 4
+  weakenMultiplier: 1.5

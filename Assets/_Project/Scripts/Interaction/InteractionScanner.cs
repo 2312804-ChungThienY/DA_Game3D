@@ -15,6 +15,7 @@ public class InteractionScanner : MonoBehaviour
     private IInteractable currentTarget;
 
     public event System.Action Interacted;
+    public IInteractable CurrentTarget => currentTarget;
 
     [Header("Detection")]
     [SerializeField, Min(0.1f)] private float interactDistance = 3f;
@@ -63,7 +64,7 @@ public class InteractionScanner : MonoBehaviour
     private void Scan()
     {
 
-        if ((actions != null && !actions.CanInteract) || !Application.isFocused ||
+        if ((actions != null && !actions.CanInteract) || !InputReader.HasFocus ||
             Time.timeScale == 0f ||
             interactAction == null ||
             !interactAction.enabled)

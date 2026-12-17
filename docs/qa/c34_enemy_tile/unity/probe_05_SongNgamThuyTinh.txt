@@ -1,0 +1,33 @@
+OK  Tile_P3_1 mức 1: cao 1.00 m, khối che hết chân
+OK  Tile_P3_1 mức 2: cao 2.00 m, khối che hết chân
+OK  Tile_P3_1 về mức 0
+OK  HacAnhNuoc_C4_1 chạy clip Move khi agent di chuyển
+OK  HacAnhNuoc_C4_1 đòn 1: vùng đánh mở 0.42s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnhNuoc_C4_1 đòn 1: trúng 1 lần
+OK  HacAnhNuoc_C4_1 hết đòn thì vùng đánh đóng
+OK  HacAnhNuoc_C4_1 đòn 2: vùng đánh mở 0.42s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnhNuoc_C4_1 đòn 2: trúng 1 lần
+OK  HacAnhNuoc_C4_1 hết đòn thì vùng đánh đóng
+OK  HacAnhNuoc_C4_1 đòn 3: vùng đánh mở 0.42s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnhNuoc_C4_1 đòn 3: trúng 1 lần
+OK  HacAnhNuoc_C4_1 hết đòn thì vùng đánh đóng
+OK  HacAnhNuoc_C4_1 chết sau 4 nhát 20
+OK  HacAnhNuoc_C4_1 chết thì vùng đánh đóng
+OK  HacAnhNuoc_C4_1 được dọn sau khi chết
+OK  HacAnhNuoc_C4_1 mảnh vỡ tự dọn
+OK  HacAnhVoDa_C4_1 chạy clip Move khi agent di chuyển
+OK  HacAnhVoDa_C4_1 đòn 1: vùng đánh mở 0.42s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnhVoDa_C4_1 đòn 1: trúng 1 lần
+OK  HacAnhVoDa_C4_1 hết đòn thì vùng đánh đóng
+OK  HacAnhVoDa_C4_1 đòn 2: vùng đánh mở 0.42s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnhVoDa_C4_1 đòn 2: trúng 1 lần
+OK  HacAnhVoDa_C4_1 hết đòn thì vùng đánh đóng
+OK  HacAnhVoDa_C4_1 đòn 3: vùng đánh mở 0.42s (báo đòn 0.40s), đóng 0.48s
+OK  HacAnhVoDa_C4_1 đòn 3: trúng 1 lần
+OK  HacAnhVoDa_C4_1 hết đòn thì vùng đánh đóng
+OK  HacAnhVoDa_C4_1 vỡ giáp sau 1.52s Focus
+OK  HacAnhVoDa_C4_1 chết sau 3 nhát 20
+OK  HacAnhVoDa_C4_1 chết thì vùng đánh đóng
+OK  HacAnhVoDa_C4_1 được dọn sau khi chết
+OK  HacAnhVoDa_C4_1 mảnh vỡ tự dọn
+KẾT THÚC: ĐẠT
